@@ -7,6 +7,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_literal_specification import IRPLiteralSpecification
 
 
 class IRPInstanceSlot(IRPModelElement):
@@ -249,41 +250,7 @@ class IRPInstanceValue(IRPValueSpecification):
         self.call_com(lambda: self._com.setValue(value._com))
 
 
-class IRPLiteralSpecification(IRPValueSpecification):
-    """Wraps ``IRPLiteralSpecification``: used in contexts where a single value must be stored."""
-
-    # IRPLiteralSpecification method parity checklist:
-    # [x] get_value                     [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] set_value                     [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # [inherited] irp_value_specification methods (covered by rp_value_specification checklist)
-    # No deprecated IRPLiteralSpecification methods.
-
-    def get_value(self) -> str:
-        """Returns the stored value.
-
-        Returns:
-            The stored value as a string.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPLiteralSpecification::getValue()
-        """
-        return str(self._get_method_or_property(self._com, "getValue", "value"))
-
-    def set_value(self, value: str) -> None:
-        """Sets the value to store.
-
-        Args:
-            value: The value to store.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPLiteralSpecification::setValue(java.lang.String value)
-        """
-        self._set_method_or_property(self._com, "setValue", "value", value)
-
-
 IRPModelElement.register_wrapper("InstanceSlot", IRPInstanceSlot)
 IRPModelElement.register_wrapper("InstanceSpecification", IRPInstanceSpecification)
 IRPModelElement.register_wrapper("ValueSpecification", IRPValueSpecification)
 IRPModelElement.register_wrapper("InstanceValue", IRPInstanceValue)
-IRPModelElement.register_wrapper("LiteralSpecification", IRPLiteralSpecification)

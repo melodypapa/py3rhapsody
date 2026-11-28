@@ -1,6 +1,6 @@
 # Sync todo — `values`
 
-**5 classes** · ✅ 0 archived · ⬜ 5 open
+**5 classes** · ✅ 1 archived · ⬜ 4 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -23,7 +23,7 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `irp_literal_specification_api_report` | IRPLiteralSpecification | `rhapsody_cli/models/elements/values/model_values.py` | 2 | 2 | 1/8 (②) | ⬜ open |
+| 1 | `irp_literal_specification_api_report` | IRPLiteralSpecification | `rhapsody_cli/models/elements/values/model_values.py` | 2 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 2 | `irp_instance_specification_api_report` | IRPInstanceSpecification | `rhapsody_cli/models/elements/values/model_values.py` | 0 | 6 | 1/8 (②) | ⬜ open |
 | 3 | `irp_instance_slot_api_report` | IRPInstanceSlot | `rhapsody_cli/models/elements/values/model_values.py` | 0 | 5 | 1/8 (②) | ⬜ open |
 | 4 | `irp_instance_value_api_report` | IRPInstanceValue | `rhapsody_cli/models/elements/values/model_values.py` | 0 | 2 | 1/8 (②) | ⬜ open |
@@ -32,18 +32,18 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 ## Row details
 
 <details>
-<summary><code>irp_literal_specification_api_report</code> · IRPLiteralSpecification · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_literal_specification_api_report</code> · IRPLiteralSpecification · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 17 src / 5 test refs, 2 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** verify_sync, --strict-getters, and validator all pass; all steps archived.
+- **Note:** split out of the shared `irp_values.py` into `irp_literal_specification.py`; pywin32 exposes the JavaDoc `getValue`/`setValue` pair as a single read/write `value` property, migrated to `@property` + `get_com_property`/`set_com_property`. Siblings stay in `irp_values.py` for their own rows. Unit coverage 100% (11 statements, 0 branches); focused live integration 1 passed; full integration 588 passed / 14 skipped / 4 pre-existing CLI failures; ruff/black/mypy ✓.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ③ §3
+- [x] ④ §4
+- [x] ⑤ §5
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 

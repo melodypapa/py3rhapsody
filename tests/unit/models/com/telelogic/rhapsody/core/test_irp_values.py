@@ -4,7 +4,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPInstanceSlot,
     IRPInstanceSpecification,
     IRPInstanceValue,
-    IRPLiteralSpecification,
     IRPValueSpecification,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
@@ -150,24 +149,6 @@ class TestRPInstanceValue:
         iv = IRPInstanceValue(fake)
         iv.set_value(IRPModelElement(val))
         fake.setValue.assert_called_once_with(val)
-
-
-class TestRPLiteralSpecification:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("LiteralSpecification", properties={"name": "LS1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPLiteralSpecification)
-
-    def test_get_value_returns_string(self) -> None:
-        fake = make_fake_element("LiteralSpecification", getValue="hello")
-        ls = IRPLiteralSpecification(fake)
-        assert ls.get_value() == "hello"
-
-    def test_set_value_delegates(self) -> None:
-        fake = make_fake_element("LiteralSpecification")
-        ls = IRPLiteralSpecification(fake)
-        ls.set_value("hello")
-        fake.setValue.assert_called_once_with("hello")
 
 
 class TestRPValueSpecification:

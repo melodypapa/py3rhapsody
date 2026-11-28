@@ -106,6 +106,7 @@ if TYPE_CHECKING:
         IRPTransition,
         IRPTrigger,
     )
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_literal_specification import IRPLiteralSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_module import IRPModule
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_node import IRPNode
@@ -127,7 +128,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import AddToModelMode, IRPUnit
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case import IRPUseCase
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_usecase import IRPExtensionPoint
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values import IRPInstanceSlot, IRPInstanceSpecification, IRPInstanceValue, IRPLiteralSpecification, IRPValueSpecification
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values import IRPInstanceSlot, IRPInstanceSpecification, IRPInstanceValue, IRPValueSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables import IRPTag, IRPVariable
 _EXPORT_MODULES = {
     "IRPASCIIFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files",
@@ -205,7 +206,7 @@ _EXPORT_MODULES = {
     "IRPInternalOEMPlugin": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPJavaPlugins": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPLink": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
-    "IRPLiteralSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values",
+    "IRPLiteralSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_literal_specification",
     "IRPMatrixLayout": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
     "IRPMatrixView": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
     "IRPMessage": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
