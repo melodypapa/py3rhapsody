@@ -94,7 +94,7 @@ Global flags `--format {table,json,csv}` and `-v/--verbose` are **strictly globa
 - Modify: `src/rhapsody_cli/cli/cli.py`
 - Create: `tests/unit/cli/test_output_envelope.py`
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 ```python
 """The CLI must expose a stable JSON envelope for agent consumers."""
@@ -147,17 +147,17 @@ def test_json_error_is_emitted_on_stderr(capsys: pytest.CaptureFixture) -> None:
 
 (The entry must be wired through a mocked `build_root_parser`: a bare `MagicMock` registry entry adds no subparser, so the real parser would reject the command word with `SystemExit(2)` before `entry.run` is ever reached — the pattern is `test_cli.py::test_main_runs_selected_entry`.)```
 
-- [ ] **Step 2: Run to verify FAIL**
+- [x] **Step 2: Run to verify FAIL**
 
 `pytest tests/unit/cli/test_output_envelope.py -v` — expected FAIL (`CliExecutionError` has no `category`/`hint`).
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 Extend `CliExecutionError` with `category: str = "execution"` and `hint: str = ""` (keyword-only after `exit_code`; keep `str(exc)` unchanged). In `main()`'s `except CliExecutionError as e` branch, when `namespace.format == "json"`, write one JSON object to **stderr** and exit with `e.exit_code`; otherwise keep the current `logger.error(str(e))` path unchanged. Use `json.dumps(..., default=str)`; never mix log lines into stdout. The generic `except Exception` branch gets the same treatment with `category="internal"`.
 
     **Exit-code convention (binding for every task; extend only with new values):** `0` success · `1` generic execution failure (unchanged default) · `2` usage/validation error (argparse and `category="validation"`) · `3` diagnostics failed critical checks (`doctor`) · `130` interrupt (Ctrl+C, unchanged).
 
-- [ ] **Step 4: Verify & commit**
+- [x] **Step 4: Verify & commit**
 
 `scripts/ci-local.sh`
 

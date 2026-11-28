@@ -1,6 +1,7 @@
 """Main CLI entry point: registry-driven root parser (PanGu style)."""
 
 import argparse
+import json
 import logging
 import sys
 from typing import Dict, Protocol
@@ -71,6 +72,15 @@ def build_root_parser(commands: Dict[str, CliEntry]) -> argparse.ArgumentParser:
     return parser
 
 
+def _emit_error_envelope(category: str, message: str, hint: str) -> None:
+    """Write the failure envelope as one JSON object on stderr.
+
+    Result data stays on stdout; the envelope never mixes with it.
+    """
+    envelope = {"ok": False, "error": {"category": category, "message": message, "hint": hint}}
+    print(json.dumps(envelope, default=str), file=sys.stderr)
+
+
 def main() -> None:
     """Main CLI entry point."""
     root_parser = build_root_parser(build_registry())
@@ -90,10 +100,16 @@ def main() -> None:
         # The single legitimate place sys.exit() is called for our own
         # errors: all CLI actions/commands raise CliExecutionError instead
         # of calling sys.exit() directly.
-        logger.error(str(e))
+        if namespace.format == "json":
+            _emit_error_envelope(e.category, str(e), e.hint)
+        else:
+            logger.error(str(e))
         sys.exit(e.exit_code)
     except Exception as e:
-        logger.error("Command failed: %s", e)
+        if namespace.format == "json":
+            _emit_error_envelope("internal", str(e), "")
+        else:
+            logger.error("Command failed: %s", e)
         sys.exit(1)
 
 
