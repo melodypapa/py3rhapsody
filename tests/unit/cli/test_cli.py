@@ -16,6 +16,7 @@ def test_registry_covers_all_commands() -> None:
         "disconnect",
         "status",
         "version",
+        "doctor",
         "export",
         "import",
         "class",

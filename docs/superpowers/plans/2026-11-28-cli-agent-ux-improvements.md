@@ -209,10 +209,10 @@ git commit -m "feat(cli): machine-readable exchange result payloads and fidelity
 - Modify: `src/rhapsody_cli/actions/session/__init__.py`, `src/rhapsody_cli/cli/cli.py`
 - Create: `tests/unit/actions/test_doctor.py`
 
-- [ ] **Step 1: Failing tests** — checks dict has keys `python`, `session_file`, `session_valid`, `rhapsody_running`, `version`, `active_project`, `license_hint`; each check is `{ok: bool, detail: str}`; exit code 0 when all critical checks pass, 3 otherwise; deterministic under mocked `SessionManager` / `RhapsodyApplication`.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — `DoctorAction(RootCommandAction)`, `command_id="doctor"`, registered in `build_registry()`. Reuse `get_application_status()` / `active_project()` / `version()` / `is_hidden_ui()` wrappers; report a `license_hint` derived from connection failure text (do not guess a licence-specific HRESULT). No COM calls on non-Windows are attempted in unit tests because everything is injected.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — checks dict has keys `python`, `session_file`, `session_valid`, `rhapsody_running`, `version`, `active_project`, `license_hint`; each check is `{ok: bool, detail: str}`; exit code 0 when all critical checks pass, 3 otherwise; deterministic under mocked `SessionManager` / `RhapsodyApplication`.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — `DoctorAction(RootCommandAction)`, `command_id="doctor"`, registered in `build_registry()`. Reuse `get_application_status()` / `active_project()` / `version()` / `is_hidden_ui()` wrappers; report a `license_hint` derived from connection failure text (do not guess a licence-specific HRESULT). No COM calls on non-Windows are attempted in unit tests because everything is injected.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/actions/session/doctor.py src/rhapsody_cli/actions/session/__init__.py src/rhapsody_cli/cli/cli.py tests/unit/actions/test_doctor.py
