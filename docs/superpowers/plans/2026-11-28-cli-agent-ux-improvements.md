@@ -191,10 +191,10 @@ git commit -m "feat(cli): status supports JSON output and live probes"
 - Modify: `tests/unit/exchange/test_exporter.py`, `tests/unit/exchange/test_importer.py`
 - Create: `tests/unit/actions/test_exchange_payload.py`
 
-- [ ] **Step 1: Failing tests** — `export()` keeps returning the YAML dict **unchanged in shape** (file schema stays version 1 — stats live in command output, never in the file) but the exporter also exposes stats: `element_count` and `skipped: [{name, meta_class}]` for every dispatch miss; `import_template()` returns `{"created": int, "found": int, "skipped": int, "warnings": [str]}` — each `find_or_create_*` records which happened (created vs found-by-name; the merge is already idempotent). CLI payloads: export → `{file, scope_path, elements, skipped}`; import → `{file, target_path, created, found, warnings, saved}`. Table mode renders the same data as summary rows; `--format json` emits the bare payload (decision log).
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — the 14 `find_or_create_*` methods each record created-vs-found (mechanical one-liners); `_process_element` collects per-element warnings instead of only logging them; both transfer and project actions render the payload through the shared renderer (Task 2's `AbstractAction` promotion is a prerequisite — execute Task 2 first).
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — `export()` keeps returning the YAML dict **unchanged in shape** (file schema stays version 1 — stats live in command output, never in the file) but the exporter also exposes stats: `element_count` and `skipped: [{name, meta_class}]` for every dispatch miss; `import_template()` returns `{"created": int, "found": int, "skipped": int, "warnings": [str]}` — each `find_or_create_*` records which happened (created vs found-by-name; the merge is already idempotent). CLI payloads: export → `{file, scope_path, elements, skipped}`; import → `{file, target_path, created, found, warnings, saved}`. Table mode renders the same data as summary rows; `--format json` emits the bare payload (decision log).
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — the 14 `find_or_create_*` methods each record created-vs-found (mechanical one-liners); `_process_element` collects per-element warnings instead of only logging them; both transfer and project actions render the payload through the shared renderer (Task 2's `AbstractAction` promotion is a prerequisite — execute Task 2 first).
+- [x] **Step 4: Gate & commit**
 
 ```bash
 scripts/ci-local.sh

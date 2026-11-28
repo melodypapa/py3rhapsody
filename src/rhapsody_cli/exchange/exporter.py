@@ -5,13 +5,20 @@ SWR_XCH_003: Project Export
 """
 
 import logging
-from typing import Dict, List, Optional, cast
+from typing import Dict, List, Optional, TypedDict, cast
 
 from rhapsody_cli.exchange.core import RhapsodyModelHelper
 from rhapsody_cli.exchange.schema import PROJECT_KEY, RHAPSODY_MODEL_KEY, SCHEMA_VERSION, VERSION_KEY
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 _LOGGER = logging.getLogger(__name__)
+
+
+class ExchangeStats(TypedDict):
+    """Export fidelity summary (command output only; never written to the YAML)."""
+
+    elements: int
+    skipped: List[Dict[str, Optional[str]]]
 
 
 class RhapsodyExporter(RhapsodyModelHelper):
@@ -28,12 +35,14 @@ class RhapsodyExporter(RhapsodyModelHelper):
             A dict with keys: version, project, rhapsody-model.
         """
         wrapped = self._wrap_if_needed(container)
+        self.exchange_stats: ExchangeStats = {"elements": 0, "skipped": []}
         project_name = self._get_project_name(wrapped)
         children = self._collect_children(wrapped)
         model_list: List[Dict[str, object]] = []
         for child in children:
             spec = self._export_element(child)
             if spec is not None:
+                self.exchange_stats["elements"] += 1
                 model_list.append(spec)
         return {
             VERSION_KEY: SCHEMA_VERSION,
@@ -76,6 +85,13 @@ class RhapsodyExporter(RhapsodyModelHelper):
         exporter = dispatch.get(meta_class)
         if exporter is None:
             _LOGGER.warning("Skipping unsupported metaclass: %s", meta_class)
+            stats = getattr(self, "exchange_stats", None)
+            if stats is not None:
+                try:
+                    name = wrapped.name
+                except Exception:
+                    name = None
+                stats["skipped"].append({"name": name, "meta_class": meta_class})
             return None
         spec = exporter(wrapped)
         self._attach_common_fields(spec, wrapped)

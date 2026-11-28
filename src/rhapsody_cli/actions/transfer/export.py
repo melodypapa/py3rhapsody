@@ -34,6 +34,15 @@ class ExportAction(RootCommandAction, AbstractPackageAction):
             data = exporter.export(package)
             yaml_io = RhapsodyYaml()
             yaml_io.write(args.file, data)
+            stats = exporter.exchange_stats
+            payload = {
+                "file": args.file,
+                "scope_path": args.path if args.path else "(project root)",
+                "elements": stats["elements"],
+                "skipped": stats["skipped"],
+            }
+            self.output_format = getattr(args, "format", "table")
+            self._print_formatted_output(payload, ["Field", "Value"], [[key, str(value)] for key, value in payload.items()])
             self.logger.info("Exported package to %s", args.file)
         except RhapsodyConnectionError as e:
             self._handle_connection_error(e, "export package")
