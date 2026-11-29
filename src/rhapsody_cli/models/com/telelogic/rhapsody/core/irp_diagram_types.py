@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, cast
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram import IRPSequenceDiagram
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
@@ -83,43 +84,6 @@ class IRPPanelDiagram(IRPDiagram):
     # No deprecated IRPPanelDiagram methods.
 
     pass
-
-
-class IRPSequenceDiagram(IRPDiagram):
-    """Wraps ``IRPSequenceDiagram``: represents sequence diagrams in a Rhapsody model."""
-
-    # IRPSequenceDiagram method parity checklist:
-    # [ ] get_logical_collaboration      [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_related_use_cases           [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [inherited] irp_diagram methods (covered by rp_diagram checklist)
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # [inherited] irp_unit methods (covered by rp_unit checklist)
-    # No deprecated IRPSequenceDiagram methods.
-
-    def get_logical_collaboration(self) -> "IRPCollaboration":
-        """Returns the collaboration object underlying the sequence diagram.
-
-        Returns:
-            The IRPCollaboration object underlying the sequence diagram.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSequenceDiagram::getLogicalCollaboration()
-        """
-        result = self.call_com(lambda: self._com.getLogicalCollaboration())
-        return cast("IRPCollaboration", self.wrap(result))
-
-    def get_related_use_cases(self) -> "IRPCollection":
-        """Returns use cases related to this sequence diagram.
-
-        For internal use only.
-
-        Returns:
-            A collection of use cases related to the sequence diagram.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSequenceDiagram::getRelatedUseCases()
-        """
-        return IRPCollection(self.call_com(lambda: self._com.getRelatedUseCases()))
 
 
 class IRPStatechartDiagram(IRPDiagram):
@@ -298,7 +262,6 @@ IRPModelElement.register_wrapper("ComponentDiagram", IRPComponentDiagram)
 IRPModelElement.register_wrapper("DeploymentDiagram", IRPDeploymentDiagram)
 IRPModelElement.register_wrapper("ObjectModelDiagram", IRPObjectModelDiagram)
 IRPModelElement.register_wrapper("PanelDiagram", IRPPanelDiagram)
-IRPModelElement.register_wrapper("SequenceDiagram", IRPSequenceDiagram)
 IRPModelElement.register_wrapper("StatechartDiagram", IRPStatechartDiagram)
 IRPModelElement.register_wrapper("StructureDiagram", IRPStructureDiagram)
 IRPModelElement.register_wrapper("UseCaseDiagram", IRPUseCaseDiagram)

@@ -53,7 +53,6 @@ if TYPE_CHECKING:
         IRPDeploymentDiagram,
         IRPObjectModelDiagram,
         IRPPanelDiagram,
-        IRPSequenceDiagram,
         IRPStatechartDiagram,
         IRPStructureDiagram,
         IRPTimingDiagram,
@@ -113,6 +112,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirement import IRPRequirement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirements import IRPAnnotation
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram import IRPSequenceDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState, IRPStateVertex
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_stereotype import IRPStereotype
@@ -233,7 +233,7 @@ _EXPORT_MODULES = {
     "IRPSearchResult": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPSelection": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPSendAction": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_send_action",
-    "IRPSequenceDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPSequenceDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram",
     "IRPState": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine",
     "IRPStateVertex": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine",
     "IRPStatechart": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart",

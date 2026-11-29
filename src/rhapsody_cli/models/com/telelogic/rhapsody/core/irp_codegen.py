@@ -9,9 +9,9 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout import IRP
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPSequenceDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_matrix_view import IRPMatrixView
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram import IRPSequenceDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_stereotype import IRPStereotype
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_view import IRPTableView
 

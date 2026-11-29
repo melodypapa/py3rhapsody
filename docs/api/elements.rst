@@ -72,7 +72,6 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_dependency
    com/telelogic/rhapsody/core/irp_destruction_event
    com/telelogic/rhapsody/core/irp_diagram
-   com/telelogic/rhapsody/core/irp_enumeration_literal
    com/telelogic/rhapsody/core/irp_event
    com/telelogic/rhapsody/core/irp_event_reception
    com/telelogic/rhapsody/core/irp_execution_occurrence
@@ -109,6 +108,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_project
    com/telelogic/rhapsody/core/irp_relation
    com/telelogic/rhapsody/core/irp_requirement
+   com/telelogic/rhapsody/core/irp_sequence_diagram
    com/telelogic/rhapsody/core/irp_statechart
    com/telelogic/rhapsody/core/irp_stereotype
    com/telelogic/rhapsody/core/irp_swimlane
