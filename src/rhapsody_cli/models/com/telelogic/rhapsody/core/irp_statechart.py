@@ -14,7 +14,9 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_time_event import IRPAcceptTimeEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPStatechartDiagram
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphEdge, IRPGraphElement, IRPGraphNode
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
 
@@ -45,7 +47,7 @@ class IRPStatechart(IRPClass):
             com.telelogic.rhapsody.core.IRPStatechart::addFreeShapeByType(
             java.lang.String metaType, IRPCollection xPoints, IRPCollection yPoints)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
 
         raw_shape = self.call_com(lambda: self._com.AddFreeShapeByType(meta_type, x_points._com, y_points._com))
         return IRPGraphElement(raw_shape)
@@ -67,7 +69,7 @@ class IRPStatechart(IRPClass):
             com.telelogic.rhapsody.core.IRPStatechart::addImage(
             java.lang.String filename, int xPosition, int yPosition, int nWidth, int nHeight)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
 
         raw_image = self.call_com(lambda: self._com.AddImage(filename, x_position, y_position, width, height))
         return IRPGraphElement(raw_image)
@@ -152,7 +154,7 @@ class IRPStatechart(IRPClass):
             java.lang.String metaType, IRPGraphElement src, int xSrcPosition,
             int ySrcPosition, IRPGraphElement trg, int xTrgPosition, int yTrgPosition)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphEdge
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
 
         raw_edge = self.call_com(
             lambda: self._com.AddNewEdgeByType(
@@ -196,7 +198,7 @@ class IRPStatechart(IRPClass):
             IRPModelElement element, IRPGraphNode src, int xSrcPosition,
             int ySrcPosition, IRPGraphNode trg, int xTrgPosition, int yTrgPosition)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphEdge
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
 
         raw_edge = self.call_com(
             lambda: self._com.AddNewEdgeForElement(
@@ -229,7 +231,7 @@ class IRPStatechart(IRPClass):
             java.lang.String metaType, int xPosition, int yPosition,
             int nWidth, int nHeight)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphNode
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
 
         raw_node = self.call_com(lambda: self._com.AddNewNodeByType(meta_type, x_position, y_position, width, height))
         return IRPGraphNode(raw_node)
@@ -252,7 +254,7 @@ class IRPStatechart(IRPClass):
             IRPModelElement element, int xPosition, int yPosition,
             int nWidth, int nHeight)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphNode
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
 
         raw_node = self.call_com(lambda: self._com.AddNewNodeForElement(element._com, x_position, y_position, width, height))
         return IRPGraphNode(raw_node)
@@ -275,7 +277,7 @@ class IRPStatechart(IRPClass):
             java.lang.String text, int xPosition, int yPosition,
             int nWidth, int nHeight)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
 
         raw_text_box = self.call_com(lambda: self._com.AddTextBox(text, x_position, y_position, width, height))
         return IRPGraphElement(raw_text_box)

@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_class import IRPAssociationClass
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency import IRPDependency
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPLink
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_stereotype import IRPStereotype
@@ -333,7 +333,7 @@ class IRPModelElement(ComHelper):
                 com.telelogic.rhapsody.core.IRPModelElement fromPort,
                 com.telelogic.rhapsody.core.IRPModelElement toPort)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPLink
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
 
         from_port_com = from_port._com if from_port is not None else None
         to_port_com = to_port._com if to_port is not None else None

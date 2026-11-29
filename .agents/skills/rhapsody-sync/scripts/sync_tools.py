@@ -949,6 +949,7 @@ def collect_inherited_assertion_notes(root: Path, wrapper_source: str, wrapper_c
 # These are deliberately not "catalog-only" gaps because the wrapper exposes the
 # value under a different snake_case name.
 _CATALOG_NAME_ALIASES: Dict[str, Dict[str, str]] = {
+    "IRPLink": {"from": "from_"},
     "IRPOperation": {"return_type": "returns"},
 }
 

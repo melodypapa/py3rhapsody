@@ -14,7 +14,7 @@ Execution ledger for the 19 committed interface reports under `docs/reports/<jav
 | Rows open | 120 |
 | Step checks ticked | 345 / 1168 |
 | NotImplementedError evidence rows | 62 |
-| P0 blocker rows | 60 (23 interfaces) |
+| P0 blocker rows | 62 (25 interfaces) |
 | `verify_sync.py` sweep | 19 / 19 interfaces pass |
 ## Contents
 
@@ -283,6 +283,13 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | IRPStatechart | `add_new_accept_time_event` | `addNewAcceptTimeEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPStatechart | `override_inheritance` | `overrideInheritance` | java-api-not-implemented | Java API probe (JPype bridge) reports `RhapsodyRuntimeException: Not implemented` for `overrideInheritance` on Rhapsody 10.03; recorded in `java_api_not_implemented`, report status `JAVA_API_NOT_IMPLEMENTED`, asserted in unit and integration layers. | — |
 | IRPStatechart | `unoverride_inheritance` | `unoverrideInheritance` | java-api-not-implemented | Java API probe (JPype bridge) reports `RhapsodyRuntimeException: Not implemented` for `unoverrideInheritance` on Rhapsody 10.03; recorded in `java_api_not_implemented`, report status `JAVA_API_NOT_IMPLEMENTED`, asserted in unit and integration layers. | — |
+| IRPTableView | `get_cell_elements` | `getCellElements` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPTableView | `get_cell_string` | `getCellString` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPTableView | `get_column_count` | `getColumnCount` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPTableView | `get_row_count` | `getRowCount` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPTableView | `get_use_owner_scope` | `getUseOwnerScope` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPTableView | `set_use_owner_scope` | `setUseOwnerScope` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPTableView | `update_view_on_server` | `updateViewOnServer` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPUnit | `get_unit_path` | `getUnitPath` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPUseCase | `add_event_reception_with_event` | `addEventReceptionWithEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPUseCase | `set_is_behavior_overriden` | `isBehaviorOverriden` | runtime-stub | `setIsBehaviorOverriden` is absent from the catalog; the `isBehaviorOverriden` property is readable, but writes do not work for use cases (the IRPActor/IRPClass setters do); observed live; user approved on 2026-11-25. | 2026-11-25 |
@@ -293,6 +300,11 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | IRPInstanceSpecification | `is_root_instance_specification` | `isRootInstanceSpecification` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. Live probe: no pywin32 binding on object COM elements. | — |
 | IRPDependency | `is_need_to_migrate` | `isNeedToMigrate` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPDependency | `set_link_type` | `setLinkType` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPMatrixView | `get_cell_elements` | `getCellElements` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPMatrixView | `get_cell_string` | `getCellString` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPMatrixView | `get_column_count` | `getColumnCount` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPMatrixView | `get_row_count` | `getRowCount` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPMatrixView | `update_view_on_server` | `updateViewOnServer` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 
 `IRPCollection.add_graphical_item` had a `not-exposed` row here until 2026-11-25, when a live
 probe proved the pywin32 `addGraphicalElementItem` alias works with a real `IRPGraphElement`
@@ -339,6 +351,8 @@ open until the live behavior is resolved.
 | IRPHyperLink | `url`, `target`, `get_display_option`, `set_display_option` | User-approved live skips (2026-11-29): no documented live API creates a `HyperLink` element — `setDescriptionAndHyperlinks` rejects the available collection/RTF combinations with `-2147024809`, `setDescriptionHTML` is a JavaDoc "Not implemented" stub, and the COM catalog exposes no hyperlink factory. Exact catalog bindings are retained; tracked in issue #202. |
 | IRPPort | `provided_interfaces`, `required_interfaces`, `add_provided_interface`, `remove_provided_interface`, `add_required_interface`, `remove_required_interface` | The `IRPPort` dispatch is now correctly cast; `is_behavioral`, `is_reversed`, and `port_contract` round-trip live. This Rhapsody build rejects the four interface mutators with `E_FAIL` for Class and Interface arguments, so the collection getters remain only empty-state verified. No supported live fixture populates the collections; tracked in requirement SWR_ELEM_00027 and issue #202. |
 | IRPComponent | `panel_diagrams` | No documented API attaches a panel diagram to a component; only the empty collection is observable. |
+| IRPGraphNode | `panel_widget_instance_path` | No documented API creates a panel-widget graph node, so the instance path cannot be populated; only the empty path on a regular class node is observable. |
+| IRPPin | `is_parameter`, `pin_direction`, `pin_type` | No documented API creates a `Pin`: the documented `IRPFlowchart.addActivityParameter` factory returns `None` (same root cause as the existing IRPFlowchart blocker), so no live pin exists to read or write; the exact catalog property bindings are retained. |
 | IRPComponent | `variation_points` | No documented API creates a variation point on a component; only the empty collection is observable. |
 | IRPCollaboration | `activation_condition` | No documented API populates this read-only property on a fresh collaboration; only the documented empty/default state is observable. |
 | IRPCollaboration | `activation_mode` | No documented API populates this read-only property on a fresh collaboration; only the documented empty/default state is observable. |
