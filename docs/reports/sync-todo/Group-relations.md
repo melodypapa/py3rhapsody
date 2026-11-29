@@ -1,6 +1,6 @@
 # Sync todo — `relations`
 
-**8 classes** · ✅ 1 archived · ⚠️ 1 complete with deviation · ⬜ 6 open
+**8 classes** · ✅ 2 archived · ⚠️ 1 complete with deviation · ⬜ 5 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -25,7 +25,7 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `irp_instance_api_report` | IRPInstance | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_instance.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 2 | `irp_relation_api_report` | IRPRelation | `elements/relations/model_relation.py` | 27 | 31 | 1/8 (②) | ⬜ open |
-| 3 | `irp_dependency_api_report` | IRPDependency | `rhapsody_cli/models/elements/relations/model_dependency.py` | 2 | 7 | 1/8 (②) | ⬜ open |
+| 3 | `irp_dependency_api_report` | IRPDependency | `rhapsody_cli/models/elements/relations/model_dependency.py` | 2 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 4 | `irp_generalization_api_report` | IRPGeneralization | `rhapsody_cli/models/elements/relations/model_generalization.py` | 5 | 10 | 1/8 (②) | ⬜ open |
 | 5 | `irp_association_role_api_report` | IRPAssociationRole | `rhapsody_cli/models/elements/relations/model_association_role.py` | 3 | 3 | 1/8 (②) | ⬜ open |
 | 6 | `irp_hyper_link_api_report` | IRPHyperLink | `rhapsody_cli/models/elements/relations/model_hyperlink.py` | 2 | 5 | 1/8 (②) | ⬜ open |
@@ -67,18 +67,17 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 </details>
 
 <details>
-<summary><code>irp_dependency_api_report</code> · IRPDependency · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_dependency_api_report</code> · IRPDependency · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 33 src / 13 test refs, 7 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
-- [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- **Status (2026-11-29):** the 2026-11-26 ledger note was stale — the canonical wrapper, committed package-path report, mirrored tests, requirement doc, and RST page all exist on current `main`. All eight steps verified and archived.
+- [x] ① §1 — 7 owned JavaDoc members inventoried; report Summary declares `- Java package: com.telelogic.rhapsody.core`; getter matrix rows present.
+- [x] ② §2 — canonical wrapper `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_dependency.py`, mirrored unit/integration tests, and docs confirmed; no shim needed.
+- [x] ③ §3 — `validate_interface.py IRPDependency --source authority`: 0 actionable deviations; 3 MATCH bindings (`dependent`, `depends_on`, `set_owner_without_changing_dependent`), 2 `UNAVAILABLE_DOCUMENTED` stubs (`is_need_to_migrate`, `set_link_type`).
+- [x] ④ §4 — focused unit 12 passed with `PYTHONPATH=src python -m pytest tests/unit/models/com/telelogic/rhapsody/core/test_irp_dependency.py --cov=rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency --cov-report=term-missing -q -o addopts=` → 20 statements, 2 branches, 0 missing/partial, 100.00%; full unit suite 2422 passed.
+- [x] ⑤ §5 — Windows live run 2026-11-29 on a freshly launched Rhapsody 10.03 (`--rhapsody-hidden-ui`): `PYTHONPATH=src python -m pytest tests/integration/models/com/telelogic/rhapsody/core/test_irp_dependency.py --rhapsody-hidden-ui -q -o addopts=` → **7 passed** in 28.28s, 0 failed / 0 skipped / 0 xfail. Two advisory inherited-member-only notes (`name`, `owner`) remain; no exception assertions.
+- [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_dependency.md` present.
+- [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_dependency.rst` present with the verifier-recognized anchor and all public members.
+- [x] ⑧ §8 — `verify_sync.py IRPDependency --strict-getters` green; skill harness 90 passed; full unit 2422 passed; live 7 passed; ruff/black/mypy clean. No wrapper, test, report, requirement, or RST changes were needed — this run records evidence and closes the row.
 
 </details>
 
