@@ -638,3 +638,47 @@ class TestExportEventReception:
 
         assert result is not None
         assert "event" not in result
+
+
+class TestExportStats:
+    """Task 2b: export records element count and skipped unsupported elements.
+
+    The YAML file shape stays version 1 — stats live in command output only.
+    """
+
+    def test_export_records_element_count_and_skipped_list(self) -> None:
+        project = MagicMock()
+        project.meta_class = "Project"
+        project.name = "MyProject"
+        supported = MagicMock()
+        supported.meta_class = "Package"
+        supported.name = "GoodPkg"
+        supported.get_nested_elements.return_value = []
+        unsupported = MagicMock()
+        unsupported.meta_class = "SomeUnknownType"
+        unsupported.name = "Weird"
+        project.get_nested_elements.return_value = [supported, unsupported]
+        exporter = _make_exporter()
+
+        data = exporter.export(project)
+
+        assert data["version"] == 1  # file schema unchanged
+        stats = exporter.exchange_stats
+        assert stats["elements"] == 1
+        assert stats["skipped"] == [{"name": "Weird", "meta_class": "SomeUnknownType"}]
+
+    def test_stats_reset_between_exports(self) -> None:
+        project = MagicMock()
+        project.meta_class = "Project"
+        project.name = "MyProject"
+        unsupported = MagicMock()
+        unsupported.meta_class = "SomeUnknownType"
+        unsupported.name = "Weird"
+        project.get_nested_elements.return_value = [unsupported]
+        exporter = _make_exporter()
+
+        exporter.export(project)
+        project.get_nested_elements.return_value = []
+        exporter.export(project)
+
+        assert exporter.exchange_stats == {"elements": 0, "skipped": []}

@@ -35,6 +35,7 @@ class AbstractAction:
         """
         self.command_id = command_id
         self.logger = logging.getLogger(self.__class__.__name__)
+        self.output_format: str = "table"
 
     def init_arguments(self, sub_parser: "argparse._SubParsersAction[argparse.ArgumentParser]") -> None:
         """Register this action's subparser and arguments.
@@ -53,48 +54,6 @@ class AbstractAction:
             args: The parsed argparse.Namespace for the command group.
         """
         raise NotImplementedError("Subclasses must implement the execute method.")
-
-
-class RhapsodyContextAction(AbstractAction):
-    """Base class for actions that require a live Rhapsody connection.
-
-    Provides shared error handling and lazily-cached application/project
-    state, plus multi-format output rendering.
-    """
-
-    _NO_ACTIVE_INSTANCE_MESSAGE = "No running Rhapsody instance found. Please open Rhapsody and a project first."
-
-    def __init__(self, command_id: str = "") -> None:
-        """Initialize the action with a command identifier and empty connection state.
-
-        Args:
-            command_id: The subcommand identifier (e.g., "add", "open", "import")
-        """
-        super().__init__(command_id)
-        self._app: Optional[RhapsodyApplication] = None
-        self._project: Optional[IRPProject] = None
-        self.output_format: str = "table"
-
-    def _connect_app(self) -> RhapsodyApplication:
-        """Lazily connect to Rhapsody and cache the connection for this action.
-
-        Returns:
-            The cached RhapsodyApplication, connecting on first access.
-        """
-        if self._app is None:
-            self._app = RhapsodyApplication.connect()
-        return self._app
-
-    def _get_active_project(self) -> IRPProject:
-        """Return the active project or raise a CLI error when none is open."""
-        try:
-            project = self._connect_app().active_project()
-            if project is None:
-                raise CliExecutionError("No active project is open")
-            self._project = project
-            return project
-        except RhapsodyConnectionError as exc:
-            self._handle_connection_error(exc)
 
     def _print_formatted_output(self, data: object, headers: List[str], table_rows: List[List[str]], *, force_table: bool = False) -> None:
         """Format `data` per this action's output_format and print to stdout.
@@ -132,6 +91,47 @@ class RhapsodyContextAction(AbstractAction):
         if self.output_format == "csv":
             return OutputFormatter.csv_format(headers, table_rows)
         return OutputFormatter.table(headers, table_rows)
+
+
+class RhapsodyContextAction(AbstractAction):
+    """Base class for actions that require a live Rhapsody connection.
+
+    Provides shared error handling and lazily-cached application/project
+    state, plus multi-format output rendering.
+    """
+
+    _NO_ACTIVE_INSTANCE_MESSAGE = "No running Rhapsody instance found. Please open Rhapsody and a project first."
+
+    def __init__(self, command_id: str = "") -> None:
+        """Initialize the action with a command identifier and empty connection state.
+
+        Args:
+            command_id: The subcommand identifier (e.g., "add", "open", "import")
+        """
+        super().__init__(command_id)
+        self._app: Optional[RhapsodyApplication] = None
+        self._project: Optional[IRPProject] = None
+
+    def _connect_app(self) -> RhapsodyApplication:
+        """Lazily connect to Rhapsody and cache the connection for this action.
+
+        Returns:
+            The cached RhapsodyApplication, connecting on first access.
+        """
+        if self._app is None:
+            self._app = RhapsodyApplication.connect()
+        return self._app
+
+    def _get_active_project(self) -> IRPProject:
+        """Return the active project or raise a CLI error when none is open."""
+        try:
+            project = self._connect_app().active_project()
+            if project is None:
+                raise CliExecutionError("No active project is open")
+            self._project = project
+            return project
+        except RhapsodyConnectionError as exc:
+            self._handle_connection_error(exc)
 
     def _handle_connection_error(self, error: RhapsodyConnectionError, context_msg: str = "") -> NoReturn:
         """Log a connection error and raise CliExecutionError for the user.

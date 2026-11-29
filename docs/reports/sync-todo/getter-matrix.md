@@ -238,10 +238,10 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
-| `describing_diagrams` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_use_case.py::test_describing_diagrams` | identity/value | OK |
+| `describing_diagrams` | tests/integration/models/com/telelogic/rhapsody/core/test_irp_use_case.py::test_describing_diagram_add_get_delete | identity/value | OK |
 | `entry_points` | — | none | MISSING |
-| `extension_points` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_use_case.py::test_extension_points` | identity/value | OK |
-| `is_behavior_overriden` | — | none | MISSING |
+| `extension_points` | tests/integration/models/com/telelogic/rhapsody/core/test_irp_use_case.py::test_extension_point_add_get_delete | identity/value | OK |
+| `is_behavior_overriden` | tests/integration/models/com/telelogic/rhapsody/core/test_irp_use_case.py::test_set_is_behavior_overriden_raises_not_implemented | identity/value | OK |
 
 ## IRPActor
 

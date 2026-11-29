@@ -33,8 +33,18 @@ class ImportAction(RootCommandAction, AbstractPackageAction):
             yaml_io = RhapsodyYaml()
             data = yaml_io.read(args.file)
             importer = RhapsodyImporter(app=app)
-            importer.import_template(data, package)
+            stats = importer.import_template(data, package)
             app.save_all()
+            payload = {
+                "file": args.file,
+                "target_path": args.path if args.path else "(project root)",
+                "created": stats["created"],
+                "found": stats["found"],
+                "warnings": stats["warnings"],
+                "saved": True,
+            }
+            self.output_format = getattr(args, "format", "table")
+            self._print_formatted_output(payload, ["Field", "Value"], [[key, str(value)] for key, value in payload.items()])
             self.logger.info("Imported %s into package", args.file)
         except RhapsodyConnectionError as e:
             self._handle_connection_error(e, "import package")

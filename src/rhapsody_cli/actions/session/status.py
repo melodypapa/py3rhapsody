@@ -3,11 +3,12 @@
 import argparse
 import logging
 from datetime import datetime, timedelta
+from typing import Any, Dict
 
 from rhapsody_cli.actions.abstract_action import RootCommandAction
 from rhapsody_cli.application import RhapsodyApplication
 from rhapsody_cli.exceptions import RhapsodyConnectionError
-from rhapsody_cli.session import SessionManager
+from rhapsody_cli.session import Session, SessionManager
 
 logger = logging.getLogger(__name__)
 
@@ -22,22 +23,27 @@ class StatusAction(RootCommandAction):
         """Register the 'status' subcommand and its arguments."""
         sub_parser.add_parser(self.command_id, help="Show connection status")
 
-    def execute(self, args: argparse.Namespace) -> None:
-        """Show connection status."""
-        # NOTE: All output below is the command's result data (not status/log
-        # messages), written to stdout via print() so it stays safe for piping.
-        session_manager = SessionManager()
-        session = session_manager.load()
+    def _rhapsody_payload(self) -> Dict[str, Any]:
+        """Probe the live Rhapsody instance, never raising.
 
-        if not session:
-            print("Not connected")
-            return
+        The probe pre-existed (`connect(attach_only=True)`); failure is
+        reported as ``running: false`` because `status` is diagnostic and
+        must not fail on a stopped server.
+        """
+        payload: Dict[str, Any] = {"running": False, "version": None, "active_project": None, "hidden_ui": None}
+        try:
+            app = RhapsodyApplication.connect(attach_only=True)
+            payload["running"] = True
+            payload["version"] = app.version()
+            active = app.active_project()
+            payload["active_project"] = active.name if active is not None else None
+            payload["hidden_ui"] = app.is_hidden_ui
+        except RhapsodyConnectionError:
+            pass
+        return payload
 
-        if not session_manager.is_valid(session):
-            print("Session timed out. Please connect again.")
-            return
-
-        # Show connection info
+    def _print_table(self, session: Session) -> None:
+        """The legacy human-readable output, byte-identical."""
         print(f"Connected to Rhapsody (instance type: {session['instance_type']})")
 
         connected_at = datetime.fromisoformat(session["connected_at"])
@@ -57,10 +63,40 @@ class StatusAction(RootCommandAction):
             else:
                 print("Timeout: Session expired")
 
-        # Show Rhapsody version
         try:
             app = RhapsodyApplication.connect(attach_only=True)
             version = app.version()
             print(f"Rhapsody version: {version}")
         except RhapsodyConnectionError:
             print("Warning: Rhapsody not running")
+
+    def execute(self, args: argparse.Namespace) -> None:
+        """Show connection status (JSON payload or the legacy table text)."""
+        self.output_format = getattr(args, "format", "table")
+        session_manager = SessionManager()
+        session = session_manager.load()
+
+        if self.output_format == "json":
+            payload: Dict[str, Any] = {
+                "connected": False,
+                "session": None,
+                "rhapsody": {"running": False, "version": None, "active_project": None, "hidden_ui": None},
+            }
+            if session is not None and session_manager.is_valid(session):
+                payload["connected"] = True
+                payload["session"] = dict(session)
+                payload["rhapsody"] = self._rhapsody_payload()
+            # NOTE: Result data to stdout (not logger) so it stays safe for piping/redirection.
+            print(self._render_output(payload, [], []))
+            return
+
+        # Legacy table output, byte-identical.
+        if not session:
+            print("Not connected")
+            return
+
+        if not session_manager.is_valid(session):
+            print("Session timed out. Please connect again.")
+            return
+
+        self._print_table(session)
