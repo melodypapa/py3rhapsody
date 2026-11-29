@@ -10,7 +10,7 @@ from tests.unit.models.fakes import make_fake_collection, make_fake_element
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_role import IRPAssociationRole
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPExecutionOccurrence
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence import IRPExecutionOccurrence
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port import IRPPort
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort

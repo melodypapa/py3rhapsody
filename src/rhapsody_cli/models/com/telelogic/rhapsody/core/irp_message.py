@@ -10,7 +10,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_role import IRPAssociationRole
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPExecutionOccurrence
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence import IRPExecutionOccurrence
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port import IRPPort
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort
@@ -408,7 +408,7 @@ class IRPMessage(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPMessage::getSourceExecutionOccurrence()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPExecutionOccurrence
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence import IRPExecutionOccurrence
 
         return cast(IRPExecutionOccurrence, self.wrap(self.get_com_property(self._com, "sourceExecutionOccurrence")))
 
@@ -442,7 +442,7 @@ class IRPMessage(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPMessage::getTargetExecutionOccurrence()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPExecutionOccurrence
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence import IRPExecutionOccurrence
 
         return cast(IRPExecutionOccurrence, self.wrap(self.get_com_property(self._com, "targetExecutionOccurrence")))
 
@@ -548,7 +548,7 @@ class IRPMessage(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPMessage::addSourceExecutionOccurrence()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPExecutionOccurrence
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence import IRPExecutionOccurrence
 
         return cast(IRPExecutionOccurrence, self.wrap(self.call_com(lambda: self._com.addSourceExecutionOccurrence())))
 
@@ -564,7 +564,7 @@ class IRPMessage(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPMessage::addTargetExecutionOccurrence()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPExecutionOccurrence
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence import IRPExecutionOccurrence
 
         return cast(IRPExecutionOccurrence, self.wrap(self.call_com(lambda: self._com.addTargetExecutionOccurrence())))
 

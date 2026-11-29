@@ -2,34 +2,12 @@
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPDestructionEvent,
-    IRPExecutionOccurrence,
     IRPGuard,
     IRPInteractionOperand,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
-
-
-class TestRPExecutionOccurrence:
-    def test_is_model_element(self) -> None:
-        fake = make_fake_element("ExecutionOccurrence", properties={"name": "EO1"})
-        eo = IRPExecutionOccurrence(fake)
-        assert isinstance(eo, IRPModelElement)
-        assert eo.name == "EO1"
-
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("ExecutionOccurrence", properties={"name": "EO1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPExecutionOccurrence)
-
-    def test_get_message_wraps_result(self) -> None:
-        fake = make_fake_element("ExecutionOccurrence")
-        msg = make_fake_element("Message", properties={"name": "Msg1"})
-        fake.getMessage.return_value = msg
-        eo = IRPExecutionOccurrence(fake)
-        result = eo.get_message()
-        assert result.name == "Msg1"
 
 
 class TestRPGuard:

@@ -73,6 +73,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_enumeration_literal
    com/telelogic/rhapsody/core/irp_event
    com/telelogic/rhapsody/core/irp_event_reception
+   com/telelogic/rhapsody/core/irp_execution_occurrence
    com/telelogic/rhapsody/core/irp_generalization
    com/telelogic/rhapsody/core/irp_graph_edge
    com/telelogic/rhapsody/core/irp_graph_element

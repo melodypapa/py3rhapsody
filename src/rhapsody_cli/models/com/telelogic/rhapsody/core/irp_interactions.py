@@ -1,6 +1,6 @@
 """Interactions model-element wrappers (auto-generated stubs)."""
 
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
@@ -9,18 +9,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 
 if TYPE_CHECKING:
     pass
-
-
-class IRPExecutionOccurrence(IRPModelElement):
-    """Wraps ``IRPExecutionOccurrence``."""
-
-    # IRPExecutionOccurrence method parity checklist:
-    # [ ] get_message                   [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # No deprecated IRPExecutionOccurrence methods.
-
-    def get_message(self) -> "IRPMessage":
-        return cast("IRPMessage", self.wrap(self._get_method_or_property(self._com, "getMessage", "message")))
 
 
 class IRPGuard(IRPModelElement):
@@ -73,5 +61,4 @@ class IRPDestructionEvent(IRPMessage):
 
 IRPModelElement.register_wrapper("Guard", IRPGuard)
 IRPModelElement.register_wrapper("DestructionEvent", IRPDestructionEvent)
-IRPModelElement.register_wrapper("ExecutionOccurrence", IRPExecutionOccurrence)
 IRPModelElement.register_wrapper("InteractionOperand", IRPInteractionOperand)

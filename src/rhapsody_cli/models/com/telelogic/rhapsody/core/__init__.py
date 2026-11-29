@@ -62,6 +62,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception import IRPEventReception
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_exception import IRPException
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence import IRPExecutionOccurrence
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files import IRPASCIIFile, IRPControlledFile, IRPFile, IRPFileFragment
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow import IRPFlow
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow_item import IRPFlowItem
@@ -93,7 +94,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator import IRPInteractionOperator
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import (
         IRPDestructionEvent,
-        IRPExecutionOccurrence,
         IRPGuard,
         IRPInteractionOperand,
     )
@@ -176,7 +176,7 @@ _EXPORT_MODULES = {
     "IRPEvent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event",
     "IRPEventReception": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception",
     "IRPException": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_exception",
-    "IRPExecutionOccurrence": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
+    "IRPExecutionOccurrence": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence",
     "IRPExtensionPoint": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_usecase",
     "IRPExternalCheckRegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPExternalCodeGeneratorInvoker": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",

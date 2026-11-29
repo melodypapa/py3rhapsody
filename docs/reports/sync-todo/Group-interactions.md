@@ -1,6 +1,6 @@
 # Sync todo — `interactions`
 
-**11 classes** · ✅ 0 archived · ⚠️ 7 pending live · ⬜ 4 open
+**11 classes** · ✅ 0 archived · ⚠️ 8 pending live · ⬜ 3 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -32,7 +32,7 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 | 5 | `irp_interaction_operator_api_report` | IRPInteractionOperator | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
 | 6 | `irp_interaction_occurrence_api_report` | IRPInteractionOccurrence | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
 | 7 | `irp_trigger_api_report` | IRPTrigger | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
-| 8 | `irp_execution_occurrence_api_report` | IRPExecutionOccurrence | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 1 | 1 | 1/8 (②) | ⬜ open |
+| 8 | `irp_execution_occurrence_api_report` | IRPExecutionOccurrence | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 1 | 1 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
 | 9 | `irp_guard_api_report` | IRPGuard | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 2 | 2 | 1/8 (②) | ⬜ open |
 | 10 | `irp_interaction_operand_api_report` | IRPInteractionOperand | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 1/8 (②) | ⬜ open |
 | 11 | `irp_destruction_event_api_report` | IRPDestructionEvent | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 0 | 0 | 1/8 (②) | ⬜ open |
@@ -152,18 +152,18 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 </details>
 
 <details>
-<summary><code>irp_execution_occurrence_api_report</code> · IRPExecutionOccurrence · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_execution_occurrence_api_report</code> · IRPExecutionOccurrence · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 16 src / 5 test refs, 1 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_execution_occurrence.py`; API report 0 deviations; unit coverage 100% (4 tests); integration mirrored (1 test) pending Windows live run on macOS. `IRPMessage` now links through the canonical occurrence module.
+- **Note:** `message` is a read-only COM property.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 

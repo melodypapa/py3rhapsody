@@ -240,7 +240,9 @@ class TestIRPMessageIntegration:
 
             occurrence = message.add_source_execution_occurrence()
 
-            assert occurrence.get_message().sequence_number == message.sequence_number
+            linked = occurrence.message
+            assert linked is not None
+            assert linked.sequence_number == message.sequence_number
         finally:
             pkg.delete_from_project()
 
@@ -251,7 +253,9 @@ class TestIRPMessageIntegration:
 
             occurrence = message.add_target_execution_occurrence()
 
-            assert occurrence.get_message().sequence_number == message.sequence_number
+            linked = occurrence.message
+            assert linked is not None
+            assert linked.sequence_number == message.sequence_number
         finally:
             pkg.delete_from_project()
 
