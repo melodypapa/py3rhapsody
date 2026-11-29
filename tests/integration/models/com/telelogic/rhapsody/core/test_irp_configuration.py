@@ -76,10 +76,15 @@ class TestIRPConfigurationIntegration:
 
     def test_initial_instances(self, test_project: IRPProject) -> None:
         component, configuration = self._configuration(test_project)
+        package = test_project.add_package(self._unique("InitInstPkg"))
         try:
-            # No documented API populates this read-only configuration property.
-            assert len(list(configuration.initial_instances)) == 0
+            created_class = package.add_class(self._unique("InitInstClass"))
+            configuration.add_initial_instance(created_class)
+            assert created_class in list(configuration.initial_instances)
+            configuration.delete_initial_instance(created_class)
+            assert created_class not in list(configuration.initial_instances)
         finally:
+            package.delete_from_project()
             component.delete_from_project()
 
     def test_initialization_code(self, test_project: IRPProject) -> None:
@@ -92,10 +97,20 @@ class TestIRPConfigurationIntegration:
 
     def test_instrumentation_scope(self, test_project: IRPProject) -> None:
         component, configuration = self._configuration(test_project)
+        package = test_project.add_package(self._unique("ScopePkg"))
         try:
-            # No documented API populates this read-only configuration property.
-            assert len(list(configuration.instrumentation_scope)) == 0
+            created_class = package.add_class(self._unique("ScopeClass"))
+            configuration.add_to_instrumentation_scope(created_class)
+            assert created_class in list(configuration.instrumentation_scope)
+            configuration.remove_from_instrumentation_scope(created_class)
+            assert created_class not in list(configuration.instrumentation_scope)
+
+            configuration.add_package_to_instrumentation_scope(package)
+            assert package in list(configuration.instrumentation_scope)
+            configuration.remove_package_from_instrumentation_scope(package)
+            assert package not in list(configuration.instrumentation_scope)
         finally:
+            package.delete_from_project()
             component.delete_from_project()
 
     def test_instrumentation_type(self, test_project: IRPProject) -> None:
@@ -163,7 +178,7 @@ class TestIRPConfigurationIntegration:
         component, configuration = self._configuration(test_project)
         try:
             with pytest.raises(NotImplementedError):
-                configuration.get_path()
+                configuration.get_path(1)
             with pytest.raises(NotImplementedError):
                 configuration.set_path("path")
         finally:
