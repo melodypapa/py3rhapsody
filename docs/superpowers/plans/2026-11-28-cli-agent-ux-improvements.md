@@ -306,10 +306,10 @@ git commit -m "feat(cli): add model check command backed by checkModel"
 
 **Files:** `src/rhapsody_cli/actions/codegen/{__init__,generate,build,clean}.py`, `tests/unit/actions/test_codegen.py`, `src/rhapsody_cli/commands/codegen_command.py`, `src/rhapsody_cli/cli/cli.py`.
 
-- [ ] **Step 1: Failing tests** — each subcommand calls the exact wrapper (`generate` / `generate_entire_project`, `build` / `build_entire_project`, `clean`); `--scope element` uses `generate_elements` for generate only and raises `CliExecutionError` for build/clean if no element-level equivalent exists; `--dry-run` prints the planned call without invoking it.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — thin dispatch only; no new COM logic. Add `--dry-run` here and in Task 10 as the first destructive commands to adopt it.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — each subcommand calls the exact wrapper (`generate` / `generate_entire_project`, `build` / `build_entire_project`, `clean`); `--scope element` uses `generate_elements` for generate only and raises `CliExecutionError` for build/clean if no element-level equivalent exists; `--dry-run` prints the planned call without invoking it.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — thin dispatch only; no new COM logic. Add `--dry-run` here and in Task 10 as the first destructive commands to adopt it.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/actions/codegen/ src/rhapsody_cli/commands/codegen_command.py src/rhapsody_cli/cli/cli.py tests/unit/actions/test_codegen.py
@@ -322,10 +322,10 @@ git commit -m "feat(cli): add codegen generate/build/clean commands"
 
 **Files:** Modify `src/rhapsody_cli/actions/session/connect.py`, `tests/unit/actions/test_session_action.py` (the real home of the connect tests — `test_connect.py` does not exist; every existing test constructs `Namespace(timeout=…, attach_only=…, no_gui=…)` and must gain the new attribute or it will `AttributeError`).
 
-- [ ] **Step 1: Failing tests** — `--as attach` never calls `Dispatch`; `--as launch` never calls `GetActiveObject`; omitting `--as` keeps the current behaviour (attach-first fallback); `--as` composes with `--no-gui`; **`--as attach` and `--attach-only` are accepted together as synonyms (same target state), and `--as` defaults to `None` so every existing `Namespace` keeps working via `getattr(args, "as", None)`**; `get_application_connection_string()` is recorded in the session payload when available.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — add `--as {attach,launch}` (dest `connect_as`, mutually exclusive within itself; `--attach-only` remains accepted and maps to the same resolved intent — document the alias in `--help`); replace the heuristic comment at `connect.py:50-61` with explicit selection. Keep the fallback when `--as` is omitted to avoid a breaking change.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — `--as attach` never calls `Dispatch`; `--as launch` never calls `GetActiveObject`; omitting `--as` keeps the current behaviour (attach-first fallback); `--as` composes with `--no-gui`; **`--as attach` and `--attach-only` are accepted together as synonyms (same target state), and `--as` defaults to `None` so every existing `Namespace` keeps working via `getattr(args, "as", None)`**; `get_application_connection_string()` is recorded in the session payload when available.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — add `--as {attach,launch}` (dest `connect_as`, mutually exclusive within itself; `--attach-only` remains accepted and maps to the same resolved intent — document the alias in `--help`); replace the heuristic comment at `connect.py:50-61` with explicit selection. Keep the fallback when `--as` is omitted to avoid a breaking change.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/actions/session/connect.py tests/unit/actions/test_session_action.py
@@ -336,10 +336,10 @@ git commit -m "feat(cli): explicit connect --as attach|launch"
 
 **Files:** Modify `src/rhapsody_cli/actions/{classifier,package,attribute,operation,port}/delete.py`, `create.py`, `update.py`, `src/rhapsody_cli/actions/transfer/importer.py`, `src/rhapsody_cli/actions/project/importer.py` (imports YAML into the active project then `save_all()` — destructive), and `src/rhapsody_cli/actions/project/close.py`; add `tests/unit/actions/test_dry_run.py`. (The `project` group has no `delete` action — `close` and `import` are its destructive candidates.) `package create` keeps its `--input`/positional contract intact — `tests/system/cli/test_package_cli.py` drives `--input` via subprocess — and its dry-run plan prints the resolved input source.
 
-- [ ] **Step 1: Failing tests** — with `--dry-run`, no COM mutation call occurs and the plan is printed; with `--yes`, no confirmation prompt; without both on a destructive command: **interactive TTY** (`sys.stdin.isatty()`) raises the confirmation prompt through the single shared helper (never `input()` deep in an action); **non-interactive** (piped/agent) refuses immediately with `CliExecutionError(category="validation", exit_code=2)` and hint `re-run with --yes` — an agent must never be left hanging on a prompt.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — one shared helper in `src/rhapsody_cli/actions/support.py`, e.g. `confirm_or_dry_run(args, description) -> bool`; register flags on each destructive subparser. `delete` and `import` first; `create`/`update` only if the confirmation is meaningful.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — with `--dry-run`, no COM mutation call occurs and the plan is printed; with `--yes`, no confirmation prompt; without both on a destructive command: **interactive TTY** (`sys.stdin.isatty()`) raises the confirmation prompt through the single shared helper (never `input()` deep in an action); **non-interactive** (piped/agent) refuses immediately with `CliExecutionError(category="validation", exit_code=2)` and hint `re-run with --yes` — an agent must never be left hanging on a prompt.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — one shared helper in `src/rhapsody_cli/actions/support.py`, e.g. `confirm_or_dry_run(args, description) -> bool`; register flags on each destructive subparser. `delete` and `import` first; `create`/`update` only if the confirmation is meaningful.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/actions/ tests/unit/actions/test_dry_run.py

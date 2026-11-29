@@ -11,6 +11,7 @@ from rhapsody_cli.actions.transfer import ExportAction, ImportAction
 from rhapsody_cli.cli.logging_config import CliLoggingConfigurator
 from rhapsody_cli.commands.attribute_command import AttributeCommand
 from rhapsody_cli.commands.class_command import ClassCommand
+from rhapsody_cli.commands.codegen_command import CodegenCommand
 from rhapsody_cli.commands.config_command import ConfigCommand
 from rhapsody_cli.commands.model_command import ModelCommand
 from rhapsody_cli.commands.operation_command import OperationCommand
@@ -52,6 +53,7 @@ def build_registry() -> Dict[str, CliEntry]:
         "operation": OperationCommand(),
         "package": PackageCommand(),
         "port": PortCommand(),
+        "codegen": CodegenCommand(),
         "model": ModelCommand(),
         "project": ProjectCommand(),
     }
