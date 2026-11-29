@@ -29,8 +29,8 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow import IRPFlow
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow_item import IRPFlowItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
@@ -1182,7 +1182,7 @@ class IRPPackage(IRPUnit):
                 com.telelogic.rhapsody.core.IRPPort fromPort,
                 com.telelogic.rhapsody.core.IRPPort toPort)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPLink
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
 
         assoc_com = assoc._com if assoc is not None else None
         from_port_com = from_port._com if from_port is not None else None
@@ -1371,7 +1371,7 @@ class IRPPackage(IRPUnit):
                 com.telelogic.rhapsody.core.IRPSysMLPort fromPort,
                 com.telelogic.rhapsody.core.IRPSysMLPort toPort)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPLink
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
 
         assoc_com = assoc._com if assoc is not None else None
         from_port_com = from_port._com if from_port is not None else None

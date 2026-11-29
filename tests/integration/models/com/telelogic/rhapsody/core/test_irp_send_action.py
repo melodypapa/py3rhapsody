@@ -5,8 +5,8 @@ import uuid
 import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_class import IRPClass
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPEvent
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_send_action import IRPSendAction

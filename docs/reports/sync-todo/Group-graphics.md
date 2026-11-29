@@ -1,6 +1,6 @@
 # Sync todo — `graphics`
 
-**14 classes** · ✅ 0 archived · ⬜ 14 open
+**14 classes** · ✅ 0 archived · ⚠️ 14 pending live · ⬜ 0 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -25,243 +25,243 @@ Merged from `Group-graphics-1.md`, `Group-graphics-2.md`; the per-row content is
 
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `irp_table_layout_api_report` | IRPTableLayout | `elements/graphics/model_graphics.py` | 5 | 50 | 1/8 (②) | ⬜ open |
-| 2 | `irp_graph_element_api_report` | IRPGraphElement | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 6 | 22 | 1/8 (②) | ⬜ open |
-| 3 | `irp_link_api_report` | IRPLink | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 8 | 19 | 1/8 (②) | ⬜ open |
-| 4 | `irp_matrix_view_api_report` | IRPMatrixView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 19 | 1/8 (②) | ⬜ open |
-| 5 | `irp_table_view_api_report` | IRPTableView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 17 | 1/8 (②) | ⬜ open |
-| 6 | `irp_connector_api_report` | IRPConnector | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 16 | 1/8 (②) | ⬜ open |
-| 7 | `irp_graph_node_api_report` | IRPGraphNode | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 7 | 1/8 (②) | ⬜ open |
-| 8 | `irp_matrix_layout_api_report` | IRPMatrixLayout | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 14 | 1/8 (②) | ⬜ open |
-| 9 | `irp_graph_edge_api_report` | IRPGraphEdge | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 5 | 1/8 (②) | ⬜ open |
-| 10 | `irp_image_map_api_report` | IRPImageMap | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 5 | 7 | 1/8 (②) | ⬜ open |
-| 11 | `irp_pin_api_report` | IRPPin | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 4 | 6 | 1/8 (②) | ⬜ open |
-| 12 | `irp_graphical_property_api_report` | IRPGraphicalProperty | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 2 | 3 | 1/8 (②) | ⬜ open |
-| 13 | `irp_message_point_api_report` | IRPMessagePoint | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 5 | 1/8 (②) | ⬜ open |
-| 14 | `irp_condition_mark_api_report` | IRPConditionMark | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 0 | 1/8 (②) | ⬜ open |
+| 1 | `irp_table_layout_api_report` | IRPTableLayout | `elements/graphics/model_graphics.py` | 5 | 50 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 2 | `irp_graph_element_api_report` | IRPGraphElement | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 6 | 22 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 3 | `irp_link_api_report` | IRPLink | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 8 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 4 | `irp_matrix_view_api_report` | IRPMatrixView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 5 | `irp_table_view_api_report` | IRPTableView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 17 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 6 | `irp_connector_api_report` | IRPConnector | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 16 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 7 | `irp_graph_node_api_report` | IRPGraphNode | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 7 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 8 | `irp_matrix_layout_api_report` | IRPMatrixLayout | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 14 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 9 | `irp_graph_edge_api_report` | IRPGraphEdge | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 10 | `irp_image_map_api_report` | IRPImageMap | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 5 | 7 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 11 | `irp_pin_api_report` | IRPPin | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 4 | 6 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 12 | `irp_graphical_property_api_report` | IRPGraphicalProperty | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 2 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 13 | `irp_message_point_api_report` | IRPMessagePoint | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 14 | `irp_condition_mark_api_report` | IRPConditionMark | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 0 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
 
 ## Row details
 
 <details>
-<summary><code>irp_table_layout_api_report</code> · IRPTableLayout · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_table_layout_api_report</code> · IRPTableLayout · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** high-frequency graphics helper (122 src / 14 test, 50 owned methods — the largest surface in this group). Extends the synced `IRPUnit`; migrate only this class out of the shared graphics module.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_table_layout.py`; API report 0 deviations; unit coverage 100% (53 tests); integration mirrored (28 tests) pending Windows live run on macOS. The obsolete `irp_graphics.py` module and `test_irp_graphics.py` were removed.
+- **Note:** pywin32 exposes the accessors as capital-prefixed COM methods (`GetColumnName`, `SetColumnName`, `AddColumn`, `RemoveColumn`, ...) and `getColumnCount` as the read-only `ColumnCount` property. The `GetResultList` and query setters keep the catalog's lowercase spellings that carry the COM signature metadata; the query setters accept `None` to clear a query.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
 <details>
-<summary><code>irp_graph_element_api_report</code> · IRPGraphElement · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_graph_element_api_report</code> · IRPGraphElement · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 70 src / 18 test refs, 22 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_graph_element.py`; API report 0 deviations; unit coverage 100% (23 tests); integration mirrored (20 tests) pending Windows live run on macOS.
+- **Note:** pywin32 exposes the image, layout, interface-name, parent, and model-object accessors as COM properties (`associatedImage`, `imageLayout`, `interfaceName`, `graphicalParent`, `modelObject`), so the Python surface uses properties there. The wrapper is now the base class imported by `irp_graph_node`/`irp_graph_edge`; inherited call sites use `.model_object` instead of `get_model_object()`.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
 <details>
-<summary><code>irp_link_api_report</code> · IRPLink · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_link_api_report</code> · IRPLink · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 49 src / 7 test refs, 19 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_link.py`; API report 0 deviations; unit coverage 100% (20 tests); integration mirrored (15 tests) pending Windows live run on macOS.
+- **Note:** pywin32 exposes every accessor as a COM property, including the capital-prefixed `From`; because `from` is a Python keyword the wrapper property is `from_`. `instantiates` is a read-only property and the writable setter uses the catalog's `setInstantiates` method.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
 <details>
-<summary><code>irp_matrix_view_api_report</code> · IRPMatrixView · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_matrix_view_api_report</code> · IRPMatrixView · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 31 src / 8 test refs, 19 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_matrix_view.py`; API report 0 actionable deviations (5 documented `documented_unavailable` rows); unit coverage 100% (20 tests); integration mirrored (17 tests) pending Windows live run on macOS.
+- **Note:** pywin32 exposes the content/HTML/image/layout/scope accessors as capital-prefixed COM methods and the include-descendants pairs as the read/write `includeDescendantsFromScope` / `includeDescendantsToScope` properties. `getCellElements`, `getCellString`, `getColumnCount`, `getRowCount`, and `updateViewOnServer` are absent from the catalog and raise `NotImplementedError` before dispatch (ledger rows added).
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
 <details>
-<summary><code>irp_table_view_api_report</code> · IRPTableView · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_table_view_api_report</code> · IRPTableView · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 29 src / 9 test refs, 17 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_table_view.py`; API report 0 actionable deviations (6 documented `documented_unavailable` rows); unit coverage 100% (18 tests); integration mirrored (16 tests) pending Windows live run on macOS.
+- **Note:** pywin32 exposes the content/HTML/image/layout/scope accessors as capital-prefixed COM methods and the include-descendants pair as the read/write `includeDescendants` property. `getCellElements`, `getCellString`, `getColumnCount`, `getRowCount`, `updateViewOnServer`, `getUseOwnerScope`, and `setUseOwnerScope` are absent from the catalog and raise `NotImplementedError` before dispatch (ledger rows added).
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
 <details>
-<summary><code>irp_connector_api_report</code> · IRPConnector · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_connector_api_report</code> · IRPConnector · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 29 src / 13 test refs, 16 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_connector.py`; API report 0 deviations; unit coverage 100% (18 tests); integration mirrored (16 tests) pending Windows live run on macOS.
+- **Note:** `connector_type` follows the COM property shape (the legacy `get_connector_type` alias was removed); all method parameters now carry the COM object type expected by pywin32.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
 <details>
-<summary><code>irp_graph_node_api_report</code> · IRPGraphNode · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_graph_node_api_report</code> · IRPGraphNode · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 28 src / 9 test refs, 7 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_graph_node.py`; API report 0 deviations; unit coverage 100% (9 tests); integration mirrored (6 tests) pending Windows live run on macOS.
+- **Note:** `is_panel_widget` / `panel_widget_instance_path` follow the COM property shape; `panel_widget_instance_path` is recorded as a P0 blocker because no documented API creates a panel-widget node.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
 <details>
-<summary><code>irp_matrix_layout_api_report</code> · IRPMatrixLayout · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_matrix_layout_api_report</code> · IRPMatrixLayout · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 29 src / 4 test refs, 14 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_matrix_layout.py`; API report 0 deviations; unit coverage 100% (17 tests); integration mirrored (14 tests) pending Windows live run on macOS.
+- **Note:** pywin32 exposes the accessors as capital-prefixed COM methods (`GetCellElementTypes`, `SetFromElementTypes`, …), so the wrapper calls those exact members; the two query setters keep the catalog's lowercase `setFromElementTypesQueryToUse` / `setToElementTypesQueryToUse` names and accept `None` to clear a query. No documented member creates a matrix layout, so the live fixture builds a matrix view through `addNewAggr` and reads its layout via `IRPMatrixView.getItsMatrixLayout`.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
 <details>
-<summary><code>irp_graph_edge_api_report</code> · IRPGraphEdge · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_graph_edge_api_report</code> · IRPGraphEdge · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 23 src / 10 test refs, 5 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_graph_edge.py`; API report 0 deviations; unit coverage 100% (7 tests); integration mirrored (4 tests) pending Windows live run on macOS.
+- **Note:** `source` / `target` follow the COM property shape; `getSource` / `getTarget` are no longer called. Integration asserts source/target identity plus `get_containing_arrow` / flow embedding.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
 <details>
-<summary><code>irp_image_map_api_report</code> · IRPImageMap · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_image_map_api_report</code> · IRPImageMap · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 18 src / 6 test refs, 7 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_image_map.py`; API report 0 deviations; unit coverage 100% (8 tests); integration mirrored (7 tests) pending Windows live run on macOS.
+- **Note:** all seven members now follow the COM property shape; live fixtures export a diagram poster through `getPicturesWithImageMap`.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
 <details>
-<summary><code>irp_pin_api_report</code> · IRPPin · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_pin_api_report</code> · IRPPin · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 17 src / 7 test refs, 6 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_pin.py`; API report 0 deviations; unit coverage 100% (8 tests); integration mirrored with live blocker evidence pending Windows.
+- **Note:** `is_parameter`, `pin_direction`, and `pin_type` are read/write COM properties; live pin creation remains a P0 blocker because `addActivityParameter` returns `None`.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
 <details>
-<summary><code>irp_graphical_property_api_report</code> · IRPGraphicalProperty · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_graphical_property_api_report</code> · IRPGraphicalProperty · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 14 src / 5 test refs, 3 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_graphical_property.py`; API report 0 deviations; unit coverage 100% (4 tests); integration mirrored (3 tests) pending Windows live run on macOS.
+- **Note:** `interface_name`, `key`, and `value` now follow the COM property shape; the legacy `get_interface_name` / `get_key` / `get_value` method aliases were removed.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
 <details>
-<summary><code>irp_message_point_api_report</code> · IRPMessagePoint · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_message_point_api_report</code> · IRPMessagePoint · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 13 src / 5 test refs, 5 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_message_point.py`; API report 0 deviations; unit coverage 100% (6 tests); integration mirrored (5 tests) pending Windows live run on macOS.
+- **Note:** `interaction_occurrence`, `interaction_operator`, `message`, and `type` now follow the COM property shape; `get_classifier_role` stays a COM method.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
 <details>
-<summary><code>irp_condition_mark_api_report</code> · IRPConditionMark · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_condition_mark_api_report</code> · IRPConditionMark · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 11 src / 4 test refs, 0 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** split to canonical `irp_condition_mark.py`; 0 owned members; unit suite 100% (2 passed); API report regenerated; integration case collects only (needs Windows + jpype), so ⑤ stays open.
+- **Note:** usage 11 src / 4 test refs, 0 owned methods. Inherited `IRPMessage`/`IRPModelElement` behavior is covered by their own mirrored files; this class's only live assertion is meta-class registration on a real condition mark.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ③ §3
+- [x] ④ §4
+- [ ] ⑤ §5 — collect-only on macOS; run `pytest tests/integration/.../test_irp_condition_mark.py` on Windows
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>

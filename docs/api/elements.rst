@@ -63,25 +63,46 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_collaboration
    com/telelogic/rhapsody/core/irp_collection
    com/telelogic/rhapsody/core/irp_comment
+   com/telelogic/rhapsody/core/irp_condition_mark
+   com/telelogic/rhapsody/core/irp_connector
    com/telelogic/rhapsody/core/irp_component
    com/telelogic/rhapsody/core/irp_component_instance
    com/telelogic/rhapsody/core/irp_configuration
    com/telelogic/rhapsody/core/irp_constraint
    com/telelogic/rhapsody/core/irp_dependency
+   com/telelogic/rhapsody/core/irp_destruction_event
    com/telelogic/rhapsody/core/irp_enumeration_literal
+   com/telelogic/rhapsody/core/irp_event
+   com/telelogic/rhapsody/core/irp_event_reception
+   com/telelogic/rhapsody/core/irp_execution_occurrence
    com/telelogic/rhapsody/core/irp_generalization
+   com/telelogic/rhapsody/core/irp_graph_edge
+   com/telelogic/rhapsody/core/irp_graph_element
+   com/telelogic/rhapsody/core/irp_graph_node
+   com/telelogic/rhapsody/core/irp_graphical_property
+   com/telelogic/rhapsody/core/irp_guard
    com/telelogic/rhapsody/core/irp_hyperlink
+   com/telelogic/rhapsody/core/irp_image_map
    com/telelogic/rhapsody/core/irp_instance
    com/telelogic/rhapsody/core/irp_instance_specification
    com/telelogic/rhapsody/core/irp_instance_slot
    com/telelogic/rhapsody/core/irp_instance_value
+   com/telelogic/rhapsody/core/irp_interaction_occurrence
+   com/telelogic/rhapsody/core/irp_interaction_operand
+   com/telelogic/rhapsody/core/irp_interaction_operator
    com/telelogic/rhapsody/core/irp_interface_item
+   com/telelogic/rhapsody/core/irp_link
    com/telelogic/rhapsody/core/irp_literal_specification
+   com/telelogic/rhapsody/core/irp_matrix_layout
+   com/telelogic/rhapsody/core/irp_matrix_view
+   com/telelogic/rhapsody/core/irp_message
+   com/telelogic/rhapsody/core/irp_message_point
    com/telelogic/rhapsody/core/irp_model_element
    com/telelogic/rhapsody/core/irp_module
    com/telelogic/rhapsody/core/irp_node
    com/telelogic/rhapsody/core/irp_operation
    com/telelogic/rhapsody/core/irp_package
+   com/telelogic/rhapsody/core/irp_pin
    com/telelogic/rhapsody/core/irp_port
    com/telelogic/rhapsody/core/irp_profile
    com/telelogic/rhapsody/core/irp_project
@@ -90,6 +111,10 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_statechart
    com/telelogic/rhapsody/core/irp_stereotype
    com/telelogic/rhapsody/core/irp_swimlane
+   com/telelogic/rhapsody/core/irp_table_layout
+   com/telelogic/rhapsody/core/irp_table_view
+   com/telelogic/rhapsody/core/irp_transition
+   com/telelogic/rhapsody/core/irp_trigger
    com/telelogic/rhapsody/core/irp_sysml_port
    com/telelogic/rhapsody/core/irp_type
    com/telelogic/rhapsody/core/irp_unit
