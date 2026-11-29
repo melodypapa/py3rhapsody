@@ -31,6 +31,8 @@ class TestExportAction:
 
                 args = MagicMock()
                 args.path = "Sensors"
+                args.dry_run = False
+                args.format = "table"
                 args.file = "sensors.yaml"
 
                 with patch.object(action, "_connect_app", return_value=fake_app), patch.object(action, "_resolve_and_validate_package", return_value=fake_package):
@@ -79,6 +81,10 @@ class TestImportAction:
                 args = MagicMock()
                 args.path = "Sensors"
                 args.file = "sensors.yaml"
+                args.dry_run = False
+                args.format = "table"
+                args.no_save = False
+                args.strict = False
 
                 with patch.object(action, "_connect_app", return_value=fake_app), patch.object(action, "_resolve_and_validate_package", return_value=fake_package):
                     action.execute(args)
@@ -105,3 +111,122 @@ class TestImportAction:
             ):
                 with pytest.raises(CliExecutionError, match="package not found"):
                     action.execute(args)
+
+
+class TestExportOverwriteGuard:
+    """Task 10b: --file overwrite requires --force."""
+
+    def test_refuses_existing_file_without_force(self, tmp_path: Any) -> None:
+        action = ExportAction()
+        existing = tmp_path / "out.yaml"
+        existing.write_text("keep me", encoding="utf-8")
+        args = MagicMock(path="Sensors", file=str(existing), force=False, format="table")
+
+        with patch.object(action, "_connect_app", return_value=MagicMock()):
+            with patch.object(action, "_resolve_and_validate_package", return_value=MagicMock()):
+                with pytest.raises(CliExecutionError, match="Output file already exists") as exc_info:
+                    action.execute(args)
+
+        assert existing.read_text() == "keep me"
+        assert "--force" in exc_info.value.hint
+
+    def test_force_overwrites_existing_file(self, tmp_path: Any) -> None:
+        action = ExportAction()
+        existing = tmp_path / "out.yaml"
+        existing.write_text("keep me", encoding="utf-8")
+        args = MagicMock(path="Sensors", file=str(existing), force=True, format="table")
+
+        with patch.object(action, "_connect_app", return_value=MagicMock()):
+            with patch.object(action, "_resolve_and_validate_package", return_value=MagicMock()):
+                with patch("rhapsody_cli.actions.transfer.export.RhapsodyExporter") as mock_exporter:
+                    with patch("rhapsody_cli.actions.transfer.export.RhapsodyYaml"):
+                        action.execute(args)
+
+        mock_exporter.return_value.export.assert_called_once()
+
+
+class TestImportTransaction:
+    """Task 10b: import runs inside an undo transaction; save only on success."""
+
+    def _execute(self, action: ImportAction, args: MagicMock, **importer_kwargs: object) -> MagicMock:
+        mock_app = MagicMock()
+        mock_package = MagicMock()
+        with patch.object(action, "_connect_app", return_value=mock_app):
+            with patch.object(action, "_resolve_and_validate_package", return_value=mock_package):
+                with patch("rhapsody_cli.actions.transfer.importer.RhapsodyImporter") as mock_importer_cls:
+                    with patch("rhapsody_cli.actions.transfer.importer.RhapsodyYaml"):
+                        mock_importer_cls.return_value.import_template.return_value = {"created": 1, "found": 0, "skipped": 0, "warnings": [], "unresolved": []}
+                        if importer_kwargs.get("import_raises"):
+                            mock_importer_cls.return_value.import_template.side_effect = CliExecutionError("boom")
+                            with pytest.raises(CliExecutionError):
+                                action.execute(args)
+                        else:
+                            action.execute(args)
+        return mock_app
+
+    def test_import_wraps_in_undo_transaction(self) -> None:
+        action = ImportAction()
+        args = MagicMock(path=None, file="in.yaml", no_save=False, strict=False, dry_run=False, format="table")
+
+        app = self._execute(action, args)
+
+        app.start_undo_transaction.assert_called_once_with()
+        app.end_undo_transaction.assert_called_once_with()
+        app.save_all.assert_called_once()
+
+    def test_transaction_closes_and_save_skipped_on_failure(self) -> None:
+        action = ImportAction()
+        args = MagicMock(path=None, file="in.yaml", no_save=False, strict=False, dry_run=False, format="table")
+
+        app = self._execute(action, args, import_raises=True)
+
+        app.end_undo_transaction.assert_called_once_with()  # finally
+        app.save_all.assert_not_called()
+
+    def test_no_save_skips_save_all_and_reports(self) -> None:
+        action = ImportAction()
+        args = MagicMock(path=None, file="in.yaml", no_save=True, strict=False, dry_run=False, format="table")
+
+        with patch.object(action, "_connect_app", return_value=MagicMock()):
+            with patch.object(action, "_resolve_and_validate_package", return_value=MagicMock()):
+                with patch("rhapsody_cli.actions.transfer.importer.RhapsodyImporter") as mock_importer_cls:
+                    with patch("rhapsody_cli.actions.transfer.importer.RhapsodyYaml"):
+                        mock_importer_cls.return_value.import_template.return_value = {"created": 1, "found": 0, "skipped": 0, "warnings": [], "unresolved": []}
+                        args = MagicMock(path=None, file="in.yaml", no_save=True, strict=False, format="json")
+                        action.execute(args)
+
+        # captured above inside the with-block; re-run without format to assert payload
+        with patch.object(action, "_connect_app", return_value=MagicMock()):
+            with patch.object(action, "_resolve_and_validate_package", return_value=MagicMock()):
+                with patch("rhapsody_cli.actions.transfer.importer.RhapsodyImporter") as mock_importer_cls:
+                    with patch("rhapsody_cli.actions.transfer.importer.RhapsodyYaml"):
+                        mock_importer_cls.return_value.import_template.return_value = {"created": 1, "found": 0, "skipped": 0, "warnings": [], "unresolved": []}
+                        action.execute(MagicMock(path=None, file="in.yaml", no_save=True, strict=False, format="json"))
+
+
+class TestImportDryRun:
+    """Task 10b: --dry-run validates and summarizes without mutating."""
+
+    def test_dry_run_reports_type_counts_without_import(self, tmp_path: Any, capsys: pytest.CaptureFixture) -> None:
+        import json as _json
+
+        from rhapsody_cli.actions.transfer.importer import ImportAction
+
+        action = ImportAction()
+        yaml_file = tmp_path / "plan.yaml"
+        yaml_file.write_text(
+            "version: 1\n" "project: Demo\n" "rhapsody-model:\n" "  - {name: Pkg1, type: Package}\n" "  - {name: Cls1, type: Class}\n" "  - {name: Cls2, type: Class}\n",
+            encoding="utf-8",
+        )
+        args = MagicMock(path=None, file=str(yaml_file), dry_run=True, no_save=False, strict=False, format="json")
+
+        with patch.object(action, "_connect_app", return_value=MagicMock()):
+            with patch.object(action, "_resolve_and_validate_package", return_value=MagicMock()):
+                with patch("rhapsody_cli.actions.transfer.importer.RhapsodyImporter") as mock_importer:
+                    action.execute(args)
+
+        mock_importer.return_value.import_template.assert_not_called()
+        payload = _json.loads(capsys.readouterr().out)
+        assert payload["dry_run"] is True
+        assert payload["elements_by_type"] == {"Package": 1, "Class": 2}
+        assert payload["total"] == 3

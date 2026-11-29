@@ -4,6 +4,7 @@ SWR_XCH_001: Import/Export CLI Actions
 """
 
 import argparse
+from pathlib import Path
 
 from rhapsody_cli.actions.abstract_action import RootCommandAction
 from rhapsody_cli.actions.package.base import AbstractPackageAction
@@ -23,10 +24,18 @@ class ExportAction(RootCommandAction, AbstractPackageAction):
         parser = sub_parser.add_parser(self.command_id, help="Export a package to a YAML file")
         self.add_path_argument(parser, required=False, help_text="Path to package (defaults to root)")
         parser.add_argument("--file", required=True, help="Output YAML file path")
+        parser.add_argument("--force", action="store_true", help="Overwrite an existing file")
 
     def execute(self, args: argparse.Namespace) -> None:
         """Export the resolved package to the given YAML file."""
         super().execute(args)
+        if Path(args.file).exists() and not getattr(args, "force", False):
+            raise CliExecutionError(
+                f"Output file already exists: {args.file}",
+                exit_code=2,
+                category="validation",
+                hint="Re-run with --force to overwrite.",
+            )
         try:
             app = self._connect_app()
             package = self._resolve_and_validate_package(args.path)

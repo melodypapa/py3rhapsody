@@ -4,6 +4,7 @@ SWR_XCH_001: Import/Export CLI Actions
 """
 
 import argparse
+from typing import Dict, List, cast
 
 from rhapsody_cli.actions.abstract_action import RootCommandAction
 from rhapsody_cli.actions.package.base import AbstractPackageAction
@@ -23,6 +24,9 @@ class ImportAction(RootCommandAction, AbstractPackageAction):
         parser = sub_parser.add_parser(self.command_id, help="Import a YAML file into a package")
         self.add_path_argument(parser, required=False, help_text="Path to target package (defaults to root)")
         parser.add_argument("--file", required=True, help="Input YAML file path")
+        parser.add_argument("--dry-run", action="store_true", help="Validate the YAML and summarize without importing")
+        parser.add_argument("--no-save", action="store_true", help="Import without saving the project")
+        parser.add_argument("--strict", action="store_true", help="Fail when any reference cannot be resolved")
 
     def execute(self, args: argparse.Namespace) -> None:
         """Import the given YAML file into the resolved package, then save."""
@@ -32,19 +36,50 @@ class ImportAction(RootCommandAction, AbstractPackageAction):
             package = self._resolve_and_validate_package(args.path)
             yaml_io = RhapsodyYaml()
             data = yaml_io.read(args.file)
+            if getattr(args, "dry_run", False):
+                elements_by_type: Dict[str, int] = {}
+                for spec in cast(List[Dict[str, object]], data.get("rhapsody-model", [])):
+                    spec_type = str(spec.get("type", "?"))
+                    elements_by_type[spec_type] = elements_by_type.get(spec_type, 0) + 1
+                payload = {
+                    "dry_run": True,
+                    "file": args.file,
+                    "target_path": args.path if args.path else "(project root)",
+                    "total": sum(elements_by_type.values()),
+                    "elements_by_type": elements_by_type,
+                }
+                self.output_format = getattr(args, "format", "table")
+                self._print_formatted_output(payload, ["Type", "Count"], [[t, str(c)] for t, c in elements_by_type.items()])
+                return
             importer = RhapsodyImporter(app=app)
-            stats = importer.import_template(data, package)
-            app.save_all()
+            app.start_undo_transaction()
+            try:
+                stats = importer.import_template(data, package)
+            finally:
+                app.end_undo_transaction()
+            saved = False
+            if not getattr(args, "no_save", False):
+                app.save_all()
+                saved = True
             payload = {
                 "file": args.file,
                 "target_path": args.path if args.path else "(project root)",
                 "created": stats["created"],
                 "found": stats["found"],
                 "warnings": stats["warnings"],
-                "saved": True,
+                "unresolved": stats.get("unresolved", []),
+                "saved": saved,
             }
             self.output_format = getattr(args, "format", "table")
             self._print_formatted_output(payload, ["Field", "Value"], [[key, str(value)] for key, value in payload.items()])
+            unresolved = cast(List[Dict[str, object]], stats.get("unresolved", []))
+            if getattr(args, "strict", False) and unresolved:
+                raise CliExecutionError(
+                    f"{len(unresolved)} unresolved reference(s) during import",
+                    exit_code=1,
+                    category="validation",
+                    hint="Fix the references in the YAML (or drop --strict); see the 'unresolved' list.",
+                )
             self.logger.info("Imported %s into package", args.file)
         except RhapsodyConnectionError as e:
             self._handle_connection_error(e, "import package")

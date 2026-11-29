@@ -3,6 +3,8 @@
 SWR_XCH_005: YAML Schema (version 1) — file I/O layer
 """
 
+import os
+from pathlib import Path
 from typing import Dict, cast
 
 import yaml
@@ -51,8 +53,20 @@ class RhapsodyYaml:
         Raises:
             CliExecutionError: If the file cannot be written.
         """
+        # Atomic write: serialize in memory, write a sibling temp file, then
+        # os.replace — a failure never leaves a truncated file behind.
         try:
-            with open(path, "w", encoding="utf-8") as f:
-                yaml.safe_dump(data, f, sort_keys=False, default_flow_style=False, allow_unicode=True)
+            text = yaml.safe_dump(data, sort_keys=False, default_flow_style=False, allow_unicode=True)
+        except yaml.YAMLError as e:
+            raise CliExecutionError(f"Failed to serialize YAML for {path}: {e}") from e
+        temp = Path(path).with_name(Path(path).name + ".tmp")
+        try:
+            with open(temp, "w", encoding="utf-8") as f:
+                f.write(text)
+            os.replace(temp, path)
         except OSError as e:
+            try:
+                os.unlink(temp)
+            except OSError:
+                pass
             raise CliExecutionError(f"Failed to write {path}: {e}") from e
