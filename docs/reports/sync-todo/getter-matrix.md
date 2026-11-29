@@ -617,3 +617,8 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `points` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_image_map.py::test_points` | identity/value | OK |
 | `shape` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_image_map.py::test_shape` | identity/value | OK |
 | `target` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_image_map.py::test_target` | identity/value | OK |
+
+## IRPMatrixLayout
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |

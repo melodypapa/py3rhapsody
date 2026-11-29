@@ -3,7 +3,6 @@
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPGraphElement,
     IRPLink,
-    IRPMatrixLayout,
     IRPMatrixView,
     IRPTableLayout,
     IRPTableView,
@@ -236,21 +235,6 @@ class TestRPTableViewTask15:
         tv = IRPTableView(fake)
         tv.open()
         fake.open.assert_called_once_with()
-
-
-class TestRPMatrixLayoutTask15:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("MatrixLayout", properties={"name": "ml1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPMatrixLayout)
-
-    def test_get_from_element_types_returns_collection(self) -> None:
-        # Pattern C
-        fake = make_fake_element("MatrixLayout")
-        fake.getFromElementTypes.return_value = make_fake_collection([])
-        ml = IRPMatrixLayout(fake)
-        result = ml.get_from_element_types()
-        assert isinstance(result, IRPCollection)
 
 
 class TestRPMatrixViewTask15:

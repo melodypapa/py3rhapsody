@@ -1,6 +1,6 @@
 # Sync todo — `graphics`
 
-**14 classes** · ✅ 0 archived · ⚠️ 8 pending live · ⬜ 6 open
+**14 classes** · ✅ 0 archived · ⚠️ 9 pending live · ⬜ 5 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -32,7 +32,7 @@ Merged from `Group-graphics-1.md`, `Group-graphics-2.md`; the per-row content is
 | 5 | `irp_table_view_api_report` | IRPTableView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 17 | 1/8 (②) | ⬜ open |
 | 6 | `irp_connector_api_report` | IRPConnector | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 16 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
 | 7 | `irp_graph_node_api_report` | IRPGraphNode | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 7 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
-| 8 | `irp_matrix_layout_api_report` | IRPMatrixLayout | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 14 | 1/8 (②) | ⬜ open |
+| 8 | `irp_matrix_layout_api_report` | IRPMatrixLayout | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 14 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
 | 9 | `irp_graph_edge_api_report` | IRPGraphEdge | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
 | 10 | `irp_image_map_api_report` | IRPImageMap | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 5 | 7 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
 | 11 | `irp_pin_api_report` | IRPPin | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 4 | 6 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
@@ -155,18 +155,18 @@ Merged from `Group-graphics-1.md`, `Group-graphics-2.md`; the per-row content is
 </details>
 
 <details>
-<summary><code>irp_matrix_layout_api_report</code> · IRPMatrixLayout · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_matrix_layout_api_report</code> · IRPMatrixLayout · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 29 src / 4 test refs, 14 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_matrix_layout.py`; API report 0 deviations; unit coverage 100% (17 tests); integration mirrored (14 tests) pending Windows live run on macOS.
+- **Note:** pywin32 exposes the accessors as capital-prefixed COM methods (`GetCellElementTypes`, `SetFromElementTypes`, …), so the wrapper calls those exact members; the two query setters keep the catalog's lowercase `setFromElementTypesQueryToUse` / `setToElementTypesQueryToUse` names and accept `None` to clear a query. No documented member creates a matrix layout, so the live fixture builds a matrix view through `addNewAggr` and reads its layout via `IRPMatrixView.getItsMatrixLayout`.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 

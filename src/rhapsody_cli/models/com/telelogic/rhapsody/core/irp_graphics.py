@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphical_property import IRPGraphicalProperty
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_matrix_layout import IRPMatrixLayout
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port import IRPPort
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort
@@ -637,200 +638,6 @@ class IRPLink(IRPUnit):
             com.telelogic.rhapsody.core.IRPLink::setInstantiates(com.telelogic.rhapsody.core.IRPRelation pVal)
         """
         self.call_com(lambda: self._com.setInstantiates(p_val._com))
-
-
-class IRPMatrixLayout(IRPUnit):
-    """Wraps ``IRPMatrixLayout``."""
-
-    # IRPMatrixLayout method parity checklist:
-    # [ ] get_cell_element_types          [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [x] get_from_element_types          [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [ ] get_from_element_types_query_to_use [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_from_element_types_use_query_or_elements_list [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_to_element_types            [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_to_element_types_query_to_use  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_to_element_types_use_query_or_elements_list [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] set_cell_element_types          [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] set_from_element_types          [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] set_from_element_types_query_to_use [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] set_from_element_types_use_query_or_elements_list [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] set_to_element_types            [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] set_to_element_types_query_to_use  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] set_to_element_types_use_query_or_elements_list [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # [inherited] irp_unit methods (covered by rp_unit checklist)
-    # No deprecated IRPMatrixLayout methods.
-
-    def get_cell_element_types(self) -> IRPCollection:
-        """Returns a collection of the element types that were specified to be displayed in the cells of the matrix.
-
-        Returns:
-            The element types that were specified to be displayed in the cells
-            of the matrix.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::getCellElementTypes()
-        """
-        return IRPCollection(self.call_com(lambda: self._com.getCellElementTypes()))
-
-    def get_from_element_types(self) -> IRPCollection:
-        """Returns a collection of the "from" element types specified to be displayed in the matrix.
-
-        Returns:
-            The "from" element types specified to be displayed in the matrix.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::getFromElementTypes()
-        """
-        return IRPCollection(self.call_com(lambda: self._com.getFromElementTypes()))
-
-    def get_from_element_types_query_to_use(self) -> "IRPTableLayout":
-        """Returns the query that was specified to determine the "from" element types.
-
-        Returns:
-            The query that was specified to determine the "from" element types
-            for the matrix layout.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::getFromElementTypesQueryToUse()
-        """
-        return cast("IRPTableLayout", self.wrap(self.call_com(lambda: self._com.getFromElementTypesQueryToUse())))
-
-    def get_from_element_types_use_query_or_elements_list(self) -> int:
-        """Checks whether a query or collection of element types was used to specify the "from" element types.
-
-        Returns:
-            One of the constants contained in the class
-            IRPMatrixLayout.QueryOrElementsList: QUERY if a query was used,
-            ELEMENTS_LIST if a collection of element types was used.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::getFromElementTypesUseQueryOrElementsList()
-        """
-        return int(self.call_com(lambda: self._com.getFromElementTypesUseQueryOrElementsList()))
-
-    def get_to_element_types(self) -> IRPCollection:
-        """Returns a collection of the "to" element types specified to be displayed in the matrix.
-
-        Returns:
-            The "to" element types specified to be displayed in the matrix.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::getToElementTypes()
-        """
-        return IRPCollection(self.call_com(lambda: self._com.getToElementTypes()))
-
-    def get_to_element_types_query_to_use(self) -> "IRPTableLayout":
-        """Returns the query that was specified to determine the "to" element types.
-
-        Returns:
-            The query that was specified to determine the "to" element types
-            for the matrix layout.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::getToElementTypesQueryToUse()
-        """
-        return cast("IRPTableLayout", self.wrap(self.call_com(lambda: self._com.getToElementTypesQueryToUse())))
-
-    def get_to_element_types_use_query_or_elements_list(self) -> int:
-        """Checks whether a query or collection of element types was used to specify the "to" element types.
-
-        Returns:
-            One of the constants contained in the class
-            IRPMatrixLayout.QueryOrElementsList: QUERY if a query was used,
-            ELEMENTS_LIST if a collection of element types was used.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::getToElementTypesUseQueryOrElementsList()
-        """
-        return int(self.call_com(lambda: self._com.getToElementTypesUseQueryOrElementsList()))
-
-    def set_cell_element_types(self, p_collection: IRPCollection) -> None:
-        """Specifies the element types to display in the cells of the matrix.
-
-        Args:
-            p_collection: The element types to display in the cells of the matrix.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::setCellElementTypes(com.telelogic.rhapsody.core.IRPCollection pCollection)
-        """
-        self.call_com(lambda: self._com.setCellElementTypes(p_collection._com))
-
-    def set_from_element_types(self, p_collection: IRPCollection) -> None:
-        """Specifies the "from" element types that should be displayed in the matrix.
-
-        Args:
-            p_collection: The "from" element types that should be displayed in the
-                matrix.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::setFromElementTypes(com.telelogic.rhapsody.core.IRPCollection pCollection)
-        """
-        self.call_com(lambda: self._com.setFromElementTypes(p_collection._com))
-
-    def set_from_element_types_query_to_use(self, query: "IRPTableLayout") -> None:
-        """Specifies the query to use to determine the "from" element types for the matrix layout.
-
-        Args:
-            query: The query to use to determine the "from" element types for
-                the matrix layout. To clear a previous query, use null.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::setFromElementTypesQueryToUse(com.telelogic.rhapsody.core.IRPTableLayout query)
-        """
-        self.call_com(lambda: self._com.setFromElementTypesQueryToUse(query._com if query is not None else None))
-
-    def set_from_element_types_use_query_or_elements_list(self, query_or_elements_list: int) -> None:
-        """Specifies whether a query or collection of element types should be used to determine the "from" element types.
-
-        Args:
-            query_or_elements_list: One of the constants contained in the class
-                IRPMatrixLayout.QueryOrElementsList: QUERY if a query should be
-                used, ELEMENTS_LIST if a collection of element types should be
-                used.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::setFromElementTypesUseQueryOrElementsList(int queryOrElementsList)
-        """
-        self.call_com(lambda: self._com.setFromElementTypesUseQueryOrElementsList(query_or_elements_list))
-
-    def set_to_element_types(self, p_collection: IRPCollection) -> None:
-        """Specifies the "to" element types that should be displayed in the matrix.
-
-        Args:
-            p_collection: The "to" element types that should be displayed in the
-                matrix.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::setToElementTypes(com.telelogic.rhapsody.core.IRPCollection pCollection)
-        """
-        self.call_com(lambda: self._com.setToElementTypes(p_collection._com))
-
-    def set_to_element_types_query_to_use(self, query: "IRPTableLayout") -> None:
-        """Specifies the query to use to determine the "to" element types for the matrix layout.
-
-        Args:
-            query: The query to use to determine the "to" element types for the
-                matrix layout. To clear a previous query, use null.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::setToElementTypesQueryToUse(com.telelogic.rhapsody.core.IRPTableLayout query)
-        """
-        self.call_com(lambda: self._com.setToElementTypesQueryToUse(query._com if query is not None else None))
-
-    def set_to_element_types_use_query_or_elements_list(self, query_or_elements_list: int) -> None:
-        """Specifies whether a query or collection of element types should be used to determine the "to" element types.
-
-        Args:
-            query_or_elements_list: One of the constants contained in the class
-                IRPMatrixLayout.QueryOrElementsList: QUERY if a query should be
-                used, ELEMENTS_LIST if a collection of element types should be
-                used.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMatrixLayout::setToElementTypesUseQueryOrElementsList(int queryOrElementsList)
-        """
-        self.call_com(lambda: self._com.setToElementTypesUseQueryOrElementsList(query_or_elements_list))
 
 
 class IRPMatrixView(IRPUnit):
@@ -2302,7 +2109,6 @@ class IRPTableView(IRPUnit):
 
 IRPModelElement.register_wrapper("GraphElement", IRPGraphElement)
 IRPModelElement.register_wrapper("Link", IRPLink)
-IRPModelElement.register_wrapper("MatrixLayout", IRPMatrixLayout)
 IRPModelElement.register_wrapper("MatrixView", IRPMatrixView)
 IRPModelElement.register_wrapper("TableLayout", IRPTableLayout)
 IRPModelElement.register_wrapper("TableView", IRPTableView)
