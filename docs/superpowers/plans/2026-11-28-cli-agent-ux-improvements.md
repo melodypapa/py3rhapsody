@@ -1,7 +1,7 @@
 # CLI Capability & Agent-UX Improvement Plan
 
 - **Date:** 2026-11-28
-- **Status:** Stages 0–3 executed (Tasks 1–10c verified 2026-11-29). Task 11a (P2 commands) and Task 11b (exchange extensions) landed 2026-11-29; Task 12 system-test skeletons landed and collect offline (85 system tests). Task 13 pending: local docs hardening plus Windows-only live evidence.
+- **Status:** Stages 0–3 executed (Tasks 1–10c verified 2026-11-29). Task 11a (P2 commands) and Task 11b (exchange extensions) landed 2026-11-29; Task 12 system-test skeletons landed and collect offline (85 system tests). Open: **Task 13** (local `cli_tools.rst`/AGENTS/README docs update) and **Task 14** (Windows-only live system-test evidence).
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task (Ray's standing preference is direct in-session execution, no subagent fan-out). Steps use checkbox (`- [ ]`) syntax for tracking.
 - **Scope:** `src/rhapsody_cli/cli/`, `src/rhapsody_cli/commands/`, `src/rhapsody_cli/actions/`, `src/rhapsody_cli/exceptions/`, their unit tests, and CLI-related docs
@@ -350,7 +350,7 @@ git commit -m "feat(cli): dry-run and confirmation for destructive commands"
 
 - [x] **Step 1: Failing tests** — (a) **atomic write**: a write failure mid-serialization leaves the previous file intact (`yaml_utils.write` writes to a sibling temp file then `os.replace`); (b) **overwrite guard**: `export --file existing.yaml` refuses with `CliExecutionError(category="validation")` and hint `use --force` unless `--force` is passed; (c) **import transaction**: `import_template` runs inside `start_undo_transaction()`/`end_undo_transaction()` (wrappers exist, `irp_application.py:2617/:1232`), with `end_undo_transaction` in a `finally` so a mid-import failure still closes the transaction; (d) **`--no-save`**: the import actions' unconditional `app.save_all()` is skipped and the payload reports `saved: false` (default stays save, compatibility preserved); (e) `--dry-run` on import validates the YAML against the packaged schema and prints created-vs-found counts **without touching COM** (reuses Task 10's helper; Task 10c upgrades this into a full reference-resolution report).
 - [x] **Step 2: Run to verify FAIL.**
-- [x] **Step 3: Implement** — per (a)–(e). The undo-transaction semantics must be confirmed live (Task 13): if Rhapsody's transaction API proves unsuitable for programmatic wrapping, the documented fallback is fail-loud — on any `import_template` exception the command raises (in-memory partial state is never auto-saved today because `save_all` is skipped on failure; the risk is a later unrelated save persisting it, which the transaction prevents).
+- [x] **Step 3: Implement** — per (a)–(e). The undo-transaction semantics must be confirmed live (Task 14): if Rhapsody's transaction API proves unsuitable for programmatic wrapping, the documented fallback is fail-loud — on any `import_template` exception the command raises (in-memory partial state is never auto-saved today because `save_all` is skipped on failure; the risk is a later unrelated save persisting it, which the transaction prevents).
 - [x] **Step 4: Gate & commit**
 
 ```bash
@@ -432,12 +432,12 @@ git commit -m "feat(exchange): extend metaclass coverage, stdin/stdout pipes and
     | `test_doctor_cli.py` | exit 0 with a live instance; `--format json` stdout parses; `rhapsody.running is True`; `active_project` non-null |
     | `test_status_cli.py` | `--format json` stdout parses with `connected: true`, non-empty `rhapsody.version`; table mode unchanged (assert a known human-readable line) |
     | `test_schema_cli.py` | `schema IRPApplication.checkModel` exits 0 with `kind: method`; unknown member exits 2; runs **offline** (no COM — also exercises the packaged catalog) |
-    | `test_model_cli.py` | `model search <fixture name>` returns the element created via the session project; `model check` exits 0 on the clean test project (the seeded-error case needs a live model defect and moves to the Task 13 Windows pass) |
+    | `test_model_cli.py` | `model search <fixture name>` returns the element created via the session project; `model check` exits 0 on the clean test project (the seeded-error case needs a live model defect and moves to the Task 14 Windows pass) |
     | `test_codegen_cli.py` | `codegen generate --dry-run` prints the plan and exits 0 **without** invoking COM (no generated artifacts); a real `codegen generate` on the scratch project exits 0. Step 2 surfaced that `--dry-run` was never registered on `generate`/`build`/`clean`; the flag is now declared and unit-covered. |
     | `test_transfer_cli.py` | the strongest E2E available: `export` a package to YAML → `import` it back under a new name → assert the imported element exists via the session project API; also assert the Task 2b payloads (`elements`/`skipped` on export, `created`/`found`/`saved` on import), the Task 10b behaviour (`--force` overwrite guard, `--no-save` reports `saved: false`, dry-run validates without COM), and the Task 10c guarantee: a shuffled-order YAML (Type declared after its referencing Operation) imports with the type binding intact and `unresolved` empty |
     | `test_registry_cli.py` | sanity pass: all pre-existing groups still respond via subprocess after the registry growth (`class --help`-style invocations exit 0) |
 
-- [x] **Step 3: Gate & commit** — locally only `--collect-only` runs; full execution is the Windows live pass (Task 13 records the run). `.venv-ci/bin/python` exists only after `scripts/ci-local.sh --setup-only`; run that first on a fresh checkout.
+- [x] **Step 3: Gate & commit** — locally only `--collect-only` runs; full execution is the Windows live pass (Task 14 records the run). `.venv-ci/bin/python` exists only after `scripts/ci-local.sh --setup-only`; run that first on a fresh checkout.
 
 ```bash
 .venv-ci/bin/python -m pytest tests/system --collect-only -q   # offline contract: imports + markers resolve
@@ -446,20 +446,39 @@ git add tests/system/cli/
 git commit -m "test(system): subprocess E2E for doctor/status/schema/model/codegen/transfer"
 ```
 
-#### Task 13: Docs + manual live smoke (Windows, licensed Rhapsody)
+#### Task 13: CLI guide docs update (local, no Rhapsody)
 
-**Files:** Modify `docs/user_guide/cli_tools.rst`, `AGENTS.md`, `README.md`, `docs/reports/`.
+**Files:** Modify `docs/user_guide/cli_tools.rst`, `AGENTS.md`, `README.md`.
 
-- [ ] **Step 1: Fix drift (local, no Rhapsody needed)** — `docs/user_guide/cli_tools.rst` still documents the pre-reorg surface (`--format` placement, `status` behaviour, timeout defaults). Regenerate the command list from `build_registry()`; document the JSON envelope, exit codes, `help`/`schema`, `doctor`, `config init`, `--dry-run`, `--as`, the global-flag rule, the root-vs-project exchange scopes, and that `tests/system/cli/` covers every command end-to-end.
-- [ ] **Step 2: Windows live evidence (requires licensed Rhapsody)** — `pytest tests/system/cli -v` on Windows with a licensed instance and hidden UI; capture stdout/stderr per test into `docs/reports/` (the automated evidence; replaces the old hand-run smoke). This step cannot run on macOS/Linux; if no Windows host is available, land Step 1 and leave Step 2 as an explicit blocker in the PR.
-- [ ] **Step 3: Manual observations only (Windows only)** — the two things automation cannot judge: (a) no modal dialogs block any invocation (watch the full Task 12 run with hidden UI per `IRPApplication.setHiddenUI`); (b) the `doctor` `license_hint` text matches real connection-failure wording. Anything else discovered goes into a follow-up task, not this one.
-- [ ] **Step 4: Final gate & commit**
+- [x] **Step 1: Fix drift** — `docs/user_guide/cli_tools.rst` still documents the pre-reorg surface (`--format` placement, `status` behaviour, timeout defaults). Regenerate the command list from `build_registry()`; document the JSON envelope, exit codes, `help`/`schema`, `doctor`, `config init`, `--dry-run`, `--as`, the global-flag rule, the root-vs-project exchange scopes, and that `tests/system/cli/` covers every command end-to-end. Done 2026-11-29: the guide was rewritten from live `--help` output, and the stale command lists/global-flag advice in `README.md` and `AGENTS.md` were corrected.
+- [x] **Step 2: Final gate & commit**
 
 ```bash
 scripts/ci-local.sh
-git add docs/user_guide/cli_tools.rst AGENTS.md README.md docs/reports/
+git add docs/user_guide/cli_tools.rst AGENTS.md README.md
 git commit -m "docs: update CLI guide for agent-friendly commands and output contract"
 ```
+
+---
+
+#### Task 14: Windows live system-test evidence (licensed Rhapsody)
+
+**Dependency:** after Task 13 (docs land first so the evidence links stable sections). Cannot run on macOS/Linux.
+
+**Files:** Modify `tests/system/cli/` (only if a live failure exposes a test-contract bug), add captured output under `docs/reports/`.
+
+- [ ] **Step 1: Automated live run** — `pytest tests/system/cli -v --rhapsody-hidden-ui` on Windows with a licensed instance; capture stdout/stderr per test into `docs/reports/` (the automated evidence; replaces the old hand-run smoke).
+- [ ] **Step 2: Seeded `model check` error** — seed a real model defect (e.g. duplicate name) and assert `model check` exits 1 with a populated `errors` list; keep the clean-project case passing.
+- [ ] **Step 3: Manual observations only** — the two things automation cannot judge: (a) no modal dialogs block any invocation (watch the full Task 12 run with hidden UI per `IRPApplication.setHiddenUI`); (b) the `doctor` `license_hint` text matches real connection-failure wording. Anything else discovered goes into a follow-up task, not this one.
+- [ ] **Step 4: Gate & commit**
+
+```bash
+scripts/ci-local.sh
+git add tests/system/cli/ docs/reports/
+git commit -m "test(system): record Windows live evidence for the agent-UX CLI"
+```
+
+If no Windows host is available, leave this task open as an explicit blocker in the PR.
 
 ---
 
@@ -481,7 +500,7 @@ git commit -m "docs: update CLI guide for agent-friendly commands and output con
 - **`status`'s live probe pre-exists** (`status.py:55-61`, fail-soft) — Task 2 restructures it into payload keys; it does not add a probe.
 - **Config consolidation preserves the existing chain** — CLI flag > `~/.rhapsody-cli/config.json` > `RHAPSODY_CLI_TIMEOUT` > default (already implemented for `timeout_minutes` in `connect._get_timeout`); generalized verbatim to all keys. `prog_id` is dropped from config (no facade plumbing; `_PROG_ID` is a module constant).
 - **Exchange stats live in command output, never in the YAML file** — the file schema stays `{version, project, rhapsody-model}` at version 1; fidelity/summary data is command payload only (decided 2026-11-28 exchange review).
-- **Exchange hardening defaults**: atomic YAML write always; `--file` overwrite requires `--force`; import default saves (`--no-save` to opt out) and runs inside an undo transaction pending live verification (Task 13), with fail-loud as the documented fallback.
+- **Exchange hardening defaults**: atomic YAML write always; `--file` overwrite requires `--force`; import default saves (`--no-save` to opt out) and runs inside an undo transaction pending live verification (Task 14), with fail-loud as the documented fallback.
 - **Adding exchange metaclasses bumps `SCHEMA_VERSION`** — additive types are a version change by definition (old CLIs must refuse newer files with the existing clear version-mismatch error rather than silently skip).
 - **Import is two-phase; unresolved references are reported, never silent.** Phase 1 creates structure, phase 2 wires references; unresolved names land in the payload's `unresolved` list (import completes) or fail under `--strict`. Export additionally emits Type children before Attribute/Operation children. Decided 2026-11-28 exchange review (Ray flagged the forward-reference failure mode).
 
