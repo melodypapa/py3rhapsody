@@ -9,7 +9,11 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCo
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_configuration import IRPConfiguration
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency import IRPDependency
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files import IRPFile
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 
 
 class IRPComponent(IRPUnit):
@@ -202,21 +206,37 @@ class IRPComponent(IRPUnit):
 
         return cast(IRPConfiguration, self.wrap(self.call_com(lambda: self._com.addConfiguration(name))))
 
-    def add_file(self, name: str) -> IRPUnit:
+    def add_file(self, name: str) -> IRPFile:
         """JavaDoc ``addFile`` forwarded to the catalog member ``addFile``.
 
-        Reference:
-            com.telelogic.rhapsody.core.IRPComponent::addFile
-        """
-        return cast(IRPUnit, self.wrap(self.call_com(lambda: self._com.addFile(name))))
+        Args:
+            name: The name of the file to add.
 
-    def add_folder(self, name: str) -> IRPUnit:
+        Returns:
+            The file added to the component.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPComponent::addFile(java.lang.String name)
+        """
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files import IRPFile
+
+        return IRPFile(self.call_com(lambda: self._com.addFile(name)))
+
+    def add_folder(self, name: str) -> IRPFile:
         """JavaDoc ``addFolder`` forwarded to the catalog member ``addFolder``.
 
+        Args:
+            name: The name of the folder to add.
+
+        Returns:
+            The folder added to the component.
+
         Reference:
-            com.telelogic.rhapsody.core.IRPComponent::addFolder
+            com.telelogic.rhapsody.core.IRPComponent::addFolder(java.lang.String name)
         """
-        return cast(IRPUnit, self.wrap(self.call_com(lambda: self._com.addFolder(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files import IRPFile
+
+        return IRPFile(self.call_com(lambda: self._com.addFolder(name)))
 
     def add_nested_component(self, name: str) -> IRPComponent:
         """JavaDoc ``addNestedComponent`` forwarded to the catalog member ``addNestedComponent``.
@@ -226,37 +246,50 @@ class IRPComponent(IRPUnit):
         """
         return cast(IRPComponent, self.wrap(self.call_com(lambda: self._com.addNestedComponent(name))))
 
-    def add_scope_element(self, element: IRPUnit) -> None:
+    def add_scope_element(self, element: IRPModelElement) -> None:
         """JavaDoc ``addScopeElement`` forwarded to the catalog member ``addScopeElement``.
 
+        Args:
+            element: The model element to add to the component scope.
+
         Reference:
-            com.telelogic.rhapsody.core.IRPComponent::addScopeElement
+            com.telelogic.rhapsody.core.IRPComponent::addScopeElement(com.telelogic.rhapsody.core.IRPModelElement pVal)
         """
         self.call_com(lambda: self._com.addScopeElement(element._com))
 
-    def add_scope_element_without_aggregates(self, element: IRPUnit) -> None:
+    def add_scope_element_without_aggregates(self, element: IRPModelElement) -> None:
         """JavaDoc ``addScopeElementWithoutAggregates`` forwarded to the catalog member ``addScopeElementWithoutAggregates``.
 
+        Args:
+            element: The model element to add to the component scope.
+
         Reference:
-            com.telelogic.rhapsody.core.IRPComponent::addScopeElementWithoutAggregates
+            com.telelogic.rhapsody.core.IRPComponent::addScopeElementWithoutAggregates(com.telelogic.rhapsody.core.IRPModelElement pVal)
         """
         self.call_com(lambda: self._com.addScopeElementWithoutAggregates(element._com))
 
-    def add_to_scope(self, element: IRPUnit) -> None:
+    def add_to_scope(self, file: IRPFile, classes: IRPCollection, packages: IRPCollection) -> None:
         """JavaDoc ``addToScope`` forwarded to the catalog member ``addToScope``.
 
-        Reference:
-            com.telelogic.rhapsody.core.IRPComponent::addToScope
-        """
-        self.call_com(lambda: self._com.addToScope(element._com))
+        Args:
+            file: The file whose scope is extended.
+            classes: The classes to add to the file scope.
+            packages: The packages to add to the file scope.
 
-    def all_elements_in_scope(self) -> IRPCollection:
+        Reference:
+            com.telelogic.rhapsody.core.IRPComponent::addToScope(
+                com.telelogic.rhapsody.core.IRPFile file, com.telelogic.rhapsody.core.IRPCollection classes,
+                com.telelogic.rhapsody.core.IRPCollection packages)
+        """
+        self.call_com(lambda: self._com.addToScope(file._com, classes._com, packages._com))
+
+    def all_elements_in_scope(self) -> None:
         """JavaDoc ``allElementsInScope`` forwarded to the catalog member ``allElementsInScope``.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPComponent::allElementsInScope
+            com.telelogic.rhapsody.core.IRPComponent::allElementsInScope()
         """
-        return IRPCollection(self.call_com(lambda: self._com.allElementsInScope()))
+        self.call_com(lambda: self._com.allElementsInScope())
 
     def delete_configuration(self, configuration: IRPConfiguration) -> None:
         """JavaDoc ``deleteConfiguration`` forwarded to the catalog member ``deleteConfiguration``.
@@ -266,11 +299,14 @@ class IRPComponent(IRPUnit):
         """
         self.call_com(lambda: self._com.deleteConfiguration(configuration._com))
 
-    def delete_file(self, file: IRPUnit) -> None:
+    def delete_file(self, file: IRPFile) -> None:
         """JavaDoc ``deleteFile`` forwarded to the catalog member ``deleteFile``.
 
+        Args:
+            file: The file to delete from the component.
+
         Reference:
-            com.telelogic.rhapsody.core.IRPComponent::deleteFile
+            com.telelogic.rhapsody.core.IRPComponent::deleteFile(com.telelogic.rhapsody.core.IRPFile file)
         """
         self.call_com(lambda: self._com.deleteFile(file._com))
 
@@ -284,55 +320,101 @@ class IRPComponent(IRPUnit):
 
         return cast(IRPConfiguration, self.wrap(self.call_com(lambda: self._com.findConfiguration(name))))
 
-    def get_config_by_dependency(self) -> IRPConfiguration:
+    def get_config_by_dependency(self, dependency: IRPDependency) -> IRPConfiguration:
         """JavaDoc ``getConfigByDependency`` forwarded to the catalog member ``getConfigByDependency``.
 
+        Args:
+            dependency: The dependency whose configuration is requested.
+
+        Returns:
+            The configuration associated with the dependency.
+
         Reference:
-            com.telelogic.rhapsody.core.IRPComponent::getConfigByDependency
+            com.telelogic.rhapsody.core.IRPComponent::getConfigByDependency(com.telelogic.rhapsody.core.IRPDependency o)
         """
         from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_configuration import IRPConfiguration
 
-        return cast(IRPConfiguration, self.wrap(self.call_com(lambda: self._com.getConfigByDependency())))
+        return cast(IRPConfiguration, self.wrap(self.call_com(lambda: self._com.getConfigByDependency(dependency._com))))
 
-    def get_file(self, name: str) -> IRPUnit:
+    def get_file(self, classifier: IRPClassifier, spec: int) -> IRPFile:
         """JavaDoc ``getFile`` forwarded to the catalog member ``getFile``.
 
-        Reference:
-            com.telelogic.rhapsody.core.IRPComponent::getFile
-        """
-        return cast(IRPUnit, self.wrap(self.call_com(lambda: self._com.getFile(name))))
+        Args:
+            classifier: The classifier whose generated file is requested.
+            spec: The file specification selector.
 
-    def get_file_name(self) -> str:
+        Returns:
+            The matching file.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPComponent::getFile(com.telelogic.rhapsody.core.IRPClassifier c, int spec)
+        """
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files import IRPFile
+
+        return IRPFile(self.call_com(lambda: self._com.getFile(classifier._com, spec)))
+
+    def get_file_name(self, classifier: IRPClassifier, spec: int, with_ext: int) -> str:
         """JavaDoc ``getFileName`` forwarded to the catalog member ``getFileName``.
 
-        Reference:
-            com.telelogic.rhapsody.core.IRPComponent::getFileName
-        """
-        return str(self.call_com(lambda: self._com.getFileName()))
+        Args:
+            classifier: The classifier whose generated file name is requested.
+            spec: The file specification selector.
+            with_ext: ``1`` to include the extension, ``0`` to omit it.
 
-    def get_model_element_file_name(self) -> str:
+        Returns:
+            The file name.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPComponent::getFileName(com.telelogic.rhapsody.core.IRPClassifier c, int spec, int withExt)
+        """
+        return str(self.call_com(lambda: self._com.getFileName(classifier._com, spec, with_ext)))
+
+    def get_model_element_file_name(self, element: IRPModelElement, spec: int, with_ext: int) -> str:
         """JavaDoc ``getModelElementFileName`` forwarded to the catalog member ``getModelElementFileName``.
 
-        Reference:
-            com.telelogic.rhapsody.core.IRPComponent::getModelElementFileName
-        """
-        return str(self.call_com(lambda: self._com.getModelElementFileName()))
+        Args:
+            element: The model element whose generated file name is requested.
+            spec: The file specification selector.
+            with_ext: ``1`` to include the extension, ``0`` to omit it.
 
-    def get_package_file(self) -> str:
+        Returns:
+            The file name.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPComponent::getModelElementFileName(com.telelogic.rhapsody.core.IRPModelElement c, int spec, int withExt)
+        """
+        return str(self.call_com(lambda: self._com.getModelElementFileName(element._com, spec, with_ext)))
+
+    def get_package_file(self, package: IRPPackage, spec: int) -> IRPFile:
         """JavaDoc ``getPackageFile`` forwarded to the catalog member ``getPackageFile``.
 
-        Reference:
-            com.telelogic.rhapsody.core.IRPComponent::getPackageFile
-        """
-        return str(self.call_com(lambda: self._com.getPackageFile()))
+        Args:
+            package: The package whose generated file is requested.
+            spec: The file specification selector.
 
-    def get_possible_variants(self) -> IRPCollection:
+        Returns:
+            The matching file.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPComponent::getPackageFile(com.telelogic.rhapsody.core.IRPPackage c, int spec)
+        """
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files import IRPFile
+
+        return IRPFile(self.call_com(lambda: self._com.getPackageFile(package._com, spec)))
+
+    def get_possible_variants(self, variation_point: IRPModelElement) -> IRPCollection:
         """JavaDoc ``getPossibleVariants`` forwarded to the catalog member ``getPossibleVariants``.
 
+        Args:
+            variation_point: The variation point whose possible variants are requested.
+
+        Returns:
+            The collection of possible variants.
+
         Reference:
-            com.telelogic.rhapsody.core.IRPComponent::getPossibleVariants
+            com.telelogic.rhapsody.core.IRPComponent::getPossibleVariants(com.telelogic.rhapsody.core.IRPModelElement variationPoint)
         """
-        return IRPCollection(self.call_com(lambda: self._com.getPossibleVariants()))
+        return IRPCollection(self.call_com(lambda: self._com.getPossibleVariants(variation_point._com)))
 
     def get_scope_elements_by_category(self, category: str) -> IRPCollection:
         """JavaDoc ``getScopeElementsByCategory`` forwarded to the catalog member ``getScopeElementsByCategory``.
@@ -342,51 +424,76 @@ class IRPComponent(IRPUnit):
         """
         return IRPCollection(self.call_com(lambda: self._com.getScopeElementsByCategory(category)))
 
-    def get_variant(self) -> str:
+    def get_variant(self, variation_point: IRPModelElement) -> IRPModelElement:
         """JavaDoc ``getVariant`` forwarded to the catalog member ``getVariant``.
 
-        Reference:
-            com.telelogic.rhapsody.core.IRPComponent::getVariant
-        """
-        return str(self.call_com(lambda: self._com.getVariant()))
+        Args:
+            variation_point: The variation point whose current variant is requested.
 
-    def is_directory_per_model_component(self) -> int:
+        Returns:
+            The current variant of the variation point.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPComponent::getVariant(com.telelogic.rhapsody.core.IRPModelElement variationPoint)
+        """
+        return cast(IRPModelElement, self.wrap(self.call_com(lambda: self._com.getVariant(variation_point._com))))
+
+    def is_directory_per_model_component(self, element: IRPModelElement) -> int:
         """JavaDoc ``isDirectoryPerModelComponent`` forwarded to the catalog member ``isDirectoryPerModelComponent``.
 
-        Reference:
-            com.telelogic.rhapsody.core.IRPComponent::isDirectoryPerModelComponent
-        """
-        return int(self.call_com(lambda: self._com.isDirectoryPerModelComponent()))
+        Args:
+            element: The model element to check.
 
-    def remove_scope_element(self, element: IRPUnit) -> None:
+        Returns:
+            ``1`` if a directory is created per model component, otherwise ``0``.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPComponent::isDirectoryPerModelComponent(com.telelogic.rhapsody.core.IRPModelElement o)
+        """
+        return int(self.call_com(lambda: self._com.isDirectoryPerModelComponent(element._com)))
+
+    def remove_scope_element(self, element: IRPModelElement) -> None:
         """JavaDoc ``removeScopeElement`` forwarded to the catalog member ``removeScopeElement``.
 
+        Args:
+            element: The model element to remove from the component scope.
+
         Reference:
-            com.telelogic.rhapsody.core.IRPComponent::removeScopeElement
+            com.telelogic.rhapsody.core.IRPComponent::removeScopeElement(com.telelogic.rhapsody.core.IRPModelElement pVal)
         """
         self.call_com(lambda: self._com.removeScopeElement(element._com))
 
-    def set_variant(self, value: str) -> None:
+    def set_variant(self, variation_point: IRPModelElement, variant: IRPModelElement) -> None:
         """JavaDoc ``setVariant`` forwarded to the catalog member ``setVariant``.
 
-        Reference:
-            com.telelogic.rhapsody.core.IRPComponent::setVariant
-        """
-        self.call_com(lambda: self._com.setVariant(value))
+        Args:
+            variation_point: The variation point to update.
+            variant: The variant to select.
 
-    def get_path(self) -> str:
+        Reference:
+            com.telelogic.rhapsody.core.IRPComponent::setVariant(com.telelogic.rhapsody.core.IRPModelElement variationPoint, com.telelogic.rhapsody.core.IRPModelElement pVariant)
+        """
+        self.call_com(lambda: self._com.setVariant(variation_point._com, variant._com))
+
+    def get_path(self, full_path: int) -> str:
         """JavaDoc ``getPath``; pywin32 exposes no such member.
+
+        Args:
+            full_path: ``1`` to return the full path, ``0`` to return the name only.
 
         Raises:
             NotImplementedError: Always; the member is unavailable in pywin32.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPComponent::getPath()
+            com.telelogic.rhapsody.core.IRPComponent::getPath(int fullPath)
         """
         raise NotImplementedError("getPath is not exposed by pywin32")
 
     def set_path(self, value: str) -> None:
         """JavaDoc ``setPath``; pywin32 exposes no such member.
+
+        Args:
+            value: The path to set.
 
         Raises:
             NotImplementedError: Always; the member is unavailable in pywin32.
@@ -396,14 +503,17 @@ class IRPComponent(IRPUnit):
         """
         raise NotImplementedError("setPath is not exposed by pywin32")
 
-    def update_contained_diagrams_on_server(self) -> None:
+    def update_contained_diagrams_on_server(self, enforce_update: int) -> int:
         """JavaDoc ``updateContainedDiagramsOnServer``; absent from pywin32.
+
+        Args:
+            enforce_update: ``1`` to enforce the update, ``0`` otherwise.
 
         Raises:
             NotImplementedError: Always; the member is unavailable in pywin32.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPComponent::updateContainedDiagramsOnServer()
+            com.telelogic.rhapsody.core.IRPComponent::updateContainedDiagramsOnServer(int enforceUpdate)
         """
         raise NotImplementedError("updateContainedDiagramsOnServer is not exposed by pywin32")
 

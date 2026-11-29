@@ -51,6 +51,10 @@ class TestIRPComponentIntegration:
         try:
             file = component.add_file(self._unique("File"))
             assert file in list(component.files)
+            folder = component.add_folder(self._unique("Folder"))
+            assert folder in list(component.files)
+            component.delete_file(folder)
+            assert folder not in list(component.files)
         finally:
             component.delete_from_project()
 
@@ -101,6 +105,10 @@ class TestIRPComponentIntegration:
             classifier = package.add_class(self._unique("ScopedClass"))
             component.add_scope_element(classifier)
             assert classifier in list(component.scope_elements)
+            component.remove_scope_element(classifier)
+            assert classifier not in list(component.scope_elements)
+            component.add_scope_element_without_aggregates(classifier)
+            assert classifier in list(component.scope_elements)
         finally:
             component.delete_from_project()
             package.delete_from_project()
@@ -125,10 +133,10 @@ class TestIRPComponentIntegration:
         component = self._component(test_project)
         try:
             with pytest.raises(NotImplementedError):
-                component.get_path()
+                component.get_path(1)
             with pytest.raises(NotImplementedError):
                 component.set_path("path")
             with pytest.raises(NotImplementedError):
-                component.update_contained_diagrams_on_server()
+                component.update_contained_diagrams_on_server(1)
         finally:
             component.delete_from_project()
