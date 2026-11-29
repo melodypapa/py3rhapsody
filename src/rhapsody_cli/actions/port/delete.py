@@ -4,6 +4,7 @@ import argparse
 import logging
 
 from rhapsody_cli.actions.port.base import AbstractPortAction
+from rhapsody_cli.actions.support import confirm_or_dry_run
 from rhapsody_cli.exceptions import CliExecutionError
 
 logger = logging.getLogger(__name__)
@@ -26,6 +27,8 @@ class PortDeleteAction(AbstractPortAction):
         self.add_path_argument(parser, required=False, help_text="Parent classifier path")
         parser.add_argument("--guid", default=None, help="Port GUID to delete")
         parser.add_argument("--name", default=None, help="Port name within classifier")
+        parser.add_argument("--dry-run", action="store_true", help="Preview what would be done without acting")
+        parser.add_argument("--yes", action="store_true", help="Proceed without confirmation prompt")
 
     def execute(self, args: argparse.Namespace) -> None:
         """Execute port deletion."""
@@ -45,6 +48,8 @@ class PortDeleteAction(AbstractPortAction):
             classifier = self._resolve_classifier(args.path)
             port = self._resolve_port(classifier, args.name)
             label = args.name
+
+        confirm_or_dry_run(args, f"delete port {label}")
 
         try:
             port.delete_from_project()

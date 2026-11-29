@@ -4,6 +4,7 @@ import argparse
 import logging
 import os
 from datetime import datetime
+from typing import Optional
 
 from rhapsody_cli.actions.abstract_action import RootCommandAction
 from rhapsody_cli.application import RhapsodyApplication
@@ -27,7 +28,8 @@ class ConnectAction(RootCommandAction):
         """Register the 'connect' subcommand and its arguments."""
         parser = sub_parser.add_parser(self.command_id, help="Connect to Rhapsody")
         parser.add_argument("--timeout", type=int, help="Session timeout in minutes (default: 5, 0=no timeout)")
-        parser.add_argument("--attach-only", action="store_true", help="Only attach to existing instance")
+        parser.add_argument("--attach-only", action="store_true", help="Only attach to existing instance (same as --as attach)")
+        parser.add_argument("--as", dest="connect_as", choices=["attach", "launch"], default=None, help="Explicit connection intent; 'attach' never launches, 'launch' never attaches")
         parser.add_argument("--no-gui", action="store_true", help="Keep GUI hidden when launching new instance")
 
     def execute(self, args: argparse.Namespace) -> None:
@@ -47,10 +49,14 @@ class ConnectAction(RootCommandAction):
         # corresponding CLI flag is unset; flags win.
         connect_config = load_config(SessionManager.SESSION_DIR)
         effective_attach_only = bool(args.attach_only or connect_config.get("attach_only", False))
+        connect_as = getattr(args, "connect_as", None)
+        if connect_as == "attach":
+            effective_attach_only = True
+        launch_only = connect_as == "launch"
         effective_no_gui = bool(args.no_gui or connect_config.get("hidden_ui", False))
         try:
             show_gui = not effective_no_gui
-            RhapsodyApplication.connect(attach_only=effective_attach_only, show_gui=show_gui)
+            app = RhapsodyApplication.connect(attach_only=effective_attach_only, show_gui=show_gui, launch_only=launch_only)
 
             # Determine instance type
             # If attach_only succeeded, we attached; otherwise we launched
@@ -63,6 +69,16 @@ class ConnectAction(RootCommandAction):
                 # We can't easily distinguish, but this is a reasonable heuristic
                 instance_type = "launched"  # Assume launched if first connect
 
+            # Record the connection string for diagnostics (best-effort;
+            # older builds may not expose it).
+            connection_string: Optional[str] = None
+            try:
+                resolved = app.get_application_connection_string()
+                if isinstance(resolved, str) and resolved:
+                    connection_string = resolved
+            except Exception:
+                connection_string = None
+
             # Create session
             now = datetime.now()
             session: Session = {
@@ -71,6 +87,7 @@ class ConnectAction(RootCommandAction):
                 "connected_at": now.isoformat(),
                 "last_activity": now.isoformat(),
                 "timeout_minutes": timeout,
+                "connection_string": connection_string,
             }
             session_manager.save(session)
 

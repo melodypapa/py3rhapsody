@@ -68,7 +68,7 @@ class TestProjectListAction:
         """Regression test: the list action must read the ``filename`` property (not the
         non-existent get_path()) on each project to render its table row."""
         action = ProjectListAction()
-        args = argparse.Namespace(verbose=False)
+        args = argparse.Namespace(verbose=False, dry_run=False, yes=True)
 
         fake_project = MagicMock(name="FakeProject")
         fake_project.name = "MyProject"
@@ -93,7 +93,7 @@ class TestProjectCloseAction:
     def test_close_action_does_nothing_when_no_project_cached(self) -> None:
         """Test: close is a no-op (does not raise) when no project has been opened yet."""
         action = ProjectCloseAction()
-        args = argparse.Namespace(verbose=False)
+        args = argparse.Namespace(verbose=False, dry_run=False, yes=True)
 
         action.execute(args)  # Should not raise
 
@@ -102,7 +102,7 @@ class TestProjectCloseAction:
     def test_close_action_closes_and_clears_cached_project(self) -> None:
         """Test: close calls project.close() and clears the cached project."""
         action = ProjectCloseAction()
-        args = argparse.Namespace(verbose=False)
+        args = argparse.Namespace(verbose=False, dry_run=False, yes=True)
         fake_project = MagicMock(name="FakeProject")
         action._project = fake_project
 
