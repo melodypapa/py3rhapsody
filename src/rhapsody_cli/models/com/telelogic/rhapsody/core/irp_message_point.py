@@ -8,7 +8,9 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPInteractionOccurrence, IRPInteractionOperator, IRPMessage
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_occurrence import IRPInteractionOccurrence
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator import IRPInteractionOperator
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
 
 class IRPMessagePoint(IRPModelElement):
@@ -58,7 +60,7 @@ class IRPMessagePoint(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPMessagePoint::getInteractionOccurrence()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPInteractionOccurrence
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_occurrence import IRPInteractionOccurrence
 
         return cast(IRPInteractionOccurrence, self.wrap(self.get_com_property(self._com, "interactionOccurrence")))
 
@@ -76,7 +78,7 @@ class IRPMessagePoint(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPMessagePoint::getInteractionOperator()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPInteractionOperator
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator import IRPInteractionOperator
 
         return cast(IRPInteractionOperator, self.wrap(self.get_com_property(self._com, "interactionOperator")))
 
@@ -94,7 +96,7 @@ class IRPMessagePoint(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPMessagePoint::getMessage()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPMessage
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
         return cast(IRPMessage, self.wrap(self.get_com_property(self._com, "message")))
 

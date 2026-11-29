@@ -671,3 +671,94 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
 | `column_count` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_table_layout.py::test_column_count` | identity/value | OK |
+
+## IRPMessage
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `actual_parameter_list` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_actual_parameter_list` | identity/value | OK |
+| `communication_connection` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_communication_connection` | identity/value | OK |
+| `condition` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_condition` | identity/value | OK |
+| `duration_constraint` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_duration_constraint` | identity/value | OK |
+| `duration_observation` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_duration_observation` | identity/value | OK |
+| `flow_port` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_flow_port` | identity/value | OK |
+| `formal_interface_item` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_formal_interface_item` | identity/value | OK |
+| `formal_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_formal_type` | identity/value | OK |
+| `invariant` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_invariant` | identity/value | OK |
+| `message_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_message_type` | identity/value | OK |
+| `port` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_port` | identity/value | OK |
+| `return_value` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_return_value` | identity/value | OK |
+| `sequence_number` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_sequence_number` | identity/value | OK |
+| `source` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_source` | identity/value | OK |
+| `source_execution_occurrence` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_source_execution_occurrence` | identity/value | OK |
+| `target` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_target` | identity/value | OK |
+| `target_execution_occurrence` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_target_execution_occurrence` | identity/value | OK |
+| `time_constraint` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_time_constraint` | identity/value | OK |
+| `time_observation` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_time_observation` | identity/value | OK |
+| `timer_value` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_timer_value` | identity/value | OK |
+
+## IRPEvent
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `base_event` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_event.py::test_base_event` | identity/value | OK |
+| `super_event` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_event.py::test_super_event` | identity/value | OK |
+
+## IRPTransition
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `is_overridden` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_transition.py::test_is_overridden` | identity/value | OK |
+| `its_label` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_transition.py::test_its_label` | identity/value | OK |
+| `its_source` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_transition.py::test_its_source` | identity/value | OK |
+| `its_statechart` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_transition.py::test_its_statechart` | identity/value | OK |
+| `its_target` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_transition.py::test_its_target` | identity/value | OK |
+
+## IRPEventReception
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+
+## IRPInteractionOperator
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interaction_operands` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_interaction_operator.py::test_interaction_operands` | identity/value | OK |
+| `interaction_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_interaction_operator.py::test_interaction_type` | identity/value | OK |
+
+## IRPInteractionOccurrence
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `message_points` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_interaction_occurrence.py::test_message_points` | identity/value | OK |
+| `reference_sequence_diagram` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_interaction_occurrence.py::test_reference_sequence_diagram` | identity/value | OK |
+
+## IRPTrigger
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `body` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_trigger.py::test_body` | identity/value | OK |
+
+## IRPExecutionOccurrence
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `message` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_execution_occurrence.py::test_message` | identity/value | OK |
+
+## IRPGuard
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `body` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_guard.py::test_body` | identity/value | OK |
+
+## IRPInteractionOperand
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `contained_messages` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_interaction_operand.py::test_contained_messages` | identity/value | OK |
+| `interaction_constraint` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_interaction_operand.py::test_interaction_constraint` | identity/value | OK |
+
+## IRPDestructionEvent
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |

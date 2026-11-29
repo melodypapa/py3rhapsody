@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 297 |
+| match | 333 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -950,6 +950,152 @@ review rather than a failure.
 | Python getter | COM member | Binding shape | Catalog shape | Status |
 | --- | --- | --- | --- | --- |
 | `column_count` | `ColumnCount` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPMessage
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `actual_parameter_list` | `actualParameterList` | property | property | match |
+| `communication_connection` | `communicationConnection` | property | property | match |
+| `condition` | `condition` | property | property | match |
+| `duration_constraint` | `durationConstraint` | property | property | match |
+| `duration_observation` | `durationObservation` | property | property | match |
+| `flow_port` | `flowPort` | property | property | match |
+| `formal_interface_item` | `formalInterfaceItem` | property | property | match |
+| `formal_type` | `formalType` | property | property | match |
+| `invariant` | `invariant` | property | property | match |
+| `message_type` | `messageType` | property | property | match |
+| `port` | `Port` | property | property | match |
+| `return_value` | `returnValue` | property | property | match |
+| `sequence_number` | `sequenceNumber` | property | property | match |
+| `source` | `source` | property | property | match |
+| `source_execution_occurrence` | `sourceExecutionOccurrence` | property | property | match |
+| `target` | `target` | property | property | match |
+| `target_execution_occurrence` | `targetExecutionOccurrence` | property | property | match |
+| `time_constraint` | `timeConstraint` | property | property | match |
+| `time_observation` | `timeObservation` | property | property | match |
+| `timer_value` | `timerValue` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPEvent
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `base_event` | `baseEvent` | property | property | match |
+| `super_event` | `superEvent` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPTransition
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `is_overridden` | `isOverridden` | property | property | match |
+| `its_label` | `itsLabel` | property | property | match |
+| `its_source` | `itsSource` | property | property | match |
+| `its_statechart` | `itsStatechart` | property | property | match |
+| `its_target` | `itsTarget` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPEventReception
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPInteractionOperator
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `interaction_operands` | `interactionOperands` | property | property | match |
+| `interaction_type` | `interactionType` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPInteractionOccurrence
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `message_points` | `messagePoints` | property | property | match |
+| `reference_sequence_diagram` | `referenceSequenceDiagram` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPTrigger
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `body` | `body` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPExecutionOccurrence
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `message` | `message` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPGuard
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `body` | `body` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPInteractionOperand
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `contained_messages` | `containedMessages` | property | property | match |
+| `interaction_constraint` | `interactionConstraint` | property | property | match |
 
 ### Catalog properties with no matching Python property
 

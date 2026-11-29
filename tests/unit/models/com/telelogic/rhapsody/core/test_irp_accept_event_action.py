@@ -1,7 +1,7 @@
 """Fake-COM unit tests for the IRPAcceptEventAction wrapper."""
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_event_action import IRPAcceptEventAction
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPEvent
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
 from tests.unit.models.fakes import make_fake_element
