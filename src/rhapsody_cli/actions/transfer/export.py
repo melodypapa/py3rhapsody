@@ -4,6 +4,7 @@ SWR_XCH_001: Import/Export CLI Actions
 """
 
 import argparse
+import sys
 from pathlib import Path
 
 from rhapsody_cli.actions.abstract_action import RootCommandAction
@@ -23,13 +24,14 @@ class ExportAction(RootCommandAction, AbstractPackageAction):
         """Register the 'export' subcommand and its arguments."""
         parser = sub_parser.add_parser(self.command_id, help="Export a package to a YAML file")
         self.add_path_argument(parser, required=False, help_text="Path to package (defaults to root)")
-        parser.add_argument("--file", required=True, help="Output YAML file path")
+        parser.add_argument("--file", required=True, help="Output YAML file path (use '-' for stdout)")
         parser.add_argument("--force", action="store_true", help="Overwrite an existing file")
 
     def execute(self, args: argparse.Namespace) -> None:
         """Export the resolved package to the given YAML file."""
         super().execute(args)
-        if Path(args.file).exists() and not getattr(args, "force", False):
+        to_stdout = args.file == "-"
+        if not to_stdout and Path(args.file).exists() and not getattr(args, "force", False):
             raise CliExecutionError(
                 f"Output file already exists: {args.file}",
                 exit_code=2,
@@ -42,6 +44,11 @@ class ExportAction(RootCommandAction, AbstractPackageAction):
             exporter = RhapsodyExporter(app=app)
             data = exporter.export(package)
             yaml_io = RhapsodyYaml()
+            if to_stdout:
+                # Stdout carries the YAML document only; the summary would corrupt it.
+                sys.stdout.write(yaml_io.dumps(data))
+                self.logger.info("Exported package to stdout")
+                return
             yaml_io.write(args.file, data)
             stats = exporter.exchange_stats
             payload = {

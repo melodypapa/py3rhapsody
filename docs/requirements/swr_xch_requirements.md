@@ -97,43 +97,45 @@ The package CLI
 
 ---
 
-## SWR_XCH_005: YAML Schema (version 1)
+## SWR_XCH_005: YAML Schema (version 2)
 
 **ID:** SWR_XCH_005
 **Title:** YAML schema for round-tripping Rhapsody model structure
-**Status:** Planned
+**Status:** Implemented
 **Priority:** High
 **Description:**
 The exchange module
-- SHALL define `SCHEMA_VERSION = 1` as an integer constant in `exchange/schema.py`.
+- SHALL define `SCHEMA_VERSION = 2` as an integer constant in `exchange/schema.py`.
+- SHALL define `MIN_SCHEMA_VERSION = 1` as the oldest importable format version.
 - SHALL define key constants `VERSION_KEY = "version"`, `PROJECT_KEY = "project"`, `RHAPSODY_MODEL_KEY = "rhapsody-model"`.
 - SHALL produce YAML files whose top-level mapping contains `version`, `project`, and `rhapsody-model` keys.
-- SHALL set `version: 1` in every exported file.
+- SHALL set `version: 2` in every exported file.
 - SHALL set `project` to the project name obtained by walking the owner chain from the export container.
 - SHALL set `rhapsody-model` to a list of element spec dicts, one per top-level child.
-- SHALL validate `version == SCHEMA_VERSION` on import and raise `CliExecutionError` on mismatch.
+- SHALL accept any integer `version` in `[MIN_SCHEMA_VERSION, SCHEMA_VERSION]` on import and raise `CliExecutionError` on mismatch (message reports the accepted range).
 - SHALL use `type` discriminator field on each element spec (e.g. `type: "Package"`, `type: "Class"`, `type: "Relation"`).
+- Version 1 covered 14 metaclasses; version 2 adds `Actor`, `UseCase`, `Statechart`, `Requirement` and `Constraint`.
 **Implementation:** src/rhapsody_cli/exchange/schema.py
-**Last Changed:** 2026-07-19
+**Last Changed:** 2026-11-29
 
 ---
 
 ## SWR_XCH_006: Element Find-or-Create (RhapsodyModelHelper)
 
 **ID:** SWR_XCH_006
-**Title:** RhapsodyModelHelper provides find_or_create dispatch for 14 element types
-**Status:** Planned
+**Title:** RhapsodyModelHelper provides find_or_create dispatch for 19 element types
+**Status:** Implemented
 **Priority:** High
 **Description:**
 The `RhapsodyModelHelper` base class in `exchange/core.py`
-- SHALL expose `find_or_create_<type>(parent, name)` methods for 14 element types: Package, Class, Operation, Argument, Attribute, Type, Object, EnumerationLiteral, Dependency, Generalization, Relation, Port, Event, EventReception.
+- SHALL expose `find_or_create_<type>(parent, name)` methods for 19 element types: Package, Class, Operation, Argument, Attribute, Type, Object, EnumerationLiteral, Dependency, Generalization, Relation, Port, Event, EventReception, Actor, UseCase, Statechart, Requirement, Constraint.
 - SHALL use `find_child_by_name(parent, name)` to locate an existing child; return it if found (idempotent re-import).
 - SHALL create the element via the appropriate COM add method when not found: `add_new_aggr("MetaClass", name)` for most types, `add_global_function(name)` for operations on packages, `add_argument(name)` for arguments, `add_new_aggr("LiteralValue", name)` for enumeration literals.
 - SHALL sanitize names by stripping whitespace and replacing invalid characters with underscores.
 - SHALL be idempotent: importing the same YAML twice SHALL NOT create duplicates.
 - SHALL expose public `find_child_by_name` and `_set_type_kind` helpers (other internals are private).
 **Implementation:** src/rhapsody_cli/exchange/core.py:RhapsodyModelHelper
-**Last Changed:** 2026-07-19
+**Last Changed:** 2026-11-29
 
 ---
 

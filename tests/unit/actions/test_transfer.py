@@ -268,3 +268,45 @@ class TestImportStrict:
         payload = _json.loads(capsys.readouterr().out)
         assert payload["unresolved"] == [{"name": "Missing"}]
         assert payload["saved"] is False
+
+
+class TestPipeSupport:
+    """Task 11b: ``--file -`` writes YAML to stdout and reads it from stdin."""
+
+    def test_export_to_stdout_writes_only_yaml(self, capsys: pytest.CaptureFixture) -> None:
+        action = ExportAction()
+        payload = {"version": 2, "project": "P", "rhapsody-model": []}
+        args = MagicMock(path=None, file="-", dry_run=False, format="json")
+
+        with patch.object(action, "_connect_app", return_value=MagicMock()):
+            with patch.object(action, "_resolve_and_validate_package", return_value=MagicMock()):
+                with patch("rhapsody_cli.actions.transfer.export.RhapsodyExporter") as mock_exporter_cls:
+                    with patch("rhapsody_cli.actions.transfer.export.RhapsodyYaml") as mock_yaml_cls:
+                        mock_exporter_cls.return_value.export.return_value = payload
+                        mock_exporter_cls.return_value.exchange_stats = {"elements": 0, "skipped": []}
+                        mock_yaml_cls.return_value.dumps.return_value = "version: 2\nrhapsody-model: []\n"
+                        action.execute(args)
+
+        mock_yaml_cls.return_value.write.assert_not_called()
+        assert capsys.readouterr().out == "version: 2\nrhapsody-model: []\n"
+
+    def test_import_reads_yaml_from_stdin(self, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture) -> None:
+        import io
+        import json as _json
+
+        action = ImportAction()
+        stats = {"created": 1, "found": 0, "skipped": 0, "warnings": [], "unresolved": []}
+        args = MagicMock(path=None, file="-", no_save=True, strict=False, dry_run=False, format="json")
+        monkeypatch.setattr("sys.stdin", io.StringIO("version: 2\nrhapsody-model: []\n"))
+
+        with patch.object(action, "_connect_app", return_value=MagicMock()):
+            with patch.object(action, "_resolve_and_validate_package", return_value=MagicMock()):
+                with patch("rhapsody_cli.actions.transfer.importer.RhapsodyImporter") as mock_importer_cls:
+                    with patch("rhapsody_cli.actions.transfer.importer.RhapsodyYaml") as mock_yaml_cls:
+                        mock_yaml_cls.return_value.loads.return_value = {"version": 2, "rhapsody-model": []}
+                        mock_importer_cls.return_value.import_template.return_value = stats
+                        action.execute(args)
+
+        mock_yaml_cls.return_value.read.assert_not_called()
+        payload = _json.loads(capsys.readouterr().out)
+        assert payload["created"] == 1

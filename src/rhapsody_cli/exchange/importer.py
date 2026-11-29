@@ -12,7 +12,7 @@ from typing import Dict, List, Optional, Tuple, cast
 
 from rhapsody_cli.exceptions import CliExecutionError
 from rhapsody_cli.exchange.core import RhapsodyModelHelper
-from rhapsody_cli.exchange.schema import RHAPSODY_MODEL_KEY, SCHEMA_VERSION, VERSION_KEY
+from rhapsody_cli.exchange.schema import MIN_SCHEMA_VERSION, RHAPSODY_MODEL_KEY, SCHEMA_VERSION, VERSION_KEY
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 logger = logging.getLogger(__name__)
@@ -47,8 +47,8 @@ class RhapsodyImporter(RhapsodyModelHelper):
             CliExecutionError: If schema version does not match SCHEMA_VERSION.
         """
         version = data.get(VERSION_KEY)
-        if version != SCHEMA_VERSION:
-            raise CliExecutionError(f"Unsupported schema version: {version} (expected {SCHEMA_VERSION})")
+        if not isinstance(version, int) or not MIN_SCHEMA_VERSION <= version <= SCHEMA_VERSION:
+            raise CliExecutionError(f"Unsupported schema version: {version} (expected {MIN_SCHEMA_VERSION}-{SCHEMA_VERSION})")
         self.exchange_stats: Dict[str, object] = {"created": 0, "found": 0, "skipped": 0, "warnings": [], "unresolved": []}
         self.project = root_element  # type: ignore[assignment]
         triples: List[Tuple[IRPModelElement, Dict[str, object], Optional[IRPModelElement]]] = []
@@ -96,7 +96,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
         if element is None:
             return
         element_type = cast(str, spec["type"])
-        if element_type in ("Package", "Class", "Type"):
+        if element_type in ("Package", "Class", "Type", "Actor", "UseCase"):
             for child_spec in cast(List[Dict[str, object]], spec.get("children", [])):
                 self._create_tree(element, child_spec, triples)
 
@@ -133,6 +133,16 @@ class RhapsodyImporter(RhapsodyModelHelper):
             return self.find_or_create_event(parent, name)
         if element_type == "EventReception":
             return self.find_or_create_event_reception(parent, name)
+        if element_type == "Actor":
+            return self.find_or_create_actor(parent, name)
+        if element_type == "UseCase":
+            return self.find_or_create_use_case(parent, name)
+        if element_type == "Statechart":
+            return self.find_or_create_statechart(parent, name)
+        if element_type == "Requirement":
+            return self.find_or_create_requirement(parent, name)
+        if element_type == "Constraint":
+            return self.find_or_create_constraint(parent, name)
         logger.warning("Unsupported element type '%s'; skipping", element_type)
         stats = getattr(self, "exchange_stats", None)
         if stats is not None:
@@ -172,6 +182,8 @@ class RhapsodyImporter(RhapsodyModelHelper):
             self._apply_event_extras(element, spec)
         elif element_type == "EventReception":
             self._apply_event_reception_extras(element, spec)
+        elif element_type == "Requirement":
+            self._apply_requirement_extras(element, spec)
 
     def _process_element(self, parent: IRPModelElement, spec: Dict[str, object]) -> Optional[IRPModelElement]:
         """Create and fully wire a single spec (single-spec convenience path).
@@ -182,7 +194,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
         element = self._create_element(parent, spec)
         self._wire_element(parent, spec, element)
         element_type = cast(str, spec["type"])
-        if element is not None and element_type in ("Package", "Class", "Type"):
+        if element is not None and element_type in ("Package", "Class", "Type", "Actor", "UseCase"):
             for child_spec in cast(List[Dict[str, object]], spec.get("children", [])):
                 self._process_element(element, child_spec)
         return element
@@ -414,3 +426,10 @@ class RhapsodyImporter(RhapsodyModelHelper):
                     event_name,
                     reception.name,
                 )
+
+    def _apply_requirement_extras(self, requirement: IRPModelElement, spec: Dict[str, object]) -> None:
+        """Apply Requirement-specific fields: requirement_id and body text."""
+        if "requirement_id" in spec:
+            requirement.requirement_id = cast(str, spec["requirement_id"])  # type: ignore[attr-defined]
+        if "body" in spec:
+            requirement.set_body(cast(str, spec["body"]))  # type: ignore[attr-defined]

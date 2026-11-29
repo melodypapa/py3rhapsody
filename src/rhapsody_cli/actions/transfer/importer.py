@@ -4,6 +4,7 @@ SWR_XCH_001: Import/Export CLI Actions
 """
 
 import argparse
+import sys
 from typing import Dict, List, cast
 
 from rhapsody_cli.actions.abstract_action import RootCommandAction
@@ -24,7 +25,7 @@ class ImportAction(RootCommandAction, AbstractPackageAction):
         """Register the 'import' subcommand and its arguments."""
         parser = sub_parser.add_parser(self.command_id, help="Import a YAML file into a package")
         self.add_path_argument(parser, required=False, help_text="Path to target package (defaults to root)")
-        parser.add_argument("--file", required=True, help="Input YAML file path")
+        parser.add_argument("--file", required=True, help="Input YAML file path (use '-' for stdin)")
         parser.add_argument("--dry-run", action="store_true", help="Validate the YAML and summarize without importing")
         parser.add_argument("--no-save", action="store_true", help="Import without saving the project")
         parser.add_argument("--strict", action="store_true", help="Fail when any reference cannot be resolved")
@@ -37,7 +38,10 @@ class ImportAction(RootCommandAction, AbstractPackageAction):
             app = self._connect_app()
             package = self._resolve_and_validate_package(args.path)
             yaml_io = RhapsodyYaml()
-            data = yaml_io.read(args.file)
+            if args.file == "-":
+                data = yaml_io.loads(sys.stdin.read())
+            else:
+                data = yaml_io.read(args.file)
             if getattr(args, "dry_run", False):
                 elements_by_type: Dict[str, int] = {}
                 for spec in cast(List[Dict[str, object]], data.get("rhapsody-model", [])):

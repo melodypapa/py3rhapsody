@@ -767,3 +767,50 @@ class TestTwoPhaseImport:
         op = registry["op"]
         assert op.returns is registry["MyType"]  # binding happened (attribute assignment)
         assert stats["unresolved"] == []
+
+
+class TestNewMetaclasses:
+    """Task 11b: Actor/UseCase/Statechart/Requirement/Constraint import."""
+
+    def test_accepts_v1_files_and_rejects_future_versions(self) -> None:
+        importer = _make_importer()
+        root = MagicMock()
+        root.get_nested_elements.return_value = []
+
+        importer.import_template({"version": 1, "rhapsody-model": []}, root)
+
+        with pytest.raises(CliExecutionError, match="Unsupported schema version"):
+            importer.import_template({"version": 99, "rhapsody-model": []}, root)
+
+    def test_creates_new_metaclasses_in_file_order(self) -> None:
+        importer = _make_importer()
+        root = MagicMock()
+        root.get_nested_elements.return_value = []
+        data = {
+            "version": 2,
+            "rhapsody-model": [
+                {"name": "User", "type": "Actor"},
+                {"name": "Checkout", "type": "UseCase"},
+                {"name": "Demo_Statechart", "type": "Statechart"},
+                {"name": "REQ_Login", "type": "Requirement", "requirement_id": "REQ-42", "body": "shall log in"},
+                {"name": "MaxLatency", "type": "Constraint"},
+            ],
+        }
+
+        stats = importer.import_template(data, root)
+
+        root.add_new_aggr.assert_any_call("Actor", "User")
+        root.add_new_aggr.assert_any_call("UseCase", "Checkout")
+        root.add_new_aggr.assert_any_call("Statechart", "Demo_Statechart")
+        root.add_new_aggr.assert_any_call("Requirement", "REQ_Login")
+        root.add_new_aggr.assert_any_call("Constraint", "MaxLatency")
+        assert stats["created"] == 5
+
+    def test_requirement_extras_set_id_and_body(self) -> None:
+        importer = _make_importer()
+        requirement = MagicMock()
+
+        importer._apply_requirement_extras(requirement, {"requirement_id": "REQ-7", "body": "text"})
+
+        assert requirement.requirement_id == "REQ-7"
+        requirement.set_body.assert_called_once_with("text")

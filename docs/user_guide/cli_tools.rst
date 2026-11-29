@@ -560,6 +560,21 @@ Set default output format:
    set RHAPSODY_OUTPUT=json
    rhapsody-cli element query
 
+Export and import scope
+-----------------------
+
+Two surfaces share the same YAML schema (version 2):
+
+* ``rhapsody-cli export --path <package> --file model.yaml`` exports one package subtree.
+* ``rhapsody-cli project export --file model.yaml`` exports the whole active project.
+
+The matching ``import`` commands mirror them: ``rhapsody-cli import`` targets a package subtree,
+``rhapsody-cli project import`` targets the active project root. Both accept ``--file -`` to write
+YAML to stdout or read YAML from stdin for pipe-friendly agent use.
+
+Schema v2 adds Actor, UseCase, Statechart, Requirement and Constraint. The importer still accepts
+v1 files; an older CLI refuses a v2 file instead of silently dropping the new element types.
+
 Troubleshooting
 ---------------
 

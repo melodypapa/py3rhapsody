@@ -131,3 +131,27 @@ class TestAtomicWrite:
         RhapsodyYaml().write(str(target), {"name": "new"})
         leftovers = [p.name for p in tmp_path.iterdir() if p.name.startswith("out.yaml")]
         assert leftovers == ["out.yaml"]  # no .tmp sibling remains
+
+
+class TestStdinStdoutHelpers:
+    """Task 11b: dumps/loads back the ``--file -`` pipe support."""
+
+    def test_dumps_and_loads_round_trip(self) -> None:
+        from rhapsody_cli.exchange.yaml_utils import RhapsodyYaml
+
+        yaml_io = RhapsodyYaml()
+        text = yaml_io.dumps({"version": 2, "rhapsody-model": []})
+
+        assert yaml_io.loads(text) == {"version": 2, "rhapsody-model": []}
+
+    def test_loads_rejects_non_mapping(self) -> None:
+        from rhapsody_cli.exchange.yaml_utils import RhapsodyYaml
+
+        with pytest.raises(CliExecutionError, match="Expected YAML mapping"):
+            RhapsodyYaml().loads("- just\n- a list\n")
+
+    def test_loads_rejects_invalid_yaml(self) -> None:
+        from rhapsody_cli.exchange.yaml_utils import RhapsodyYaml
+
+        with pytest.raises(CliExecutionError, match="Invalid YAML"):
+            RhapsodyYaml().loads("bad: : : indent")

@@ -1,6 +1,6 @@
 """YAML file I/O helper for the exchange package.
 
-SWR_XCH_005: YAML Schema (version 1) — file I/O layer
+SWR_XCH_005: YAML Schema (version 2) — file I/O layer
 """
 
 import os
@@ -43,6 +43,35 @@ class RhapsodyYaml:
             raise CliExecutionError(f"Expected YAML mapping at top level of {path}, got {type(data).__name__}")
         return cast(Dict[str, object], data)
 
+    def loads(self, text: str, source: str = "<stdin>") -> Dict[str, object]:
+        """Parse YAML text (used for ``--file -`` stdin input).
+
+        Args:
+            text: YAML document text.
+            source: Label used in error messages.
+
+        Returns:
+            Parsed YAML mapping as a dict.
+
+        Raises:
+            CliExecutionError: If YAML is invalid or the top-level value is not
+                a mapping.
+        """
+        try:
+            data = yaml.safe_load(text)
+        except yaml.YAMLError as e:
+            raise CliExecutionError(f"Invalid YAML in {source}: {e}") from e
+        if not isinstance(data, dict):
+            raise CliExecutionError(f"Expected YAML mapping at top level of {source}, got {type(data).__name__}")
+        return cast(Dict[str, object], data)
+
+    def dumps(self, data: Dict[str, object]) -> str:
+        """Serialize a dict to YAML text (used for ``--file -`` stdout output)."""
+        try:
+            return cast(str, yaml.safe_dump(data, sort_keys=False, default_flow_style=False, allow_unicode=True))
+        except yaml.YAMLError as e:
+            raise CliExecutionError(f"Failed to serialize YAML: {e}") from e
+
     def write(self, path: str, data: Dict[str, object]) -> None:
         """Write a dict to a YAML file.
 
@@ -55,10 +84,7 @@ class RhapsodyYaml:
         """
         # Atomic write: serialize in memory, write a sibling temp file, then
         # os.replace — a failure never leaves a truncated file behind.
-        try:
-            text = yaml.safe_dump(data, sort_keys=False, default_flow_style=False, allow_unicode=True)
-        except yaml.YAMLError as e:
-            raise CliExecutionError(f"Failed to serialize YAML for {path}: {e}") from e
+        text = self.dumps(data)
         temp = Path(path).with_name(Path(path).name + ".tmp")
         try:
             with open(temp, "w", encoding="utf-8") as f:
