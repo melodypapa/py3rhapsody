@@ -548,3 +548,10 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
 | `role_type` | — | none | MISSING |
+
+## IRPHyperLink
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `target` | — | none | MISSING |
+| `url` | — | none | MISSING |

@@ -1,6 +1,6 @@
 # Sync todo — `relations`
 
-**8 classes** · ✅ 2 archived · ⚠️ 5 complete with deviation · ⬜ 1 open
+**8 classes** · ✅ 2 archived · ⚠️ 6 complete with deviation · ⬜ 0 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -28,7 +28,7 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 | 3 | `irp_dependency_api_report` | IRPDependency | `rhapsody_cli/models/elements/relations/model_dependency.py` | 2 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 4 | `irp_generalization_api_report` | IRPGeneralization | `rhapsody_cli/models/elements/relations/model_generalization.py` | 5 | 10 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 5 | `irp_association_role_api_report` | IRPAssociationRole | `rhapsody_cli/models/elements/relations/model_association_role.py` | 3 | 3 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
-| 6 | `irp_hyper_link_api_report` | IRPHyperLink | `rhapsody_cli/models/elements/relations/model_hyperlink.py` | 2 | 5 | 1/8 (②) | ⬜ open |
+| 6 | `irp_hyper_link_api_report` | IRPHyperLink | `rhapsody_cli/models/elements/relations/model_hyperlink.py` | 2 | 5 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 7 | `irp_port_remediation` | IRPPort | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 8 | `irp_port_api_report` | IRPPort | `models/elements/relations/model_port.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 
@@ -111,18 +111,17 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 </details>
 
 <details>
-<summary><code>irp_hyper_link_api_report</code> · IRPHyperLink · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_hyper_link_api_report</code> · IRPHyperLink · 8/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 13 src / 8 test refs, 5 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
-- [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- **Status (2026-11-29):** wrapper migrated to COM-shaped properties and method pair, docs/tests/report landed; all four owned members are user-approved live skips (no authentic fixture), so the class is complete with deviation, not archived.
+- [x] ① §1 — 5 owned JavaDoc members inventoried (3 deprecated Java members intentionally omitted); report Summary declares `- Java package: com.telelogic.rhapsody.core`; getter matrix rows seeded for `url` and `target`.
+- [x] ② §2 — canonical wrapper and mirrored unit/integration tests confirmed; no shim needed.
+- [x] ③ §3 — report regenerated from authority; validator 0 actionable deviations. `URL` and `target` are writable COM properties; `getDisplayOption` / `setDisplayOption` are COM methods. The unexposed `setURL` direct call is replaced by the `URL` property setter, and the legacy `_get_method_or_property` sites are gone.
+- [x] ④ §4 — new fake-COM tests written first (3 red), then the two accessor pairs and the missing `get_display_option` method implemented with exact catalog bindings; focused unit 6 passed with `PYTHONPATH=src python -m pytest tests/unit/models/com/telelogic/rhapsody/core/test_irp_hyperlink.py --cov=rhapsody_cli.models.com.telelogic.rhapsody.core.irp_hyperlink --cov-report=term-missing -q -o addopts=` → 21 statements, 4 branches, 0 missing/partial, 100.00%; full unit suite 2434 passed.
+- [x] ⑤ §5 — new mirrored integration file created; run `PYTHONPATH=src python -m pytest tests/integration/models/com/telelogic/rhapsody/core/test_irp_hyperlink.py --rhapsody-hidden-ui -q -o addopts=` → **4 skipped** in 0.07s, 0 passed / 0 failed. All four skips are user-approved (2026-11-29), carry evidence-based reasons, and are recorded in the P0 blocker ledger with issue #202; no unskipped target failure remains. Evidence: no COM hyperlink factory exists; `setDescriptionAndHyperlinks` rejects the available RTF/collection combinations with `-2147024809`; `setDescriptionHTML` is a JavaDoc "Not implemented" stub.
+- [x] ⑥ §6 — created `docs/requirements/com/telelogic/rhapsody/core/irp_hyperlink.md` with `SWR_ELEM_00065`.
+- [x] ⑦ §7 — created `docs/api/com/telelogic/rhapsody/core/irp_hyperlink.rst` with the verifier-recognized anchor, two `autoproperty` and two `autofunction` directives, plus an entry in the `elements.rst` toctree.
+- [x] ⑧ §8 — `verify_sync.py IRPHyperLink --strict-getters` green; skill harness 90 passed; full unit 2434 passed; integration 4 approved skips; ruff/black/mypy clean. No live-green claim.
 
 </details>
 
