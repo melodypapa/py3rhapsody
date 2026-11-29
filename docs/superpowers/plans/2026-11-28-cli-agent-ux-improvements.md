@@ -292,10 +292,10 @@ git commit -m "feat(cli): add model search command"
 
 **Files:** `src/rhapsody_cli/actions/model/check.py`, `tests/unit/actions/test_model_check.py`, group + registry updates.
 
-- [ ] **Step 1: Failing tests** — `app.check_model()` called once; `get_output_window_text()` parsed into `{errors: [...], warnings: [...], raw: str}`; exit code 1 when errors found, 0 otherwise; `--format json` payload stable.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — snapshot is solved: `clear_output_window(title)` exists (`irp_application.py:822`, unit-tested in `test_irp_application.py::test_clear_output_window`), so the sequence is clear → `check_model()` → `get_output_window_text()`. Parse lines with a conservative pattern (e.g. `error:`/`warning:`); keep `raw` for unrecognised output. **Live gate required** (Tasks 12–13): `model check`'s automated system test asserts exit-code behaviour on a real project, and Task 13's manual smoke validates the parsed line shapes against real check output — the parse reliability of live output is still the open risk, not the snapshot mechanics.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — `app.check_model()` called once; `get_output_window_text()` parsed into `{errors: [...], warnings: [...], raw: str}`; exit code 1 when errors found, 0 otherwise; `--format json` payload stable.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — snapshot is solved: `clear_output_window(title)` exists (`irp_application.py:822`, unit-tested in `test_irp_application.py::test_clear_output_window`), so the sequence is clear → `check_model()` → `get_output_window_text()`. Parse lines with a conservative pattern (e.g. `error:`/`warning:`); keep `raw` for unrecognised output. **Live gate required** (Tasks 12–13): `model check`'s automated system test asserts exit-code behaviour on a real project, and Task 13's manual smoke validates the parsed line shapes against real check output — the parse reliability of live output is still the open risk, not the snapshot mechanics.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/actions/model/check.py src/rhapsody_cli/actions/model/__init__.py src/rhapsody_cli/commands/ src/rhapsody_cli/cli/cli.py tests/unit/actions/test_model_check.py
