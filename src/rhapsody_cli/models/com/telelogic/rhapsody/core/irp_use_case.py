@@ -15,8 +15,8 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception import IRPEventReception
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_generalization import IRPGeneralization
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPEventReception
 
 
 class IRPUseCase(IRPClassifier):

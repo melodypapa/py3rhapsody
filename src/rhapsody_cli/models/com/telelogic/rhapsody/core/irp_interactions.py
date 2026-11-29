@@ -10,26 +10,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPSequenceDiagram
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
-
-
-class IRPEventReception(IRPInterfaceItem):
-    """Wraps ``IRPEventReception``."""
-
-    # IRPEventReception method parity checklist:
-    # [ ] get_event                     [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_event                     [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [inherited] irp_classifier methods (covered by rp_classifier checklist)
-    # [inherited] irp_interface_item methods (covered by rp_interface_item checklist)
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # [inherited] irp_unit methods (covered by rp_unit checklist)
-    # No deprecated IRPEventReception methods.
-
-    def get_event(self) -> "IRPEvent":
-        return cast("IRPEvent", self.wrap(self._get_method_or_property(self._com, "getEvent", "event")))
-
-    def set_event(self, p_val: "IRPEvent") -> None:
-        self._set_method_or_property(self._com, "setEvent", "event", p_val._com)
 
 
 class IRPExecutionOccurrence(IRPModelElement):
@@ -164,7 +144,6 @@ IRPModelElement.register_wrapper("Trigger", IRPTrigger)
 IRPModelElement.register_wrapper("Guard", IRPGuard)
 IRPModelElement.register_wrapper("DestructionEvent", IRPDestructionEvent)
 IRPModelElement.register_wrapper("ExecutionOccurrence", IRPExecutionOccurrence)
-IRPModelElement.register_wrapper("EventReception", IRPEventReception)
 IRPModelElement.register_wrapper("InteractionOccurrence", IRPInteractionOccurrence)
 IRPModelElement.register_wrapper("InteractionOperand", IRPInteractionOperand)
 IRPModelElement.register_wrapper("InteractionOperator", IRPInteractionOperator)

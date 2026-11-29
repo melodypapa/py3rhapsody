@@ -10,7 +10,7 @@ import rhapsody_cli.models.com.telelogic.rhapsody.core.irp_class as irp_class_mo
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPClass
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPEventReception
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception import IRPEventReception
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
 from tests.unit.models.fakes import make_fake_element

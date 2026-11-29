@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPDestructionEvent,
-    IRPEventReception,
     IRPExecutionOccurrence,
     IRPGuard,
     IRPInteractionOccurrence,
@@ -13,41 +12,11 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPTrigger,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPSequenceDiagram
-
-
-class TestRPEventReception:
-    def test_is_model_element(self) -> None:
-        fake = make_fake_element("EventReception", properties={"name": "ER1"})
-        er = IRPEventReception(fake)
-        assert isinstance(er, IRPModelElement)
-        assert er.name == "ER1"
-
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("EventReception", properties={"name": "ER1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPEventReception)
-
-    def test_get_event_wraps_result(self) -> None:
-        fake = make_fake_element("EventReception")
-        evt = make_fake_element("Event", properties={"name": "Evt1"})
-        fake.getEvent.return_value = evt
-        er = IRPEventReception(fake)
-        result = er.get_event()
-        assert result.name == "Evt1"
-
-    def test_set_event_delegates(self) -> None:
-        fake = make_fake_element("EventReception")
-        evt = make_fake_element("Event", properties={"name": "Evt1"})
-        fake.setEvent.return_value = None
-        er = IRPEventReception(fake)
-        er.set_event(IRPEvent(evt))
-        fake.setEvent.assert_called_once_with(evt)
 
 
 class TestRPExecutionOccurrence:

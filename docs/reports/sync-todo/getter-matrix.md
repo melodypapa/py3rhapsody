@@ -714,3 +714,8 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `its_statechart` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_transition.py::test_its_statechart` | identity/value | OK |
 | `its_target` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_transition.py::test_its_target` | identity/value | OK |
 
+## IRPEventReception
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+
