@@ -54,7 +54,6 @@ if TYPE_CHECKING:
         IRPObjectModelDiagram,
         IRPPanelDiagram,
         IRPStructureDiagram,
-        IRPUseCaseDiagram,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_enumeration_literal import IRPEnumerationLiteral
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
@@ -126,6 +125,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type import IRPType
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import AddToModelMode, IRPUnit
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case import IRPUseCase
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case_diagram import IRPUseCaseDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_usecase import IRPExtensionPoint
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification import IRPValueSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables import IRPTag, IRPVariable
@@ -254,7 +254,7 @@ _EXPORT_MODULES = {
     "IRPType": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type",
     "IRPUnit": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit",
     "IRPUseCase": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case",
-    "IRPUseCaseDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPUseCaseDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case_diagram",
     "IRPValueSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification",
     "IRPVariable": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables",
     "IRPowListListener": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
