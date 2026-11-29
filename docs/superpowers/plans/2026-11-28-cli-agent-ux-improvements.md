@@ -468,7 +468,7 @@ git commit -m "docs: update CLI guide for agent-friendly commands and output con
 **Files:** Modify `tests/system/cli/` (only if a live failure exposes a test-contract bug), add captured output under `docs/reports/`.
 
 - [ ] **Step 1: Automated live run** — `pytest tests/system/cli -v --rhapsody-hidden-ui` on Windows with a licensed instance; capture stdout/stderr per test into `docs/reports/` (the automated evidence; replaces the old hand-run smoke).
-- [ ] **Step 2: Seeded `model check` error** — seed a real model defect (e.g. duplicate name) and assert `model check` exits 1 with a populated `errors` list; keep the clean-project case passing.
+- [ ] **Step 2: Seeded `model check` error** — seed a real model defect (e.g. duplicate name) and assert `model check` exits 1 with a populated `errors` list; keep the clean-project case passing. Skeleton landed 2026-11-29 in `test_model_cli.py::test_check_seeded_error_exits_one` (skipped; duplicate-name seed waits for live confirmation).
 - [ ] **Step 3: Manual observations only** — the two things automation cannot judge: (a) no modal dialogs block any invocation (watch the full Task 12 run with hidden UI per `IRPApplication.setHiddenUI`); (b) the `doctor` `license_hint` text matches real connection-failure wording. Anything else discovered goes into a follow-up task, not this one.
 - [ ] **Step 4: Gate & commit**
 
