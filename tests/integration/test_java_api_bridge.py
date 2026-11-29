@@ -6,18 +6,11 @@ captured for comparison with the pywin32 COM messages.
 """
 
 import uuid
-from typing import Iterator
 
 import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 from tests.java_api_bridge import JavaApiBridge
-from tests.java_api_bridge import java_bridge as _java_bridge_body
-
-
-@pytest.fixture(scope="module")
-def java_bridge() -> Iterator[JavaApiBridge]:
-    yield from _java_bridge_body()
 
 
 @pytest.mark.integration

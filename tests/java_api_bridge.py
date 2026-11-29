@@ -21,11 +21,15 @@ _RHAPSODY_CLSID = "{c1e0f602-2b50-11e8-9927-463500000031}"
 class JavaPackage(Protocol):
     def addClass(self, name: str) -> JavaClass: ...  # noqa: N802
 
+    def addInstanceSpecification(self, name: str, classifier: JavaClass) -> object: ...  # noqa: N802
+
     def deleteFromProject(self) -> None: ...  # noqa: N802
 
 
 class JavaClass(Protocol):
     def addStatechart(self) -> JavaStatechart: ...  # noqa: N802
+
+    def addAttribute(self, name: str) -> object: ...  # noqa: N802
 
 
 class JavaStatechart(Protocol):

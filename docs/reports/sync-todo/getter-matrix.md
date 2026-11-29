@@ -512,15 +512,15 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
-| `classifier` | — | none | MISSING |
-| `instance_slots` | — | none | MISSING |
+| `classifier` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_instance_specification.py::test_classifier_returns_real_classifier` | identity/value | OK |
+| `instance_slots` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_instance_specification.py::test_instance_slots_contains_real_slot` | identity/value | OK |
 
 ## IRPInstanceSlot
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
-| `slot_property` | — | none | MISSING |
-| `values` | — | none | MISSING |
+| `slot_property` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_instance_slot.py::test_slot_property_returns_real_attribute` | identity/value | OK |
+| `values` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_instance_slot.py::test_values_contains_new_string_value` | identity/value | OK |
 
 ## IRPInstanceValue
 
