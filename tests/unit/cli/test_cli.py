@@ -30,6 +30,10 @@ def test_registry_covers_all_commands() -> None:
         "package",
         "port",
         "project",
+        "report",
+        "requirement",
+        "history",
+        "diagram",
     }
 
 

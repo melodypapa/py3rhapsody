@@ -13,11 +13,15 @@ from rhapsody_cli.commands.attribute_command import AttributeCommand
 from rhapsody_cli.commands.class_command import ClassCommand
 from rhapsody_cli.commands.codegen_command import CodegenCommand
 from rhapsody_cli.commands.config_command import ConfigCommand
+from rhapsody_cli.commands.diagram_command import DiagramCommand
+from rhapsody_cli.commands.history_command import HistoryCommand
 from rhapsody_cli.commands.model_command import ModelCommand
 from rhapsody_cli.commands.operation_command import OperationCommand
 from rhapsody_cli.commands.package_command import PackageCommand
 from rhapsody_cli.commands.port_command import PortCommand
 from rhapsody_cli.commands.project_command import ProjectCommand
+from rhapsody_cli.commands.report_command import ReportCommand
+from rhapsody_cli.commands.requirement_command import RequirementCommand
 from rhapsody_cli.exceptions import CliExecutionError
 
 logger = logging.getLogger(__name__)
@@ -56,6 +60,10 @@ def build_registry() -> Dict[str, CliEntry]:
         "codegen": CodegenCommand(),
         "model": ModelCommand(),
         "project": ProjectCommand(),
+        "report": ReportCommand(),
+        "requirement": RequirementCommand(),
+        "history": HistoryCommand(),
+        "diagram": DiagramCommand(),
     }
 
 
