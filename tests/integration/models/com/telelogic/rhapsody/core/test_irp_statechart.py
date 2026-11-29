@@ -255,6 +255,29 @@ class TestIRPStatechartIntegration:
         finally:
             package.delete_from_project()
 
+    def test_get_inherits_from_returns_base_class_statechart(self, test_project: IRPProject) -> None:
+        """A derived class inherits its base class's statechart once its documented
+        ``is_behavior_overriden`` flag is cleared; the getter must return that base chart.
+        """
+        package = test_project.add_package(self._unique("InheritsFromPkg"))
+        try:
+            base = package.add_class(self._unique("InheritsFromBase"))
+            derived = package.add_class(self._unique("InheritsFromDerived"))
+            derived.add_superclass(base)
+            base_chart = base.add_statechart()
+            base_chart.create_graphics()
+            base_chart.set_as_main_behavior()
+            derived_chart = derived.add_statechart()
+            derived_chart.create_graphics()
+
+            derived.is_behavior_overriden = 0
+
+            inherited = derived_chart.get_inherits_from()
+            assert inherited is not None
+            assert inherited == base_chart
+        finally:
+            package.delete_from_project()
+
     def test_its_class(self, test_project: IRPProject) -> None:
         package, classifier, statechart = self._create_statechart(test_project, "ItsClass")
         try:
