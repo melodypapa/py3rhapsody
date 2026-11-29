@@ -8,7 +8,8 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPCl
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPEvent, IRPEventReception
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPEventReception
 
 
 class IRPActor(IRPClassifier):

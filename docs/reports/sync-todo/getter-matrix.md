@@ -697,3 +697,10 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `time_observation` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_time_observation` | identity/value | OK |
 | `timer_value` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_timer_value` | identity/value | OK |
 
+## IRPEvent
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `base_event` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_event.py::test_base_event` | identity/value | OK |
+| `super_event` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_event.py::test_super_event` | identity/value | OK |
+

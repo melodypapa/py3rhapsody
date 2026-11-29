@@ -59,6 +59,7 @@ if TYPE_CHECKING:
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_enumeration_literal import IRPEnumerationLiteral
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_exception import IRPException
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files import IRPASCIIFile, IRPControlledFile, IRPFile, IRPFileFragment
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow import IRPFlow
@@ -89,7 +90,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_value import IRPInstanceValue
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import (
         IRPDestructionEvent,
-        IRPEvent,
         IRPEventReception,
         IRPExecutionOccurrence,
         IRPGuard,
@@ -173,7 +173,7 @@ _EXPORT_MODULES = {
     "IRPDiagSynthAPI": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams",
     "IRPEnumerationLiteral": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_enumeration_literal",
-    "IRPEvent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
+    "IRPEvent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event",
     "IRPEventReception": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
     "IRPException": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_exception",
     "IRPExecutionOccurrence": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",

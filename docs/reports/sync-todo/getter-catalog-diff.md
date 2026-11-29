@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 317 |
+| match | 319 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -981,6 +981,19 @@ review rather than a failure.
 | `time_constraint` | `timeConstraint` | property | property | match |
 | `time_observation` | `timeObservation` | property | property | match |
 | `timer_value` | `timerValue` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPEvent
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `base_event` | `baseEvent` | property | property | match |
+| `super_event` | `superEvent` | property | property | match |
 
 ### Catalog properties with no matching Python property
 

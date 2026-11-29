@@ -1,6 +1,6 @@
 # Sync todo — `interactions`
 
-**11 classes** · ✅ 0 archived · ⚠️ 1 pending live · ⬜ 10 open
+**11 classes** · ✅ 0 archived · ⚠️ 2 pending live · ⬜ 9 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -26,7 +26,7 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `irp_message_api_report` | IRPMessage | `elements/interactions/model_interactions.py` | 32 | 36 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
-| 2 | `irp_event_api_report` | IRPEvent | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 4 | 4 | 1/8 (②) | ⬜ open |
+| 2 | `irp_event_api_report` | IRPEvent | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 4 | 4 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
 | 3 | `irp_transition_api_report` | IRPTransition | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 13 | 23 | 1/8 (②) | ⬜ open |
 | 4 | `irp_event_reception_api_report` | IRPEventReception | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 2 | 2 | 1/8 (②) | ⬜ open |
 | 5 | `irp_interaction_operator_api_report` | IRPInteractionOperator | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 1/8 (②) | ⬜ open |
@@ -56,18 +56,18 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 </details>
 
 <details>
-<summary><code>irp_event_api_report</code> · IRPEvent · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_event_api_report</code> · IRPEvent · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 70 src / 32 test refs, 4 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_event.py`; API report 0 deviations; unit coverage 100% (6 tests); integration mirrored (2 tests) pending Windows live run on macOS. All `IRPEvent` imports across src/tests were retargeted to the canonical module.
+- **Note:** pywin32 exposes `baseEvent`/`superEvent` as COM properties, so both accessor pairs become read/write Python properties.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
+- [x] ③ §3
+- [x] ④ §4
 - [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 

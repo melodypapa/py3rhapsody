@@ -11,35 +11,9 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action import IRPAction
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPSequenceDiagram
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState, IRPStateVertex
-
-
-class IRPEvent(IRPInterfaceItem):
-    """Wraps ``IRPEvent``: represents events in Rhapsody models."""
-
-    # IRPEvent method parity checklist:
-    # [ ] get_base_event                 [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_super_event                [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_base_event                 [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_super_event                [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [inherited] irp_classifier methods (covered by rp_classifier checklist)
-    # [inherited] irp_interface_item methods (covered by rp_interface_item checklist)
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # [inherited] irp_unit methods (covered by rp_unit checklist)
-    # No deprecated IRPEvent methods.
-
-    def get_base_event(self) -> "IRPEvent":
-        return cast("IRPEvent", self.wrap(self._get_method_or_property(self._com, "getBaseEvent", "baseEvent")))
-
-    def get_super_event(self) -> "IRPEvent":
-        return cast("IRPEvent", self.wrap(self._get_method_or_property(self._com, "getSuperEvent", "superEvent")))
-
-    def set_base_event(self, base_event: "IRPEvent") -> None:
-        self._set_method_or_property(self._com, "setBaseEvent", "baseEvent", base_event._com)
-
-    def set_super_event(self, super_event: "IRPEvent") -> None:
-        self._set_method_or_property(self._com, "setSuperEvent", "superEvent", super_event._com)
 
 
 class IRPEventReception(IRPInterfaceItem):
@@ -289,7 +263,6 @@ class IRPDestructionEvent(IRPMessage):
     pass
 
 
-IRPModelElement.register_wrapper("Event", IRPEvent)
 IRPModelElement.register_wrapper("Transition", IRPTransition)
 IRPModelElement.register_wrapper("Trigger", IRPTrigger)
 IRPModelElement.register_wrapper("Guard", IRPGuard)

@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPDestructionEvent,
-    IRPEvent,
     IRPEventReception,
     IRPExecutionOccurrence,
     IRPGuard,
@@ -15,6 +14,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPTrigger,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
@@ -22,51 +22,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPSequenceDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPStateVertex
-
-
-class TestRPEvent:
-    def test_is_model_element(self) -> None:
-        fake = make_fake_element("Event", properties={"name": "Evt1"})
-        evt = IRPEvent(fake)
-        assert isinstance(evt, IRPModelElement)
-        assert evt.name == "Evt1"
-
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("Event", properties={"name": "Evt1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPEvent)
-
-    def test_get_base_event_wraps_result(self) -> None:
-        fake = make_fake_element("Event")
-        base = make_fake_element("Event", properties={"name": "Base"})
-        fake.getBaseEvent.return_value = base
-        evt = IRPEvent(fake)
-        result = evt.get_base_event()
-        assert result.name == "Base"
-
-    def test_get_super_event_wraps_result(self) -> None:
-        fake = make_fake_element("Event")
-        sup = make_fake_element("Event", properties={"name": "Super"})
-        fake.getSuperEvent.return_value = sup
-        evt = IRPEvent(fake)
-        result = evt.get_super_event()
-        assert result.name == "Super"
-
-    def test_set_base_event_delegates(self) -> None:
-        fake = make_fake_element("Event")
-        base = make_fake_element("Event", properties={"name": "Base"})
-        fake.setBaseEvent.return_value = None
-        evt = IRPEvent(fake)
-        evt.set_base_event(IRPEvent(base))
-        fake.setBaseEvent.assert_called_once_with(base)
-
-    def test_set_super_event_delegates(self) -> None:
-        fake = make_fake_element("Event")
-        sup = make_fake_element("Event", properties={"name": "Super"})
-        fake.setSuperEvent.return_value = None
-        evt = IRPEvent(fake)
-        evt.set_super_event(IRPEvent(sup))
-        fake.setSuperEvent.assert_called_once_with(sup)
 
 
 class TestRPEventReception:
