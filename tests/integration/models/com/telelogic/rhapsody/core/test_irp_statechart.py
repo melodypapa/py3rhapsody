@@ -92,6 +92,27 @@ class TestIRPStatechartIntegration:
         finally:
             package.delete_from_project()
 
+    @pytest.mark.skip(reason="User-approved 2026-11-29: AddNewEdgeByType returns COM -2147221498 for all four JavaDoc metaTypes with real graph nodes. See P0 blocker ledger and issue #202.")
+    def test_add_new_edge_by_type_is_user_approved_skip(self, test_project: IRPProject) -> None:
+        """Intended coverage for graphical-only connector creation. Kept skipped, not passing:
+        Rhapsody 10.03 rejects every documented metaType on this Rhapsody build.
+        """
+        package, _, statechart = self._create_statechart(test_project, "ConnectorType")
+        try:
+            root_state = statechart.root_state
+            assert root_state is not None
+            source_state = root_state.add_state(self._unique("EdgeSource"))
+            target_state = root_state.add_state(self._unique("EdgeTarget"))
+            source_node = statechart.add_new_node_for_element(source_state, 20, 20, 80, 50)
+            target_node = statechart.add_new_node_for_element(target_state, 200, 20, 80, 50)
+
+            edge = statechart.add_new_edge_by_type("anchor", source_node, 60, 40, target_node, 240, 40)
+
+            assert edge is not None
+            assert statechart.graphical_elements.count > 0
+        finally:
+            package.delete_from_project()
+
     def test_add_new_node_by_type_and_get_elements_in_diagram(self, test_project: IRPProject) -> None:
         package, _, statechart = self._create_statechart(test_project, "GraphNode")
         try:
