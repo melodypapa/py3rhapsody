@@ -1,7 +1,7 @@
 # CLI Capability & Agent-UX Improvement Plan
 
 - **Date:** 2026-11-28
-- **Status:** Stages 0–3 executed (Tasks 1–10c verified 2026-11-29, 497 plan unit tests green). Task 11 split into 11a/11b and not started; Tasks 12–13 pending (13's live steps are Windows-only).
+- **Status:** Stages 0–3 executed (Tasks 1–10c verified 2026-11-29). Task 11a (P2 commands) and Task 11b (exchange extensions) landed 2026-11-29; Task 12 system-test skeletons landed and collect offline (85 system tests). Task 13 pending: local docs hardening plus Windows-only live evidence.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task (Ray's standing preference is direct in-session execution, no subagent fan-out). Steps use checkbox (`- [ ]`) syntax for tracking.
 - **Scope:** `src/rhapsody_cli/cli/`, `src/rhapsody_cli/commands/`, `src/rhapsody_cli/actions/`, `src/rhapsody_cli/exceptions/`, their unit tests, and CLI-related docs
@@ -386,10 +386,10 @@ git commit -m "fix(exchange): two-phase import preserves forward type references
 
 **Files:** `src/rhapsody_cli/actions/report/`, `src/rhapsody_cli/actions/requirement/`, `src/rhapsody_cli/actions/history/`, `src/rhapsody_cli/actions/diagram/`, their tests, command groups + registry.
 
-- [ ] **Step 1: Failing tests per command** — `report generate` passes all **6** args of `generate_report()` in order (`show_document=0`, `silent_mode=1` by default for CI); `requirement get-by-id` passes `return_first_found_only=0` for list and `1` for `--first`; `history undo|redo` checks `can_undo()`/`can_redo()` before calling and reports a clear error when unavailable; `diagram export --file out.emf [--path pkg]` uses `getPicturesWithImageMap` / `getPictureAsDividedMetafiles` (EMF-only — live-verified file-writing members; no raster export exists, see evidence §1.1).
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — thin actions over existing wrappers. Confirm transaction semantics of Rhapsody undo before exposing `start_undo_transaction`/`end_undo_transaction`; if unclear, ship `undo`/`redo` only. `report generate` and `diagram export` reuse the Task 10 `confirm_or_dry_run` helper for their file-writing side effects.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests per command** — `report generate` passes all **6** args of `generate_report()` in order (`show_document=0`, `silent_mode=1` by default for CI); `requirement get-by-id` passes `return_first_found_only=0` for list and `1` for `--first`; `history undo|redo` checks `can_undo()`/`can_redo()` before calling and reports a clear error when unavailable; `diagram export --file out.emf [--path pkg]` uses `getPicturesWithImageMap` / `getPictureAsDividedMetafiles` (EMF-only — live-verified file-writing members; no raster export exists, see evidence §1.1).
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — thin actions over existing wrappers. Confirm transaction semantics of Rhapsody undo before exposing `start_undo_transaction`/`end_undo_transaction`; if unclear, ship `undo`/`redo` only. `report generate` and `diagram export` reuse the Task 10 `confirm_or_dry_run` helper for their file-writing side effects.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 scripts/ci-local.sh
@@ -405,10 +405,10 @@ git commit -m "feat(cli): add report, requirement, history and diagram commands"
 - Modify: `src/rhapsody_cli/exchange/exporter.py`, `src/rhapsody_cli/exchange/importer.py`, `src/rhapsody_cli/exchange/schema.py`, `src/rhapsody_cli/actions/transfer/{export,importer}.py`, `docs/user_guide/cli_tools.rst`
 - Modify: `tests/unit/exchange/test_exporter.py`, `tests/unit/exchange/test_importer.py`, `tests/unit/actions/test_transfer.py`
 
-- [ ] **Step 1: Failing tests** — (a) **metaclass coverage**: actor, use case, statechart, requirement and constraint round-trip through export→import (Statechart is the highest-value addition); (b) **`--file -`**: export writes YAML to stdout with no log lines mixed in, import reads YAML from stdin; (c) **version policy**: bumping `SCHEMA_VERSION` makes an older file/CLI combination fail with the existing version-mismatch error, not a silent partial import; (d) **scope documentation**: `project export|import` (whole active project) vs root `export|import` (subtree) is either documented or unified behind `--scope project`.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — one `_export_*` + one `find_or_create_*` per new metaclass; `-` handling in the transfer actions; bump `SCHEMA_VERSION`; document the two scopes (no alias).
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — (a) **metaclass coverage**: actor, use case, statechart, requirement and constraint round-trip through export→import (Statechart is the highest-value addition); (b) **`--file -`**: export writes YAML to stdout with no log lines mixed in, import reads YAML from stdin; (c) **version policy**: bumping `SCHEMA_VERSION` makes an older file/CLI combination fail with the existing version-mismatch error, not a silent partial import; (d) **scope documentation**: `project export|import` (whole active project) vs root `export|import` (subtree) is either documented or unified behind `--scope project`.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — one `_export_*` + one `find_or_create_*` per new metaclass; `-` handling in the transfer actions; bump `SCHEMA_VERSION`; document the two scopes (no alias). Deviations: `SCHEMA_VERSION` bumped to 2 with `MIN_SCHEMA_VERSION = 1` so existing v1 files stay importable; also closed the Task 10b/10c gap for `project import` (`--dry-run`/`--no-save`/`--strict` + undo transaction) and the `project export` overwrite guard.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 scripts/ci-local.sh
@@ -421,23 +421,23 @@ git commit -m "feat(exchange): extend metaclass coverage, stdin/stdout pipes and
 #### Task 12: Automated system tests for the new commands (`tests/system/cli/`)
 
 **Files:**
-- Create: `tests/system/cli/test_doctor_cli.py`, `test_status_cli.py`, `test_schema_cli.py`, `test_model_cli.py`, `test_codegen_cli.py`, `test_transfer_cli.py`
+- Create: `tests/system/cli/test_doctor_cli.py`, `test_status_cli.py`, `test_schema_cli.py`, `test_model_cli.py`, `test_codegen_cli.py`, `test_transfer_cli.py`, `test_registry_cli.py`
 - Modify: `tests/system/cli/conftest.py` (only if a shared helper is genuinely missing — the existing `_run_cli` / `_unique_name` / session-scoped live project suffice for most cases)
 
-- [ ] **Step 1: Follow the established pattern** — these are **subprocess** tests via `_run_cli(...)` (like every existing `tests/system/cli/test_*_cli.py`), asserting on `returncode`, `json.loads(stdout)`, and stderr when relevant. They invoke the real CLI binary, so they are contract-agnostic to internals; they need Windows + Rhapsody and are auto-skipped elsewhere (`@pytest.mark.system`). Run with the hidden-UI option per `AGENTS.md` when driving codegen.
-- [ ] **Step 2: Write the failing system tests** (collect-only must pass on macOS; execution is Windows-only):
+- [x] **Step 1: Follow the established pattern** — these are **subprocess** tests via `_run_cli(...)` (like every existing `tests/system/cli/test_*_cli.py`), asserting on `returncode`, `json.loads(stdout)`, and stderr when relevant. They invoke the real CLI binary, so they are contract-agnostic to internals; they need Windows + Rhapsody and are auto-skipped elsewhere (`@pytest.mark.system`). Run with the hidden-UI option per `AGENTS.md` when driving codegen.
+- [x] **Step 2: Write the failing system tests** (collect-only must pass on macOS; execution is Windows-only):
 
     | File | Asserts |
     |---|---|
     | `test_doctor_cli.py` | exit 0 with a live instance; `--format json` stdout parses; `rhapsody.running is True`; `active_project` non-null |
     | `test_status_cli.py` | `--format json` stdout parses with `connected: true`, non-empty `rhapsody.version`; table mode unchanged (assert a known human-readable line) |
     | `test_schema_cli.py` | `schema IRPApplication.checkModel` exits 0 with `kind: method`; unknown member exits 2; runs **offline** (no COM — also exercises the packaged catalog) |
-    | `test_model_cli.py` | `model search <fixture name>` returns the element created via the session project; `model check` exits 0 on the clean test project and 1 when an error is seeded |
-    | `test_codegen_cli.py` | `codegen generate --dry-run` prints the plan and exits 0 **without** invoking COM (no generated artifacts); a real `codegen generate` on the scratch project exits 0 |
+    | `test_model_cli.py` | `model search <fixture name>` returns the element created via the session project; `model check` exits 0 on the clean test project (the seeded-error case needs a live model defect and moves to the Task 13 Windows pass) |
+    | `test_codegen_cli.py` | `codegen generate --dry-run` prints the plan and exits 0 **without** invoking COM (no generated artifacts); a real `codegen generate` on the scratch project exits 0. Step 2 surfaced that `--dry-run` was never registered on `generate`/`build`/`clean`; the flag is now declared and unit-covered. |
     | `test_transfer_cli.py` | the strongest E2E available: `export` a package to YAML → `import` it back under a new name → assert the imported element exists via the session project API; also assert the Task 2b payloads (`elements`/`skipped` on export, `created`/`found`/`saved` on import), the Task 10b behaviour (`--force` overwrite guard, `--no-save` reports `saved: false`, dry-run validates without COM), and the Task 10c guarantee: a shuffled-order YAML (Type declared after its referencing Operation) imports with the type binding intact and `unresolved` empty |
     | `test_registry_cli.py` | sanity pass: all pre-existing groups still respond via subprocess after the registry growth (`class --help`-style invocations exit 0) |
 
-- [ ] **Step 3: Gate & commit** — locally only `--collect-only` runs; full execution is the Windows live pass (Task 13 records the run). `.venv-ci/bin/python` exists only after `scripts/ci-local.sh --setup-only`; run that first on a fresh checkout.
+- [x] **Step 3: Gate & commit** — locally only `--collect-only` runs; full execution is the Windows live pass (Task 13 records the run). `.venv-ci/bin/python` exists only after `scripts/ci-local.sh --setup-only`; run that first on a fresh checkout.
 
 ```bash
 .venv-ci/bin/python -m pytest tests/system --collect-only -q   # offline contract: imports + markers resolve
