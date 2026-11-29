@@ -1,6 +1,6 @@
 # Sync todo — `relations`
 
-**8 classes** · ✅ 2 archived · ⚠️ 4 complete with deviation · ⬜ 2 open
+**8 classes** · ✅ 2 archived · ⚠️ 5 complete with deviation · ⬜ 1 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -27,7 +27,7 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 | 2 | `irp_relation_api_report` | IRPRelation | `elements/relations/model_relation.py` | 27 | 31 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 3 | `irp_dependency_api_report` | IRPDependency | `rhapsody_cli/models/elements/relations/model_dependency.py` | 2 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 4 | `irp_generalization_api_report` | IRPGeneralization | `rhapsody_cli/models/elements/relations/model_generalization.py` | 5 | 10 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
-| 5 | `irp_association_role_api_report` | IRPAssociationRole | `rhapsody_cli/models/elements/relations/model_association_role.py` | 3 | 3 | 1/8 (②) | ⬜ open |
+| 5 | `irp_association_role_api_report` | IRPAssociationRole | `rhapsody_cli/models/elements/relations/model_association_role.py` | 3 | 3 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 6 | `irp_hyper_link_api_report` | IRPHyperLink | `rhapsody_cli/models/elements/relations/model_hyperlink.py` | 2 | 5 | 1/8 (②) | ⬜ open |
 | 7 | `irp_port_remediation` | IRPPort | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 8 | `irp_port_api_report` | IRPPort | `models/elements/relations/model_port.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
@@ -96,18 +96,17 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 </details>
 
 <details>
-<summary><code>irp_association_role_api_report</code> · IRPAssociationRole · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_association_role_api_report</code> · IRPAssociationRole · 8/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 16 src / 8 test refs, 3 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
-- [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- **Status (2026-11-29):** wrapper migrated, docs/tests/report landed; all three owned members are user-approved live skips (no authentic fixture), so the class is complete with deviation, not archived.
+- [x] ① §1 — 3 owned JavaDoc members inventoried; report Summary declares `- Java package: com.telelogic.rhapsody.core`; getter matrix row seeded for `role_type`.
+- [x] ② §2 — canonical wrapper and mirrored unit/integration tests confirmed; no shim needed.
+- [x] ③ §3 — report regenerated from authority; validator 0 actionable deviations. `getClassifierRoles` / `getFormalRelations` are COM methods; `roleType` is a read-only COM property.
+- [x] ④ §4 — new fake-COM tests written first (property test red), then the three legacy `_get_method_or_property` sites replaced with one `call_com` method binding each and one `get_com_property` binding; focused unit 5 passed with `PYTHONPATH=src python -m pytest tests/unit/models/com/telelogic/rhapsody/core/test_irp_association_role.py --cov=rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_role --cov-report=term-missing -q -o addopts=` → 15 statements, 4 branches, 0 missing/partial, 100.00%; full unit suite 2430 passed.
+- [x] ⑤ §5 — new mirrored integration file created; run `PYTHONPATH=src python -m pytest tests/integration/models/com/telelogic/rhapsody/core/test_irp_association_role.py --rhapsody-hidden-ui -q -o addopts=` → **3 skipped** in 0.07s, 0 passed / 0 failed. All three skips are user-approved (2026-11-29), carry evidence-based reasons, and are recorded in the P0 blocker ledger with issue #202; no unskipped target failure remains. Evidence: no COM/JavaDoc factory creates an `AssociationRole` (`changeTo("AssociationRole")` → `-2147221494` on Class and Object), and explicitly wrapping a real association's COM object faults with `-2147352573` (Member not found) for all three members.
+- [x] ⑥ §6 — created `docs/requirements/com/telelogic/rhapsody/core/irp_association_role.md` with `SWR_ELEM_00064`.
+- [x] ⑦ §7 — created `docs/api/com/telelogic/rhapsody/core/irp_association_role.rst` with the verifier-recognized anchor, two `autofunction` and one `autoattribute` directives, plus an entry in the `elements.rst` toctree.
+- [x] ⑧ §8 — `verify_sync.py IRPAssociationRole --strict-getters` green; skill harness 90 passed; full unit 2430 passed; integration 3 approved skips; ruff/black/mypy clean. No live-green claim.
 
 </details>
 

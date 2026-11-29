@@ -542,3 +542,9 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `extension_point` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py::test_extension_point_is_empty_string_on_a_fresh_generalization` | none | MISSING |
 | `is_virtual` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py::test_visibility_and_is_virtual_round_trip` | identity/value | OK |
 | `visibility` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py::test_visibility_and_is_virtual_round_trip` | identity/value | OK |
+
+## IRPAssociationRole
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `role_type` | — | none | MISSING |
