@@ -3,6 +3,7 @@
 import argparse
 
 from rhapsody_cli.actions.abstract_action import RhapsodyContextAction
+from rhapsody_cli.actions.support import confirm_or_dry_run
 from rhapsody_cli.exceptions import CliExecutionError, RhapsodyConnectionError
 from rhapsody_cli.exchange.importer import RhapsodyImporter
 from rhapsody_cli.exchange.yaml_utils import RhapsodyYaml
@@ -20,8 +21,10 @@ class ProjectImportAction(RhapsodyContextAction):
     def init_arguments(self, sub_parser: "argparse._SubParsersAction[argparse.ArgumentParser]") -> None:
         parser = sub_parser.add_parser(self.command_id, help="Import a YAML file into the active project")
         parser.add_argument("--file", required=True, help="Input YAML file path")
+        parser.add_argument("--yes", action="store_true", help="Proceed without confirmation prompt")
 
     def execute(self, args: argparse.Namespace) -> None:
+        confirm_or_dry_run(args, f"import '{args.file}' into the active project")
         try:
             project = self._get_active_project()
             app = self._connect_app()

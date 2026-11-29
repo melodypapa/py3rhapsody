@@ -4,6 +4,7 @@ import argparse
 import logging
 
 from rhapsody_cli.actions.operation.base import AbstractOperationAction
+from rhapsody_cli.actions.support import confirm_or_dry_run
 from rhapsody_cli.exceptions import CliExecutionError
 
 logger = logging.getLogger(__name__)
@@ -26,6 +27,8 @@ class OperationDeleteAction(AbstractOperationAction):
         self.add_path_argument(parser, required=False, help_text="Parent classifier path")
         parser.add_argument("--guid", default=None, help="Operation GUID to delete")
         parser.add_argument("--name", default=None, help="Operation name within classifier")
+        parser.add_argument("--dry-run", action="store_true", help="Preview what would be done without acting")
+        parser.add_argument("--yes", action="store_true", help="Proceed without confirmation prompt")
 
     def execute(self, args: argparse.Namespace) -> None:
         """Execute operation deletion."""
@@ -46,6 +49,8 @@ class OperationDeleteAction(AbstractOperationAction):
             classifier = self._resolve_classifier(args.path)
             operation = self._resolve_operation(classifier, args.name)
             label = args.name
+
+        confirm_or_dry_run(args, f"delete operation {label}")
 
         try:
             classifier.delete_operation(operation)  # type: ignore[attr-defined]

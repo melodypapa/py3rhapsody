@@ -8,6 +8,7 @@ from typing import Dict, List, cast
 
 from rhapsody_cli.actions.abstract_action import RootCommandAction
 from rhapsody_cli.actions.package.base import AbstractPackageAction
+from rhapsody_cli.actions.support import confirm_or_dry_run
 from rhapsody_cli.exceptions import CliExecutionError, RhapsodyConnectionError
 from rhapsody_cli.exchange.importer import RhapsodyImporter
 from rhapsody_cli.exchange.yaml_utils import RhapsodyYaml
@@ -27,6 +28,7 @@ class ImportAction(RootCommandAction, AbstractPackageAction):
         parser.add_argument("--dry-run", action="store_true", help="Validate the YAML and summarize without importing")
         parser.add_argument("--no-save", action="store_true", help="Import without saving the project")
         parser.add_argument("--strict", action="store_true", help="Fail when any reference cannot be resolved")
+        parser.add_argument("--yes", action="store_true", help="Proceed without confirmation prompt")
 
     def execute(self, args: argparse.Namespace) -> None:
         """Import the given YAML file into the resolved package, then save."""
@@ -51,6 +53,7 @@ class ImportAction(RootCommandAction, AbstractPackageAction):
                 self.output_format = getattr(args, "format", "table")
                 self._print_formatted_output(payload, ["Type", "Count"], [[t, str(c)] for t, c in elements_by_type.items()])
                 return
+            confirm_or_dry_run(args, f"import '{args.file}' into package")
             importer = RhapsodyImporter(app=app)
             app.start_undo_transaction()
             try:
