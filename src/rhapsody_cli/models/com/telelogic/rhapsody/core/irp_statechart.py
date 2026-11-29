@@ -15,7 +15,8 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPStatechartDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement, IRPGraphNode
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
 
@@ -230,7 +231,7 @@ class IRPStatechart(IRPClass):
             java.lang.String metaType, int xPosition, int yPosition,
             int nWidth, int nHeight)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphNode
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
 
         raw_node = self.call_com(lambda: self._com.AddNewNodeByType(meta_type, x_position, y_position, width, height))
         return IRPGraphNode(raw_node)
@@ -253,7 +254,7 @@ class IRPStatechart(IRPClass):
             IRPModelElement element, int xPosition, int yPosition,
             int nWidth, int nHeight)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphNode
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
 
         raw_node = self.call_com(lambda: self._com.AddNewNodeForElement(element._com, x_position, y_position, width, height))
         return IRPGraphNode(raw_node)

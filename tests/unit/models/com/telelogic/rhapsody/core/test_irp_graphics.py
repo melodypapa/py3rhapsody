@@ -3,7 +3,6 @@
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPConnector,
     IRPGraphElement,
-    IRPGraphNode,
     IRPImageMap,
     IRPLink,
     IRPMatrixLayout,
@@ -116,57 +115,6 @@ class TestRPGraphElementTask15:
         ge = IRPGraphElement(fake)
         ge.set_property_value("key", "value")
         fake.setPropertyValue.assert_called_once_with("key", "value")
-
-
-class TestRPGraphNodeTask15:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("GraphNode", properties={"name": "node1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPGraphNode)
-
-    def test_is_graph_element(self) -> None:
-        fake = make_fake_element("GraphNode", properties={"name": "node1"})
-        node = IRPGraphNode(fake)
-        assert isinstance(node, IRPGraphElement)
-
-    def test_bring_to_front_delegates(self) -> None:
-        # Pattern F — void method
-        fake = make_fake_element("GraphNode")
-        fake.bringToFront.return_value = None
-        node = IRPGraphNode(fake)
-        node.bring_to_front()
-        fake.bringToFront.assert_called_once_with()
-
-    def test_send_to_back_delegates(self) -> None:
-        # Pattern F — void method
-        fake = make_fake_element("GraphNode")
-        fake.sendToBack.return_value = None
-        node = IRPGraphNode(fake)
-        node.send_to_back()
-        fake.sendToBack.assert_called_once_with()
-
-    def test_hide_all_ports_delegates(self) -> None:
-        # Pattern F — void method
-        fake = make_fake_element("GraphNode")
-        fake.hideAllPorts.return_value = None
-        node = IRPGraphNode(fake)
-        node.hide_all_ports()
-        fake.hideAllPorts.assert_called_once_with()
-
-    def test_show_all_ports_delegates(self) -> None:
-        # Pattern F — void method
-        fake = make_fake_element("GraphNode")
-        fake.showAllPorts.return_value = None
-        node = IRPGraphNode(fake)
-        node.show_all_ports()
-        fake.showAllPorts.assert_called_once_with()
-
-    def test_get_is_panel_widget_returns_int(self) -> None:
-        # Pattern G — returns 0/1 int
-        fake = make_fake_element("GraphNode")
-        fake.getIsPanelWidget.return_value = 1
-        node = IRPGraphNode(fake)
-        assert node.get_is_panel_widget() == 1
 
 
 class TestRPConnectorTask15:

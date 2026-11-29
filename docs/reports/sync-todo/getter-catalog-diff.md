@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 260 |
+| match | 262 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -803,6 +803,19 @@ review rather than a failure.
 | `interaction_operator` | `interactionOperator` | property | property | match |
 | `message` | `message` | property | property | match |
 | `type` | `type` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPGraphNode
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `is_panel_widget` | `isPanelWidget` | property | property | match |
+| `panel_widget_instance_path` | `panelWidgetInstancePath` | property | property | match |
 
 ### Catalog properties with no matching Python property
 

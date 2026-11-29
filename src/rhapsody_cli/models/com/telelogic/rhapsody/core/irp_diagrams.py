@@ -8,7 +8,8 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement, IRPGraphNode
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement
 
 
 class IRPDiagram(IRPUnit):
@@ -215,7 +216,7 @@ class IRPDiagram(IRPUnit):
         Reference:
             com.telelogic.rhapsody.core.IRPDiagram::AddNewNodeByType(java.lang.String type, int x, int y, int width, int height)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphNode
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
 
         return IRPGraphNode(self.call_com(lambda: self._com.AddNewNodeByType(type_, x, y, width, height)))
 
@@ -235,7 +236,7 @@ class IRPDiagram(IRPUnit):
         Reference:
             com.telelogic.rhapsody.core.IRPDiagram::AddNewNodeForElement(com.telelogic.rhapsody.core.IRPModelElement element, int x, int y, int width, int height)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphNode
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
 
         return IRPGraphNode(self.call_com(lambda: self._com.AddNewNodeForElement(element._com, x, y, width, height)))
 

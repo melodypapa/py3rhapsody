@@ -584,3 +584,11 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `interaction_operator` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message_point.py::test_interaction_operator` | identity/value | OK |
 | `message` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message_point.py::test_message` | identity/value | OK |
 | `type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message_point.py::test_type` | identity/value | OK |
+
+## IRPGraphNode
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `is_panel_widget` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_node.py::test_is_panel_widget` | identity/value | OK |
+| `panel_widget_instance_path` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_node.py::test_panel_widget_instance_path` | weak | WEAK |
+

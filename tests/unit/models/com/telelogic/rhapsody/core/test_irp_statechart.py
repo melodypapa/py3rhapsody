@@ -6,7 +6,8 @@ import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPClass, IRPStatechart
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement, IRPGraphNode
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart as IRPStatechartModuleClass
