@@ -1,8 +1,8 @@
 # Sync todo — `graphics`
 
-**14 classes** · ✅ 3 archived · ⚠️ 11 live-blocked · ⬜ 0 open
+**14 classes** · ✅ 5 archived · ⚠️ 9 live-blocked · ⬜ 0 open
 
-**Live run (2026-11-30, Windows, `--rhapsody-hidden-ui`):** whole-group run executed after sync-critical infra fixes (unit suite 2668 passed; ruff/black clean): **80 passed / 73 failed** (was 49/104 before the fixes). See "Live run evidence" below.
+**Live run (2026-11-30, Windows, `--rhapsody-hidden-ui`):** whole-group run executed after sync-critical infra fixes (unit suite 2668 passed; ruff/black clean): **118 passed / 35 failed** (was 49/104 before the fixes; 69 tests recovered in the layout/scope triage rounds). See "Live run evidence" below.
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -31,10 +31,10 @@ Merged from `Group-graphics-1.md`, `Group-graphics-2.md`; the per-row content is
 | 2 | `irp_graph_element_api_report` | IRPGraphElement | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 6 | 22 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
 | 3 | `irp_link_api_report` | IRPLink | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 8 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
 | 4 | `irp_matrix_view_api_report` | IRPMatrixView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
-| 5 | `irp_table_view_api_report` | IRPTableView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 17 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 5 | `irp_table_view_api_report` | IRPTableView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 17 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 6 | `irp_connector_api_report` | IRPConnector | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 16 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 7 | `irp_graph_node_api_report` | IRPGraphNode | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 8 | `irp_matrix_layout_api_report` | IRPMatrixLayout | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 14 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 8 | `irp_matrix_layout_api_report` | IRPMatrixLayout | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 14 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 9 | `irp_graph_edge_api_report` | IRPGraphEdge | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
 | 10 | `irp_image_map_api_report` | IRPImageMap | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 5 | 7 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
 | 11 | `irp_pin_api_report` | IRPPin | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 4 | 6 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
@@ -52,7 +52,13 @@ Infra fixes landed before the run (all fake-COM unit-tested; full unit suite 266
 4. **`IRPDiagram.get_pictures_with_image_map`**: pywin32 packs the out `IRPCollection` after the retval and live COM fills a NEW collection instead of the caller's; the wrapper now copies the `IRPImageMap` items into `diagram_map` (documented contract).
 5. **Integration-test contract fixes** (JavaDoc-verified): `IRPGraphEdge.source/target` return `IRPGraphElement` nodes (asserted via `model_object`); a top-level arrow's `get_containing_arrow()` is `None`; `embedNewFlow`/`embedFlow` return a NEW contained edge.
 
-Remaining 73 failures are per-member live-COM blockers (server rejections), not infrastructure: `GetItsTableLayout` (30), `GetItsMatrixLayout` (16), `addItem` on `create_new_collection()` collections (7), `addProperty`/`setPropertyValue` (7), `GetFromScope`/`GetToScope` (4), link `end1/end2` name/multiplicity writes (4), plus semantic mismatches (`IRPMessagePoint.type` returns `'SENT'`, top-level `graphical_parent` is `None`, condition-mark creation faults `Member not found`).
+Remaining 35 failures are per-member live-COM blockers (server rejections), not infrastructure. **Round-2 triage (2026-11-30, Java-API bridge)** resolved the two largest clusters:
+
+1. **Fresh views have no layout attached** — `addNewAggr("TableView"/"MatrixView")` creates a view whose `GetItsTableLayout`/`GetItsMatrixLayout` faults with ``Unspecified error`` until a layout is created (`addNewAggr("TableLayout"/"MatrixLayout")`) and attached (`SetItsTableLayout`/`SetItsMatrixLayout`). Verified through BOTH the COM and Java APIs; fixtures now create-and-set (IRPTableView 16/16, IRPMatrixLayout 14/14 recovered → archived).
+2. **Catalog double spellings** — the live surface exposes only the capital variants; the lowercase twins (`getResultList`, `setFromElementTypesQueryToUse`, `setToElementTypesQueryToUse`) are not callable. Wrapper now binds `GetResultList` / `SetFromElementTypesQueryToUse` / `SetToElementTypesQueryToUse`.
+3. **`IRPTableLayout.Column.ImplementationCellType` constants** — JavaDoc value of `MODEL_ELEMENT` is `"Model element"`; tests now pass the documented value. The 8 remaining `column-implementation` failures fault identically through the Java API even with the documented value — server-side semantics beyond headless reach, recorded as blockers.
+
+Still open (35): table-layout column implementation members (8) and matrix-view `Get/SetFrom/ToScope` (4, fault even with a layout attached) — both fault identically through COM and Java; `addItem` on `create_new_collection()` collections (7, image_map); `addProperty`/`setPropertyValue` (7, graphical_property); link `end1/end2` writes (4, link); semantic mismatches (`IRPMessagePoint.type` returns `'SENT'`, top-level `graphical_parent` is `None`, condition-mark creation faults `Member not found`, 1 graph_edge embed case).
 
 ## Row details
 
@@ -60,7 +66,7 @@ Remaining 73 failures are per-member live-COM blockers (server rejections), not 
 <summary><code>irp_table_layout_api_report</code> · IRPTableLayout · 7/8 steps · ⚠️ pending live</summary>
 
 - **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_table_layout.py`; API report 0 deviations; unit coverage 100% (53 tests); integration mirrored (28 tests) pending Windows live run on macOS. The obsolete `irp_graphics.py` module and `test_irp_graphics.py` were removed.
-- **Note:** pywin32 exposes the accessors as capital-prefixed COM methods (`GetColumnName`, `SetColumnName`, `AddColumn`, `RemoveColumn`, ...) and `getColumnCount` as the read-only `ColumnCount` property. The `GetResultList` and query setters keep the catalog's lowercase spellings that carry the COM signature metadata; the query setters accept `None` to clear a query.
+- **Note:** pywin32 exposes the accessors as capital-prefixed COM methods (`GetColumnName`, `SetColumnName`, `AddColumn`, `RemoveColumn`, ...) and `getColumnCount` as the read-only `ColumnCount` property. `GetResultList` and the query setters use the capital spellings — the live surface exposes only those; the catalog's lowercase twins are not callable (2026-11-30). The query setters accept `None` to clear a query.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
@@ -121,15 +127,15 @@ Remaining 73 failures are per-member live-COM blockers (server rejections), not 
 </details>
 
 <details>
-<summary><code>irp_table_view_api_report</code> · IRPTableView · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_table_view_api_report</code> · IRPTableView · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_table_view.py`; API report 0 actionable deviations (6 documented `documented_unavailable` rows); unit coverage 100% (18 tests); integration mirrored (16 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live run 16/16 passed (`--rhapsody-hidden-ui`) after the layout set-first fixture fix (fresh views have no layout until one is created and attached).
 - **Note:** pywin32 exposes the content/HTML/image/layout/scope accessors as capital-prefixed COM methods and the include-descendants pair as the read/write `includeDescendants` property. `getCellElements`, `getCellString`, `getColumnCount`, `getRowCount`, `updateViewOnServer`, `getUseOwnerScope`, and `setUseOwnerScope` are absent from the catalog and raise `NotImplementedError` before dispatch (ledger rows added).
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -169,15 +175,15 @@ Remaining 73 failures are per-member live-COM blockers (server rejections), not 
 </details>
 
 <details>
-<summary><code>irp_matrix_layout_api_report</code> · IRPMatrixLayout · 7/8 steps · ⚠️ live-blocked</summary>
+<summary><code>irp_matrix_layout_api_report</code> · IRPMatrixLayout · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_matrix_layout.py`; API report 0 deviations; unit coverage 100% (17 tests); integration mirrored (14 tests) pending Windows live run on macOS.
-- **Note:** pywin32 exposes the accessors as capital-prefixed COM methods (`GetCellElementTypes`, `SetFromElementTypes`, …), so the wrapper calls those exact members; the two query setters keep the catalog's lowercase `setFromElementTypesQueryToUse` / `setToElementTypesQueryToUse` names and accept `None` to clear a query. No documented member creates a matrix layout, so the live fixture builds a matrix view through `addNewAggr` and reads its layout via `IRPMatrixView.getItsMatrixLayout`.
+- **Status (2026-11-30):** live run 14/14 passed (`--rhapsody-hidden-ui`) after the layout set-first fixture fix; the query setters now bind the capital live-surface spellings (`SetFrom/ToElementTypesQueryToUse`).
+- **Note:** pywin32 exposes the accessors as capital-prefixed COM methods (`GetCellElementTypes`, `SetFromElementTypes`, …), so the wrapper calls those exact members; the query setters bind the capital live-surface spellings (`SetFrom/ToElementTypesQueryToUse`) and accept `None` to clear a query. Live COM: a fresh `addNewAggr("MatrixView")` view has no layout until one is created (`addNewAggr("MatrixLayout")`) and attached (`set_its_matrix_layout`) — the fixture does that before reading (2026-11-30).
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8

@@ -63,9 +63,17 @@ class TestIRPTableViewIntegration:
         finally:
             package.delete_from_project()
 
+    def _table_layout(self, package: IRPPackage, prefix: str) -> IRPTableLayout:
+        """Live COM: a fresh view has no layout until one is created and attached."""
+        created = package.add_new_aggr("TableLayout", self._unique(f"{prefix}Layout"))
+        assert isinstance(created, IRPTableLayout)
+        return created
+
     def test_get_its_table_layout(self, test_project: IRPProject) -> None:
         package, view = self._table_view(test_project, "TableViewLayout")
         try:
+            view.set_its_table_layout(self._table_layout(package, "TableViewLayout"))
+
             assert isinstance(view.get_its_table_layout(), IRPTableLayout)
         finally:
             package.delete_from_project()
@@ -73,11 +81,15 @@ class TestIRPTableViewIntegration:
     def test_set_its_table_layout(self, test_project: IRPProject) -> None:
         package, view = self._table_view(test_project, "TableViewSetLayout")
         try:
-            layout = view.get_its_table_layout()
+            first = self._table_layout(package, "TableViewSetLayout1")
+            view.set_its_table_layout(first)
 
-            view.set_its_table_layout(layout)
+            assert view.get_its_table_layout() == first
 
-            assert view.get_its_table_layout() == layout
+            second = self._table_layout(package, "TableViewSetLayout2")
+            view.set_its_table_layout(second)
+
+            assert view.get_its_table_layout() == second
         finally:
             package.delete_from_project()
 
