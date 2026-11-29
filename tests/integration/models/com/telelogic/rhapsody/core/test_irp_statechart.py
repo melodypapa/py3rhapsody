@@ -255,6 +255,22 @@ class TestIRPStatechartIntegration:
         finally:
             package.delete_from_project()
 
+    def test_override_inheritance_is_java_api_not_implemented_stub(self, test_project: IRPProject) -> None:
+        package, _, statechart = self._create_statechart(test_project, "OverrideStub")
+        try:
+            with pytest.raises(NotImplementedError, match="overrideInheritance: Java API reports 'Not implemented'"):
+                statechart.override_inheritance()
+        finally:
+            package.delete_from_project()
+
+    def test_unoverride_inheritance_is_java_api_not_implemented_stub(self, test_project: IRPProject) -> None:
+        package, _, statechart = self._create_statechart(test_project, "UnoverrideStub")
+        try:
+            with pytest.raises(NotImplementedError, match="unoverrideInheritance: Java API reports 'Not implemented'"):
+                statechart.unoverride_inheritance()
+        finally:
+            package.delete_from_project()
+
     def test_its_class(self, test_project: IRPProject) -> None:
         package, classifier, statechart = self._create_statechart(test_project, "ItsClass")
         try:

@@ -514,10 +514,19 @@ class IRPStatechart(IRPClass):
     def override_inheritance(self) -> None:
         """Breaks the inheritance relationship with the base statechart.
 
+        Note: The Java API probe (JPype bridge) reports
+        ``RhapsodyRuntimeException: Not implemented`` for this member. That
+        Java API evidence is authoritative, so the catalog-exposed COM member
+        is replaced by a no-dispatch stub recorded in
+        ``java_api_not_implemented``.
+
+        Raises:
+            NotImplementedError: Always; the Java API reports Not implemented.
+
         Reference:
             com.telelogic.rhapsody.core.IRPStatechart::overrideInheritance()
         """
-        self.call_com(lambda: self._com.overrideInheritance())
+        raise NotImplementedError("overrideInheritance: Java API reports 'Not implemented'; see java_api_not_implemented.")
 
     def populate_diagram(self, elements_to_populate: IRPCollection, relation_types: IRPCollection, create_content: str) -> None:
         """Populates the statechart with specified elements and relation types.
@@ -562,10 +571,19 @@ class IRPStatechart(IRPClass):
     def unoverride_inheritance(self) -> None:
         """Restores the inheritance relationship with the base statechart.
 
+        Note: The Java API probe (JPype bridge) reports
+        ``RhapsodyRuntimeException: Not implemented`` for this member. That
+        Java API evidence is authoritative, so the catalog-exposed COM member
+        is replaced by a no-dispatch stub recorded in
+        ``java_api_not_implemented``.
+
+        Raises:
+            NotImplementedError: Always; the Java API reports Not implemented.
+
         Reference:
             com.telelogic.rhapsody.core.IRPStatechart::unoverrideInheritance()
         """
-        self.call_com(lambda: self._com.unoverrideInheritance())
+        raise NotImplementedError("unoverrideInheritance: Java API reports 'Not implemented'; see java_api_not_implemented.")
 
 
 IRPModelElement.register_wrapper("Statechart", IRPStatechart)

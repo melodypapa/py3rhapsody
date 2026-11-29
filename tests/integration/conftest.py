@@ -4,15 +4,19 @@ import os
 import shutil
 import sys
 import time
+import uuid
 from datetime import datetime
 from pathlib import Path
-from typing import Generator, Optional
+from typing import Generator, Optional, Tuple
 
 import pytest
 from pytest import Config, FixtureRequest
 
 from rhapsody_cli import RhapsodyApplication
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot import IRPInstanceSlot
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification import IRPInstanceSpecification
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
+from tests.java_api_bridge import JavaApiBridge
 
 # Add unit directory to Python path so imports from unit tests work
 sys.path.insert(0, str(Path(__file__).parent.parent / "unit"))
@@ -185,3 +189,50 @@ def test_project(rhapsody_app: RhapsodyApplication, _test_project_directory: Pat
 
     project.allow_auto_save(1)
     return project
+
+
+@pytest.fixture(scope="session")
+def java_bridge() -> Generator[JavaApiBridge, None, None]:
+    """One JVM for the whole integration session, attached to the running instance."""
+    bridge = JavaApiBridge()
+    bridge.start()
+    try:
+        yield bridge
+    finally:
+        bridge.shutdown()
+
+
+@pytest.fixture
+def java_spec_and_slot(java_bridge: JavaApiBridge, test_project: IRPProject) -> Generator[Tuple[IRPInstanceSpecification, IRPInstanceSlot, IRPInstanceSpecification], None, None]:
+    """Build a real InstanceSpecification through the Java API (no COM factory exists).
+
+    The Java-created element is found through pywin32 and cast to the concrete
+    COM interface so the Python wrapper can exercise its own members.
+    """
+    from win32com.client import CastTo
+
+    app = java_bridge.attach()
+    project = app.activeProject()
+    package_name = f"JavaSpec_{uuid.uuid4().hex[:8]}"
+    java_package = project.addPackage(package_name)
+    try:
+        classifier = java_package.addClass("SpecCls")
+        classifier.addAttribute("key")
+        java_package.addInstanceSpecification("Spec", classifier)
+        java_package.addInstanceSpecification("ValueSpec", classifier)
+
+        py_package = test_project.find_nested_element(package_name, "Package")
+        assert py_package is not None
+        found_spec = py_package.find_nested_element("Spec", "InstanceSpecification")
+        assert found_spec is not None
+        spec = IRPInstanceSpecification(CastTo(found_spec._com, "IRPInstanceSpecification"))
+        found_value_spec = py_package.find_nested_element("ValueSpec", "InstanceSpecification")
+        assert found_value_spec is not None
+        value_spec = IRPInstanceSpecification(CastTo(found_value_spec._com, "IRPInstanceSpecification"))
+
+        spec.populate_slots()
+        slots = list(spec.instance_slots)
+        assert len(slots) >= 1
+        yield spec, slots[0], value_spec
+    finally:
+        java_package.deleteFromProject()

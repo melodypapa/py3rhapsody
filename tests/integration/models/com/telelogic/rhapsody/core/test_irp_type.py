@@ -33,6 +33,12 @@ class TestIRPTypeIntegration:
         assert isinstance(type_element, IRPType)
         return type_element, cls, pkg
 
+    def _create_typedef(self, test_project: IRPProject) -> "tuple[IRPType, IRPClass, IRPPackage]":
+        """Create a real Type of kind Typedef — the precondition for typedef detail setters."""
+        type_element, cls, pkg = self._create_type(test_project)
+        type_element.kind = "Typedef"
+        return type_element, cls, pkg
+
     def test_declaration_roundtrip(self, test_project: IRPProject) -> None:
         type_element, _cls, pkg = self._create_type(test_project)
         try:
@@ -113,39 +119,34 @@ class TestIRPTypeIntegration:
         finally:
             pkg.delete_from_project()
 
-    @pytest.mark.skip(reason="Approved live blocker (#202): isTypedefConstant setter returns COM HRESULT -2147221498 on a real IRPType.")
     def test_is_typedef_constant_roundtrip(self, test_project: IRPProject) -> None:
-        type_element, _cls, pkg = self._create_type(test_project)
+        type_element, _cls, pkg = self._create_typedef(test_project)
         try:
             type_element.is_typedef_constant = 1
             assert type_element.is_typedef_constant == 1
         finally:
             pkg.delete_from_project()
 
-    @pytest.mark.skip(reason="Approved live blocker (#202): isTypedefOrdered setter returns COM HRESULT -2147221498 on a real IRPType.")
     def test_is_typedef_ordered_roundtrip(self, test_project: IRPProject) -> None:
-        type_element, _cls, pkg = self._create_type(test_project)
+        type_element, _cls, pkg = self._create_typedef(test_project)
         try:
             type_element.is_typedef_ordered = 1
             assert type_element.is_typedef_ordered == 1
         finally:
             pkg.delete_from_project()
 
-    @pytest.mark.skip(reason="Approved live blocker (#202): isTypedefReference setter returns COM HRESULT -2147221498 on a real IRPType.")
     def test_is_typedef_reference_roundtrip(self, test_project: IRPProject) -> None:
-        type_element, _cls, pkg = self._create_type(test_project)
+        type_element, _cls, pkg = self._create_typedef(test_project)
         try:
             type_element.is_typedef_reference = 1
             assert type_element.is_typedef_reference == 1
         finally:
             pkg.delete_from_project()
 
-    @pytest.mark.skip(reason="Approved live blocker (#202): setting typedefBaseType returns COM HRESULT -2147221498 for package-created IRPType classifiers.")
     def test_get_typedef_base_type(self, test_project: IRPProject) -> None:
-        pkg = test_project.add_package(self._unique("TypePkg"))
-        type_element = IRPType(pkg.add_type(self._unique("TypedefType"))._com)
+        type_element, _cls, pkg = self._create_typedef(test_project)
         try:
-            base_type = IRPType(pkg.add_type(self._unique("TypedefBase"))._com)
+            base_type = _cls
             type_element.typedef_base_type = base_type
 
             result = type_element.typedef_base_type
@@ -161,9 +162,8 @@ class TestIRPTypeIntegration:
         finally:
             pkg.delete_from_project()
 
-    @pytest.mark.skip(reason="Approved live blocker (#202): writes to typedefMultiplicity return COM HRESULT -2147221498 for valid values.")
     def test_set_typedef_multiplicity(self, test_project: IRPProject) -> None:
-        type_element, _cls, pkg = self._create_type(test_project)
+        type_element, _cls, pkg = self._create_typedef(test_project)
         try:
             type_element.typedef_multiplicity = "0..1"
             assert type_element.typedef_multiplicity == "0..1"

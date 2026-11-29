@@ -128,6 +128,15 @@ class TestIRPRelationIntegration:
         finally:
             pkg.delete_from_project()
 
+    def test_qualifier_returns_name_of_attached_qualifier_element(self, test_project: IRPProject) -> None:
+        pkg, source, _target, end1 = self._create_association(test_project, self._unique("RelPkg"), self._unique("Link"))
+        try:
+            qualifier_attribute = source.add_attribute(self._unique("Key"))
+            end1.add_qualifier(qualifier_attribute)
+            assert end1.qualifier == qualifier_attribute.name
+        finally:
+            pkg.delete_from_project()
+
     def test_qualifier_type_round_trips_through_the_setter(self, test_project: IRPProject) -> None:
         pkg, _source, target, end1 = self._create_association(test_project, self._unique("RelPkg"), self._unique("Link"))
         try:

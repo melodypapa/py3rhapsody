@@ -1,28 +1,41 @@
 """Integration coverage for IRPInstanceSlot.
 
-All live cases are blocked: no documented pywin32 API creates an instance slot
-(`IRPInstanceSpecification.addInstanceSlot` is itself a stub). See the P0
-blocker ledger for the 2026-11-29 probes and user approval.
+The fixture is a real slot of an InstanceSpecification created through the
+Java API (no pywin32 factory exists), wrapped through pywin32's concrete
+interface. Every owned member is exercised against that real element.
 """
 
 import pytest
 
-
-@pytest.mark.skip(reason="Approved live blocker 2026-11-29: no pywin32 API creates an instance slot; addInstanceSpecification and addInstanceSlot are both stubs.")
-def test_slot_property_populated_live_blocked() -> None:
-    """Populated slotProperty retrieval needs a real instance slot."""
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot import IRPInstanceSlot
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification import IRPInstanceSpecification
 
 
-@pytest.mark.skip(reason="Approved live blocker 2026-11-29: no pywin32 API creates an instance slot; addInstanceSpecification and addInstanceSlot are both stubs.")
-def test_values_populated_live_blocked() -> None:
-    """Populated values retrieval needs a real instance slot."""
+@pytest.mark.integration
+def test_slot_property_returns_real_attribute(java_spec_and_slot: tuple[IRPInstanceSpecification, IRPInstanceSlot, IRPInstanceSpecification]) -> None:
+    _spec, slot, _value_spec = java_spec_and_slot
+    property_element = slot.slot_property
+    assert property_element is not None
+    assert property_element.name == "key"
 
 
-@pytest.mark.skip(reason="Approved live blocker 2026-11-29: addElementValue needs a real instance slot; no documented pywin32 API creates one.")
-def test_add_element_value_live_blocked() -> None:
-    """addElementValue live call needs a real instance slot."""
+@pytest.mark.integration
+def test_values_contains_new_string_value(java_spec_and_slot: tuple[IRPInstanceSpecification, IRPInstanceSlot, IRPInstanceSpecification]) -> None:
+    _spec, slot, _value_spec = java_spec_and_slot
+    value = slot.add_string_value("sample")
+    assert value in list(slot.values)
 
 
-@pytest.mark.skip(reason="Approved live blocker 2026-11-29: addStringValue needs a real instance slot; no documented pywin32 API creates one.")
-def test_add_string_value_live_blocked() -> None:
-    """addStringValue live call needs a real instance slot."""
+@pytest.mark.integration
+def test_add_element_value_appends_value(java_spec_and_slot: tuple[IRPInstanceSpecification, IRPInstanceSlot, IRPInstanceSpecification]) -> None:
+    _spec, slot, value_spec = java_spec_and_slot
+    value = slot.add_element_value(value_spec)
+    assert value in list(slot.values)
+
+
+@pytest.mark.integration
+def test_add_string_value_returns_literal(java_spec_and_slot: tuple[IRPInstanceSpecification, IRPInstanceSlot, IRPInstanceSpecification]) -> None:
+    _spec, slot, _value_spec = java_spec_and_slot
+    value = slot.add_string_value("literal")
+    assert value is not None
+    assert len(list(slot.values)) >= 1

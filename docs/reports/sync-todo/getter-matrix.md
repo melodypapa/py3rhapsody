@@ -220,7 +220,7 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `is_typedef_ordered` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_type.py::test_is_predicates_and_flags_read_as_ints_on_plain_type` | identity/value | OK |
 | `is_typedef_reference` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_type.py::test_is_predicates_and_flags_read_as_ints_on_plain_type` | identity/value | OK |
 | `kind` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_type.py::test_kind_roundtrip` | identity/value | OK |
-| `typedef_base_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_type.py::test_get_typedef_base_type` | none | MISSING |
+| `typedef_base_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_type.py::test_get_typedef_base_type` | identity/value | OK |
 | `typedef_multiplicity` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_type.py::test_get_typedef_multiplicity` | identity/value | OK |
 
 ## IRPUnit
@@ -294,7 +294,7 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `object_as_object_type` | — | none | MISSING |
 | `of_class` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_relation.py::test_of_class` | identity/value | OK |
 | `other_class` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_relation.py::test_other_class` | identity/value | OK |
-| `qualifier` | — | none | MISSING |
+| `qualifier` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_relation.py::test_qualifier_returns_name_of_attached_qualifier_element` | identity/value | OK |
 | `relation_label` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_relation.py::test_relation_label` | identity/value | OK |
 | `relation_link_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_relation.py::test_relation_link_name` | identity/value | OK |
 | `relation_role_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_relation.py::test_relation_role_name` | identity/value | OK |
@@ -512,15 +512,15 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
-| `classifier` | — | none | MISSING |
-| `instance_slots` | — | none | MISSING |
+| `classifier` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_instance_specification.py::test_classifier_returns_real_classifier` | identity/value | OK |
+| `instance_slots` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_instance_specification.py::test_instance_slots_contains_real_slot` | identity/value | OK |
 
 ## IRPInstanceSlot
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
-| `slot_property` | — | none | MISSING |
-| `values` | — | none | MISSING |
+| `slot_property` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_instance_slot.py::test_slot_property_returns_real_attribute` | identity/value | OK |
+| `values` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_instance_slot.py::test_values_contains_new_string_value` | identity/value | OK |
 
 ## IRPInstanceValue
 
@@ -532,3 +532,26 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
+
+## IRPGeneralization
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `base_class` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py::test_base_class_and_derived_class_identity` | identity/value | OK |
+| `derived_class` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py::test_base_class_and_derived_class_identity` | identity/value | OK |
+| `extension_point` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py::test_extension_point_is_empty_string_on_a_fresh_generalization` | none | MISSING |
+| `is_virtual` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py::test_visibility_and_is_virtual_round_trip` | identity/value | OK |
+| `visibility` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py::test_visibility_and_is_virtual_round_trip` | identity/value | OK |
+
+## IRPAssociationRole
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `role_type` | — | none | MISSING |
+
+## IRPHyperLink
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `target` | — | none | MISSING |
+| `url` | — | none | MISSING |

@@ -40,10 +40,10 @@ class TestIRPClassIntegration:
         try:
             child.add_superclass(parent)
             generalizations = list(child.generalizations)
-            assert any(gen.get_base_class() == parent for gen in generalizations)
+            assert any(gen.base_class == parent for gen in generalizations)
             child.delete_superclass(parent)
             generalizations_after = list(child.generalizations)
-            assert not any(gen.get_base_class() == parent for gen in generalizations_after)
+            assert not any(gen.base_class == parent for gen in generalizations_after)
         finally:
             pkg.delete_from_project()
 
