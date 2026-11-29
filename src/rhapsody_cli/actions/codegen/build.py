@@ -17,6 +17,7 @@ class CodegenBuildAction(SessionAwareAction, ElementManagementAction):
         """Register the 'build' subcommand and its arguments."""
         parser = sub_parser.add_parser(self.command_id, help="Build the whole project")
         parser.add_argument("--scope", default=None, help="Not supported for build (whole project only)")
+        parser.add_argument("--dry-run", action="store_true", help="Print the planned COM call without building")
 
     def execute(self, args: argparse.Namespace) -> None:
         """Build the project, or print the plan under --dry-run."""

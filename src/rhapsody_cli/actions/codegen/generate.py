@@ -19,6 +19,7 @@ class CodegenGenerateAction(SessionAwareAction, ElementManagementAction):
         """Register the 'generate' subcommand and its arguments."""
         parser = sub_parser.add_parser(self.command_id, help="Generate code for the project or an element")
         parser.add_argument("--scope", default=None, help="'element' path to generate one element (default: whole project)")
+        parser.add_argument("--dry-run", action="store_true", help="Print the planned COM call without generating")
 
     def execute(self, args: argparse.Namespace) -> None:
         """Run code generation, or print the plan under --dry-run."""

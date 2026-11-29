@@ -14,6 +14,7 @@ import pytest
 from rhapsody_cli.actions.codegen.build import CodegenBuildAction
 from rhapsody_cli.actions.codegen.clean import CodegenCleanAction
 from rhapsody_cli.actions.codegen.generate import CodegenGenerateAction
+from rhapsody_cli.cli.cli import build_registry, build_root_parser
 from rhapsody_cli.exceptions import CliExecutionError
 
 
@@ -102,3 +103,11 @@ def test_build_dry_run_prints_plan_without_com(capsys: pytest.CaptureFixture) ->
     import json as _json
 
     assert _json.loads(capsys.readouterr().out)["planned"] == "build_entire_project()"
+
+
+def test_root_parser_accepts_dry_run_for_every_codegen_subcommand() -> None:
+    parser = build_root_parser(build_registry())
+
+    for subcommand in ("generate", "build", "clean"):
+        namespace = parser.parse_args(["codegen", subcommand, "--dry-run"])
+        assert namespace.dry_run is True

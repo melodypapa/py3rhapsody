@@ -17,6 +17,7 @@ class CodegenCleanAction(SessionAwareAction, ElementManagementAction):
         """Register the 'clean' subcommand and its arguments."""
         parser = sub_parser.add_parser(self.command_id, help="Clean generated artifacts for the whole project")
         parser.add_argument("--scope", default=None, help="Not supported for clean (whole project only)")
+        parser.add_argument("--dry-run", action="store_true", help="Print the planned COM call without cleaning")
 
     def execute(self, args: argparse.Namespace) -> None:
         """Clean the project, or print the plan under --dry-run."""
