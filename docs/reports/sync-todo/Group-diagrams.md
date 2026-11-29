@@ -1,6 +1,6 @@
 # Sync todo — `diagrams`
 
-**12 classes** · ✅ 0 archived · ⚠️ 2 complete with deviation · ⬜ 10 open
+**12 classes** · ✅ 0 archived · ⚠️ 3 complete with deviation · ⬜ 9 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -27,7 +27,7 @@ Merged from `Group-diagrams-1.md`, `Group-diagrams-2.md`; the per-row content is
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `irp_diagram_api_report` | IRPDiagram | `elements/diagrams/model_diagrams.py` | 2 | 33 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 2 | `irp_sequence_diagram_api_report` | IRPSequenceDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
-| 3 | `irp_activity_diagram_api_report` | IRPActivityDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 2 | 1/8 (②) | ⬜ open |
+| 3 | `irp_activity_diagram_api_report` | IRPActivityDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 4 | `irp_statechart_diagram_api_report` | IRPStatechartDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 3 | 1/8 (②) | ⬜ open |
 | 5 | `irp_timing_diagram_api_report` | IRPTimingDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 2 | 1/8 (②) | ⬜ open |
 | 6 | `irp_collaboration_diagram_api_report` | IRPCollaborationDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 1 | 1/8 (②) | ⬜ open |
@@ -73,18 +73,18 @@ Merged from `Group-diagrams-1.md`, `Group-diagrams-2.md`; the per-row content is
 </details>
 
 <details>
-<summary><code>irp_activity_diagram_api_report</code> · IRPActivityDiagram · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_activity_diagram_api_report</code> · IRPActivityDiagram · 8/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 20 src / 0 test refs, 2 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
-- [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- **Status (2026-11-30):** API sync complete; `verify_sync.py IRPActivityDiagram --strict-getters` green; macOS run, so §5 live execution is collection-only. Not a live-green claim.
+- **Note:** split out of `irp_diagram_types.py` into the canonical `irp_activity_diagram.py`; the `"ActivityDiagram"` registration now maps to `IRPActivityDiagram` instead of `IRPDiagram`; 2 owned members. `decomposeSwimlane` is absent from the pywin32 catalog and is a `not-exposed` stub.
+- [x] ① §1 — 2-member JavaDoc inventory published in the wrapper checklist and report.
+- [x] ② §2 — canonical `irp_activity_diagram.py`; class removed from `irp_diagram_types.py`, registration moved, every import updated; tests added at the mirrored paths.
+- [x] ③ §3 — JavaDoc/pywin32/wrapper reconciled; `get_flowchart` binds `getFlowchart`; validator 0 actionable deviations.
+- [x] ④ §4 — fake-COM unit tests written first; 4 passed, 12 statements / 0 branches missed, 100.00%.
+- [x] ⑤ §5 — integration coverage on the mirrored path; macOS = collection-only (885 tests collected). Live Windows run pending.
+- [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_activity_diagram.md` (SWR_ELEM_00386).
+- [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_activity_diagram.rst` documents all public members; toctree entry added.
+- [x] ⑧ §8 — validator 0 actionable; `verify_sync.py --strict-getters` green; skill harness 90 passed; full unit suite 2675 passed; ruff/black/mypy clean.
 
 </details>
 

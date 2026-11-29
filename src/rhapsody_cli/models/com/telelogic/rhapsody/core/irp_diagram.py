@@ -573,6 +573,3 @@ class IRPDiagram(IRPUnit):
             com.telelogic.rhapsody.core.IRPDiagram::setShowDiagramFrame(int show)
         """
         self.call_com(lambda: self._com.setShowDiagramFrame(show))
-
-
-IRPModelElement.register_wrapper("ActivityDiagram", IRPDiagram)

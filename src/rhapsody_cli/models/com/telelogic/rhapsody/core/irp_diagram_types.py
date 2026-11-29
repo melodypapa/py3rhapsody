@@ -9,8 +9,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram import
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
 
@@ -212,51 +210,6 @@ class IRPTimingDiagram(IRPSequenceDiagram):
         self.call_com(lambda: self._com.setIsElaborated(is_elaborated))
 
 
-class IRPActivityDiagram(IRPStatechartDiagram):
-    """Wraps ``IRPActivityDiagram``: represents activity diagrams in Rhapsody models."""
-
-    # IRPActivityDiagram method parity checklist:
-    # [ ] decompose_swimlane            [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_flowchart                 [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [inherited] irp_diagram methods (covered by rp_diagram checklist)
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # [inherited] irp_statechart_diagram methods (covered by rp_statechart_diagram checklist)
-    # [inherited] irp_unit methods (covered by rp_unit checklist)
-    # No deprecated IRPActivityDiagram methods.
-
-    def decompose_swimlane(self, graph_swimlane: "IRPGraphElement") -> "IRPCollection":
-        """Decomposes the specified swimlane into two swimlanes.
-
-        Args:
-            graph_swimlane: The graphic element representing the swimlane to
-                decompose.
-
-        Returns:
-            The graphic elements representing the two new swimlanes.
-
-        Raises:
-            RhapsodyRuntimeException: If the decomposition fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPActivityDiagram::decomposeSwimlane(com.telelogic.rhapsody.core.IRPGraphElement graphSwimlane)
-        """
-        return IRPCollection(self.call_com(lambda: self._com.decomposeSwimlane(graph_swimlane._com)))
-
-    def get_flowchart(self) -> "IRPFlowchart":
-        """Returns the flowchart object underlying the activity diagram.
-
-        Returns:
-            The IRPFlowchart object underlying the activity diagram.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPActivityDiagram::getFlowchart()
-        """
-        result = self.call_com(lambda: self._com.getFlowchart())
-        return cast("IRPFlowchart", self.wrap(result))
-
-
-# Registration — ActivityDiagram intentionally not re-registered here
-# (existing "ActivityDiagram" -> IRPDiagram mapping preserved in model_diagrams.py)
 IRPModelElement.register_wrapper("CollaborationDiagram", IRPCollaborationDiagram)
 IRPModelElement.register_wrapper("ComponentDiagram", IRPComponentDiagram)
 IRPModelElement.register_wrapper("DeploymentDiagram", IRPDeploymentDiagram)

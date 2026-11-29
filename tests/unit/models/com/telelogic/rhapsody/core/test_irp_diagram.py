@@ -358,14 +358,6 @@ def test_diagram_set_show_diagram_frame_passes_flag() -> None:
     fake.setShowDiagramFrame.assert_called_once_with(1)
 
 
-def test_diagram_is_registered_for_meta_class_activity_diagram() -> None:
-    fake = make_fake_element("ActivityDiagram", properties={"name": "MainFlow"})
-
-    wrapped = IRPModelElement.wrap(fake)
-
-    assert isinstance(wrapped, IRPDiagram)
-
-
 def test_diagram_complete_relations_passes_graph_collection_and_scope() -> None:
     fake = make_fake_element("ActivityDiagram")
     diagram = IRPDiagram(fake)

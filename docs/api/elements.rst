@@ -50,6 +50,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_accept_time_event
    com/telelogic/rhapsody/core/irp_action
    com/telelogic/rhapsody/core/irp_action_block
+   com/telelogic/rhapsody/core/irp_activity_diagram
    com/telelogic/rhapsody/core/irp_actor
    com/telelogic/rhapsody/core/irp_application
    com/telelogic/rhapsody/core/irp_argument
