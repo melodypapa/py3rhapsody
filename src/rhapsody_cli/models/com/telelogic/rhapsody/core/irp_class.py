@@ -8,8 +8,8 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPCl
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPEvent, IRPEventReception
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type import IRPType
 
@@ -203,7 +203,7 @@ class IRPClass(IRPClassifier):
                 com.telelogic.rhapsody.core.IRPPort fromPort,
                 com.telelogic.rhapsody.core.IRPPort toPort)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPLink
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
 
         return cast(IRPLink, self.wrap(self.call_com(lambda: self._com.addLink(from_part._com, to_part._com, assoc._com, from_port._com, to_port._com))))
 
@@ -233,7 +233,7 @@ class IRPClass(IRPClassifier):
                 com.telelogic.rhapsody.core.IRPInstance classPort,
                 com.telelogic.rhapsody.core.IRPRelation assoc)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPLink
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
 
         return cast(IRPLink, self.wrap(self.call_com(lambda: self._com.addLinkToPartViaPort(to_part._com, part_port._com, class_port._com, assoc._com))))
 

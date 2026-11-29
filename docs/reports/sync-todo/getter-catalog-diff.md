@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 251 |
+| match | 297 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -761,6 +761,195 @@ review rather than a failure.
 | Python getter | COM member | Binding shape | Catalog shape | Status |
 | --- | --- | --- | --- | --- |
 | `value` | `value` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPGraphEdge
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `source` | `source` | property | property | match |
+| `target` | `target` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPGraphicalProperty
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `interface_name` | `interfaceName` | property | property | match |
+| `key` | `key` | property | property | match |
+| `value` | `value` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPMessagePoint
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `interaction_occurrence` | `interactionOccurrence` | property | property | match |
+| `interaction_operator` | `interactionOperator` | property | property | match |
+| `message` | `message` | property | property | match |
+| `type` | `type` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPGraphNode
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `is_panel_widget` | `isPanelWidget` | property | property | match |
+| `panel_widget_instance_path` | `panelWidgetInstancePath` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPConnector
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `connector_type` | `connectorType` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPPin
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `is_parameter` | `isParameter` | property | property | match |
+| `pin_direction` | `pinDirection` | property | property | match |
+| `pin_type` | `pinType` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPImageMap
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `interface_name` | `interfaceName` | property | property | match |
+| `is_guid` | `isGUID` | property | property | match |
+| `name` | `name` | property | property | match |
+| `picture_file_name` | `pictureFileName` | property | property | match |
+| `points` | `points` | property | property | match |
+| `shape` | `shape` | property | property | match |
+| `target` | `target` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPMatrixLayout
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPTableView
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `include_descendants` | `includeDescendants` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPLink
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `end1_multiplicity` | `end1Multiplicity` | property | property | match |
+| `end1_name` | `end1Name` | property | property | match |
+| `end2_multiplicity` | `end2Multiplicity` | property | property | match |
+| `end2_name` | `end2Name` | property | property | match |
+| `from_` | `From` | property | property | match |
+| `from_element` | `fromElement` | property | property | match |
+| `from_port` | `fromPort` | property | property | match |
+| `from_sys_ml_port` | `fromSysMLPort` | property | property | match |
+| `instantiates` | `instantiates` | property | property | match |
+| `other` | `other` | property | property | match |
+| `to` | `to` | property | property | match |
+| `to_element` | `toElement` | property | property | match |
+| `to_port` | `toPort` | property | property | match |
+| `to_sys_ml_port` | `toSysMLPort` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPMatrixView
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `include_descendants_from_scope` | `includeDescendantsFromScope` | property | property | match |
+| `include_descendants_to_scope` | `includeDescendantsToScope` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPGraphElement
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `associated_image` | `associatedImage` | property | property | match |
+| `graphical_parent` | `graphicalParent` | property | property | match |
+| `image_layout` | `imageLayout` | property | property | match |
+| `interface_name` | `interfaceName` | property | property | match |
+| `model_object` | `modelObject` | property | property | match |
+| `selected_image` | `selectedImage` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPTableLayout
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `column_count` | `ColumnCount` | property | property | match |
 
 ### Catalog properties with no matching Python property
 
