@@ -739,6 +739,7 @@ def apply_pywin32_authority(rows: Rows, interface_name: str, authority: Authorit
     backlog: Rows = []
     aliases = authority["documented_aliases"].get(interface_name, {})
     catalog_members = set(authority["catalog"].get(interface_name, {}))
+    java_not_implemented = set(authority.get("java_api_not_implemented", {}).get(interface_name, []))
     raw_unavailable = set(authority["documented_unavailable"].get(interface_name, []))
     for phantom in sorted(raw_unavailable & catalog_members):
         print(f"Warning: documented_unavailable lists {phantom} for {interface_name}, but the pywin32 catalog exposes it; the entry is ignored.", file=sys.stderr)
@@ -751,6 +752,10 @@ def apply_pywin32_authority(rows: Rows, interface_name: str, authority: Authorit
     def _documented_unavailable(row: Tuple[str, str, str, str, str]) -> bool:
         java_names = _java_members(row)
         return bool(java_names) and java_names.issubset(unavailable)
+
+    def _java_api_not_implemented(row: Tuple[str, str, str, str, str]) -> bool:
+        java_names = _java_members(row)
+        return bool(java_names) and java_names.issubset(java_not_implemented)
 
     def _has_documented_partial_unavailability(row: Tuple[str, str, str, str, str]) -> bool:
         java_names = _java_members(row)
@@ -793,9 +798,12 @@ def apply_pywin32_authority(rows: Rows, interface_name: str, authority: Authorit
         resolution_documented = intentionally_documented or bool(java_names and java_names.issubset(unavailable)) or _has_documented_partial_unavailability(row)
         wrapper_names = {label.split("()", maxsplit=1)[0] for label in row[0].split("; ") if label != "—"}
         alias_documented = bool(wrapper_names) and all(name in aliases for name in wrapper_names) and _alias_targets_java(aliases, wrapper_names, java_names)
+        java_stub_documentable = _java_api_not_implemented(row)
         remaining: List[str] = []
         for status in statuses:
             if status in _AUTHORITY_INFO_STATUSES:
+                continue
+            if java_stub_documentable:
                 continue
             if status in _DERIVED_ACCESSOR_STATUSES and (alias_documented or resolution_documented):
                 continue
@@ -808,6 +816,9 @@ def apply_pywin32_authority(rows: Rows, interface_name: str, authority: Authorit
             remaining.append(status)
 
         actionable = remaining
+        if java_stub_documentable:
+            informational.append((row[0], row[1], row[2], "JAVA_API_NOT_IMPLEMENTED", "Java API reports 'Not implemented'; the Python member is a NotImplementedError stub."))
+            continue
         if intentionally_documented and not actionable:
             backlog.append((row[0], row[1], row[2], "INTENTIONALLY_UNSUPPORTED_DOCUMENTED", _DOCUMENTED_UNAVAILABLE_RECOMMENDATION))
             continue
@@ -910,6 +921,22 @@ def _is_correct_com_binding(row: Tuple[str, str, str, str, str]) -> bool:
     return bool(python_names) and bool(com_names) and python_names.issubset(com_names)
 
 
+def reclassify_java_not_implemented(matched_rows: Rows, interface_name: str, authority: AuthorityData) -> Tuple[Rows, Rows]:
+    """Move Java-API-not-implemented members out of Correct Items into deviations."""
+    declared = set(authority.get("java_api_not_implemented", {}).get(interface_name, []))
+    if not declared:
+        return matched_rows, []
+    remaining: Rows = []
+    reclassified: Rows = []
+    for row in matched_rows:
+        java_names = {entry[: -len(" (method)")] for entry in row[1].split("; ") if entry.endswith(" (method)")}
+        if java_names and java_names.issubset(declared):
+            reclassified.append((row[0], row[1], row[2], "JAVA_API_NOT_IMPLEMENTED", "Java API reports 'Not implemented'; NotImplementedError stub."))
+        else:
+            remaining.append(row)
+    return remaining, reclassified
+
+
 def promote_correct_com_bindings(informational_rows: Rows) -> Tuple[Rows, Rows]:
     """Split informational rows into (remaining, correct bindings rendered as MATCH)."""
     remaining: Rows = []
@@ -1007,6 +1034,7 @@ def render_markdown_report(
         f"(actionable `{len(rows)}`, expected binding differences `{len(informational_rows or [])}`, "
         f"wrapper backlog `{len(backlog_rows or [])}`)",
         "- Status legend: `MATCH` verified binding · `UNAVAILABLE_DOCUMENTED` pywin32 lacks the member (NotImplementedError stub) · "
+        "`JAVA_API_NOT_IMPLEMENTED` Java API reports 'Not implemented' (NotImplementedError stub) · "
         "`ALIAS_DOCUMENTED` documented alias · actionable rows are named by code in `Comparison details`",
     ]
 
@@ -1136,6 +1164,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.source == "authority":
             informational_rows, correct_bindings = promote_correct_com_bindings(informational_rows)
             matched_rows = sorted(matched_rows + correct_bindings, key=lambda row: row[0])
+        matched_rows, java_stub_rows = reclassify_java_not_implemented(matched_rows, args.java_interface, authority)
+        informational_rows = list(informational_rows) + java_stub_rows
         wrapper_path = wrapper_source.relative_to(repository_root).as_posix()
         markdown = render_markdown_report(
             args.java_interface,

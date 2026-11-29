@@ -1,6 +1,6 @@
 # Sync todo — `common`
 
-**7 classes** · ✅ 4 archived · ⚠️ 2 complete with deviation · ⬜ 1 open
+**7 classes** · ✅ 5 archived · ⚠️ 1 complete with deviation · ⬜ 1 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -28,7 +28,7 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 | 3 | `irp_enumeration_literal_api_report` | IRPEnumerationLiteral | `rhapsody_cli/models/elements/common/model_misc.py` | 1 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 4 | `irp_constraint_api_report` | IRPConstraint | `rhapsody_cli/models/elements/common/model_misc.py` | 1 | 1 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
 | 5 | `irp_comment_api_report` | IRPComment | `rhapsody_cli/models/elements/common/model_misc.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 6 | `irp_type_remediation` | IRPType | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
+| 6 | `irp_type_remediation` | IRPType | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 7 | `irp_type_api_report` | IRPType | `models/elements/common/model_other_model.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 
 ## Row details
@@ -114,18 +114,19 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 </details>
 
 <details>
-<summary><code>irp_type_remediation</code> · IRPType · 8/8 steps · ⚠️ complete with deviation</summary>
+<summary><code>irp_type_remediation</code> · IRPType · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-03-19):** sync work is complete with approved live setter deviations; P0 rows and issue #202 remain open. This is not a live-green claim.
+- **Status (2026-11-29):** all five typedef setter skips resolved by the Java API hint — setters require the type's kind to be `Typedef`; the integration fixture now sets that precondition. 12/12 live tests pass, 0 skips; P0 row removed.
 - **Baseline:** 10 property-shape conversions. `is_enum` follows JavaDoc's Language-kind declaration parsing; `is_kind_enumeration` checks the Enumeration kind.
 - [x] ① §1 — member checklist and getter matrix published.
 - [x] ② §2
 - [x] ③ §3 — all 10 property members reconciled against JavaDoc/catalog; validator reports 0 actionable deviations.
 - [x] ④ §4 — fake-COM unit coverage: 37 passed, 95 statements / 0 branches, 100.00%; full unit suite 2323 passed.
-- [x] ⑤ §5 — Complete with deviation: 12 integration tests, 7 passed and 5 explicitly user-approved skips for typedef-base/typedef-flag/multiplicity setters. Enumeration literal add/delete and the kind predicates pass; the exact setter skips are in the P0 index and issue #202. Not live-green.
+- [x] ⑤ §5 — Windows live run 2026-11-29: `PYTHONPATH=src python -m pytest tests/integration/models/com/telelogic/rhapsody/core/test_irp_type.py --rhapsody-hidden-ui -q -o addopts=` → **12 passed** in 27.43s, 0 failed / 0 skipped / 0 xfail. The Java API probe reported `Typedef details can be set only for a type of kind 'Typedef'`; the new `_create_typedef` fixture sets `kind = "Typedef"` so `typedef_base_type`, `is_typedef_constant`, `is_typedef_ordered`, `is_typedef_reference`, and `typedef_multiplicity` all round-trip live. Enumeration literal add/delete and kind predicates still pass.
 - [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_type.md` checked/updated.
 - [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_type.rst` checked for every public member.
-- [x] ⑧ §8 — validator 0 deviations; `verify_sync.py IRPType --strict-getters` green; skill harness 90 passed; full unit suite 2323 passed; integration 7 passed / 5 approved skips; Ruff, Black, and mypy clean. The skipped live behavior remains a P0 and issue #202.
+- [x] ⑧ §8 — validator 0 deviations; `verify_sync.py IRPType --strict-getters` green; skill harness 90 passed; full unit suite 2434 passed; integration 12 passed / 0 skipped; Ruff, Black, and mypy clean. All former setter blockers resolved; no P0 row remains.
+- [x] ⑧ §8 (re-run 2026-11-29, branch `feature/relations-api-sync`, Windows) — Java API exception message identified the missing `Typedef` kind precondition; integration fixture and skip markers updated, P0 row removed. Row archived.
 
 </details>
 

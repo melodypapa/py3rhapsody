@@ -401,10 +401,10 @@ class TestApplyGeneralizationExtras:
             parent,
         )
 
-        generalization.set_derived_class.assert_called_once_with(parent)
-        generalization.set_base_class.assert_called_once_with(base)
-        generalization.set_visibility.assert_called_once_with("public")
-        generalization.set_is_virtual.assert_called_once_with(True)
+        assert generalization.derived_class is parent
+        assert generalization.base_class is base
+        assert generalization.visibility == "public"
+        assert generalization.is_virtual is True
 
 
 class TestApplyRelationExtras:
@@ -714,3 +714,103 @@ class TestImportStats:
             stats = importer.import_template(data, root)
 
         assert any("Missing" in warning for warning in cast(List[str], stats["warnings"]))
+
+
+class TestTwoPhaseImport:
+    """Task 10c: phase 1 creates structure, phase 2 wires references.
+
+    Discriminator: resolve_classifier consults a registry that only
+    find_or_create_* populates. Single-pass: the Operation's extras run
+    before MyType exists -> resolve fails -> op.returns is never set.
+    Two-phase: extras run after all creation -> resolve succeeds.
+    """
+
+    def test_forward_type_reference_binds(self) -> None:
+        importer = _make_importer()
+        root = MagicMock()
+        root.get_nested_elements.return_value = []
+        registry: Dict[str, MagicMock] = {}
+        add_order: List[str] = []
+
+        def add_new_aggr(meta_class: str, name: str) -> MagicMock:
+            element = MagicMock()
+            element.get_nested_elements.return_value = []
+            element.add_new_aggr = add_new_aggr
+            element.add_global_function = add_new_aggr
+            add_order.append(name)
+            registry[name] = element
+            return element
+
+        root.add_new_aggr = add_new_aggr
+
+        def fake_find_by_name(parent: object, meta_class: str, name: str) -> object:
+            return registry.get(name)
+
+        with patch.object(importer, "find_child_by_name", side_effect=fake_find_by_name):
+            with patch.object(importer, "resolve_classifier", side_effect=lambda name: registry.get(name)):
+                data = {
+                    "version": 1,
+                    "rhapsody-model": [
+                        {
+                            "name": "Cls",
+                            "type": "Class",
+                            "children": [
+                                {"name": "op", "type": "Operation", "return_type": "MyType"},
+                            ],
+                        },
+                        {"name": "MyType", "type": "Type"},
+                    ],
+                }
+                stats = importer.import_template(data, root)
+
+        assert add_order == ["Cls", "op", "MyType"]  # file order preserved in phase 1
+        op = registry["op"]
+        assert op.returns is registry["MyType"]  # binding happened (attribute assignment)
+        assert stats["unresolved"] == []
+
+
+class TestNewMetaclasses:
+    """Task 11b: Actor/UseCase/Statechart/Requirement/Constraint import."""
+
+    def test_accepts_v1_files_and_rejects_future_versions(self) -> None:
+        importer = _make_importer()
+        root = MagicMock()
+        root.get_nested_elements.return_value = []
+
+        importer.import_template({"version": 1, "rhapsody-model": []}, root)
+
+        with pytest.raises(CliExecutionError, match="Unsupported schema version"):
+            importer.import_template({"version": 99, "rhapsody-model": []}, root)
+
+    def test_creates_new_metaclasses_in_file_order(self) -> None:
+        importer = _make_importer()
+        root = MagicMock()
+        root.get_nested_elements.return_value = []
+        data = {
+            "version": 2,
+            "rhapsody-model": [
+                {"name": "User", "type": "Actor"},
+                {"name": "Checkout", "type": "UseCase"},
+                {"name": "Demo_Statechart", "type": "Statechart"},
+                {"name": "REQ_Login", "type": "Requirement", "requirement_id": "REQ-42", "body": "shall log in"},
+                {"name": "MaxLatency", "type": "Constraint"},
+            ],
+        }
+
+        stats = importer.import_template(data, root)
+
+        root.add_new_aggr.assert_any_call("Actor", "User")
+        root.add_new_aggr.assert_any_call("UseCase", "Checkout")
+        root.add_new_aggr.assert_any_call("Statechart", "Demo_Statechart")
+        root.add_new_aggr.assert_any_call("Requirement", "REQ_Login")
+        root.add_new_aggr.assert_any_call("Constraint", "MaxLatency")
+        assert stats["created"] == 5
+
+    def test_requirement_extras_set_id_and_body(self) -> None:
+        importer = _make_importer()
+        requirement = MagicMock()
+
+        importer._apply_requirement_extras(requirement, {"requirement_id": "REQ-7", "body": "text"})
+
+        assert requirement.requirement_id == "REQ-7"
+        requirement.set_body.assert_called_once_with("text")

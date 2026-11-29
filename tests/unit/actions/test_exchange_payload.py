@@ -47,7 +47,7 @@ def test_export_json_payload_default_scope(capsys: MagicMock) -> None:
 
 def test_import_json_payload(capsys: MagicMock) -> None:
     action = ImportAction()
-    args = MagicMock(path="Target", file="in.yaml", format="json")
+    args = MagicMock(path="Target", file="in.yaml", format="json", dry_run=False, no_save=False, strict=False)
     stats = {"created": 2, "found": 1, "skipped": 0, "warnings": ["Cannot resolve return_type 'Missing'"]}
 
     with patch.object(action, "_connect_app", return_value=MagicMock()):
@@ -64,13 +64,14 @@ def test_import_json_payload(capsys: MagicMock) -> None:
         "created": 2,
         "found": 1,
         "warnings": ["Cannot resolve return_type 'Missing'"],
+        "unresolved": [],
         "saved": True,
     }
 
 
 def test_import_table_mode_prints_summary(capsys: MagicMock) -> None:
     action = ImportAction()
-    args = MagicMock(path=None, file="in.yaml", format="table")
+    args = MagicMock(path=None, file="in.yaml", format="table", dry_run=False, no_save=False, strict=False)
     stats = {"created": 2, "found": 1, "skipped": 0, "warnings": []}
 
     with patch.object(action, "_connect_app", return_value=MagicMock()):

@@ -11,7 +11,18 @@
 
 | Python model wrapper | Java API | pywin32 | Comparison status | Recommended change |
 | --- | --- | --- | --- | --- |
-| — | — | — | PASS | No change needed. |
+
+## Expected Binding Differences
+
+| Python model wrapper | Java API | pywin32 | Status | Recommended change |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
+
+## Wrapper Backlog
+
+| Python model wrapper | Java API | pywin32 | Status | Recommended change |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
 
 <details>
 <summary>Correct items (20) — bindings verified against pywin32</summary>
@@ -23,6 +34,8 @@
 | --- | --- | --- | --- | --- |
 | add_qualifier() -> addQualifier | addQualifier (method) | addQualifier (method) | MATCH | — |
 | get_association_class() -> getAssociationClass | getAssociationClass (method) | getAssociationClass (method) | MATCH | — |
+| get_qualifier_type() -> getQualifierType; set_qualifier_type() -> setQualifierType | getQualifierType (method); setQualifierType (method) | getQualifierType (method); setQualifierType (method) | MATCH | — |
+| get_qualifiers() -> getQualifiers | getQualifiers (method) | getQualifiers (method) | MATCH | — |
 | inverse (property) -> inverse; set_inverse() -> setInverse | getInverse (method); setInverse (method) | inverse (property); setInverse (method) | MATCH | — |
 | is_navigable (property) -> isNavigable | getIsNavigable (method); setIsNavigable (method) | isNavigable (property) | MATCH | — |
 | is_symmetric (property) -> isSymmetric | getIsSymmetric (method) | isSymmetric (property) | MATCH | — |
@@ -33,8 +46,6 @@
 | of_class (property) -> ofClass | getOfClass (method); setOfClass (method) | ofClass (property) | MATCH | — |
 | other_class (property) -> otherClass | getOtherClass (method); setOtherClass (method) | otherClass (property) | MATCH | — |
 | qualifier (property) -> qualifier | getQualifier (method); setQualifier (method) | qualifier (property) | MATCH | — |
-| get_qualifier_type() -> getQualifierType; set_qualifier_type() -> setQualifierType | getQualifierType (method); setQualifierType (method) | getQualifierType (method); setQualifierType (method) | MATCH | — |
-| get_qualifiers() -> getQualifiers | getQualifiers (method) | getQualifiers (method) | MATCH | — |
 | relation_label (property) -> relationLabel | getRelationLabel (method); setRelationLabel (method) | relationLabel (property) | MATCH | — |
 | relation_link_name (property) -> relationLinkName | getRelationLinkName (method); setRelationLinkName (method) | relationLinkName (property) | MATCH | — |
 | relation_role_name (property) -> relationRoleName | getRelationRoleName (method); setRelationRoleName (method) | relationRoleName (property) | MATCH | — |

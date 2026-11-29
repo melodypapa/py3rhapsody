@@ -28,6 +28,7 @@ from typing import TYPE_CHECKING, Dict, List, Optional, cast
 from unittest.mock import MagicMock
 
 from rhapsody_cli.exchange.exporter import RhapsodyExporter
+from rhapsody_cli.exchange.schema import SCHEMA_VERSION
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
@@ -54,7 +55,7 @@ class TestExport:
 
         result = exporter.export(project)
 
-        assert result["version"] == 1
+        assert result["version"] == SCHEMA_VERSION
         assert result["project"] == "MyProject"
         assert result["rhapsody-model"] == []
 
@@ -435,9 +436,9 @@ class TestExportGeneralization:
         gen = MagicMock()
         gen.meta_class = "Generalization"
         gen.name = "gen1"
-        gen.get_base_class.return_value = base
-        gen.get_visibility.return_value = "public"
-        gen.get_is_virtual.return_value = True
+        gen.base_class = base
+        gen.visibility = "public"
+        gen.is_virtual = True
         gen.stereotypes = []
         gen.all_tags = []
         exporter = _make_exporter()
@@ -662,7 +663,7 @@ class TestExportStats:
 
         data = exporter.export(project)
 
-        assert data["version"] == 1  # file schema unchanged
+        assert data["version"] == SCHEMA_VERSION  # file schema version
         stats = exporter.exchange_stats
         assert stats["elements"] == 1
         assert stats["skipped"] == [{"name": "Weird", "meta_class": "SomeUnknownType"}]
@@ -682,3 +683,58 @@ class TestExportStats:
         exporter.export(project)
 
         assert exporter.exchange_stats == {"elements": 0, "skipped": []}
+
+
+class TestNewMetaclasses:
+    """Task 11b: Actor/UseCase/Statechart/Requirement/Constraint export."""
+
+    @staticmethod
+    def _element(meta_class: str, name: str) -> MagicMock:
+        element = MagicMock()
+        element.meta_class = meta_class
+        element.name = name
+        element.stereotypes = []
+        element.all_tags = []
+        element.get_nested_elements.return_value = []
+        return element
+
+    def test_exports_actor_and_use_case_as_containers(self) -> None:
+        exporter = _make_exporter()
+
+        actor = exporter._export_element(self._element("Actor", "User"))
+        use_case = exporter._export_element(self._element("UseCase", "Checkout"))
+
+        assert actor is not None and actor["type"] == "Actor" and actor["name"] == "User"
+        assert use_case is not None and use_case["type"] == "UseCase" and use_case["name"] == "Checkout"
+
+    def test_exports_statechart_shell(self) -> None:
+        exporter = _make_exporter()
+        statechart = self._element("Statechart", "Demo_Statechart")
+        statechart.is_main_behavior = 1
+
+        spec = exporter._export_element(statechart)
+
+        assert spec is not None
+        assert spec["type"] == "Statechart"
+        assert spec["is_main_behavior"] is True
+
+    def test_exports_requirement_id_and_body(self) -> None:
+        exporter = _make_exporter()
+        requirement = self._element("Requirement", "REQ_Login")
+        requirement.requirement_id = "REQ-42"
+        requirement.get_body.return_value = "The system shall log in."
+
+        spec = exporter._export_element(requirement)
+
+        assert spec is not None
+        assert spec["requirement_id"] == "REQ-42"
+        assert spec["body"] == "The system shall log in."
+
+    def test_exports_constraint(self) -> None:
+        exporter = _make_exporter()
+
+        spec = exporter._export_element(self._element("Constraint", "MaxLatency"))
+
+        assert spec is not None
+        assert spec["type"] == "Constraint"
+        assert spec["name"] == "MaxLatency"

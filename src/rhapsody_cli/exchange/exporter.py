@@ -81,6 +81,11 @@ class RhapsodyExporter(RhapsodyModelHelper):
             "Port": self._export_port,
             "Event": self._export_event,
             "EventReception": self._export_event_reception,
+            "Actor": self._export_actor,
+            "UseCase": self._export_use_case,
+            "Statechart": self._export_statechart,
+            "Requirement": self._export_requirement,
+            "Constraint": self._export_constraint,
         }
         exporter = dispatch.get(meta_class)
         if exporter is None:
@@ -182,14 +187,14 @@ class RhapsodyExporter(RhapsodyModelHelper):
 
     def _export_generalization(self, gen: IRPModelElement) -> Dict[str, object]:
         spec: Dict[str, object] = {"name": gen.name, "type": "Generalization"}
-        base = self._safe_get(gen, "get_base_class")
+        base = self._safe_prop(gen, "base_class")
         base_name = self._classifier_name(base)
         if base_name:
             spec["base_class"] = base_name
-        visibility = self._safe_get(gen, "get_visibility")
+        visibility = self._safe_prop(gen, "visibility")
         if visibility:
             spec["visibility"] = visibility
-        is_virtual = self._safe_get(gen, "get_is_virtual")
+        is_virtual = self._safe_prop(gen, "is_virtual")
         if is_virtual is not None:
             spec["is_virtual"] = bool(is_virtual)
         return spec
@@ -260,6 +265,37 @@ class RhapsodyExporter(RhapsodyModelHelper):
         if event_name:
             spec["event"] = event_name
         return spec
+
+    def _export_actor(self, actor: IRPModelElement) -> Dict[str, object]:
+        """Actors are classifier containers; children (ports, operations) round-trip."""
+        return self._export_container(actor, "Actor")
+
+    def _export_use_case(self, use_case: IRPModelElement) -> Dict[str, object]:
+        """Use cases are classifier containers; children (operations) round-trip."""
+        return self._export_container(use_case, "UseCase")
+
+    def _export_statechart(self, statechart: IRPModelElement) -> Dict[str, object]:
+        """Export a statechart shell (name/type); state contents remain out of scope."""
+        spec: Dict[str, object] = {"name": statechart.name, "type": "Statechart"}
+        is_main = self._safe_prop(statechart, "is_main_behavior")
+        if is_main is not None:
+            spec["is_main_behavior"] = bool(is_main)
+        return spec
+
+    def _export_requirement(self, requirement: IRPModelElement) -> Dict[str, object]:
+        """Export a requirement's ID and free-text body."""
+        spec: Dict[str, object] = {"name": requirement.name, "type": "Requirement"}
+        requirement_id = self._safe_prop(requirement, "requirement_id")
+        if requirement_id:
+            spec["requirement_id"] = requirement_id
+        body = self._safe_get(requirement, "get_body")
+        if body:
+            spec["body"] = body
+        return spec
+
+    def _export_constraint(self, constraint: IRPModelElement) -> Dict[str, object]:
+        """Export a constraint element (name/type plus common stereotypes/tags)."""
+        return {"name": constraint.name, "type": "Constraint"}
 
     def _export_stereotypes(self, element: IRPModelElement) -> List[str]:
         result: List[str] = []

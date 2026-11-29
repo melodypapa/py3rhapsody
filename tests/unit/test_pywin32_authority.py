@@ -70,6 +70,7 @@ def test_load_authority_round_trip(tmp_path: Path) -> None:
         documented_aliases={"IRPExample": {"get_add": "addItem"}},
         documented_unavailable={"IRPExample": ["toList"]},
         documented_intentionally_unsupported={"IRPExample": ["legacyItem"]},
+        java_api_not_implemented={"IRPExample": ["overrideInheritance"]},
         signatures={},
     )
 

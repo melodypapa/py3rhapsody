@@ -5184,6 +5184,12 @@
       "updateContainedDiagramsOnServer"
     ]
   },
+  "java_api_not_implemented": {
+    "IRPStatechart": [
+      "overrideInheritance",
+      "unoverrideInheritance"
+    ]
+  },
   "signatures": {
     "IRPActor": {
       "addActivityDiagram": {
