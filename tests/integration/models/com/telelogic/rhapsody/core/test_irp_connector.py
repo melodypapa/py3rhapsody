@@ -6,10 +6,10 @@ import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_connector import IRPConnector
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPTransition
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_transition import IRPTransition
 
 
 @pytest.mark.integration

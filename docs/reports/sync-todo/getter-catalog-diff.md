@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 319 |
+| match | 324 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -994,6 +994,22 @@ review rather than a failure.
 | --- | --- | --- | --- | --- |
 | `base_event` | `baseEvent` | property | property | match |
 | `super_event` | `superEvent` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPTransition
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `is_overridden` | `isOverridden` | property | property | match |
+| `its_label` | `itsLabel` | property | property | match |
+| `its_source` | `itsSource` | property | property | match |
+| `its_statechart` | `itsStatechart` | property | property | match |
+| `its_target` | `itsTarget` | property | property | match |
 
 ### Catalog properties with no matching Python property
 

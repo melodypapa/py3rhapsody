@@ -96,7 +96,6 @@ if TYPE_CHECKING:
         IRPInteractionOccurrence,
         IRPInteractionOperand,
         IRPInteractionOperator,
-        IRPTransition,
         IRPTrigger,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
@@ -125,6 +124,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout import IRPTableLayout
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_view import IRPTableView
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates import IRPTemplateInstantiation, IRPTemplateInstantiationParameter, IRPTemplateParameter
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_transition import IRPTransition
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type import IRPType
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import AddToModelMode, IRPUnit
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case import IRPUseCase
@@ -251,7 +251,7 @@ _EXPORT_MODULES = {
     "IRPTemplateInstantiationParameter": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates",
     "IRPTemplateParameter": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates",
     "IRPTimingDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
-    "IRPTransition": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
+    "IRPTransition": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_transition",
     "IRPTrigger": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
     "IRPType": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type",
     "IRPUnit": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit",
