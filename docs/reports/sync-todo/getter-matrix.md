@@ -220,7 +220,7 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `is_typedef_ordered` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_type.py::test_is_predicates_and_flags_read_as_ints_on_plain_type` | identity/value | OK |
 | `is_typedef_reference` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_type.py::test_is_predicates_and_flags_read_as_ints_on_plain_type` | identity/value | OK |
 | `kind` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_type.py::test_kind_roundtrip` | identity/value | OK |
-| `typedef_base_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_type.py::test_get_typedef_base_type` | none | MISSING |
+| `typedef_base_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_type.py::test_get_typedef_base_type` | identity/value | OK |
 | `typedef_multiplicity` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_type.py::test_get_typedef_multiplicity` | identity/value | OK |
 
 ## IRPUnit
