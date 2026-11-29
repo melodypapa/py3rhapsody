@@ -28,18 +28,18 @@ class IRPFlowchart(IRPStatechart):
     """
 
     # IRPFlowchart method parity checklist:
-    # [x] is_analysis_only               [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] its_owner                      [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] swimlanes                      [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] add_accept_event_action        [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] add_accept_time_event          [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] add_activity_parameter         [x] impl  [x] docstring  [x] unit test  [ ] integration test (approved skip; #202)
-    # [x] add_call_behavior              [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] add_call_operation             [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] add_object_node                [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] add_reference_activity         [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] add_swimlane                   [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_flowchart_diagram          [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] is_analysis_only               [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] its_owner                      [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] swimlanes                      [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] add_accept_event_action        [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] add_accept_time_event          [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] add_activity_parameter         [x] impl  [x] docstring  [x] unit test  [ ] integration test (live COM returns None; no parameter appears)
+    # [x] add_call_behavior              [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] add_call_operation             [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] add_object_node                [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] add_reference_activity         [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] add_swimlane                   [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] get_flowchart_diagram          [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [inherited] irp_class methods (covered by irp_class checklist)
     # [inherited] irp_classifier methods (covered by irp_classifier checklist)
     # [inherited] irp_model_element methods (covered by irp_model_element checklist)

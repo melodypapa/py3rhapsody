@@ -10,8 +10,12 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock
 
+import pytest
+
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
@@ -401,8 +405,9 @@ def test_allow_ge_refresh() -> None:
 def test_allow_rmm_remote_oslc_links_load() -> None:
     fake = make_fake_element("Application")
     app = _app(fake)
-    app.allow_rmm_remote_oslc_links_load(3)
-    fake.allowRmmRemoteOslcLinksLoad.assert_called_once_with(3)
+    with pytest.raises(NotImplementedError):
+        app.allow_rmm_remote_oslc_links_load(3)
+    fake.allowRmmRemoteOslcLinksLoad.assert_not_called()
 
 
 def test_get_application_connection_string() -> None:
@@ -454,11 +459,10 @@ def test_apply_new_terms_profile() -> None:
 
 def test_apply_window_layout() -> None:
     fake = make_fake_element("Application")
-    fake.applyWindowLayout.return_value = 7
     app = _app(fake)
-    result = app.apply_window_layout("value")
-    fake.applyWindowLayout.assert_called_once_with("value")
-    assert isinstance(result, int)
+    with pytest.raises(NotImplementedError):
+        app.apply_window_layout("Default")
+    fake.applyWindowLayout.assert_not_called()
 
 
 def test_arc_check_out() -> None:
@@ -605,20 +609,18 @@ def test_create_domain_from_profile() -> None:
 
 def test_create_embedded_web_view_window() -> None:
     fake = make_fake_element("Application")
-    fake.createEmbeddedWebViewWindow.return_value = 7
     app = _app(fake)
-    result = app.create_embedded_web_view_window("value", "value", "value")
-    fake.createEmbeddedWebViewWindow.assert_called_once_with("value", "value", "value")
-    assert isinstance(result, int)
+    with pytest.raises(NotImplementedError):
+        app.create_embedded_web_view_window("help.html", "dialog", "main")
+    fake.createEmbeddedWebViewWindow.assert_not_called()
 
 
 def test_create_progress_bar() -> None:
     fake = make_fake_element("Application")
-    fake.createProgressBar.return_value = object()
     app = _app(fake)
-    result = app.create_progress_bar("value")
-    fake.createProgressBar.assert_called_once_with("value")
-    assert result is not None
+    with pytest.raises(NotImplementedError):
+        app.create_progress_bar("Code generation")
+    fake.createProgressBar.assert_not_called()
 
 
 def test_get_dm_bool_property() -> None:
@@ -712,20 +714,33 @@ def test_delete_project_from_list() -> None:
 
 def test_delete_window_layout() -> None:
     fake = make_fake_element("Application")
-    fake.deleteWindowLayout.return_value = 7
     app = _app(fake)
-    result = app.delete_window_layout("value")
-    fake.deleteWindowLayout.assert_called_once_with("value")
-    assert isinstance(result, int)
+    with pytest.raises(NotImplementedError):
+        app.delete_window_layout("Default")
+    fake.deleteWindowLayout.assert_not_called()
 
 
-def test_get_diagram_of_selected_element() -> None:
+def test_get_diagram_of_selected_element_wraps_the_com_result() -> None:
     fake = make_fake_element("Application")
-    fake.getDiagramOfSelectedElement.return_value = object()
+    diagram = make_fake_element("Diagram", properties={"name": "SelectedDiagram"})
+    fake.getDiagramOfSelectedElement.return_value = diagram
     app = _app(fake)
+
     result = app.get_diagram_of_selected_element()
+
     fake.getDiagramOfSelectedElement.assert_called_once_with()
-    assert result is not None
+    assert isinstance(result, IRPDiagram)
+    assert result._com is diagram
+
+
+def test_get_diagram_of_selected_element_returns_none_without_a_selection() -> None:
+    fake = make_fake_element("Application")
+    fake.getDiagramOfSelectedElement.return_value = None
+
+    result = _app(fake).get_diagram_of_selected_element()
+
+    fake.getDiagramOfSelectedElement.assert_called_once_with()
+    assert result is None
 
 
 def test_disconnect_from_target() -> None:
@@ -819,11 +834,10 @@ def test_expand_string_keywords() -> None:
 
 def test_export_window_layout() -> None:
     fake = make_fake_element("Application")
-    fake.exportWindowLayout.return_value = 7
     app = _app(fake)
-    result = app.export_window_layout("value", "value", 3)
-    fake.exportWindowLayout.assert_called_once_with("value", "value", 3)
-    assert isinstance(result, int)
+    with pytest.raises(NotImplementedError):
+        app.export_window_layout("Default", "C:/Temp/Default.rhp", 0)
+    fake.exportWindowLayout.assert_not_called()
 
 
 def test_fixpack() -> None:
@@ -873,18 +887,18 @@ def test_generate_with_dependencies() -> None:
 
 def test_get_helper_status() -> None:
     fake = make_fake_element("Application")
-    fake.getHelperStatus.return_value = 7
     app = _app(fake)
-    result = app.get_helper_status("value")
-    fake.getHelperStatus.assert_called_once_with("value")
-    assert isinstance(result, int)
+    with pytest.raises(NotImplementedError):
+        app.get_helper_status("ExampleHelper")
+    fake.getHelperStatus.assert_not_called()
 
 
 def test_set_helper_status() -> None:
     fake = make_fake_element("Application")
     app = _app(fake)
-    app.set_helper_status("value", 3)
-    fake.setHelperStatus.assert_called_once_with("value", 3)
+    with pytest.raises(NotImplementedError):
+        app.set_helper_status("ExampleHelper", 1)
+    fake.setHelperStatus.assert_not_called()
 
 
 def test_high_light_element() -> None:
@@ -935,11 +949,10 @@ def test_import_tlb() -> None:
 
 def test_import_window_layout() -> None:
     fake = make_fake_element("Application")
-    fake.importWindowLayout.return_value = 7
     app = _app(fake)
-    result = app.import_window_layout("value", 3)
-    fake.importWindowLayout.assert_called_once_with("value", 3)
-    assert isinstance(result, int)
+    with pytest.raises(NotImplementedError):
+        app.import_window_layout("C:/Temp/Default.rhp", 0)
+    fake.importWindowLayout.assert_not_called()
 
 
 def test_get_ini_file_parameter_value() -> None:
@@ -1025,11 +1038,10 @@ def test_is_rhapsody_file_type() -> None:
 
 def test_is_valid_web_view() -> None:
     fake = make_fake_element("Application")
-    fake.isValidWebView.return_value = 7
     app = _app(fake)
-    result = app.is_valid_web_view(3)
-    fake.isValidWebView.assert_called_once_with(3)
-    assert isinstance(result, int)
+    with pytest.raises(NotImplementedError):
+        app.is_valid_web_view(1)
+    fake.isValidWebView.assert_not_called()
 
 
 def test_get_language() -> None:
@@ -1247,11 +1259,10 @@ def test_get_output_window_text() -> None:
 
 def test_get_progress_bar() -> None:
     fake = make_fake_element("Application")
-    fake.getProgressBar.return_value = object()
     app = _app(fake)
-    result = app.get_progress_bar("value")
-    fake.getProgressBar.assert_called_once_with("value")
-    assert result is not None
+    with pytest.raises(NotImplementedError):
+        app.get_progress_bar("Code generation")
+    fake.getProgressBar.assert_not_called()
 
 
 def test_rebuild() -> None:
@@ -1329,21 +1340,19 @@ def test_register_com_client() -> None:
 
 def test_remove_progress_bar() -> None:
     fake = make_fake_element("Application")
-    fake.removeProgressBar.return_value = 7
-    arg_0 = make_fake_element("Element")
+    progress = IRPModelElement(make_fake_element("ProgressBar"))
     app = _app(fake)
-    result = app.remove_progress_bar(arg_0)
-    fake.removeProgressBar.assert_called_once_with(arg_0._com)
-    assert isinstance(result, int)
+    with pytest.raises(NotImplementedError):
+        app.remove_progress_bar(progress)
+    fake.removeProgressBar.assert_not_called()
 
 
 def test_rename_window_layout() -> None:
     fake = make_fake_element("Application")
-    fake.renameWindowLayout.return_value = 7
     app = _app(fake)
-    result = app.rename_window_layout("value", "value")
-    fake.renameWindowLayout.assert_called_once_with("value", "value")
-    assert isinstance(result, int)
+    with pytest.raises(NotImplementedError):
+        app.rename_window_layout("OldLayout", "NewLayout")
+    fake.renameWindowLayout.assert_not_called()
 
 
 def test_report() -> None:
@@ -1355,11 +1364,10 @@ def test_report() -> None:
 
 def test_reset_window_layout() -> None:
     fake = make_fake_element("Application")
-    fake.resetWindowLayout.return_value = 7
     app = _app(fake)
-    result = app.reset_window_layout()
-    fake.resetWindowLayout.assert_called_once_with()
-    assert isinstance(result, int)
+    with pytest.raises(NotImplementedError):
+        app.reset_window_layout()
+    fake.resetWindowLayout.assert_not_called()
 
 
 def test_get_rhapsody_handle_error_function() -> None:
@@ -1435,17 +1443,17 @@ def test_run_helper_with_parameters() -> None:
 def test_save_check_model_result() -> None:
     fake = make_fake_element("Application")
     app = _app(fake)
-    app.save_check_model_result("value", 3, 3)
-    fake.saveCheckModelResult.assert_called_once_with("value", 3, 3)
+    with pytest.raises(NotImplementedError):
+        app.save_check_model_result("C:/Temp/check.csv", 1, 0)
+    fake.saveCheckModelResult.assert_not_called()
 
 
 def test_save_window_layout() -> None:
     fake = make_fake_element("Application")
-    fake.saveWindowLayout.return_value = 7
     app = _app(fake)
-    result = app.save_window_layout("value", 3)
-    fake.saveWindowLayout.assert_called_once_with("value", 3)
-    assert isinstance(result, int)
+    with pytest.raises(NotImplementedError):
+        app.save_window_layout("Default", 0)
+    fake.saveWindowLayout.assert_not_called()
 
 
 def test_select_graph_elements() -> None:
@@ -1634,27 +1642,26 @@ def test_version_number_long() -> None:
 
 def test_get_web_view_url() -> None:
     fake = make_fake_element("Application")
-    fake.getWebViewURL.return_value = "result"
     app = _app(fake)
-    result = app.get_web_view_url(3)
-    fake.getWebViewURL.assert_called_once_with(3)
-    assert isinstance(result, str)
+    with pytest.raises(NotImplementedError):
+        app.get_web_view_url(1)
+    fake.getWebViewURL.assert_not_called()
 
 
 def test_set_web_view_url() -> None:
     fake = make_fake_element("Application")
     app = _app(fake)
-    app.set_web_view_url(3, "value")
-    fake.setWebViewURL.assert_called_once_with(3, "value")
+    with pytest.raises(NotImplementedError):
+        app.set_web_view_url(1, "https://example.invalid")
+    fake.setWebViewURL.assert_not_called()
 
 
 def test_get_window_layout_list() -> None:
     fake = make_fake_element("Application")
-    fake.getWindowLayoutList.return_value = make_fake_collection([])
     app = _app(fake)
-    result = app.get_window_layout_list()
-    fake.getWindowLayoutList.assert_called_once_with()
-    assert result is not None
+    with pytest.raises(NotImplementedError):
+        app.get_window_layout_list()
+    fake.getWindowLayoutList.assert_not_called()
 
 
 def test_write_to_output_window() -> None:

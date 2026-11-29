@@ -656,7 +656,7 @@ class IRPClassifier(IRPUnit):
         """
         from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
 
-        return cast(IRPFlowchart, self.wrap(self.get_com_property(self._com, "activityDiagram")))
+        return IRPFlowchart(self.get_com_property(self._com, "activityDiagram"))
 
     def get_attributes_including_bases(self) -> IRPCollection:
         """Returns all the classifier's attributes, including inherited ones.

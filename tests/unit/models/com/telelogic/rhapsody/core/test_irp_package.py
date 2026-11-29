@@ -4,10 +4,9 @@ from typing import cast
 
 import pytest
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPFlow, IRPFlowItem, IRPSysMLPort, IRPUnit
+from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPFlow, IRPFlowchart, IRPFlowItem, IRPSysMLPort, IRPUnit
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPCollaborationDiagram
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
@@ -634,7 +633,7 @@ def test_generated_add_activity_diagram() -> None:
     fake.addActivityDiagram.return_value = make_fake_element("ActivityDiagram", properties={"name": "Activity1"})
     result = IRPPackage(fake).add_activity_diagram()
     fake.addActivityDiagram.assert_called_once_with()
-    assert result is not None
+    assert isinstance(result, IRPFlowchart)
 
 
 def test_generated_add_sequence_diagram() -> None:

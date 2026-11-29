@@ -25,9 +25,9 @@ Merged from `Group-activity-1.md` and `Group-activity-2.md`; row details are ref
 
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `irp_flow_api_report` | IRPFlow | `elements/activity/model_activity.py` | 4 | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
-| 2 | `irp_flowchart_api_report` | IRPFlowchart | `rhapsody_cli/models/elements/activity/model_activity.py` | 2 | 14 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
-| 3 | `irp_swimlane_api_report` | IRPSwimlane | `rhapsody_cli/models/elements/activity/model_activity.py` | 1 | 5 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
+| 1 | `irp_flow_api_report` | IRPFlow | `elements/activity/model_activity.py` | 4 | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 2 | `irp_flowchart_api_report` | IRPFlowchart | `rhapsody_cli/models/elements/activity/model_activity.py` | 2 | 14 | re-audit: ⑤/⑧ open | ⚠️ blocker |
+| 3 | `irp_swimlane_api_report` | IRPSwimlane | `rhapsody_cli/models/elements/activity/model_activity.py` | 1 | 5 | re-audit: ⑤/⑧ open | ⚠️ blocker |
 | 4 | `irp_action_api_report` | IRPAction | `rhapsody_cli/models/elements/activity/model_actions.py` | 2 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 5 | `irp_send_action_api_report` | IRPSendAction | `rhapsody_cli/models/elements/activity/model_actions.py` | 7 | 8 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 6 | `irp_flow_item_api_report` | IRPFlowItem | `rhapsody_cli/models/elements/activity/model_activity.py` | 0 | 3 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
@@ -43,13 +43,13 @@ Merged from `Group-activity-1.md` and `Group-activity-2.md`; row details are ref
 <details>
 <summary><code>irp_flow_api_report</code> · IRPFlow · 8/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-03-19):** API-sync steps are complete with an approved live deviation; issue #202 remains open for future endpoint-fixture evidence. This is not a live-green claim.
-- **Note:** activity-flow element (107 src / 59 test) shared by operations, diagrams and statecharts. Split `IRPFlow` into `irp_flow.py`; siblings stay in `irp_activity.py` for their own rows. Eight JavaDoc accessors map to pywin32 properties and are exposed as `@property`; six members use `call_com`. Exact `setEnd*ViaPort` / `setEnd*ViaSysMLPort` bindings remain; live calls return `-2147221494` even with a class-owned port and a class-created object.
+- **Status (2026-11-27 re-audit):** `IRPFlow` integration tests pass live on Windows (9 passed); the original archived sync remains otherwise unchanged.
+- **Note:** activity-flow element (107 src / 59 test) shared by operations, diagrams and statecharts. Split `IRPFlow` into `irp_flow.py`; siblings stay in `irp_activity.py` for their own rows. Eight JavaDoc accessors map to pywin32 properties and are exposed as `@property`; six members use `call_com`. Audit corrected endpoint identity comparisons and replaced implicit-object fixtures (which JavaDoc documents as `IRPRelation`) with real class instances created by `addGlobalObject`; redundant duplicate tests were removed.
 - [x] ① §1
 - [x] ② §2 — canonical module `irp_flow.py`; exports and direct imports updated; sibling classes untouched
 - [x] ③ §3 — 0 actionable deviations after binding migration; authority catalog refreshed from committed reports
 - [x] ④ §4 — 18 fake-COM unit tests, 100% statements/branches
-- [x] ⑤ §5 — Complete with deviation: 9 integration tests, 5 passed and 4 explicitly user-approved skips. Each skip records the live `-2147221494` result with class-owned ports and class-created objects; issue #202 remains open for a supported instance/port fixture. Not live-green.
+- [x] ⑤ §5 — 9 integration tests; all owned getters use populated fixtures; focused live run: 9 passed (`--rhapsody-hidden-ui`)
 - [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_flow.md`
 - [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_flow.rst` + toctree entry
 - [x] ⑧ §8 — validator 0 deviations; verify_sync + --strict-getters green; skill tests 90 passed; full unit suite 2200 passed; ruff/black clean; mypy skipped on py3.14 (CI runs it on <3.10)
@@ -57,34 +57,34 @@ Merged from `Group-activity-1.md` and `Group-activity-2.md`; row details are ref
 </details>
 
 <details>
-<summary><code>irp_flowchart_api_report</code> · IRPFlowchart · 8/8 steps · ⚠️ complete with deviation</summary>
+<summary><code>irp_flowchart_api_report</code> · IRPFlowchart · prior sync archived; re-audit blocker open</summary>
 
-- **Status (2026-03-19):** API-sync steps are complete with an approved live deviation; issue #202 remains open for future `addActivityParameter` return evidence. This is not a live-green claim.
-- **Note:** usage 41 src / 21 test refs, 14 owned members. Split `IRPFlowchart` into `irp_flowchart.py`; siblings stay in `irp_activity.py` for their own rows. Three JavaDoc accessors map to pywin32 properties; the other eleven use `call_com`.
+- **Status (2026-11-27 re-audit):** 11 integration tests pass live with the normal visible UI. `add_activity_parameter` is unresolved: MakePy declares an `IRPPin` result, but live COM returns `None` and no named element appears in the activity diagram after `createGraphics()`; the documented call remains in the wrapper and no COM failure is asserted. `openDiagramView()` also faults on this fixture, so it is not used as setup.
+- **Note:** usage 41 src / 21 test refs, 14 JavaDoc members. Split `IRPFlowchart` into `irp_flowchart.py`; siblings stay in `irp_activity.py` for their own rows. Pywin32 confirms `addActivityDiagram()` returns the distinct `IRPFlowchart` IID, whereas `getFlowchartDiagram()` returns `IRPActivityDiagram`; wrappers now preserve those declared interfaces instead of dispatching them by `ActivityDiagram` metaclass. Two additional state-returning methods likewise now preserve the MakePy `IRPState` interface.
 - [x] ① §1
 - [x] ② §2 — canonical module `irp_flowchart.py`; exports and direct imports updated; sibling classes untouched
-- [x] ③ §3 — 0 actionable deviations after binding migration
-- [x] ④ §4 — 15 fake-COM unit tests, 100% statements/branches
-- [x] ⑤ §5 — Complete with deviation: 12 integration tests, 11 passed and 1 explicitly user-approved skip. Rhapsody returns `None` from `addActivityParameter(name)` instead of `IRPPin` despite an operation argument, flowchart owner assignment, and open diagram; issue #202 remains open. Not live-green.
+- [x] ③ §3 — original report had 0 actionable deviations; re-audit fixed typed return wrapping based on MakePy evidence
+- [x] ④ §4 — original 15 fake-COM unit tests; added typed-return assertions for Flowchart/Classifier/Package; focused tests green
+- [ ] ⑤ §5 — 11 visible-UI integration tests pass; `add_activity_parameter` remains blocked by ineffective live COM behavior (see status)
 - [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_flowchart.md`
 - [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_flowchart.rst` + toctree entry
-- [x] ⑧ §8 — validator 0 deviations; verify_sync + --strict-getters green; full unit suite 2199 passed; ruff/black clean; mypy skipped on py3.14 (CI runs it on <3.10)
+- [ ] ⑧ §8 — re-run validate_interface, verify_sync/strict-getters, focused/full unit and integration gates after current return-wrapper changes
 
 </details>
 
 <details>
-<summary><code>irp_swimlane_api_report</code> · IRPSwimlane · 8/8 steps · ⚠️ complete with deviation</summary>
+<summary><code>irp_swimlane_api_report</code> · IRPSwimlane · prior sync archived; re-audit blocker open</summary>
 
-- **Status (2026-03-19):** API sync is complete with an approved live deviation; `contents` remains blocked and issue #202 stays open. This is not a live-green claim.
-- **Note:** usage 29 src / 12 test refs, 5 owned members. Split `IRPSwimlane` into `irp_swimlane.py`; siblings stay in `irp_activity.py` for their own rows. Three accessors are COM properties; `add_swimlane` uses `call_com`.
+- **Status (2026-11-27 re-audit):** three visible-UI integration tests pass. `contents` remains blocked: a live InPin connector reports the assigned swimlane, but the lane's `contents` getter remains empty; no populated getter assertion can close the row.
+- **Note:** usage 29 src / 12 test refs, 5 JavaDoc members. Split `IRPSwimlane` into `irp_swimlane.py`; siblings stay in `irp_activity.py` for their own rows. Three accessors are COM properties; `add_swimlane` uses `call_com`. The old archived note claiming `contents` was resolved is superseded by this re-audit.
 - [x] ① §1
 - [x] ② §2 — canonical module `irp_swimlane.py`; exports and direct imports updated
-- [x] ③ §3 — 0 actionable deviations after binding migration
-- [x] ④ §4 — 6 fake-COM unit tests, 100% statements/branches
-- [x] ⑤ §5 — Complete with deviation: 4 integration tests, 3 passed and 1 explicitly user-approved skip. A real root-state connector accepts `setItsSwimlane` and reads the lane back, but `lane.contents` remains empty; recorded in the P0 index and issue #202. Not live-green.
+- [x] ③ §3 — original report had 0 actionable deviations
+- [x] ④ §4 — original 6 fake-COM unit tests
+- [ ] ⑤ §5 — 3 visible-UI integration tests pass; populated `contents` getter remains blocked (P0 entry and getter matrix updated)
 - [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_swimlane.md`
 - [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_swimlane.rst` + toctree entry
-- [x] ⑧ §8 — validator 0 deviations; verify_sync + --strict-getters green; skill harness 90 passed; full unit suite 2322 passed; focused integration 3 passed / 1 approved skip; unit coverage 100%; Ruff, Black, and mypy clean. The skipped live behavior remains a P0 and issue #202.
+- [ ] ⑧ §8 — re-run validate_interface, verify_sync/strict-getters, focused/full unit and integration gates after re-audit
 
 </details>
 

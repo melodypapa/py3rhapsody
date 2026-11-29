@@ -13,8 +13,8 @@ Execution ledger for the 19 committed interface reports under `docs/reports/<jav
 | Rows complete with deviation | 6 |
 | Rows open | 120 |
 | Step checks ticked | 345 / 1168 |
-| NotImplementedError evidence rows | 30 |
-| P0 blocker rows | 56 (19 interfaces) |
+| NotImplementedError evidence rows | 49 |
+| P0 blocker rows | 55 (19 interfaces) |
 | `verify_sync.py` sweep | 19 / 19 interfaces pass |
 ## Contents
 
@@ -37,8 +37,7 @@ were mapped to their legacy category by class name. All 146 tracked rows are pre
 | --- | --- | --- | --- |
 | [Group-activity.md](Group-activity.md) | `activity` | 12 | ⚠️ 4 complete with deviation · ✅ 8 archived |
 | [Group-application-1.md](Group-application-1.md) | `application` | 1 | ✅ all archived |
-| [Group-classifiers-1.md](Group-classifiers-1.md) | `classifiers` | 10 | ⬜ 9 open · ✅ 1 archived |
-| [Group-classifiers-2.md](Group-classifiers-2.md) | `classifiers` | 6 | ✅ all archived |
+| [Group-classifiers.md](Group-classifiers.md) | `classifiers` | 16 | ⬜ 9 open · ✅ 7 archived |
 | [Group-common.md](Group-common.md) | `common` | 7 | ⬜ 2 open · ⚠️ 1 complete with deviation · ✅ 4 archived |
 | [Group-containment-1.md](Group-containment-1.md) | `containment` | 10 | ⬜ 9 open · ✅ 1 archived |
 | [Group-containment-2.md](Group-containment-2.md) | `containment` | 1 | ✅ all archived |
@@ -233,6 +232,25 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | Interface | Python member | COM member | Basis | Evidence | Approved |
 | --- | --- | --- | --- | --- | --- |
 | IRPActor | `add_event_reception_with_event` | `addEventReceptionWithEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `allow_rmm_remote_oslc_links_load` | `allowRmmRemoteOslcLinksLoad` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `apply_window_layout` | `applyWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `create_embedded_web_view_window` | `createEmbeddedWebViewWindow` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `create_progress_bar` | `createProgressBar` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `delete_window_layout` | `deleteWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `export_window_layout` | `exportWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `get_helper_status` | `getHelperStatus` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `set_helper_status` | `setHelperStatus` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `import_window_layout` | `importWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `is_valid_web_view` | `isValidWebView` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `get_progress_bar` | `getProgressBar` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `remove_progress_bar` | `removeProgressBar` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `rename_window_layout` | `renameWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `reset_window_layout` | `resetWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `save_check_model_result` | `saveCheckModelResult` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `save_window_layout` | `saveWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `get_web_view_url` | `getWebViewURL` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `set_web_view_url` | `setWebViewURL` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `get_window_layout_list` | `getWindowLayoutList` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPActor | `update_contained_diagrams_on_server` | `updateContainedDiagramsOnServer` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPComponent | `get_path` | `getPath` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPComponent | `set_path` | `setPath` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
@@ -293,11 +311,10 @@ open until the live behavior is resolved.
 | IRPProject | `import_package_from_rose`, `import_project_from_rose` | External Rose fixture required; JavaDoc marks both unsupported since Rhapsody 8.1.4. |
 | IRPPackage | `get_remote_requirements_populate_mode` | A local live probe set the documented mode to `"None"` but the getter returned `""`; a valid populated value requires a Design Manager/remote requirements server. |
 | IRPClass | `add_link`, `add_link_to_part_via_port` | Needs a real `IRPInstance` part and structure-diagram endpoints; class-as-part fixtures only produced exceptions. |
-| IRPFlow | `end1_port`, `end1_sys_ml_port`, `end2_port`, `end2_sys_ml_port`; `set_end1_via_port`, `set_end1_via_sys_ml_port`, `set_end2_via_port`, `set_end2_via_sys_ml_port` | User-approved integration skips (2026-03-19): all four documented endpoint calls return COM error `-2147221494` with a class-owned port and class-created object. Port-under-instance is rejected (`-2147221495`); setting `ofClass` is rejected (`-2147221503`). A supported typed instance/port factory remains unavailable; tracked in issue #202. |
-| IRPFlowchart | `add_activity_parameter` | User-approved live skip (2026-03-19): `addActivityParameter(name)` returns `None` instead of JavaDoc's `IRPPin` despite an operation argument, flowchart owner assignment, and open diagram. Tracked in issue #202. |
+| IRPFlowchart | `add_activity_parameter` | Live 2026-11-27: MakePy declares an `IRPPin` result, but the documented call returns `None` and no named parameter appears after `createGraphics()`; the direct COM binding remains. The method is not covered by a failure-accepting test; behavior remains unresolved.
 | IRPInstance | `add_relation_to_the_whole`, `instantiated_by` | User-approved live skips (2026-03-19) with real package global objects from `addGlobalObject`: `addRelationToTheWhole(name)` returns `None` instead of `IRPRelation`; setting `instantiatedBy` to a class constructor does not throw but getter readback remains `None`. Both remain unresolved and tracked in issue #202. |
 | IRPSendAction | `invoked_operation` | User-approved live skip (2026-03-19): after setting the state to `EventState` and assigning a real event, object target, and class-owned operation, setting `invokedOperation` completes but getter readback remains `None`. The exact property binding is retained; tracked in issue #202. |
-| IRPSwimlane | `contents` | User-approved live skip (2026-03-19): a root-state `IRPConnector` accepts `setItsSwimlane` and reads the assigned lane back, but that connector is absent from `lane.contents`. The populated getter remains unresolved and tracked in issue #202. |
+| IRPSwimlane | `contents` | Live 2026-11-27: an authentic InPin connector reports the assigned swimlane, but the lane's `contents` collection remains empty. No populated getter assertion can close the row; the live blocker remains open.
 | IRPModelElement | `user_defined_meta_class` (`getUserDefinedMetaClass`) | JavaDoc defines the result as the New Term name, but the COM surface exposes no API to define a New Term, so only the default value's type is observable; evidence: `tests/integration/models/com/telelogic/rhapsody/core/test_irp_model_element.py::test_get_user_defined_meta_class`. |
 | IRPModelElement | `constraints_by_him`, `hyper_links` | User-approved runtime stubs (2026-11-24, `runtime-stub` rows in the NotImplementedError evidence ledger); retrieval fixtures could not be built live. |
 | IRPUnit | `copy_to_another_project`, `move_to_another_project_leave_a_reference`, `reference_to_another_project`, `set_unit_path` | Requires a second saved project/unit file and mutates the shared project. |

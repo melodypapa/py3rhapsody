@@ -2,10 +2,9 @@
 
 from typing import cast
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPFlow, IRPFlowItem, IRPRelation, IRPUnit
+from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPFlow, IRPFlowchart, IRPFlowItem, IRPRelation, IRPUnit
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_attribute import IRPAttribute
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
@@ -351,6 +350,7 @@ def test_classifier_get_activity_diagram_wraps_result() -> None:
     classifier = IRPClassifier(fake)
 
     result = classifier.activity_diagram
+    assert isinstance(result, IRPFlowchart)
     assert result.name == "Act"
 
 
