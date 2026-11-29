@@ -82,6 +82,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_instance_slot
    com/telelogic/rhapsody/core/irp_instance_value
    com/telelogic/rhapsody/core/irp_interface_item
+   com/telelogic/rhapsody/core/irp_link
    com/telelogic/rhapsody/core/irp_literal_specification
    com/telelogic/rhapsody/core/irp_matrix_layout
    com/telelogic/rhapsody/core/irp_message_point

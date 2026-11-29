@@ -628,3 +628,22 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
 | `include_descendants` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_table_view.py::test_include_descendants` | identity/value | OK |
+
+## IRPLink
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `end1_multiplicity` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_end1_multiplicity` | identity/value | OK |
+| `end1_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_end1_name` | identity/value | OK |
+| `end2_multiplicity` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_end2_multiplicity` | identity/value | OK |
+| `end2_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_end2_name` | identity/value | OK |
+| `from_` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_from_` | identity/value | OK |
+| `from_element` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_from_element` | identity/value | OK |
+| `from_port` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_from_port` | identity/value | OK |
+| `from_sys_ml_port` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_from_sys_ml_port` | identity/value | OK |
+| `instantiates` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_instantiates` | identity/value | OK |
+| `other` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_other` | identity/value | OK |
+| `to` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_to` | identity/value | OK |
+| `to_element` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_to_element` | identity/value | OK |
+| `to_port` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_to_port` | identity/value | OK |
+| `to_sys_ml_port` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_to_sys_ml_port` | identity/value | OK |

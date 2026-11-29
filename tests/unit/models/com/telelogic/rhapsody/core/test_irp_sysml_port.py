@@ -3,8 +3,8 @@
 from typing import cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPLink
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation

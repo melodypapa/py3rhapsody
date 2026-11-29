@@ -70,7 +70,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphical_property import IRPGraphicalProperty
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import (
         IRPGraphElement,
-        IRPLink,
         IRPMatrixView,
         IRPTableLayout,
     )
@@ -105,6 +104,7 @@ if TYPE_CHECKING:
         IRPTransition,
         IRPTrigger,
     )
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_literal_specification import IRPLiteralSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_matrix_layout import IRPMatrixLayout
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message_point import IRPMessagePoint
@@ -208,7 +208,7 @@ _EXPORT_MODULES = {
     "IRPInterfaceItem": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item",
     "IRPInternalOEMPlugin": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPJavaPlugins": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
-    "IRPLink": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
+    "IRPLink": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link",
     "IRPLiteralSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_literal_specification",
     "IRPMatrixLayout": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_matrix_layout",
     "IRPMatrixView": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",

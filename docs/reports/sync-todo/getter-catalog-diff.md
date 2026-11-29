@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 274 |
+| match | 288 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -889,3 +889,29 @@ review rather than a failure.
 | Catalog property | Derived Python name | Status |
 | --- | --- | --- |
 | — | — | — |
+
+## IRPLink
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `end1_multiplicity` | `end1Multiplicity` | property | property | match |
+| `end1_name` | `end1Name` | property | property | match |
+| `end2_multiplicity` | `end2Multiplicity` | property | property | match |
+| `end2_name` | `end2Name` | property | property | match |
+| `from_` | `From` | property | property | match |
+| `from_element` | `fromElement` | property | property | match |
+| `from_port` | `fromPort` | property | property | match |
+| `from_sys_ml_port` | `fromSysMLPort` | property | property | match |
+| `instantiates` | `instantiates` | property | property | match |
+| `other` | `other` | property | property | match |
+| `to` | `to` | property | property | match |
+| `to_element` | `toElement` | property | property | match |
+| `to_port` | `toPort` | property | property | match |
+| `to_sys_ml_port` | `toSysMLPort` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+

@@ -2,6 +2,7 @@
 
 import argparse
 import ast
+import keyword
 import re
 import sys
 from html.parser import HTMLParser
@@ -564,8 +565,15 @@ def _canonical_member_name(member_name: str) -> str:
 
 def _python_wrapper_name(label: str) -> str:
     if " (property)" in label:
-        return label.split(" (property)", maxsplit=1)[0]
-    return label.split("()", maxsplit=1)[0]
+        name = label.split(" (property)", maxsplit=1)[0]
+    else:
+        name = label.split("()", maxsplit=1)[0]
+    # Python keywords cannot be identifiers, so wrappers append an underscore
+    # (for example ``from_`` for the COM ``From`` property). Compare against
+    # the keyword-free spelling the catalog implies.
+    if name.endswith("_") and keyword.iskeyword(name[:-1]):
+        return name[:-1]
+    return name
 
 
 def _java_accessors_match_properties(java_member_names: Set[str], property_names: Set[str]) -> bool:

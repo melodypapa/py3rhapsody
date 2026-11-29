@@ -2,7 +2,6 @@
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPGraphElement,
-    IRPLink,
     IRPMatrixView,
     IRPTableLayout,
 )
@@ -110,46 +109,6 @@ class TestRPGraphElementTask15:
         ge = IRPGraphElement(fake)
         ge.set_property_value("key", "value")
         fake.setPropertyValue.assert_called_once_with("key", "value")
-
-
-class TestRPLinkTask15:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("Link", properties={"name": "link1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPLink)
-
-    def test_get_end1_name_returns_str(self) -> None:
-        # Pattern A
-        fake = make_fake_element("Link")
-        fake.getEnd1Name.return_value = "End1"
-        link = IRPLink(fake)
-        assert link.get_end1_name() == "End1"
-
-    def test_get_from_wraps_result(self) -> None:
-        # Pattern B — returns wrapped IRPInstance
-        fake = make_fake_element("Link")
-        instance = make_fake_element("Instance", properties={"name": "Inst1"})
-        fake.getFrom.return_value = instance
-        link = IRPLink(fake)
-        wrapped = link.get_from()
-        assert wrapped.name == "Inst1"
-
-    def test_get_instantiates_wraps_result(self) -> None:
-        # Pattern B — returns wrapped IRPRelation
-        fake = make_fake_element("Link")
-        relation = make_fake_element("Association", properties={"name": "Assoc1"})
-        fake.getInstantiates.return_value = relation
-        link = IRPLink(fake)
-        wrapped = link.get_instantiates()
-        assert wrapped.name == "Assoc1"
-
-    def test_set_end1_name_delegates(self) -> None:
-        # Pattern D
-        fake = make_fake_element("Link")
-        fake.setEnd1Name.return_value = None
-        link = IRPLink(fake)
-        link.set_end1_name("NewEnd1")
-        fake.setEnd1Name.assert_called_once_with("NewEnd1")
 
 
 class TestRPTableLayoutTask15:
