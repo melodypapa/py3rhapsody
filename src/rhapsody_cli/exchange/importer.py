@@ -26,12 +26,16 @@ class RhapsodyImporter(RhapsodyModelHelper):
     then applies type-specific extras and recurses into children.
     """
 
-    def import_template(self, data: Dict[str, object], root_element: IRPModelElement) -> None:
+    def import_template(self, data: Dict[str, object], root_element: IRPModelElement) -> Dict[str, object]:
         """Import elements from data['rhapsody-model'] as children of root_element.
 
         Args:
             data: Parsed YAML dict (must have version and rhapsody-model keys).
             root_element: Container to import into (project root or package).
+
+        Returns:
+            A stats dict: ``created``, ``found``, ``skipped`` counts and the
+            collected ``warnings`` list.
 
         Raises:
             CliExecutionError: If schema version does not match SCHEMA_VERSION.
@@ -39,9 +43,11 @@ class RhapsodyImporter(RhapsodyModelHelper):
         version = data.get(VERSION_KEY)
         if version != SCHEMA_VERSION:
             raise CliExecutionError(f"Unsupported schema version: {version} (expected {SCHEMA_VERSION})")
+        self.exchange_stats: Dict[str, object] = {"created": 0, "found": 0, "skipped": 0, "warnings": []}
         self.project = root_element  # type: ignore[assignment]
         for spec in cast(List[Dict[str, object]], data.get(RHAPSODY_MODEL_KEY, [])):
             self._process_element(root_element, spec)
+        return self.exchange_stats
 
     def _process_element(self, parent: IRPModelElement, spec: Dict[str, object]) -> Optional[IRPModelElement]:
         """Dispatch a single element spec to find_or_create_<type>, then apply extras.
@@ -86,6 +92,9 @@ class RhapsodyImporter(RhapsodyModelHelper):
             element = self.find_or_create_event_reception(parent, name)
         else:
             logger.warning("Unsupported element type '%s'; skipping", element_type)
+            stats = getattr(self, "exchange_stats", None)
+            if stats is not None:
+                stats["skipped"] += 1
             return None
 
         # Common properties
@@ -126,6 +135,19 @@ class RhapsodyImporter(RhapsodyModelHelper):
     # Type-specific extras (YAML spec fields -> element property setters)
     # ------------------------------------------------------------------
 
+    def _warn(self, message: str, *args: object) -> None:
+        """Log a warning and collect it into the import stats payload.
+
+        Degrades to log-only when called outside a full import (no stats).
+        """
+        logger.warning(message, *args)
+        stats = getattr(self, "exchange_stats", None)
+        if stats is not None:
+            try:
+                stats["warnings"].append(str(message) % args if args else str(message))
+            except TypeError:
+                stats["warnings"].append(str(message))
+
     def _apply_operation_extras(self, operation: IRPModelElement, spec: Dict[str, object]) -> None:
         """Apply Operation-specific fields: return_type, is_static, arguments."""
         if "return_type" in spec:
@@ -134,7 +156,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             if classifier is not None:
                 operation.returns = classifier  # type: ignore[attr-defined]
             else:
-                logger.warning(
+                self._warn(
                     "Cannot resolve return_type '%s' for operation '%s'",
                     return_type,
                     operation.name,
@@ -153,7 +175,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             if classifier is not None:
                 arg.set_type(classifier)  # type: ignore[attr-defined]
             else:
-                logger.warning(
+                self._warn(
                     "Cannot resolve data_type '%s' for argument '%s'",
                     data_type,
                     arg.name,
@@ -172,7 +194,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             if classifier is not None:
                 attr.set_type(classifier)  # type: ignore[attr-defined]
             else:
-                logger.warning(
+                self._warn(
                     "Cannot resolve data_type '%s' for attribute '%s'",
                     data_type,
                     attr.name,
@@ -200,7 +222,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             if classifier is not None:
                 obj.set_classifier(classifier)  # type: ignore[attr-defined]
             else:
-                logger.warning(
+                self._warn(
                     "Cannot resolve classifier '%s' for object '%s'",
                     classifier_name,
                     obj.name,
@@ -215,7 +237,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             if target is not None:
                 dependency.depends_on = target  # type: ignore[attr-defined]
             else:
-                logger.warning(
+                self._warn(
                     "Cannot resolve depends_on '%s' for dependency '%s'",
                     depends_on,
                     dependency.name,
@@ -230,7 +252,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             if target is not None:
                 generalization.set_base_class(target)  # type: ignore[attr-defined]
             else:
-                logger.warning(
+                self._warn(
                     "Cannot resolve base_class '%s' for generalization '%s'",
                     base_class,
                     generalization.name,
@@ -246,7 +268,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             from_name = cast(str, spec["from"])
             source = self.resolve_classifier(from_name)
             if source is None:
-                logger.warning(
+                self._warn(
                     "Cannot resolve from '%s' for relation '%s'; using parent",
                     from_name,
                     relation.name,
@@ -261,7 +283,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             if target is not None:
                 relation.other_class = target  # type: ignore[attr-defined]
             else:
-                logger.warning(
+                self._warn(
                     "Cannot resolve to '%s' for relation '%s'",
                     to_name,
                     relation.name,
@@ -289,7 +311,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             if classifier is not None:
                 port.port_contract = classifier  # type: ignore[attr-defined]
             else:
-                logger.warning(
+                self._warn(
                     "Cannot resolve contract '%s' for port '%s'",
                     contract_name,
                     port.name,
@@ -299,7 +321,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             if iface is not None:
                 port.add_provided_interface(iface)  # type: ignore[attr-defined]
             else:
-                logger.warning(
+                self._warn(
                     "Cannot resolve provided_interface '%s' for port '%s'",
                     iface_name,
                     port.name,
@@ -309,7 +331,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             if iface is not None:
                 port.add_required_interface(iface)  # type: ignore[attr-defined]
             else:
-                logger.warning(
+                self._warn(
                     "Cannot resolve required_interface '%s' for port '%s'",
                     iface_name,
                     port.name,
@@ -323,7 +345,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             if target is not None:
                 event.set_base_event(target)  # type: ignore[attr-defined]
             else:
-                logger.warning(
+                self._warn(
                     "Cannot resolve base_event '%s' for event '%s'",
                     base_event_name,
                     event.name,
@@ -334,7 +356,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             if target is not None:
                 event.set_super_event(target)  # type: ignore[attr-defined]
             else:
-                logger.warning(
+                self._warn(
                     "Cannot resolve super_event '%s' for event '%s'",
                     super_event_name,
                     event.name,
@@ -348,7 +370,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             if target is not None:
                 reception.set_event(target)  # type: ignore[attr-defined]
             else:
-                logger.warning(
+                self._warn(
                     "Cannot resolve event '%s' for reception '%s'",
                     event_name,
                     reception.name,

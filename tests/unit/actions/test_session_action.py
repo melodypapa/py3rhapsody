@@ -542,3 +542,83 @@ class TestVersionAction:
         assert "rhapsody-cli version:" in captured.out
         # Should not crash, just not show Rhapsody version
         assert "Rhapsody version" not in captured.out
+
+
+class TestConnectConfigDefaults:
+    """Task 5: connect reads attach_only/hidden_ui/timeout defaults from config.json; flags win."""
+
+    def _write_config(self, session_dir: Path, data: "dict[str, object]") -> None:
+        session_dir.mkdir(parents=True, exist_ok=True)
+        (session_dir / "config.json").write_text(json.dumps(data))
+
+    @pytest.mark.no_session
+    def test_timeout_from_config(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        self._write_config(session_dir, {"timeout_minutes": 42})
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app):
+            action = ConnectAction()
+            action.execute(argparse.Namespace(timeout=None, attach_only=False, no_gui=False))
+
+        session_data = json.loads((session_dir / "session.json").read_text())
+        assert session_data["timeout_minutes"] == 42
+
+    @pytest.mark.no_session
+    def test_timeout_flag_beats_config(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        self._write_config(session_dir, {"timeout_minutes": 42})
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app):
+            action = ConnectAction()
+            action.execute(argparse.Namespace(timeout=7, attach_only=False, no_gui=False))
+
+        session_data = json.loads((session_dir / "session.json").read_text())
+        assert session_data["timeout_minutes"] == 7
+
+    @pytest.mark.no_session
+    def test_attach_only_from_config(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        self._write_config(session_dir, {"attach_only": True})
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app) as mock_connect:
+            action = ConnectAction()
+            action.execute(argparse.Namespace(timeout=None, attach_only=False, no_gui=False))
+
+        assert mock_connect.call_args.kwargs["attach_only"] is True
+
+    @pytest.mark.no_session
+    def test_attach_only_flag_beats_config(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        self._write_config(session_dir, {"attach_only": False})
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app) as mock_connect:
+            action = ConnectAction()
+            action.execute(argparse.Namespace(timeout=None, attach_only=True, no_gui=False))
+
+        assert mock_connect.call_args.kwargs["attach_only"] is True
+
+    @pytest.mark.no_session
+    def test_hidden_ui_from_config(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        self._write_config(session_dir, {"hidden_ui": True})
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app) as mock_connect:
+            action = ConnectAction()
+            action.execute(argparse.Namespace(timeout=None, attach_only=False, no_gui=False))
+
+        assert mock_connect.call_args.kwargs["show_gui"] is False
