@@ -102,7 +102,7 @@ Merged from `Group-classifiers-1.md`, `Group-classifiers-2.md`; the per-row cont
 <details>
 <summary><code>irp_exception_api_report</code> · IRPException · 0/8 steps · ⬜ open</summary>
 
-- **Status (2026-11-26):** blocked: JavaDoc HTML absent under `docs/java_api/`; verify_sync fails.
+- **Status (2026-11-29):** still blocked — re-checked `docs/java_api/com/telelogic/rhapsody/core/IRPException.html` and `docs/reports/com/telelogic/rhapsody/core/IRPException_api_report.md`, both absent; `validate_interface.py IRPException --source authority` exits 2 (`JavaDoc not found`). A canonical wrapper and unit test exist but cannot be synced without JavaDoc evidence; no files were changed.
 - **Note:** The group ledger's earlier "0 owned methods" note is not JavaDoc evidence and is not accepted as a disposition.
 - [ ] ① §1 — blocked because the target JavaDoc file is absent; no owned members can be safely enumerated.
 - [ ] ② §2 — `python .agents/skills/rhapsody-sync/scripts/validate_interface.py IRPException --source typelib` exits 2: `IRPException` JavaDoc not found under `docs/java_api`; package cannot be verified against JavaDoc.
@@ -118,7 +118,7 @@ Merged from `Group-classifiers-1.md`, `Group-classifiers-2.md`; the per-row cont
 <details>
 <summary><code>irp_extension_point_api_report</code> · IRPExtensionPoint · 0/8 steps · ⬜ open</summary>
 
-- **Status (2026-11-26):** blocked: JavaDoc HTML absent under `docs/java_api/`; verify_sync fails.
+- **Status (2026-11-29):** still blocked — re-checked `docs/java_api/com/telelogic/rhapsody/core/IRPExtensionPoint.html` and `docs/reports/com/telelogic/rhapsody/core/IRPExtensionPoint_api_report.md`, both absent; `validate_interface.py IRPExtensionPoint --source authority` exits 2 (`JavaDoc not found`). No wrapper or tests exist; nothing was changed.
 - **Note:** The group ledger's earlier “0 owned methods” note is not JavaDoc evidence and is not accepted as a disposition.
 - [ ] ① §1 — blocked because the target JavaDoc file is absent; no owned members can be safely enumerated.
 - [ ] ② §2 — `python .agents/skills/rhapsody-sync/scripts/validate_interface.py IRPExtensionPoint --source typelib` exits 2: JavaDoc not found under `docs/java_api`; package cannot be verified against JavaDoc.
