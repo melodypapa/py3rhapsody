@@ -28,18 +28,6 @@ class IRPDeploymentDiagram(IRPDiagram):
     pass
 
 
-class IRPObjectModelDiagram(IRPDiagram):
-    """Wraps ``IRPObjectModelDiagram``: represents object model diagrams in Rhapsody models."""
-
-    # IRPObjectModelDiagram method parity checklist:
-    # [inherited] irp_diagram methods (covered by rp_diagram checklist)
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # [inherited] irp_unit methods (covered by rp_unit checklist)
-    # No deprecated IRPObjectModelDiagram methods.
-
-    pass
-
-
 class IRPPanelDiagram(IRPDiagram):
     """Wraps ``IRPPanelDiagram``: represents panel diagrams in Rhapsody models."""
 
@@ -66,6 +54,5 @@ class IRPStructureDiagram(IRPDiagram):
 
 IRPModelElement.register_wrapper("ComponentDiagram", IRPComponentDiagram)
 IRPModelElement.register_wrapper("DeploymentDiagram", IRPDeploymentDiagram)
-IRPModelElement.register_wrapper("ObjectModelDiagram", IRPObjectModelDiagram)
 IRPModelElement.register_wrapper("PanelDiagram", IRPPanelDiagram)
 IRPModelElement.register_wrapper("StructureDiagram", IRPStructureDiagram)
