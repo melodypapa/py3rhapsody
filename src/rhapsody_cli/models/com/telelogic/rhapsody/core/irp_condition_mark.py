@@ -14,7 +14,7 @@ class IRPConditionMark(IRPMessage):
     """
 
     # IRPConditionMark method parity checklist:
-    # [inherited] irp_message methods (covered by irp_interactions checklist)
+    # [inherited] irp_message methods (covered by irp_message checklist)
     # [inherited] irp_model_element methods (covered by irp_model_element checklist)
     # No deprecated IRPConditionMark methods.
 

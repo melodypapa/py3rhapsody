@@ -70,6 +70,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_configuration
    com/telelogic/rhapsody/core/irp_constraint
    com/telelogic/rhapsody/core/irp_dependency
+   com/telelogic/rhapsody/core/irp_destruction_event
    com/telelogic/rhapsody/core/irp_enumeration_literal
    com/telelogic/rhapsody/core/irp_event
    com/telelogic/rhapsody/core/irp_event_reception
@@ -87,6 +88,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_instance_slot
    com/telelogic/rhapsody/core/irp_instance_value
    com/telelogic/rhapsody/core/irp_interaction_occurrence
+   com/telelogic/rhapsody/core/irp_interaction_operand
    com/telelogic/rhapsody/core/irp_interaction_operator
    com/telelogic/rhapsody/core/irp_interface_item
    com/telelogic/rhapsody/core/irp_link

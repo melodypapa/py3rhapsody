@@ -750,3 +750,15 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
 | `body` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_guard.py::test_body` | identity/value | OK |
+
+## IRPInteractionOperand
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `contained_messages` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_interaction_operand.py::test_contained_messages` | identity/value | OK |
+| `interaction_constraint` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_interaction_operand.py::test_interaction_constraint` | identity/value | OK |
+
+## IRPDestructionEvent
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
