@@ -278,6 +278,24 @@ class TestIRPStatechartIntegration:
         finally:
             package.delete_from_project()
 
+    def test_override_inheritance_is_user_approved_runtime_stub(self, test_project: IRPProject) -> None:
+        """pywin32 exposes overrideInheritance, but Rhapsody 10.03 returns E_NOTIMPL; the user-approved stub raises before dispatch."""
+        package, _, statechart = self._create_statechart(test_project, "OverrideStub")
+        try:
+            with pytest.raises(NotImplementedError, match="overrideInheritance is in the pywin32 catalog"):
+                statechart.override_inheritance()
+        finally:
+            package.delete_from_project()
+
+    def test_unoverride_inheritance_is_user_approved_runtime_stub(self, test_project: IRPProject) -> None:
+        """pywin32 exposes unoverrideInheritance, but Rhapsody 10.03 returns E_NOTIMPL; the user-approved stub raises before dispatch."""
+        package, _, statechart = self._create_statechart(test_project, "UnoverrideStub")
+        try:
+            with pytest.raises(NotImplementedError, match="unoverrideInheritance is in the pywin32 catalog"):
+                statechart.unoverride_inheritance()
+        finally:
+            package.delete_from_project()
+
     def test_its_class(self, test_project: IRPProject) -> None:
         package, classifier, statechart = self._create_statechart(test_project, "ItsClass")
         try:

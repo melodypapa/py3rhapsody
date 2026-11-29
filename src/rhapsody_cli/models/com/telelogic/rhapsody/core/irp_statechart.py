@@ -514,10 +514,19 @@ class IRPStatechart(IRPClass):
     def override_inheritance(self) -> None:
         """Breaks the inheritance relationship with the base statechart.
 
+        Note: ``overrideInheritance`` is present in the pywin32 catalog for
+        ``IRPStatechart``, but the live Rhapsody 10.03 COM server returns
+        ``E_NOTIMPL`` (``-2147467263``) even when a real inherited base chart
+        exists. User-approved runtime stub (2026-11-29); no COM dispatch occurs.
+
+        Raises:
+            NotImplementedError: Always; the catalog-exposed call is proven
+                ineffective on this runtime.
+
         Reference:
             com.telelogic.rhapsody.core.IRPStatechart::overrideInheritance()
         """
-        self.call_com(lambda: self._com.overrideInheritance())
+        raise NotImplementedError("overrideInheritance is in the pywin32 catalog but returns E_NOTIMPL (-2147467263) on Rhapsody 10.03; user-approved runtime stub.")
 
     def populate_diagram(self, elements_to_populate: IRPCollection, relation_types: IRPCollection, create_content: str) -> None:
         """Populates the statechart with specified elements and relation types.
@@ -562,10 +571,19 @@ class IRPStatechart(IRPClass):
     def unoverride_inheritance(self) -> None:
         """Restores the inheritance relationship with the base statechart.
 
+        Note: ``unoverrideInheritance`` is present in the pywin32 catalog for
+        ``IRPStatechart``, but the live Rhapsody 10.03 COM server returns
+        ``E_NOTIMPL`` (``-2147467263``) even when a real inherited base chart
+        exists. User-approved runtime stub (2026-11-29); no COM dispatch occurs.
+
+        Raises:
+            NotImplementedError: Always; the catalog-exposed call is proven
+                ineffective on this runtime.
+
         Reference:
             com.telelogic.rhapsody.core.IRPStatechart::unoverrideInheritance()
         """
-        self.call_com(lambda: self._com.unoverrideInheritance())
+        raise NotImplementedError("unoverrideInheritance is in the pywin32 catalog but returns E_NOTIMPL (-2147467263) on Rhapsody 10.03; user-approved runtime stub.")
 
 
 IRPModelElement.register_wrapper("Statechart", IRPStatechart)

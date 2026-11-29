@@ -263,6 +263,8 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | IRPProject | `set_resolve_on_demand` | `setResolveOnDemand` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPStatechart | `add_new_accept_event_action` | `addNewAcceptEventAction` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPStatechart | `add_new_accept_time_event` | `addNewAcceptTimeEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPStatechart | `override_inheritance` | `overrideInheritance` | runtime-stub | Catalog exposes `overrideInheritance`; live Rhapsody 10.03 returns `E_NOTIMPL` (`-2147467263`) even with a verified inherited base chart; user approved conversion to a no-dispatch stub on 2026-11-29. | 2026-11-29 |
+| IRPStatechart | `unoverride_inheritance` | `unoverrideInheritance` | runtime-stub | Catalog exposes `unoverrideInheritance`; live Rhapsody 10.03 returns `E_NOTIMPL` (`-2147467263`) even with a verified inherited base chart; user approved conversion to a no-dispatch stub on 2026-11-29. | 2026-11-29 |
 | IRPUnit | `get_unit_path` | `getUnitPath` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPUseCase | `add_event_reception_with_event` | `addEventReceptionWithEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPUseCase | `set_is_behavior_overriden` | `isBehaviorOverriden` | runtime-stub | `setIsBehaviorOverriden` is absent from the catalog; the `isBehaviorOverriden` property is readable, but writes do not work for use cases (the IRPActor/IRPClass setters do); observed live; user approved on 2026-11-25. | 2026-11-25 |

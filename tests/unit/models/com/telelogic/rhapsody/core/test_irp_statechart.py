@@ -307,10 +307,11 @@ def test_get_statechart_diagram_wraps_diagram() -> None:
     assert result._com is diagram
 
 
-def test_override_inheritance_calls_com() -> None:
+def test_override_inheritance_is_user_approved_runtime_stub() -> None:
     fake = make_fake_element("Statechart")
-    IRPStatechart(fake).override_inheritance()
-    fake.overrideInheritance.assert_called_once_with()
+    with pytest.raises(NotImplementedError, match="overrideInheritance is in the pywin32 catalog"):
+        IRPStatechart(fake).override_inheritance()
+    fake.overrideInheritance.assert_not_called()
 
 
 def test_populate_diagram_unwraps_collections() -> None:
@@ -335,10 +336,11 @@ def test_set_show_diagram_frame_calls_com() -> None:
     fake.setShowDiagramFrame.assert_called_once_with(1)
 
 
-def test_unoverride_inheritance_calls_com() -> None:
+def test_unoverride_inheritance_is_user_approved_runtime_stub() -> None:
     fake = make_fake_element("Statechart")
-    IRPStatechart(fake).unoverride_inheritance()
-    fake.unoverrideInheritance.assert_called_once_with()
+    with pytest.raises(NotImplementedError, match="unoverrideInheritance is in the pywin32 catalog"):
+        IRPStatechart(fake).unoverride_inheritance()
+    fake.unoverrideInheritance.assert_not_called()
 
 
 # Keep the module binding explicit so imports exercise the canonical module path.

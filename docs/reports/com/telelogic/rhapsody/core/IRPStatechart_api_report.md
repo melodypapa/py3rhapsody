@@ -57,12 +57,12 @@
 | is_overridden (property) -> isOverridden | getIsOverridden (method) | isOverridden (property) | MATCH | — |
 | its_class (property) -> itsClass | getItsClass (method) | itsClass (property) | MATCH | — |
 | open_diagram_view() -> OpenDiagramView | openDiagramView (method) | OpenDiagramView (method) | MATCH | — |
-| override_inheritance() -> overrideInheritance | overrideInheritance (method) | overrideInheritance (method) | MATCH | — |
+| override_inheritance() (no static COM member) | overrideInheritance (method) | overrideInheritance (method) | MATCH | — |
 | populate_diagram() -> populateDiagram | populateDiagram (method) | populateDiagram (method) | MATCH | — |
 | root_state (property) -> rootState | getRootState (method) | rootState (property) | MATCH | — |
 | set_as_main_behavior() -> setAsMainBehavior | setAsMainBehavior (method) | setAsMainBehavior (method) | MATCH | — |
 | set_show_diagram_frame() -> setShowDiagramFrame | setShowDiagramFrame (method) | setShowDiagramFrame (method) | MATCH | — |
-| unoverride_inheritance() -> unoverrideInheritance | unoverrideInheritance (method) | unoverrideInheritance (method) | MATCH | — |
+| unoverride_inheritance() (no static COM member) | unoverrideInheritance (method) | unoverrideInheritance (method) | MATCH | — |
 
 </details>
 
