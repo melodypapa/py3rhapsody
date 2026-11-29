@@ -783,3 +783,9 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
+
+## IRPTimingDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `is_elaborated` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_timing_diagram.py::test_is_elaborated` | identity/value | OK |

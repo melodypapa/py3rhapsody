@@ -116,6 +116,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_swimlane
    com/telelogic/rhapsody/core/irp_table_layout
    com/telelogic/rhapsody/core/irp_table_view
+   com/telelogic/rhapsody/core/irp_timing_diagram
    com/telelogic/rhapsody/core/irp_transition
    com/telelogic/rhapsody/core/irp_trigger
    com/telelogic/rhapsody/core/irp_sysml_port
