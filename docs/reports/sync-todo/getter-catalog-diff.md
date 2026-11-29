@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 296 |
+| match | 297 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -938,6 +938,18 @@ review rather than a failure.
 | `interface_name` | `interfaceName` | property | property | match |
 | `model_object` | `modelObject` | property | property | match |
 | `selected_image` | `selectedImage` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPTableLayout
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `column_count` | `ColumnCount` | property | property | match |
 
 ### Catalog properties with no matching Python property
 

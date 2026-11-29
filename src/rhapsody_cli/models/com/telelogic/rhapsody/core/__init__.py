@@ -69,7 +69,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphical_property import IRPGraphicalProperty
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPTableLayout
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_hyperlink import IRPHyperLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
         IRPAXViewCtrl,
@@ -123,6 +122,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_stereotype import IRPStereotype
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_swimlane import IRPSwimlane
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout import IRPTableLayout
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_view import IRPTableView
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates import IRPTemplateInstantiation, IRPTemplateInstantiationParameter, IRPTemplateParameter
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type import IRPType
@@ -244,7 +244,7 @@ _EXPORT_MODULES = {
     "IRPStructureDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
     "IRPSwimlane": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_swimlane",
     "IRPSysMLPort": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port",
-    "IRPTableLayout": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
+    "IRPTableLayout": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout",
     "IRPTableView": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_view",
     "IRPTag": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables",
     "IRPTemplateInstantiation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates",

@@ -665,3 +665,9 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_element.py::test_interface_name` | identity/value | OK |
 | `model_object` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_element.py::test_model_object` | identity/value | OK |
 | `selected_image` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_element.py::test_selected_image` | identity/value | OK |
+
+## IRPTableLayout
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `column_count` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_table_layout.py::test_column_count` | identity/value | OK |

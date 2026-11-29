@@ -9,7 +9,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import IRPUnit
 
 if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPTableLayout
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout import IRPTableLayout
 
 
 class IRPMatrixLayout(IRPUnit):
