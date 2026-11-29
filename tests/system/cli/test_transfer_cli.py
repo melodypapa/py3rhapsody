@@ -50,8 +50,9 @@ class TestTransferCLI:
             export_result = _run_cli("--format", "json", "export", "--path", src, "--file", str(yaml_path))
             assert export_result.returncode == 0, f"export failed: {export_result.stderr}"
             exported = json.loads(export_result.stdout)
-            assert exported["elements"] >= 2
-            assert isinstance(exported["skipped"], int)
+            assert exported["elements"] >= 1  # the package's children are exported, not the package itself
+            assert exported["file"] == str(yaml_path)
+            assert exported["skipped"] == []
             assert yaml_path.exists()
 
             import_result = _run_cli("--format", "json", "import", "--path", dst, "--file", str(yaml_path), "--yes")

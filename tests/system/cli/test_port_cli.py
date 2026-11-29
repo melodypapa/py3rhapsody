@@ -59,7 +59,7 @@ class TestPortCLI:
             ports = json.loads(list_result.stdout)
             assert port_name in ports
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_port_view_existing(self, cli_project: str) -> None:
         """Test viewing an existing port via --path + --name."""
@@ -78,7 +78,7 @@ class TestPortCLI:
             data = json.loads(result.stdout)
             assert data["name"] == port_name
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_port_view_nonexistent(self, cli_project: str) -> None:
         """Test viewing a non-existent port returns error."""
@@ -99,7 +99,7 @@ class TestPortCLI:
             assert result.returncode != 0
             assert "error" in result.stderr.lower() or "failed" in result.stderr.lower()
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_port_list_in_class(self, cli_project: str) -> None:
         """Test listing ports in a class."""
@@ -119,7 +119,7 @@ class TestPortCLI:
             assert port1_name in ports
             assert port2_name in ports
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_port_delete_existing(self, cli_project: str) -> None:
         """Test deleting an existing port via --path + --name."""
@@ -132,7 +132,7 @@ class TestPortCLI:
             _run_cli("port", "create", "--path", cls_path, "--input", json.dumps({"name": port_name}))
 
             # Delete uses --path <class_path> --name <port_name> (NOT a combined path)
-            result = _run_cli("port", "delete", "--path", cls_path, "--name", port_name)
+            result = _run_cli("port", "delete", "--path", cls_path, "--name", port_name, "--yes")
             assert result.returncode == 0, f"Failed: {result.stderr}"
 
             # Verify port is gone
@@ -141,7 +141,7 @@ class TestPortCLI:
             ports = json.loads(list_result.stdout)
             assert port_name not in ports
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_port_delete_nonexistent(self, cli_project: str) -> None:
         """Test deleting a non-existent port returns error."""
@@ -162,7 +162,7 @@ class TestPortCLI:
             assert result.returncode != 0
             assert "error" in result.stderr.lower() or "failed" in result.stderr.lower()
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_port_create_invalid_json(self, cli_project: str) -> None:
         """Test that invalid JSON input returns error."""
@@ -175,4 +175,4 @@ class TestPortCLI:
             assert result.returncode != 0
             assert "json" in result.stderr.lower() or "error" in result.stderr.lower()
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")

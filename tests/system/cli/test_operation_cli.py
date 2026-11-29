@@ -59,7 +59,7 @@ class TestOperationCLI:
             operations = json.loads(list_result.stdout)
             assert op_name in operations
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_operation_view_existing(self, cli_project: str) -> None:
         """Test viewing an existing operation via --path + --name."""
@@ -78,7 +78,7 @@ class TestOperationCLI:
             data = json.loads(result.stdout)
             assert data["name"] == op_name
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_operation_view_nonexistent(self, cli_project: str) -> None:
         """Test viewing a non-existent operation returns error."""
@@ -99,7 +99,7 @@ class TestOperationCLI:
             assert result.returncode != 0
             assert "error" in result.stderr.lower() or "failed" in result.stderr.lower()
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_operation_list_in_class(self, cli_project: str) -> None:
         """Test listing operations in a class."""
@@ -119,7 +119,7 @@ class TestOperationCLI:
             assert op1_name in operations
             assert op2_name in operations
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_operation_delete_existing(self, cli_project: str) -> None:
         """Test deleting an existing operation via --path + --name."""
@@ -132,7 +132,7 @@ class TestOperationCLI:
             _run_cli("operation", "create", "--path", cls_path, "--input", json.dumps({"name": op_name}))
 
             # Delete uses --path <class_path> --name <op_name> (NOT a combined path)
-            result = _run_cli("operation", "delete", "--path", cls_path, "--name", op_name)
+            result = _run_cli("operation", "delete", "--path", cls_path, "--name", op_name, "--yes")
             assert result.returncode == 0, f"Failed: {result.stderr}"
 
             # Verify operation is gone
@@ -141,7 +141,7 @@ class TestOperationCLI:
             operations = json.loads(list_result.stdout)
             assert op_name not in operations
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_operation_delete_nonexistent(self, cli_project: str) -> None:
         """Test deleting a non-existent operation returns error."""
@@ -162,7 +162,7 @@ class TestOperationCLI:
             assert result.returncode != 0
             assert "error" in result.stderr.lower() or "failed" in result.stderr.lower()
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_operation_create_invalid_json(self, cli_project: str) -> None:
         """Test that invalid JSON input returns error."""
@@ -175,4 +175,4 @@ class TestOperationCLI:
             assert result.returncode != 0
             assert "json" in result.stderr.lower() or "error" in result.stderr.lower()
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")

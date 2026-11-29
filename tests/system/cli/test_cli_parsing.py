@@ -20,11 +20,12 @@ class TestCLIParsing:
         assert "Usage:" in result.stdout or "usage:" in result.stdout.lower()
 
     def test_cli_no_arguments_shows_usage(self) -> None:
-        """Test that running with no arguments shows usage and exits 0."""
+        """Test that running with no arguments shows usage and a parser error."""
         result = _run_cli()
-        # main._usage("") prints usage to stdout and exits 0 (no error)
-        assert result.returncode == 0
-        assert "Usage:" in result.stdout or "usage:" in result.stdout.lower()
+        # argparse requires a command; usage goes to stderr with exit code 2.
+        assert result.returncode == 2
+        assert "usage:" in result.stderr.lower()
+        assert "<command>" in result.stderr
 
     def test_cli_invalid_command(self) -> None:
         """Test that unknown commands are rejected."""
@@ -33,8 +34,8 @@ class TestCLIParsing:
         assert "Unknown command" in result.stderr or "invalid choice" in result.stderr.lower() or "Error" in result.stderr
 
     def test_cli_verbose_flag_accepted(self) -> None:
-        """Test that --verbose flag is accepted at subcommand level."""
-        result = _run_cli("class", "list", "--path", "DummyPkg", "--verbose")
+        """Test that the global verbose flag is accepted before the command."""
+        result = _run_cli("-v", "class", "list", "--path", "DummyPkg")
         # May fail with Rhapsody error, but should not have unrecognized arguments
         assert "unrecognized arguments" not in result.stderr.lower()
 
@@ -53,13 +54,13 @@ class TestCLIParsing:
 
     def test_class_delete_missing_arguments(self) -> None:
         """Test that class delete without --path or --guid shows error."""
-        result = _run_cli("class", "delete")
+        result = _run_cli("class", "delete", "--yes")
         assert result.returncode != 0
         assert "error" in result.stderr.lower() or "usage" in result.stderr.lower()
 
     def test_package_delete_missing_path(self) -> None:
         """Test that package delete without --path shows usage error."""
-        result = _run_cli("package", "delete")
+        result = _run_cli("package", "delete", "--yes")
         assert result.returncode != 0
         assert "required" in result.stderr.lower() or "usage:" in result.stderr.lower()
 

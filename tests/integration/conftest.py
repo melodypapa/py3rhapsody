@@ -51,6 +51,9 @@ def _safe_cleanup_test_project(app: RhapsodyApplication, project_dir: Path) -> N
         project_dir: Path to the project directory to clean up
     """
     try:
+        # Persist edits made by earlier tests before any project switch; otherwise
+        # Rhapsody shows a modal "Save changes?" dialog that blocks COM automation.
+        app.save_all()
         # Close all open projects first to release COM file handles.
         # IRPApplication exposes no closeAllProjects COM member, so close each
         # project individually through its exposed close() member.
@@ -185,6 +188,9 @@ def test_project(rhapsody_app: RhapsodyApplication, _test_project_directory: Pat
     """
     project = rhapsody_app.active_project()
     if project is None or project.name != TEST_PROJECT_NAME:
+        # A previous test may have switched projects and left unsaved edits;
+        # save before reopening or Rhapsody blocks on a modal save dialog.
+        rhapsody_app.save_all()
         project = rhapsody_app.open_project(str(_test_project_directory / f"{TEST_PROJECT_NAME}.rpyx"))
 
     project.allow_auto_save(1)

@@ -17,8 +17,22 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
 
 
+def _cast_operation_dispatch(com_obj: object) -> object:
+    """Cast a generic pywin model-element dispatch to the concrete operation interface."""
+    try:
+        from win32com.client import CastTo, DispatchBaseClass
+    except ImportError:
+        return com_obj
+    if isinstance(com_obj, DispatchBaseClass):
+        return CastTo(com_obj, "IRPOperation")
+    return com_obj
+
+
 class IRPOperation(IRPInterfaceItem):
     """Wraps ``IRPOperation``: represents an operation or method in a classifier."""
+
+    def __init__(self, com_obj: object) -> None:
+        super().__init__(_cast_operation_dispatch(com_obj))
 
     # IRPOperation method parity checklist:
     # [x] body  [x] impl  [x] docstring  [x] unit test  [x] integration test

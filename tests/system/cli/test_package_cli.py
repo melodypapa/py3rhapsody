@@ -71,7 +71,7 @@ class TestPackageCLI:
         assert data["name"] == pkg_name
 
         # Cleanup
-        _run_cli("package", "delete", "--path", pkg_name)
+        _run_cli("package", "delete", "--path", pkg_name, "--yes")
 
     def test_package_create_nested(self, cli_project: str) -> None:
         """Test creating a nested package under another package."""
@@ -92,7 +92,7 @@ class TestPackageCLI:
             assert child_name in packages
         finally:
             # Cleanup parent (deletes children too)
-            _run_cli("package", "delete", "--path", parent_name)
+            _run_cli("package", "delete", "--path", parent_name, "--yes")
 
     def test_package_view_existing(self, cli_project: str) -> None:
         """Test viewing an existing package."""
@@ -105,7 +105,7 @@ class TestPackageCLI:
             data = json.loads(result.stdout)
             assert data["name"] == pkg_name
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_package_view_nonexistent(self, cli_project: str) -> None:
         """Test viewing a non-existent package returns error."""
@@ -130,14 +130,14 @@ class TestPackageCLI:
             assert child1_name in packages
             assert child2_name in packages
         finally:
-            _run_cli("package", "delete", "--path", parent_name)
+            _run_cli("package", "delete", "--path", parent_name, "--yes")
 
     def test_package_delete_existing(self, cli_project: str) -> None:
         """Test deleting an existing package."""
         pkg_name = _unique_name("DelPkg")
         pkg_path = self._create_root_package(pkg_name)
 
-        result = _run_cli("package", "delete", "--path", pkg_path)
+        result = _run_cli("package", "delete", "--path", pkg_path, "--yes")
         assert result.returncode == 0, f"Failed: {result.stderr}"
 
         # Verify package is gone
@@ -146,7 +146,7 @@ class TestPackageCLI:
 
     def test_package_delete_nonexistent(self, cli_project: str) -> None:
         """Test deleting a non-existent package returns error."""
-        result = _run_cli("package", "delete", "--path", f"NonExistentDel_{uuid.uuid4().hex[:8]}")
+        result = _run_cli("package", "delete", "--path", f"NonExistentDel_{uuid.uuid4().hex[:8]}", "--yes")
         assert result.returncode != 0
         assert "error" in result.stderr.lower() or "failed" in result.stderr.lower()
 

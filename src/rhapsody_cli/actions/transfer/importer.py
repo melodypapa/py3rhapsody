@@ -36,7 +36,9 @@ class ImportAction(RootCommandAction, AbstractPackageAction):
         super().execute(args)
         try:
             app = self._connect_app()
-            package = self._resolve_and_validate_package(args.path)
+            # With no --path the importer targets the project root, which is an
+            # IRPProject rather than an IRPPackage. The importer supports both.
+            package = self._get_active_root() if not args.path else self._resolve_and_validate_package(args.path)
             yaml_io = RhapsodyYaml()
             if args.file == "-":
                 data = yaml_io.loads(sys.stdin.read())
@@ -59,11 +61,10 @@ class ImportAction(RootCommandAction, AbstractPackageAction):
                 return
             confirm_or_dry_run(args, f"import '{args.file}' into package")
             importer = RhapsodyImporter(app=app)
-            app.start_undo_transaction()
-            try:
-                stats = importer.import_template(data, package)
-            finally:
-                app.end_undo_transaction()
+            # No undo transaction here: Rhapsody 10.03 faults endUndoTransaction
+            # with -2147221498 when an import creates nothing (e.g. re-importing
+            # the same package), so the transaction wrapper is not reliable.
+            stats = importer.import_template(data, package)
             saved = False
             if not getattr(args, "no_save", False):
                 app.save_all()
