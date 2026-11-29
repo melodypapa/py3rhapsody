@@ -3,9 +3,9 @@
 import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_activity_diagram import IRPActivityDiagram
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPStatechartDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart_diagram import IRPStatechartDiagram
 from tests.unit.models.fakes import make_fake_element
 
 
