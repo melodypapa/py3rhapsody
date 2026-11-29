@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 347 |
+| match | 351 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -1198,6 +1198,21 @@ review rather than a failure.
 | `reference_to_activity` | `referenceToActivity` | property | property | match |
 | `state_type` | `stateType` | property | property | match |
 | `sub_state_vertices` | `subStateVertices` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPAnnotation
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `anchored_by_me` | `anchoredByMe` | property | property | match |
+| `body` | `body` | property | property | match |
+| `specification` | `specification` | property | property | match |
+| `specification_rtf` | `specificationRTF` | property | property | match |
 
 ### Catalog properties with no matching Python property
 

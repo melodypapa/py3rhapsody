@@ -4,9 +4,9 @@ import sys
 from types import ModuleType
 from unittest.mock import Mock, patch
 
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_annotation import IRPAnnotation
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirement import IRPRequirement
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirements import IRPAnnotation
 from tests.unit.models.fakes import make_fake_element
 
 

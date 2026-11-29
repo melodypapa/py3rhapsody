@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action_block import IRPActionBlock
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_activity_diagram import IRPActivityDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_actor import IRPActor
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_annotation import IRPAnnotation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPApplication
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_argument import IRPArgument
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_class import IRPAssociationClass
@@ -105,7 +106,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirement import IRPRequirement
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirements import IRPAnnotation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram import IRPSequenceDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state_vertex import IRPStateVertex
@@ -138,7 +138,7 @@ _EXPORT_MODULES = {
     "IRPActionBlock": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action_block",
     "IRPActivityDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_activity_diagram",
     "IRPActor": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_actor",
-    "IRPAnnotation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirements",
+    "IRPAnnotation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_annotation",
     "IRPApplication": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application",
     "IRPArgument": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_argument",
     "IRPAssociationClass": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_class",
