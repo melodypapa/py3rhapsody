@@ -9,8 +9,8 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
 
 

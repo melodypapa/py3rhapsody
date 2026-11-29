@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any, Iterator
 from rhapsody_cli.models.core import ComHelper
 
 if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 

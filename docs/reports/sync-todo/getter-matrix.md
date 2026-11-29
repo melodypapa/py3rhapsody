@@ -654,3 +654,14 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | --- | --- | --- | --- |
 | `include_descendants_from_scope` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_matrix_view.py::test_include_descendants_from_scope` | identity/value | OK |
 | `include_descendants_to_scope` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_matrix_view.py::test_include_descendants_to_scope` | identity/value | OK |
+
+## IRPGraphElement
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `associated_image` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_element.py::test_associated_image` | identity/value | OK |
+| `graphical_parent` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_element.py::test_graphical_parent` | identity/value | OK |
+| `image_layout` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_element.py::test_image_layout` | identity/value | OK |
+| `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_element.py::test_interface_name` | identity/value | OK |
+| `model_object` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_element.py::test_model_object` | identity/value | OK |
+| `selected_image` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_element.py::test_selected_image` | identity/value | OK |

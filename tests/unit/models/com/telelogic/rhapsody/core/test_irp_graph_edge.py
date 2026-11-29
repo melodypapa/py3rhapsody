@@ -2,7 +2,7 @@
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPGraphEdge
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow import IRPFlow
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_element
 

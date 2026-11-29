@@ -67,7 +67,7 @@ class TestIRPGraphEdgeIntegration:
             embedded = edge.embed_new_flow()
 
             assert embedded == edge
-            assert isinstance(embedded.get_model_object(), IRPFlow)
+            assert isinstance(embedded.model_object, IRPFlow)
         finally:
             pkg.delete_from_project()
 
@@ -80,6 +80,6 @@ class TestIRPGraphEdgeIntegration:
             embedded = edge.embed_flow(flow)
 
             assert embedded == edge
-            assert embedded.get_model_object() == flow
+            assert embedded.model_object == flow
         finally:
             pkg.delete_from_project()

@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 290 |
+| match | 296 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -921,6 +921,23 @@ review rather than a failure.
 | --- | --- | --- | --- | --- |
 | `include_descendants_from_scope` | `includeDescendantsFromScope` | property | property | match |
 | `include_descendants_to_scope` | `includeDescendantsToScope` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPGraphElement
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `associated_image` | `associatedImage` | property | property | match |
+| `graphical_parent` | `graphicalParent` | property | property | match |
+| `image_layout` | `imageLayout` | property | property | match |
+| `interface_name` | `interfaceName` | property | property | match |
+| `model_object` | `modelObject` | property | property | match |
+| `selected_image` | `selectedImage` | property | property | match |
 
 ### Catalog properties with no matching Python property
 
