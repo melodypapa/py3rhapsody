@@ -676,6 +676,7 @@ def _authority(
     unavailable: Optional[Dict[str, List[str]]] = None,
     signatures: Optional[Dict[str, Dict[str, Dict[str, object]]]] = None,
     intentionally: Optional[Dict[str, List[str]]] = None,
+    java_not_implemented: Optional[Dict[str, List[str]]] = None,
 ) -> AuthorityData:
     """Build an AuthorityData carrying only the documented-decision maps under test."""
     return AuthorityData(
@@ -683,6 +684,7 @@ def _authority(
         documented_aliases=aliases or {},
         documented_unavailable=unavailable or {},
         documented_intentionally_unsupported=intentionally or {},
+        java_api_not_implemented=java_not_implemented or {},
         signatures=signatures or {},
     )
 
