@@ -4924,6 +4924,9 @@
     "IRPCollection": {
       "add_graphical_item": "addGraphicalItem"
     },
+    "IRPNode": {
+      "cpu_type": "getCPUtype"
+    },
     "IRPStatechart": {
       "graphical_elements": "getGraphicalElements",
       "is_main_behavior": "getIsMainBehavior",
