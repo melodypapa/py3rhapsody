@@ -23,9 +23,10 @@ from tests.unit.models.fakes import make_fake_collection, make_fake_element
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPSequenceDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPMatrixView, IRPTableView
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPMatrixView
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_stereotype import IRPStereotype
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_view import IRPTableView
 
 
 class TestRPBaseExternalCodeGeneratorTool:

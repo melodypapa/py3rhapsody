@@ -622,3 +622,9 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
+
+## IRPTableView
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `include_descendants` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_table_view.py::test_include_descendants` | identity/value | OK |

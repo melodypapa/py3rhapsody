@@ -73,7 +73,6 @@ if TYPE_CHECKING:
         IRPLink,
         IRPMatrixView,
         IRPTableLayout,
-        IRPTableView,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_hyperlink import IRPHyperLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
@@ -126,6 +125,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_stereotype import IRPStereotype
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_swimlane import IRPSwimlane
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_view import IRPTableView
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates import IRPTemplateInstantiation, IRPTemplateInstantiationParameter, IRPTemplateParameter
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type import IRPType
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import AddToModelMode, IRPUnit
@@ -247,7 +247,7 @@ _EXPORT_MODULES = {
     "IRPSwimlane": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_swimlane",
     "IRPSysMLPort": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port",
     "IRPTableLayout": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
-    "IRPTableView": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
+    "IRPTableView": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_view",
     "IRPTag": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables",
     "IRPTemplateInstantiation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates",
     "IRPTemplateInstantiationParameter": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates",

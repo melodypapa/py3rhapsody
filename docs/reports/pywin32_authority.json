@@ -5178,6 +5178,15 @@
       "addNewAcceptEventAction",
       "addNewAcceptTimeEvent"
     ],
+    "IRPTableView": [
+      "getCellElements",
+      "getCellString",
+      "getColumnCount",
+      "getRowCount",
+      "updateViewOnServer",
+      "getUseOwnerScope",
+      "setUseOwnerScope"
+    ],
     "IRPUnit": [
       "getUnitPath"
     ],

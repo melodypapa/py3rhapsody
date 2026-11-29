@@ -5,7 +5,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPLink,
     IRPMatrixView,
     IRPTableLayout,
-    IRPTableView,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
@@ -196,45 +195,6 @@ class TestRPTableLayoutTask15:
         fake.getRelationTable.return_value = 1
         tl = IRPTableLayout(fake)
         assert tl.get_relation_table() == 1
-
-
-class TestRPTableViewTask15:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("TableView", properties={"name": "tv1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPTableView)
-
-    def test_get_row_count_returns_int(self) -> None:
-        # Pattern A (int)
-        fake = make_fake_element("TableView")
-        fake.getRowCount.return_value = 5
-        tv = IRPTableView(fake)
-        assert tv.get_row_count() == 5
-
-    def test_get_cell_string_parameterized(self) -> None:
-        # Parameterized getter — must use call_com
-        fake = make_fake_element("TableView")
-        fake.getCellString.return_value = "CellText"
-        tv = IRPTableView(fake)
-        assert tv.get_cell_string(0, 0) == "CellText"
-        fake.getCellString.assert_called_once_with(0, 0)
-
-    def test_get_its_table_layout_wraps_result(self) -> None:
-        # Pattern B
-        fake = make_fake_element("TableView")
-        layout = make_fake_element("TableLayout", properties={"name": "TL1"})
-        fake.getItsTableLayout.return_value = layout
-        tv = IRPTableView(fake)
-        wrapped = tv.get_its_table_layout()
-        assert wrapped.name == "TL1"
-
-    def test_open_delegates(self) -> None:
-        # Pattern F — void method
-        fake = make_fake_element("TableView")
-        fake.open.return_value = None
-        tv = IRPTableView(fake)
-        tv.open()
-        fake.open.assert_called_once_with()
 
 
 class TestRPMatrixViewTask15:
