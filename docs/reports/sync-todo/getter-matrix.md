@@ -514,3 +514,10 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | --- | --- | --- | --- |
 | `classifier` | — | none | MISSING |
 | `instance_slots` | — | none | MISSING |
+
+## IRPInstanceSlot
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `slot_property` | — | none | MISSING |
+| `values` | — | none | MISSING |

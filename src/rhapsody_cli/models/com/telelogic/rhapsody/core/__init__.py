@@ -93,6 +93,7 @@ if TYPE_CHECKING:
         IRPSelection,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot import IRPInstanceSlot
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification import IRPInstanceSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import (
         IRPDestructionEvent,
@@ -129,7 +130,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import AddToModelMode, IRPUnit
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case import IRPUseCase
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_usecase import IRPExtensionPoint
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values import IRPInstanceSlot, IRPInstanceValue, IRPValueSpecification
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values import IRPInstanceValue, IRPValueSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables import IRPTag, IRPVariable
 _EXPORT_MODULES = {
     "IRPASCIIFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files",
@@ -196,7 +197,7 @@ _EXPORT_MODULES = {
     "IRPHyperLink": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_hyperlink",
     "IRPImageMap": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
     "IRPInstance": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance",
-    "IRPInstanceSlot": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values",
+    "IRPInstanceSlot": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot",
     "IRPInstanceSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification",
     "IRPInstanceValue": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values",
     "IRPIntegrator": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
