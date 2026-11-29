@@ -4,11 +4,9 @@ from typing import TYPE_CHECKING, Optional, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPUnit
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_connector import IRPConnector
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphical_property import IRPGraphicalProperty
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
@@ -2414,92 +2412,6 @@ class IRPTableView(IRPUnit):
         self._set_method_or_property(self._com, "setIncludeDescendants", "includeDescendants", include_descendants)
 
 
-class IRPPin(IRPConnector):
-    """Wraps ``IRPPin``: represents action pins added to actions, or activity parameters added to action blocks, in an activity diagram."""
-
-    # IRPPin method parity checklist:
-    # [ ] get_is_parameter               [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [x] get_pin_direction              [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_pin_type                   [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [ ] set_is_parameter               [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] set_pin_direction              [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [x] set_pin_type                   [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [inherited] irp_connector methods (covered by rp_connector checklist)
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # [inherited] irp_state_vertex methods (covered by rp_state_vertex checklist)
-    # No deprecated IRPPin methods.
-
-    def get_is_parameter(self) -> int:
-        """Checks whether the element is an activity parameter or an action pin.
-
-        Returns:
-            1 if the element is an activity parameter, 0 if the element is an
-            action pin.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPPin::getIsParameter()
-        """
-        return int(self._get_method_or_property(self._com, "getIsParameter", "isParameter"))
-
-    def get_pin_direction(self) -> str:
-        """Returns the direction of the pin/parameter: In, Out, or InOut.
-
-        Returns:
-            The direction of the pin/parameter.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPPin::getPinDirection()
-        """
-        return str(self._get_method_or_property(self._com, "getPinDirection", "pinDirection"))
-
-    def get_pin_type(self) -> "IRPClassifier":
-        """Returns the type of the value held by the pin/parameter.
-
-        Returns:
-            The type of the value held by the pin/parameter.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPPin::getPinType()
-        """
-        return cast("IRPClassifier", self.wrap(self.call_com(lambda: self._com.getPinType())))
-
-    def set_is_parameter(self, is_parameter: int) -> None:
-        """Specifies whether the element should be an activity parameter or an action pin.
-
-        Args:
-            is_parameter: Use 1 if you want the element to be an activity
-                parameter, use 0 if you want the element to be an action pin.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPPin::setIsParameter(int isParameter)
-        """
-        self._set_method_or_property(self._com, "setIsParameter", "isParameter", is_parameter)
-
-    def set_pin_direction(self, pin_direction: str) -> None:
-        """Specifies the direction of the pin/parameter.
-
-        Args:
-            pin_direction: The direction that should be used for the
-                pin/parameter. The valid strings for this parameter are: In,
-                Out, and InOut.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPPin::setPinDirection(java.lang.String pinDirection)
-        """
-        self._set_method_or_property(self._com, "setPinDirection", "pinDirection", pin_direction)
-
-    def set_pin_type(self, pin_type: "IRPClassifier") -> None:
-        """Specifies the type to use for the value held by the pin/parameter.
-
-        Args:
-            pin_type: The type to use for the value held by the pin/parameter.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPPin::setPinType(com.telelogic.rhapsody.core.IRPClassifier pinType)
-        """
-        self.call_com(lambda: self._com.setPinType(pin_type._com))
-
-
 IRPModelElement.register_wrapper("GraphElement", IRPGraphElement)
 IRPModelElement.register_wrapper("ImageMap", IRPImageMap)
 IRPModelElement.register_wrapper("Link", IRPLink)
@@ -2507,4 +2419,3 @@ IRPModelElement.register_wrapper("MatrixLayout", IRPMatrixLayout)
 IRPModelElement.register_wrapper("MatrixView", IRPMatrixView)
 IRPModelElement.register_wrapper("TableLayout", IRPTableLayout)
 IRPModelElement.register_wrapper("TableView", IRPTableView)
-IRPModelElement.register_wrapper("Pin", IRPPin)

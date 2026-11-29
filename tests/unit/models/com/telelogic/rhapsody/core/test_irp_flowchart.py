@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING, cast
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPActivityDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPPin
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_pin import IRPPin
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
 from tests.unit.models.fakes import make_fake_collection, make_fake_element

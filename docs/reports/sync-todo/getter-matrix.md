@@ -597,3 +597,11 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
 | `connector_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_connector.py::test_connector_type` | identity/value | OK |
+
+## IRPPin
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `is_parameter` | — | none | MISSING |
+| `pin_direction` | — | none | MISSING |
+| `pin_type` | — | none | MISSING |

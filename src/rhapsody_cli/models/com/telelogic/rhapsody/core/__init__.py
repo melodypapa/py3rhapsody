@@ -74,7 +74,6 @@ if TYPE_CHECKING:
         IRPLink,
         IRPMatrixLayout,
         IRPMatrixView,
-        IRPPin,
         IRPTableLayout,
         IRPTableView,
     )
@@ -115,6 +114,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_node import IRPNode
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_pin import IRPPin
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port import IRPPort
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_profile import IRPProfile
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
@@ -222,7 +222,7 @@ _EXPORT_MODULES = {
     "IRPOperation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation",
     "IRPPackage": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package",
     "IRPPanelDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
-    "IRPPin": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
+    "IRPPin": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_pin",
     "IRPPlugInWindow": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPPort": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port",
     "IRPProfile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_profile",

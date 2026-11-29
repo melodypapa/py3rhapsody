@@ -6,12 +6,10 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPLink,
     IRPMatrixLayout,
     IRPMatrixView,
-    IRPPin,
     IRPTableLayout,
     IRPTableView,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_connector import IRPConnector
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
@@ -115,45 +113,6 @@ class TestRPGraphElementTask15:
         ge = IRPGraphElement(fake)
         ge.set_property_value("key", "value")
         fake.setPropertyValue.assert_called_once_with("key", "value")
-
-
-class TestRPPinTask15:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("Pin", properties={"name": "pin1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPPin)
-
-    def test_is_connector(self) -> None:
-        fake = make_fake_element("Pin", properties={"name": "pin1"})
-        pin = IRPPin(fake)
-        assert isinstance(pin, IRPConnector)
-
-    def test_get_pin_direction_returns_str(self) -> None:
-        # Pattern A
-        fake = make_fake_element("Pin")
-        fake.getPinDirection.return_value = "In"
-        pin = IRPPin(fake)
-        assert pin.get_pin_direction() == "In"
-
-    def test_get_pin_type_wraps_result(self) -> None:
-        # Pattern B — returns wrapped IRPClassifier
-        fake = make_fake_element("Pin")
-        classifier = make_fake_element("Class", properties={"name": "DataType"})
-        fake.getPinType.return_value = classifier
-        pin = IRPPin(fake)
-        wrapped = pin.get_pin_type()
-        assert wrapped.name == "DataType"
-
-    def test_set_pin_type_delegates(self) -> None:
-        # Pattern F — setter with wrapped element
-        fake = make_fake_element("Pin")
-        classifier = make_fake_element("Class", properties={"name": "DataType"})
-        fake.setPinType.return_value = None
-        from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPClass
-
-        pin = IRPPin(fake)
-        pin.set_pin_type(IRPClass(classifier))
-        fake.setPinType.assert_called_once_with(classifier)
 
 
 class TestRPImageMapTask15:

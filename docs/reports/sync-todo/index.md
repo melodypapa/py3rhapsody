@@ -14,7 +14,7 @@ Execution ledger for the 19 committed interface reports under `docs/reports/<jav
 | Rows open | 120 |
 | Step checks ticked | 345 / 1168 |
 | NotImplementedError evidence rows | 62 |
-| P0 blocker rows | 61 (24 interfaces) |
+| P0 blocker rows | 62 (25 interfaces) |
 | `verify_sync.py` sweep | 19 / 19 interfaces pass |
 ## Contents
 
@@ -340,6 +340,7 @@ open until the live behavior is resolved.
 | IRPPort | `provided_interfaces`, `required_interfaces`, `add_provided_interface`, `remove_provided_interface`, `add_required_interface`, `remove_required_interface` | The `IRPPort` dispatch is now correctly cast; `is_behavioral`, `is_reversed`, and `port_contract` round-trip live. This Rhapsody build rejects the four interface mutators with `E_FAIL` for Class and Interface arguments, so the collection getters remain only empty-state verified. No supported live fixture populates the collections; tracked in requirement SWR_ELEM_00027 and issue #202. |
 | IRPComponent | `panel_diagrams` | No documented API attaches a panel diagram to a component; only the empty collection is observable. |
 | IRPGraphNode | `panel_widget_instance_path` | No documented API creates a panel-widget graph node, so the instance path cannot be populated; only the empty path on a regular class node is observable. |
+| IRPPin | `is_parameter`, `pin_direction`, `pin_type` | No documented API creates a `Pin`: the documented `IRPFlowchart.addActivityParameter` factory returns `None` (same root cause as the existing IRPFlowchart blocker), so no live pin exists to read or write; the exact catalog property bindings are retained. |
 | IRPComponent | `variation_points` | No documented API creates a variation point on a component; only the empty collection is observable. |
 | IRPCollaboration | `activation_condition` | No documented API populates this read-only property on a fresh collaboration; only the documented empty/default state is observable. |
 | IRPCollaboration | `activation_mode` | No documented API populates this read-only property on a fresh collaboration; only the documented empty/default state is observable. |
