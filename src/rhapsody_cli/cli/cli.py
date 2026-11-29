@@ -12,6 +12,7 @@ from rhapsody_cli.cli.logging_config import CliLoggingConfigurator
 from rhapsody_cli.commands.attribute_command import AttributeCommand
 from rhapsody_cli.commands.class_command import ClassCommand
 from rhapsody_cli.commands.config_command import ConfigCommand
+from rhapsody_cli.commands.model_command import ModelCommand
 from rhapsody_cli.commands.operation_command import OperationCommand
 from rhapsody_cli.commands.package_command import PackageCommand
 from rhapsody_cli.commands.port_command import PortCommand
@@ -51,6 +52,7 @@ def build_registry() -> Dict[str, CliEntry]:
         "operation": OperationCommand(),
         "package": PackageCommand(),
         "port": PortCommand(),
+        "model": ModelCommand(),
         "project": ProjectCommand(),
     }
 

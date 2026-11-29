@@ -278,10 +278,10 @@ git commit -m "feat(cli): persist connection defaults with config init"
 
 **Files:** Create `src/rhapsody_cli/actions/model/{__init__,search}.py`, `tests/unit/actions/test_model_search.py`; modify `src/rhapsody_cli/commands/` (new `ModelCommand`) and `src/rhapsody_cli/cli/cli.py`.
 
-- [ ] **Step 1: Failing tests** — mock `app.get_search_manager()`, `create_search_query()`, `set_search_text()`, `search()` → `IRPCollection` fake; assert query configured before search, results rendered as `{name, meta_class, guid}` rows, `json` output parses, empty collection gives `[]`.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — `query.set_search_text(text)`; optional `set_search_scope_object()` / `add_filter_element_type()`; `results = manager.search(query)`; iterate `IRPCollection` (1-based) using existing wrapper. No `search_and_show_results()` (would open a GUI dialog).
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — mock `app.get_search_manager()`, `create_search_query()`, `set_search_text()`, `search()` → `IRPCollection` fake; assert query configured before search, results rendered as `{name, meta_class, guid}` rows, `json` output parses, empty collection gives `[]`.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — `query.set_search_text(text)`; optional `set_search_scope_object()` / `add_filter_element_type()`; `results = manager.search(query)`; iterate `IRPCollection` (1-based) using existing wrapper. No `search_and_show_results()` (would open a GUI dialog).
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/actions/model/ src/rhapsody_cli/commands/ src/rhapsody_cli/cli/cli.py tests/unit/actions/test_model_search.py
