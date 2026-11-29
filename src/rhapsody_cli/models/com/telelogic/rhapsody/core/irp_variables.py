@@ -10,9 +10,9 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCo
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_value import IRPInstanceValue
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_literal_specification import IRPLiteralSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_profile import IRPProfile
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values import IRPInstanceValue
 
 
 class IRPVariable(IRPUnit):
