@@ -1,7 +1,7 @@
 # CLI Capability & Agent-UX Improvement Plan
 
 - **Date:** 2026-11-28
-- **Status:** Draft — reviewed 2026-11-28, all findings applied; planning only, no source changes yet
+- **Status:** Stages 0–3 executed (Tasks 1–10c verified 2026-11-29, 497 plan unit tests green). Task 11 split into 11a/11b and not started; Tasks 12–13 pending (13's live steps are Windows-only).
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task (Ray's standing preference is direct in-session execution, no subagent fan-out). Steps use checkbox (`- [ ]`) syntax for tracking.
 - **Scope:** `src/rhapsody_cli/cli/`, `src/rhapsody_cli/commands/`, `src/rhapsody_cli/actions/`, `src/rhapsody_cli/exceptions/`, their unit tests, and CLI-related docs
@@ -145,7 +145,7 @@ def test_json_error_is_emitted_on_stderr(capsys: pytest.CaptureFixture) -> None:
     assert payload["error"]["category"] == "validation"
 ```
 
-(The entry must be wired through a mocked `build_root_parser`: a bare `MagicMock` registry entry adds no subparser, so the real parser would reject the command word with `SystemExit(2)` before `entry.run` is ever reached — the pattern is `test_cli.py::test_main_runs_selected_entry`.)```
+(The entry must be wired through a mocked `build_root_parser`: a bare `MagicMock` registry entry adds no subparser, so the real parser would reject the command word with `SystemExit(2)` before `entry.run` is ever reached — the pattern is `test_cli.py::test_main_runs_selected_entry`.)
 
 - [x] **Step 2: Run to verify FAIL**
 
@@ -159,9 +159,8 @@ Extend `CliExecutionError` with `category: str = "execution"` and `hint: str = "
 
 - [x] **Step 4: Verify & commit**
 
-`scripts/ci-local.sh`
-
 ```bash
+scripts/ci-local.sh
 git add src/rhapsody_cli/exceptions/core.py src/rhapsody_cli/cli/cli.py tests/unit/cli/test_output_envelope.py
 git commit -m "feat(cli): structured error envelope for JSON output"
 ```
@@ -178,7 +177,8 @@ git commit -m "feat(cli): structured error envelope for JSON output"
 - [x] **Step 4: Gate & commit**
 
 ```bash
-git add src/rhapsody_cli/actions/session/status.py tests/unit/actions/test_status_output.py
+scripts/ci-local.sh
+git add src/rhapsody_cli/actions/session/status.py src/rhapsody_cli/actions/abstract_action.py tests/unit/actions/test_status_output.py tests/unit/actions/test_session_action.py
 git commit -m "feat(cli): status supports JSON output and live probes"
 ```
 
@@ -260,12 +260,6 @@ git commit -m "feat(cli): add offline help and schema introspection over the pac
 scripts/ci-local.sh
 git add src/rhapsody_cli/config.py src/rhapsody_cli/cli/cli.py src/rhapsody_cli/actions/session/connect.py tests/unit/test_config.py
 git commit -m "feat(cli): consolidate config resolution and persist connection defaults with config init"
-```
-- [x] **Step 4: Gate & commit**
-
-```bash
-git add src/rhapsody_cli/config.py src/rhapsody_cli/cli/cli.py src/rhapsody_cli/actions/session/connect.py tests/unit/test_config.py
-git commit -m "feat(cli): persist connection defaults with config init"
 ```
 
 ### Stage 2 — New read/write commands (wrappers already exist)
@@ -388,19 +382,38 @@ git commit -m "fix(exchange): two-phase import preserves forward type references
 
 ### Stage 4 — P2 commands (only after the P0 and P1 stages are green)
 
-#### Task 11: `report generate`, `requirement get-by-id`, `history undo|redo`, `diagram export`
+#### Task 11a: `report generate`, `requirement get-by-id`, `history undo|redo`, `diagram export`
 
 **Files:** `src/rhapsody_cli/actions/report/`, `src/rhapsody_cli/actions/requirement/`, `src/rhapsody_cli/actions/history/`, `src/rhapsody_cli/actions/diagram/`, their tests, command groups + registry.
 
 - [ ] **Step 1: Failing tests per command** — `report generate` passes all **6** args of `generate_report()` in order (`show_document=0`, `silent_mode=1` by default for CI); `requirement get-by-id` passes `return_first_found_only=0` for list and `1` for `--first`; `history undo|redo` checks `can_undo()`/`can_redo()` before calling and reports a clear error when unavailable; `diagram export --file out.emf [--path pkg]` uses `getPicturesWithImageMap` / `getPictureAsDividedMetafiles` (EMF-only — live-verified file-writing members; no raster export exists, see evidence §1.1).
 - [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — thin actions over existing wrappers. Confirm transaction semantics of Rhapsody undo before exposing `start_undo_transaction`/`end_undo_transaction`; if unclear, ship `undo`/`redo` only.
-- [ ] **Step 3b: exchange coverage extensions (P2)** — (a) **metaclass coverage**: the 14-type dispatch omits Statechart, Actor, UseCase, Requirement, Constraint and more — actor/use case are classifier-family (cheap to add: one `_export_*` + one `find_or_create_*` each), Statechart is the most valuable; (b) **`--file -`**: export to stdout / import from stdin for pipe-friendly agent use; (c) **document `project export|import` vs root `export|import`** (whole active project vs subtree) or unify behind a `--scope project` option — currently two near-duplicate surfaces. Each new metaclass bumps `SCHEMA_VERSION` (additive-type versioning policy: old CLIs refuse newer files with the existing clear version-mismatch error).
+- [ ] **Step 3: Implement** — thin actions over existing wrappers. Confirm transaction semantics of Rhapsody undo before exposing `start_undo_transaction`/`end_undo_transaction`; if unclear, ship `undo`/`redo` only. `report generate` and `diagram export` reuse the Task 10 `confirm_or_dry_run` helper for their file-writing side effects.
 - [ ] **Step 4: Gate & commit**
 
 ```bash
-git add src/rhapsody_cli/actions/report/ src/rhapsody_cli/actions/requirement/ src/rhapsody_cli/actions/history/ src/rhapsody_cli/commands/ src/rhapsody_cli/cli/cli.py tests/unit/actions/
-git commit -m "feat(cli): add report, requirement and history commands"
+scripts/ci-local.sh
+git add src/rhapsody_cli/actions/report/ src/rhapsody_cli/actions/requirement/ src/rhapsody_cli/actions/history/ src/rhapsody_cli/actions/diagram/ src/rhapsody_cli/commands/ src/rhapsody_cli/cli/cli.py tests/unit/actions/
+git commit -m "feat(cli): add report, requirement, history and diagram commands"
+```
+
+#### Task 11b: exchange coverage extensions (P2)
+
+**Dependency:** after Task 11a (shares registry/command-group changes) and Task 10c (two-phase import).
+
+**Files:**
+- Modify: `src/rhapsody_cli/exchange/exporter.py`, `src/rhapsody_cli/exchange/importer.py`, `src/rhapsody_cli/exchange/schema.py`, `src/rhapsody_cli/actions/transfer/{export,importer}.py`, `docs/user_guide/cli_tools.rst`
+- Modify: `tests/unit/exchange/test_exporter.py`, `tests/unit/exchange/test_importer.py`, `tests/unit/actions/test_transfer.py`
+
+- [ ] **Step 1: Failing tests** — (a) **metaclass coverage**: actor, use case, statechart, requirement and constraint round-trip through export→import (Statechart is the highest-value addition); (b) **`--file -`**: export writes YAML to stdout with no log lines mixed in, import reads YAML from stdin; (c) **version policy**: bumping `SCHEMA_VERSION` makes an older file/CLI combination fail with the existing version-mismatch error, not a silent partial import; (d) **scope documentation**: `project export|import` (whole active project) vs root `export|import` (subtree) is either documented or unified behind `--scope project`.
+- [ ] **Step 2: Run to verify FAIL.**
+- [ ] **Step 3: Implement** — one `_export_*` + one `find_or_create_*` per new metaclass; `-` handling in the transfer actions; bump `SCHEMA_VERSION`; document the two scopes (no alias).
+- [ ] **Step 4: Gate & commit**
+
+```bash
+scripts/ci-local.sh
+git add src/rhapsody_cli/exchange/ src/rhapsody_cli/actions/transfer/ tests/unit/exchange/ tests/unit/actions/test_transfer.py docs/user_guide/cli_tools.rst
+git commit -m "feat(exchange): extend metaclass coverage, stdin/stdout pipes and scope docs"
 ```
 
 ### Stage 5 — Verification and documentation
@@ -422,9 +435,9 @@ git commit -m "feat(cli): add report, requirement and history commands"
     | `test_model_cli.py` | `model search <fixture name>` returns the element created via the session project; `model check` exits 0 on the clean test project and 1 when an error is seeded |
     | `test_codegen_cli.py` | `codegen generate --dry-run` prints the plan and exits 0 **without** invoking COM (no generated artifacts); a real `codegen generate` on the scratch project exits 0 |
     | `test_transfer_cli.py` | the strongest E2E available: `export` a package to YAML → `import` it back under a new name → assert the imported element exists via the session project API; also assert the Task 2b payloads (`elements`/`skipped` on export, `created`/`found`/`saved` on import), the Task 10b behaviour (`--force` overwrite guard, `--no-save` reports `saved: false`, dry-run validates without COM), and the Task 10c guarantee: a shuffled-order YAML (Type declared after its referencing Operation) imports with the type binding intact and `unresolved` empty |
-    | (in-file, first class) | sanity pass: all six pre-existing groups still respond via subprocess after the registry growth (`class --help`-style invocations exit 0) |
+    | `test_registry_cli.py` | sanity pass: all pre-existing groups still respond via subprocess after the registry growth (`class --help`-style invocations exit 0) |
 
-- [ ] **Step 3: Gate & commit** — locally only `--collect-only` runs; full execution is the Windows live pass (Task 13 records the run).
+- [ ] **Step 3: Gate & commit** — locally only `--collect-only` runs; full execution is the Windows live pass (Task 13 records the run). `.venv-ci/bin/python` exists only after `scripts/ci-local.sh --setup-only`; run that first on a fresh checkout.
 
 ```bash
 .venv-ci/bin/python -m pytest tests/system --collect-only -q   # offline contract: imports + markers resolve
@@ -437,9 +450,9 @@ git commit -m "test(system): subprocess E2E for doctor/status/schema/model/codeg
 
 **Files:** Modify `docs/user_guide/cli_tools.rst`, `AGENTS.md`, `README.md`, `docs/reports/`.
 
-- [ ] **Step 1: Fix drift** — `docs/user_guide/cli_tools.rst` still documents the pre-reorg surface (`--format` placement, `status` behaviour, timeout defaults). Regenerate the command list from `build_registry()`; document the JSON envelope, exit codes, `help`/`schema`, `doctor`, `config init`, `--dry-run`, `--as`, the global-flag rule, and that `tests/system/cli/` now covers every command end-to-end.
-- [ ] **Step 2: Run the Task 12 suite live and record the pass** — `pytest tests/system/cli -v` on Windows with a licensed instance and hidden UI; capture stdout/stderr per test into `docs/reports/` (the automated evidence; replaces the old hand-run smoke).
-- [ ] **Step 3: Manual observations only** — the two things automation cannot judge: (a) no modal dialogs block any invocation (watch the full Task 12 run with hidden UI per `IRPApplication.setHiddenUI`); (b) the `doctor` `license_hint` text matches real connection-failure wording. Anything else discovered goes into a follow-up task, not this one.
+- [ ] **Step 1: Fix drift (local, no Rhapsody needed)** — `docs/user_guide/cli_tools.rst` still documents the pre-reorg surface (`--format` placement, `status` behaviour, timeout defaults). Regenerate the command list from `build_registry()`; document the JSON envelope, exit codes, `help`/`schema`, `doctor`, `config init`, `--dry-run`, `--as`, the global-flag rule, the root-vs-project exchange scopes, and that `tests/system/cli/` covers every command end-to-end.
+- [ ] **Step 2: Windows live evidence (requires licensed Rhapsody)** — `pytest tests/system/cli -v` on Windows with a licensed instance and hidden UI; capture stdout/stderr per test into `docs/reports/` (the automated evidence; replaces the old hand-run smoke). This step cannot run on macOS/Linux; if no Windows host is available, land Step 1 and leave Step 2 as an explicit blocker in the PR.
+- [ ] **Step 3: Manual observations only (Windows only)** — the two things automation cannot judge: (a) no modal dialogs block any invocation (watch the full Task 12 run with hidden UI per `IRPApplication.setHiddenUI`); (b) the `doctor` `license_hint` text matches real connection-failure wording. Anything else discovered goes into a follow-up task, not this one.
 - [ ] **Step 4: Final gate & commit**
 
 ```bash
