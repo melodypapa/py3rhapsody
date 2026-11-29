@@ -1,6 +1,6 @@
 # Sync todo — `classifiers`
 
-**16 classes** · ✅ 9 archived · ⬜ 7 open
+**16 classes** · ✅ 9 archived · ⚠️ 1 complete with deviation · ⬜ 6 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -34,7 +34,7 @@ Merged from `Group-classifiers-1.md`, `Group-classifiers-2.md`; the per-row cont
 | 7 | `irp_association_class_remediation` | IRPAssociationClass | — | — | — | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
 | 8 | `irp_operation_remediation` | IRPOperation | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 9 | `irp_class_remediation` | IRPClass | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 10 | `irp_use_case_remediation` | IRPUseCase | — | — | — | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
+| 10 | `irp_use_case_remediation` | IRPUseCase | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 11 | `irp_interface_item_remediation` | IRPInterfaceItem | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 12 | `irp_classifier_api_report` | IRPClassifier | `models/elements/classifiers/model_classifier.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 13 | `irp_operation_api_report` | IRPOperation | `models/elements/classifiers/model_operation.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
@@ -200,19 +200,20 @@ Merged from `Group-classifiers-1.md`, `Group-classifiers-2.md`; the per-row cont
 </details>
 
 <details>
-<summary><code>irp_use_case_remediation</code> · IRPUseCase · 6/8 steps · ⬜ open</summary>
+<summary><code>irp_use_case_remediation</code> · IRPUseCase · 8/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-26):** verify_sync passes; 2/8 steps still open. Duplicate remediation row for IRPUseCase preserved in this file.
+- **Status (2026-11-29):** all non-skipped live tests and all gates pass; `entry_points` remains a recorded P0 blocker (no documented add API), so the class is complete with deviation, not archived.
 - **Baseline:** 4 property-shape conversions; 3 integration tests assert TypeError; two JavaDoc-only methods already have unavailable stubs.
 - [x] ① §1 — 15-member checklist rendered in the 2026-11-24 sync report; getter matrix rows for `extension_points`, `entry_points`, `describing_diagrams`, `is_behavior_overriden` with real created use cases/generalizations, identity assertions, mirrored test path, and package cleanup.
 - [x] ② §2
 - [x] ③ §3 — JavaDoc shows `findEntryPoint/findExtensionPoint(IRPGeneralization gen) -> String` and pywin32 declares a `com` parameter; wrapper now unwraps `gen._com` and returns `str`; report regenerated — 0 actionable, 2 `UNAVAILABLE_DOCUMENTED`; no `TypeError` assertion remains.
 - [x] ④ §4 — focused unit 22 passed, 39 statements / 0 branches, 100.00%; both find-method unit cases assert the COM object argument and string result; full unit 2164 passed.
-- [ ] ⑤ §5 — mirrored integration file now builds a real `IRPGeneralization` from two classes for both find cases and asserts the documented `str` outcome; entry/extension point cases use unique authentic names. Blocker: no Rhapsody on macOS — integration collects only; live assertions unverified. **Getter-matrix repair (2026-11-29):** the PR #199 suite consolidation replaced the duplicated use-case tests with merged ones but the matrix rows still referenced the deleted names (`test_describing_diagrams`, `test_extension_points`); `--strict-getters` caught the dangling references and the section now maps `describing_diagrams`/`extension_points` to `test_describing_diagram_add_get_delete`/`test_extension_point_add_get_delete` and `is_behavior_overriden` to the stub test.
+- [x] ⑤ §5 — mirrored integration file builds a real `IRPGeneralization` from two classes for both find cases and asserts the documented `str` outcome; entry/extension point cases use unique authentic names. Windows live run 2026-11-29 on a freshly launched Rhapsody 10.03 (`--rhapsody-hidden-ui`): `PYTHONPATH=src python -m pytest tests/integration/models/com/telelogic/rhapsody/core/test_irp_use_case.py --rhapsody-hidden-ui -q -o addopts=` → **9 passed** in 28.12s, 0 failed / 0 skipped / 0 xfail. The only `pytest.raises` assertions are the three JavaDoc-defined, pywin32-absent stubs. **Getter-matrix repair (2026-11-29):** the PR #199 suite consolidation replaced the duplicated use-case tests with merged ones but the matrix rows still referenced the deleted names (`test_describing_diagrams`, `test_extension_points`); `--strict-getters` caught the dangling references and the section now maps `describing_diagrams`/`extension_points` to `test_describing_diagram_add_get_delete`/`test_extension_point_add_get_delete` and `is_behavior_overriden` to the stub test. **Open member-level deviation:** `entry_points` has no documented add API anywhere in `docs/java_api/` (only `getEntryPoints` / `deleteEntryPoint` on `IRPUseCase`), so its populated getter cannot be built; the P0 blocker row in `docs/reports/sync-todo/index.md` stays open. No skip or fake fixture was substituted.
 - [x] ⑥ §6 — `SWR_ELEM_00012` now records the corrected `IRPGeneralization`/`String` contract for both find methods; Last Changed 2026-11-24.
 - [x] ⑦ §7 — anchor + `automethod` entries for all 15 public members; `verify_sync.py IRPUseCase` exits 0.
 - [x] ⑧ §8 — report regenerated with `python scripts/validate_model_api.py IRPUseCase --source authority --path docs/reports` (0 actionable); getter matrix/diff regenerated by script. `verify_sync.py IRPUseCase --strict-getters` green (`entry_points` MISSING is a recorded P0 blocker); skill harness 90 passed; full unit suite 2199 passed; focused coverage 39 statements / 0 branches, 100.00%; integration collection 15 tests; ruff/black/mypy clean. Row stays open only for the §5 Windows live-integration closeout.
 - [x] ⑧ §8 (re-run 2026-11-29, current main `7e91f71`, macOS) — validator 0 actionable; getter matrix regenerated and repaired for the PR #199 renames; `verify_sync.py IRPUseCase --strict-getters` green (`entry_points` MISSING stays a recorded P0 blocker); focused unit 22 passed, coverage 39 statements / 0 branches, 100.00%; skill harness 90 passed; full unit suite 2370 passed; integration collection 9 tests after the PR #199 consolidation (macOS: collection-only). At-a-glance reconciled to 7/8; row open for the Windows live closeout.
+- [x] ⑧ §8 (re-run 2026-11-29, branch `feature/classifiers-api-sync`, Windows) — `validate_interface.py IRPUseCase --source authority`: no actionable deviations; `verify_sync.py IRPUseCase --strict-getters` green (`entry_points` MISSING recorded in the P0 table). Focused unit 22 passed → 39 statements, 16 branches, 0 missing/partial, 100.00%; skill harness 90 passed; full unit suite 2422 passed; live integration 9 passed / 0 failed / 0 skipped. No wrapper, unit, integration, requirement, RST, or report changes were needed. Row marked `⚠️ complete with deviation` on the sole `entry_points` blocker; the P0 row and linked issue stay open.
 
 </details>
 
