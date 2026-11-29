@@ -107,6 +107,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_object_model_diagram
    com/telelogic/rhapsody/core/irp_operation
    com/telelogic/rhapsody/core/irp_package
+   com/telelogic/rhapsody/core/irp_panel_diagram
    com/telelogic/rhapsody/core/irp_pin
    com/telelogic/rhapsody/core/irp_port
    com/telelogic/rhapsody/core/irp_profile

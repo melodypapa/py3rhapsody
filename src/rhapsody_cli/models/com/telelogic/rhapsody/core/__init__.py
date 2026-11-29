@@ -51,7 +51,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_destruction_event import IRPDestructionEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import (
-        IRPPanelDiagram,
         IRPStructureDiagram,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_enumeration_literal import IRPEnumerationLiteral
@@ -102,6 +101,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_object_model_diagram import IRPObjectModelDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_panel_diagram import IRPPanelDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_pin import IRPPin
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port import IRPPort
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_profile import IRPProfile
@@ -217,7 +217,7 @@ _EXPORT_MODULES = {
     "IRPObjectNode": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_object_node",
     "IRPOperation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation",
     "IRPPackage": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package",
-    "IRPPanelDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPPanelDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_panel_diagram",
     "IRPPin": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_pin",
     "IRPPlugInWindow": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPPort": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port",
