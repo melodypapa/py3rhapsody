@@ -12,7 +12,8 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPClassifierRole, IRPConditionMark
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPSequenceDiagram
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPInteractionOccurrence, IRPInteractionOperator
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator import IRPInteractionOperator
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPInteractionOccurrence
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage

@@ -81,26 +81,6 @@ class IRPInteractionOperand(IRPCollaboration):
         self._set_method_or_property(self._com, "setInteractionConstraint", "interactionConstraint", interaction_constraint)
 
 
-class IRPInteractionOperator(IRPModelElement):
-    """Wraps ``IRPInteractionOperator``."""
-
-    # IRPInteractionOperator method parity checklist:
-    # [ ] get_interaction_operands       [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_interaction_type           [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_interaction_type           [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # No deprecated IRPInteractionOperator methods.
-
-    def get_interaction_operands(self) -> "IRPCollection":
-        return IRPCollection(self._get_method_or_property(self._com, "getInteractionOperands", "interactionOperands"))
-
-    def get_interaction_type(self) -> str:
-        return str(self._get_method_or_property(self._com, "getInteractionType", "interactionType"))
-
-    def set_interaction_type(self, interaction_type: str) -> None:
-        self._set_method_or_property(self._com, "setInteractionType", "interactionType", interaction_type)
-
-
 class IRPTrigger(IRPModelElement):
     """Wraps ``IRPTrigger``: represents the trigger of a transition in a statechart."""
 
@@ -146,4 +126,3 @@ IRPModelElement.register_wrapper("DestructionEvent", IRPDestructionEvent)
 IRPModelElement.register_wrapper("ExecutionOccurrence", IRPExecutionOccurrence)
 IRPModelElement.register_wrapper("InteractionOccurrence", IRPInteractionOccurrence)
 IRPModelElement.register_wrapper("InteractionOperand", IRPInteractionOperand)
-IRPModelElement.register_wrapper("InteractionOperator", IRPInteractionOperator)

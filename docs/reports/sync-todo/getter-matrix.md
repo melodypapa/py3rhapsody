@@ -719,3 +719,9 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
 
+## IRPInteractionOperator
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interaction_operands` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_interaction_operator.py::test_interaction_operands` | identity/value | OK |
+| `interaction_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_interaction_operator.py::test_interaction_type` | identity/value | OK |

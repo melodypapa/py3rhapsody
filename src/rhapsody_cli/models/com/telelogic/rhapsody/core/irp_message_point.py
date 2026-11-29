@@ -8,7 +8,8 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPInteractionOccurrence, IRPInteractionOperator
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator import IRPInteractionOperator
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPInteractionOccurrence
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
 
@@ -77,7 +78,7 @@ class IRPMessagePoint(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPMessagePoint::getInteractionOperator()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPInteractionOperator
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator import IRPInteractionOperator
 
         return cast(IRPInteractionOperator, self.wrap(self.get_com_property(self._com, "interactionOperator")))
 

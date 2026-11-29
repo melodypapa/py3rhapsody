@@ -8,7 +8,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPGuard,
     IRPInteractionOccurrence,
     IRPInteractionOperand,
-    IRPInteractionOperator,
     IRPTrigger,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
@@ -133,39 +132,6 @@ class TestRPInteractionOperand:
         iop = IRPInteractionOperand(fake)
         iop.set_interaction_constraint("x > 0")
         fake.setInteractionConstraint.assert_called_once_with("x > 0")
-
-
-class TestRPInteractionOperator:
-    def test_is_model_element(self) -> None:
-        fake = make_fake_element("InteractionOperator", properties={"name": "Alt"})
-        iop = IRPInteractionOperator(fake)
-        assert isinstance(iop, IRPModelElement)
-        assert iop.name == "Alt"
-
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("InteractionOperator", properties={"name": "Alt"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPInteractionOperator)
-
-    def test_get_interaction_operands_returns_collection(self) -> None:
-        inner = make_fake_element("InteractionOperand", properties={"name": "IOp1"})
-        fake = make_fake_element("InteractionOperator")
-        fake.getInteractionOperands.return_value = make_fake_collection([inner])
-        iop = IRPInteractionOperator(fake)
-        result = iop.get_interaction_operands()
-        assert isinstance(result, IRPCollection)
-
-    def test_get_interaction_type_returns_string(self) -> None:
-        fake = make_fake_element("InteractionOperator", getInteractionType="alt")
-        iop = IRPInteractionOperator(fake)
-        assert iop.get_interaction_type() == "alt"
-
-    def test_set_interaction_type_delegates(self) -> None:
-        fake = make_fake_element("InteractionOperator")
-        fake.setInteractionType.return_value = None
-        iop = IRPInteractionOperator(fake)
-        iop.set_interaction_type("alt")
-        fake.setInteractionType.assert_called_once_with("alt")
 
 
 class TestRPTrigger:
