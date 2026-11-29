@@ -2,97 +2,104 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPUnit
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action_block import IRPActionBlock
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import IRPUnit
 
 if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPClassifierRole, IRPConditionMark
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPSequenceDiagram
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_occurrence import IRPInteractionOccurrence
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator import IRPInteractionOperator
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort
 
 
 class IRPCollaboration(IRPUnit):
     """Wraps ``IRPCollaboration``: a collaboration that extends ``IRPUnit``."""
 
     # IRPCollaboration method parity checklist:
-    # [ ] add_action_block  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_cancelled_timeout  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
+    # [x] add_action_block  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_cancelled_timeout  [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] add_classifier_role  [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [ ] add_classifier_role_by_name  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_classifier_role_for_instance  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_condition_mark  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_ctor  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_data_flow  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_destruction_event  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_dtor  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_duration_constraint  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_duration_observation  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_found_message  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_interaction_occurrence  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_interaction_operator  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_lost_message  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
+    # [x] add_classifier_role_by_name  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_classifier_role_for_instance  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_condition_mark  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_ctor  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_data_flow  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_destruction_event  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_dtor  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_duration_constraint  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_duration_observation  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_found_message  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_interaction_occurrence  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_interaction_operator  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_lost_message  [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] add_message  [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [ ] add_reply_message  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_state_invariant  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_system_border  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_time_constraint  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_time_interval  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_time_observation  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] add_timeout  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
+    # [x] add_reply_message  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_state_invariant  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_system_border  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_time_constraint  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_time_interval  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_time_observation  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] add_timeout  [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] generate_sequence  [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] get_activation_condition  [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [ ] get_activation_mode  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_activator  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_associations  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_classifier  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
+    # [x] get_activation_mode  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] get_activator  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] get_associations  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] get_classifier  [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [wrong-interface] get_classifier_roles  - REMOVED; exists on IRPAssociationRole, not IRPCollaboration (use IRPAssociationRole instead)
-    # [ ] get_concurrent_group  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_execution_occurrences  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_interaction_occurrences  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_interaction_operators  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_message_points  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
+    # [x] get_concurrent_group  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] get_execution_occurrences  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] get_interaction_occurrences  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] get_interaction_operators  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] get_message_points  [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] get_messages  [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [ ] get_mode  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_predecessor  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_successor  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
+    # [x] get_mode  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] get_predecessor  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] get_successor  [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [inherited] irp_unit / irp_model_element methods (covered by rp_unit / rp_model_element checklists)
     # No deprecated IRPCollaboration methods.
 
-    def add_action_block(self, name: str) -> IRPUnit:
+    def add_action_block(self, classifier: IRPClassifierRole) -> IRPActionBlock:
         """Adds an action block to the collaboration.
 
         Args:
-            name: The name of the action block.
+            classifier: The lifeline the action block belongs to.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The action block created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addActionBlock(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addActionBlock(
+                com.telelogic.rhapsody.core.IRPClassifierRole classifier)
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addActionBlock(name))))
+        return IRPActionBlock(self.call_com(lambda: self._com.addActionBlock(classifier._com)))
 
-    def add_cancelled_timeout(self, name: str) -> IRPUnit:
+    def add_cancelled_timeout(self, receiver: IRPClassifierRole) -> IRPMessage:
         """Adds a cancelled timeout to the collaboration.
 
         Args:
-            name: The name of the cancelled timeout.
+            receiver: The lifeline that receives the cancelled timeout.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The cancelled-timeout message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addCancelledTimeout(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addCancelledTimeout(
+                com.telelogic.rhapsody.core.IRPClassifierRole receiver)
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addCancelledTimeout(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
+
+        return IRPMessage(self.call_com(lambda: self._com.addCancelledTimeout(receiver._com)))
 
     def add_classifier_role(self, name: str, classifier: IRPClassifier) -> IRPClassifierRole:
         """Adds an instance line based on the specified classifier.
@@ -111,187 +118,242 @@ class IRPCollaboration(IRPUnit):
 
         return IRPClassifierRole(self.call_com(lambda: self._com.addClassifierRole(name, classifier._com)))
 
-    def add_classifier_role_by_name(self, name: str) -> IRPClassifierRole:
-        """Adds a classifier role by name to the collaboration.
+    def add_classifier_role_by_name(self, name: str, class_full_path: str) -> IRPClassifierRole:
+        """Adds an instance line based on the classifier with the given full path.
 
         Args:
-            name: The name of the classifier role.
+            name: The name to use for the new instance line.
+            class_full_path: The full path of the classifier the instance line is based on.
 
         Returns:
-            The wrapped ``IRPClassifierRole`` created.
+            The new classifier role.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addClassifierRoleByName(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addClassifierRoleByName(
+                java.lang.String newVal, java.lang.String classFullPath)
         """
-        return cast("IRPClassifierRole", self.wrap(self.call_com(lambda: self._com.addClassifierRoleByName(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
 
-    def add_classifier_role_for_instance(self, instance: IRPUnit) -> IRPClassifierRole:
-        """Adds a classifier role for an instance to the collaboration.
+        return IRPClassifierRole(self.call_com(lambda: self._com.addClassifierRoleByName(name, class_full_path)))
+
+    def add_classifier_role_for_instance(self, instance: IRPInstance) -> IRPClassifierRole:
+        """Adds an instance line for the specified instance.
 
         Args:
-            instance: The instance to create a classifier role for.
+            instance: The instance to create an instance line for.
 
         Returns:
-            The wrapped ``IRPClassifierRole`` created.
+            The new classifier role.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addClassifierRoleForInstance(IRPInstance instance)
+            com.telelogic.rhapsody.core.IRPCollaboration::addClassifierRoleForInstance(
+                com.telelogic.rhapsody.core.IRPInstance inst)
         """
-        return cast("IRPClassifierRole", self.wrap(self.call_com(lambda: self._com.addClassifierRoleForInstance(instance._com))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
 
-    def add_condition_mark(self, name: str) -> IRPConditionMark:
+        return IRPClassifierRole(self.call_com(lambda: self._com.addClassifierRoleForInstance(instance._com)))
+
+    def add_condition_mark(self, classifier: IRPClassifierRole) -> IRPMessage:
         """Adds a condition mark to the collaboration.
 
         Args:
-            name: The name of the condition mark.
+            classifier: The lifeline the condition mark belongs to.
 
         Returns:
-            The wrapped ``IRPConditionMark`` created.
+            The condition-mark message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addConditionMark(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addConditionMark(
+                com.telelogic.rhapsody.core.IRPClassifierRole classifier)
         """
-        return cast("IRPConditionMark", self.wrap(self.call_com(lambda: self._com.addConditionMark(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_ctor(self, name: str) -> IRPUnit:
-        """Adds a constructor to the collaboration.
+        return IRPMessage(self.call_com(lambda: self._com.addConditionMark(classifier._com)))
+
+    def add_ctor(self, inter_item: IRPInterfaceItem, actual_param_list: str, sender: IRPClassifierRole, receiver: IRPClassifierRole) -> IRPMessage:
+        """Adds a constructor message to the collaboration.
 
         Args:
-            name: The name of the constructor.
+            inter_item: The operation call represented by the message.
+            actual_param_list: Arguments to pass to the operation, or an empty
+                string when the operation has no arguments.
+            sender: The instance line sending the message.
+            receiver: The instance line receiving the message.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The constructor message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addCtor(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addCtor(
+                com.telelogic.rhapsody.core.IRPInterfaceItem interItem, java.lang.String actualParamList,
+                com.telelogic.rhapsody.core.IRPClassifierRole sender,
+                com.telelogic.rhapsody.core.IRPClassifierRole receiver)
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addCtor(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_data_flow(self, name: str) -> IRPUnit:
-        """Adds a data flow to the collaboration.
+        return IRPMessage(self.call_com(lambda: self._com.addCtor(inter_item._com, actual_param_list, sender._com, receiver._com)))
+
+    def add_data_flow(self, flow_port: IRPSysMLPort, value: str, sender: IRPClassifierRole, receiver: IRPClassifierRole) -> IRPMessage:
+        """Adds a data-flow message between the specified sequence-diagram roles.
 
         Args:
-            name: The name of the data flow.
+            flow_port: The flow port represented by the message.
+            value: The value to pass through the flow port.
+            sender: The instance line sending the message.
+            receiver: The instance line receiving the message.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The data-flow message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addDataFlow(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addDataFlow(
+                com.telelogic.rhapsody.core.IRPSysMLPort flowPort, java.lang.String value,
+                com.telelogic.rhapsody.core.IRPClassifierRole sender,
+                com.telelogic.rhapsody.core.IRPClassifierRole receiver)
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addDataFlow(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_destruction_event(self, name: str) -> IRPUnit:
+        return IRPMessage(self.call_com(lambda: self._com.addDataFlow(flow_port._com, value, sender._com, receiver._com)))
+
+    def add_destruction_event(self, classifier: IRPClassifierRole) -> IRPMessage:
         """Adds a destruction event to the collaboration.
 
         Args:
-            name: The name of the destruction event.
+            classifier: The lifeline the destruction event belongs to.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The destruction-event message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addDestructionEvent(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addDestructionEvent(
+                com.telelogic.rhapsody.core.IRPClassifierRole classifier)
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addDestructionEvent(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_dtor(self, name: str) -> IRPUnit:
-        """Adds a destructor to the collaboration.
+        return IRPMessage(self.call_com(lambda: self._com.addDestructionEvent(classifier._com)))
+
+    def add_dtor(self, inter_item: IRPInterfaceItem, actual_param_list: str, sender: IRPClassifierRole, receiver: IRPClassifierRole) -> IRPMessage:
+        """Adds a destructor message to the collaboration.
 
         Args:
-            name: The name of the destructor.
+            inter_item: The operation call represented by the message.
+            actual_param_list: Arguments to pass to the operation, or an empty
+                string when the operation has no arguments.
+            sender: The instance line sending the message.
+            receiver: The instance line receiving the message.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The destructor message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addDtor(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addDtor(
+                com.telelogic.rhapsody.core.IRPInterfaceItem interItem, java.lang.String actualParamList,
+                com.telelogic.rhapsody.core.IRPClassifierRole sender,
+                com.telelogic.rhapsody.core.IRPClassifierRole receiver)
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addDtor(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_duration_constraint(self, name: str) -> IRPUnit:
+        return IRPMessage(self.call_com(lambda: self._com.addDtor(inter_item._com, actual_param_list, sender._com, receiver._com)))
+
+    def add_duration_constraint(self, duration_constraint: str, start_state: IRPMessage, end_state: IRPMessage) -> IRPMessage:
         """Adds a duration constraint to the collaboration.
 
         Args:
-            name: The name of the duration constraint.
+            duration_constraint: The text to display for the new duration constraint.
+            start_state: The message where the duration starts.
+            end_state: The message where the duration ends.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The duration-constraint message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addDurationConstraint(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addDurationConstraint(
+                java.lang.String durationConstraint, com.telelogic.rhapsody.core.IRPMessage startState,
+                com.telelogic.rhapsody.core.IRPMessage endState)
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addDurationConstraint(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_duration_observation(self, name: str) -> IRPUnit:
+        return IRPMessage(self.call_com(lambda: self._com.addDurationConstraint(duration_constraint, start_state._com, end_state._com)))
+
+    def add_duration_observation(self, duration_observation: str, start_state: IRPMessage, end_state: IRPMessage) -> IRPMessage:
         """Adds a duration observation to the collaboration.
 
         Args:
-            name: The name of the duration observation.
+            duration_observation: The text to display for the new duration observation.
+            start_state: The message where the duration starts.
+            end_state: The message where the duration ends.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The duration-observation message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addDurationObservation(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addDurationObservation(
+                java.lang.String durationObservation, com.telelogic.rhapsody.core.IRPMessage startState,
+                com.telelogic.rhapsody.core.IRPMessage endState)
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addDurationObservation(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_found_message(self, name: str) -> IRPMessage:
-        """Adds a found message to the collaboration.
+        return IRPMessage(self.call_com(lambda: self._com.addDurationObservation(duration_observation, start_state._com, end_state._com)))
+
+    def add_found_message(self, receiver: IRPClassifierRole) -> IRPMessage:
+        """Adds a found message to the specified lifeline.
 
         Args:
-            name: The name of the found message.
+            receiver: The lifeline that the found message is added to.
 
         Returns:
-            The wrapped ``IRPMessage`` created.
+            The found message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addFoundMessage(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addFoundMessage(
+                com.telelogic.rhapsody.core.IRPClassifierRole receiver)
         """
-        return cast("IRPMessage", self.wrap(self.call_com(lambda: self._com.addFoundMessage(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_interaction_occurrence(self, name: str) -> IRPInteractionOccurrence:
+        return IRPMessage(self.call_com(lambda: self._com.addFoundMessage(receiver._com)))
+
+    def add_interaction_occurrence(self) -> IRPInteractionOccurrence:
         """Adds an interaction occurrence to the collaboration.
 
-        Args:
-            name: The name of the interaction occurrence.
-
         Returns:
-            The wrapped ``IRPInteractionOccurrence`` created.
+            The interaction occurrence created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addInteractionOccurrence(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addInteractionOccurrence()
         """
-        return cast("IRPInteractionOccurrence", self.wrap(self.call_com(lambda: self._com.addInteractionOccurrence(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_occurrence import IRPInteractionOccurrence
 
-    def add_interaction_operator(self, name: str) -> IRPInteractionOperator:
+        return IRPInteractionOccurrence(self.call_com(lambda: self._com.addInteractionOccurrence()))
+
+    def add_interaction_operator(self) -> IRPInteractionOperator:
         """Adds an interaction operator to the collaboration.
 
-        Args:
-            name: The name of the interaction operator.
-
         Returns:
-            The wrapped ``IRPInteractionOperator`` created.
+            The interaction operator created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addInteractionOperator(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addInteractionOperator()
         """
-        return cast("IRPInteractionOperator", self.wrap(self.call_com(lambda: self._com.addInteractionOperator(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator import IRPInteractionOperator
 
-    def add_lost_message(self, name: str) -> IRPMessage:
-        """Adds a lost message to the collaboration.
+        return IRPInteractionOperator(self.call_com(lambda: self._com.addInteractionOperator()))
+
+    def add_lost_message(self, sender: IRPClassifierRole) -> IRPMessage:
+        """Adds a lost message to the specified lifeline.
 
         Args:
-            name: The name of the lost message.
+            sender: The lifeline that the lost message is added to.
 
         Returns:
-            The wrapped ``IRPMessage`` created.
+            The lost message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addLostMessage(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addLostMessage(
+                com.telelogic.rhapsody.core.IRPClassifierRole sender)
         """
-        return cast("IRPMessage", self.wrap(self.call_com(lambda: self._com.addLostMessage(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
+
+        return IRPMessage(self.call_com(lambda: self._com.addLostMessage(sender._com)))
 
     def add_message(self, inter_item: IRPInterfaceItem, actual_param_list: str, sender: IRPClassifierRole, receiver: IRPClassifierRole) -> IRPMessage:
         """Adds a message between the specified sequence-diagram roles.
@@ -316,103 +378,135 @@ class IRPCollaboration(IRPUnit):
 
         return IRPMessage(self.call_com(lambda: self._com.addMessage(inter_item._com, actual_param_list, sender._com, receiver._com)))
 
-    def add_reply_message(self, name: str) -> IRPMessage:
-        """Adds a reply message to the collaboration.
+    def add_reply_message(self, inter_item: IRPInterfaceItem, actual_param_list: str, sender: IRPClassifierRole, receiver: IRPClassifierRole) -> IRPMessage:
+        """Adds a reply message between the specified sequence-diagram roles.
 
         Args:
-            name: The name of the reply message.
+            inter_item: The operation call represented by the message.
+            actual_param_list: Arguments to pass to the operation, or an empty
+                string when the operation has no arguments.
+            sender: The instance line sending the message.
+            receiver: The instance line receiving the message.
 
         Returns:
-            The wrapped ``IRPMessage`` created.
+            The reply message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addReplyMessage(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addReplyMessage(
+                com.telelogic.rhapsody.core.IRPInterfaceItem interItem, java.lang.String actualParamList,
+                com.telelogic.rhapsody.core.IRPClassifierRole sender,
+                com.telelogic.rhapsody.core.IRPClassifierRole receiver)
         """
-        return cast("IRPMessage", self.wrap(self.call_com(lambda: self._com.addReplyMessage(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_state_invariant(self, name: str) -> IRPUnit:
-        """Adds a state invariant to the collaboration.
+        return IRPMessage(self.call_com(lambda: self._com.addReplyMessage(inter_item._com, actual_param_list, sender._com, receiver._com)))
+
+    def add_state_invariant(self, invariant: str, classifier: IRPClassifierRole) -> IRPMessage:
+        """Adds a state invariant to the specified lifeline.
 
         Args:
-            name: The name of the state invariant.
+            invariant: The text to use for the Invariant field of the new state invariant.
+            classifier: The lifeline the state invariant belongs to.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The state-invariant message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addStateInvariant(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addStateInvariant(
+                java.lang.String invariant, com.telelogic.rhapsody.core.IRPClassifierRole classifier)
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addStateInvariant(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_system_border(self, name: str) -> IRPUnit:
-        """Adds a system border to the collaboration.
+        return IRPMessage(self.call_com(lambda: self._com.addStateInvariant(invariant, classifier._com)))
+
+    def add_system_border(self) -> IRPClassifierRole:
+        """Adds a system border element to the collaboration.
+
+        Returns:
+            The system border created.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPCollaboration::addSystemBorder()
+        """
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
+
+        return IRPClassifierRole(self.call_com(lambda: self._com.addSystemBorder()))
+
+    def add_time_constraint(self, time_constraint: str, state: IRPMessage) -> IRPMessage:
+        """Adds a time constraint to the specified state invariant.
 
         Args:
-            name: The name of the system border.
+            time_constraint: The text to display for the new time constraint.
+            state: The state invariant to which the time constraint is added.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The time-constraint message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addSystemBorder(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addTimeConstraint(
+                java.lang.String timeConstraint, com.telelogic.rhapsody.core.IRPMessage state)
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addSystemBorder(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_time_constraint(self, name: str) -> IRPUnit:
-        """Adds a time constraint to the collaboration.
+        return IRPMessage(self.call_com(lambda: self._com.addTimeConstraint(time_constraint, state._com)))
+
+    def add_time_interval(self, receiver: IRPClassifierRole) -> IRPMessage:
+        """Adds a time interval to the specified lifeline.
 
         Args:
-            name: The name of the time constraint.
+            receiver: The lifeline that receives the time interval.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The time-interval message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addTimeConstraint(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addTimeInterval(
+                com.telelogic.rhapsody.core.IRPClassifierRole receiver)
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addTimeConstraint(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_time_interval(self, name: str) -> IRPUnit:
-        """Adds a time interval to the collaboration.
+        return IRPMessage(self.call_com(lambda: self._com.addTimeInterval(receiver._com)))
+
+    def add_time_observation(self, time_observation: str, state: IRPMessage) -> IRPMessage:
+        """Adds a time observation to the specified state invariant.
 
         Args:
-            name: The name of the time interval.
+            time_observation: The text to display for the new time observation.
+            state: The state invariant to which the time observation is added.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The time-observation message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addTimeInterval(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addTimeObservation(
+                java.lang.String timeObservation, com.telelogic.rhapsody.core.IRPMessage state)
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addTimeInterval(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_time_observation(self, name: str) -> IRPUnit:
-        """Adds a time observation to the collaboration.
+        return IRPMessage(self.call_com(lambda: self._com.addTimeObservation(time_observation, state._com)))
+
+    def add_timeout(self, inter_item: IRPInterfaceItem, actual_param_list: str, sender: IRPClassifierRole, receiver: IRPClassifierRole) -> IRPMessage:
+        """Adds a timeout message between the specified sequence-diagram roles.
 
         Args:
-            name: The name of the time observation.
+            inter_item: The operation call represented by the message.
+            actual_param_list: Arguments to pass to the operation, or an empty
+                string when the operation has no arguments.
+            sender: The instance line sending the message.
+            receiver: The instance line receiving the message.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The timeout message created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addTimeObservation(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addTimeout(
+                com.telelogic.rhapsody.core.IRPInterfaceItem interItem, java.lang.String actualParamList,
+                com.telelogic.rhapsody.core.IRPClassifierRole sender,
+                com.telelogic.rhapsody.core.IRPClassifierRole receiver)
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addTimeObservation(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-    def add_timeout(self, name: str) -> IRPUnit:
-        """Adds a timeout to the collaboration.
-
-        Args:
-            name: The name of the timeout.
-
-        Returns:
-            The wrapped ``IRPUnit`` created.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addTimeout(java.lang.String name)
-        """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addTimeout(name))))
+        return IRPMessage(self.call_com(lambda: self._com.addTimeout(inter_item._com, actual_param_list, sender._com, receiver._com)))
 
     def generate_sequence(self, name: str, owner: IRPPackage) -> IRPSequenceDiagram:
         """Generates a sequence diagram from the collaboration content.
@@ -449,19 +543,25 @@ class IRPCollaboration(IRPUnit):
         """
         return str(self.get_com_property(self._com, "activationMode"))
 
-    def get_activator(self) -> IRPUnit | None:
-        """Returns the activator of the collaboration.
+    def get_activator(self, msg: IRPMessage) -> IRPMessage | None:
+        """Returns the activator of the specified message.
+
+        Args:
+            msg: The message whose activator is requested.
 
         Returns:
-            The wrapped ``IRPUnit`` activator if set, ``None`` otherwise.
+            The activator message if set, ``None`` otherwise.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::getActivator()
+            com.telelogic.rhapsody.core.IRPCollaboration::getActivator(
+                com.telelogic.rhapsody.core.IRPMessage msg)
         """
-        result = self.call_com(lambda: self._com.getActivator())
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
+
+        result = self.call_com(lambda: self._com.getActivator(msg._com))
         if result is None:
             return None
-        return cast("IRPUnit", self.wrap(result))
+        return IRPMessage(result)
 
     @property
     def associations(self) -> IRPCollection:
@@ -481,16 +581,20 @@ class IRPCollaboration(IRPUnit):
         """
         return IRPCollection(self.get_com_property(self._com, "classifier"))
 
-    def get_concurrent_group(self) -> int:
-        """Returns the concurrent group of the collaboration.
+    def get_concurrent_group(self, msg: IRPMessage) -> IRPCollection:
+        """Returns the concurrent group of the specified message.
+
+        Args:
+            msg: The message whose concurrent group is requested.
 
         Returns:
-            The concurrent group as an integer.
+            The collection of messages in the concurrent group.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::getConcurrentGroup()
+            com.telelogic.rhapsody.core.IRPCollaboration::getConcurrentGroup(
+                com.telelogic.rhapsody.core.IRPMessage msg)
         """
-        return int(self.call_com(lambda: self._com.getConcurrentGroup()))
+        return IRPCollection(self.call_com(lambda: self._com.getConcurrentGroup(msg._com)))
 
     @property
     def execution_occurrences(self) -> IRPCollection:
@@ -546,33 +650,45 @@ class IRPCollaboration(IRPUnit):
         """
         return str(self.get_com_property(self._com, "mode"))
 
-    def get_predecessor(self) -> IRPUnit | None:
-        """Returns the predecessor of the collaboration.
+    def get_predecessor(self, msg: IRPMessage) -> IRPMessage | None:
+        """Returns the predecessor of the specified message.
+
+        Args:
+            msg: The message whose predecessor is requested.
 
         Returns:
-            The wrapped ``IRPUnit`` predecessor if set, ``None`` otherwise.
+            The predecessor message if set, ``None`` otherwise.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::getPredecessor()
+            com.telelogic.rhapsody.core.IRPCollaboration::getPredecessor(
+                com.telelogic.rhapsody.core.IRPMessage msg)
         """
-        result = self.call_com(lambda: self._com.getPredecessor())
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
+
+        result = self.call_com(lambda: self._com.getPredecessor(msg._com))
         if result is None:
             return None
-        return cast("IRPUnit", self.wrap(result))
+        return IRPMessage(result)
 
-    def get_successor(self) -> IRPUnit | None:
-        """Returns the successor of the collaboration.
+    def get_successor(self, msg: IRPMessage) -> IRPMessage | None:
+        """Returns the successor of the specified message.
+
+        Args:
+            msg: The message whose successor is requested.
 
         Returns:
-            The wrapped ``IRPUnit`` successor if set, ``None`` otherwise.
+            The successor message if set, ``None`` otherwise.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::getSuccessor()
+            com.telelogic.rhapsody.core.IRPCollaboration::getSuccessor(
+                com.telelogic.rhapsody.core.IRPMessage msg)
         """
-        result = self.call_com(lambda: self._com.getSuccessor())
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
+
+        result = self.call_com(lambda: self._com.getSuccessor(msg._com))
         if result is None:
             return None
-        return cast("IRPUnit", self.wrap(result))
+        return IRPMessage(result)
 
 
 IRPModelElement.register_wrapper("Collaboration", IRPCollaboration)
