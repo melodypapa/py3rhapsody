@@ -68,6 +68,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_condition_mark
    com/telelogic/rhapsody/core/irp_connector
    com/telelogic/rhapsody/core/irp_component
+   com/telelogic/rhapsody/core/irp_component_diagram
    com/telelogic/rhapsody/core/irp_component_instance
    com/telelogic/rhapsody/core/irp_configuration
    com/telelogic/rhapsody/core/irp_constraint
