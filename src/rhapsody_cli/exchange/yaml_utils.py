@@ -68,7 +68,7 @@ class RhapsodyYaml:
     def dumps(self, data: Dict[str, object]) -> str:
         """Serialize a dict to YAML text (used for ``--file -`` stdout output)."""
         try:
-            return yaml.safe_dump(data, sort_keys=False, default_flow_style=False, allow_unicode=True)
+            return str(yaml.safe_dump(data, sort_keys=False, default_flow_style=False, allow_unicode=True))
         except yaml.YAMLError as e:
             raise CliExecutionError(f"Failed to serialize YAML: {e}") from e
 
