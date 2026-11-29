@@ -647,3 +647,10 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `to_element` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_to_element` | identity/value | OK |
 | `to_port` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_to_port` | identity/value | OK |
 | `to_sys_ml_port` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_link.py::test_to_sys_ml_port` | identity/value | OK |
+
+## IRPMatrixView
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `include_descendants_from_scope` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_matrix_view.py::test_include_descendants_from_scope` | identity/value | OK |
+| `include_descendants_to_scope` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_matrix_view.py::test_include_descendants_to_scope` | identity/value | OK |

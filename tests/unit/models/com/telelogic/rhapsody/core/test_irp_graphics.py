@@ -2,7 +2,6 @@
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPGraphElement,
-    IRPMatrixView,
     IRPTableLayout,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
@@ -154,35 +153,3 @@ class TestRPTableLayoutTask15:
         fake.getRelationTable.return_value = 1
         tl = IRPTableLayout(fake)
         assert tl.get_relation_table() == 1
-
-
-class TestRPMatrixViewTask15:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("MatrixView", properties={"name": "mv1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPMatrixView)
-
-    def test_get_column_count_returns_int(self) -> None:
-        # Pattern A (int)
-        fake = make_fake_element("MatrixView")
-        fake.getColumnCount.return_value = 3
-        mv = IRPMatrixView(fake)
-        assert mv.get_column_count() == 3
-
-    def test_get_cell_elements_parameterized(self) -> None:
-        # Parameterized getter returning collection — must use call_com
-        fake = make_fake_element("MatrixView")
-        el = make_fake_element("Class", properties={"name": "C1"})
-        fake.getCellElements.return_value = make_fake_collection([el])
-        mv = IRPMatrixView(fake)
-        result = mv.get_cell_elements(0, 0)
-        assert isinstance(result, IRPCollection)
-        fake.getCellElements.assert_called_once_with(0, 0)
-
-    def test_open_delegates(self) -> None:
-        # Pattern F — void method
-        fake = make_fake_element("MatrixView")
-        fake.open.return_value = None
-        mv = IRPMatrixView(fake)
-        mv.open()
-        fake.open.assert_called_once_with()

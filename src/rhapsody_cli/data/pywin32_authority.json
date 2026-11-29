@@ -5143,6 +5143,13 @@
       "getAllNestedElements",
       "updateContainedDiagramsOnServer"
     ],
+    "IRPMatrixView": [
+      "getCellElements",
+      "getCellString",
+      "getColumnCount",
+      "getRowCount",
+      "updateViewOnServer"
+    ],
     "IRPModelElement": [
       "getRmmUrl"
     ],

@@ -300,6 +300,11 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | IRPInstanceSpecification | `is_root_instance_specification` | `isRootInstanceSpecification` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. Live probe: no pywin32 binding on object COM elements. | — |
 | IRPDependency | `is_need_to_migrate` | `isNeedToMigrate` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPDependency | `set_link_type` | `setLinkType` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPMatrixView | `get_cell_elements` | `getCellElements` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPMatrixView | `get_cell_string` | `getCellString` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPMatrixView | `get_column_count` | `getColumnCount` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPMatrixView | `get_row_count` | `getRowCount` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPMatrixView | `update_view_on_server` | `updateViewOnServer` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 
 `IRPCollection.add_graphical_item` had a `not-exposed` row here until 2026-11-25, when a live
 probe proved the pywin32 `addGraphicalElementItem` alias works with a real `IRPGraphElement`

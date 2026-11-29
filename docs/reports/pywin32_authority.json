@@ -5149,6 +5149,13 @@
       "addInstanceSlot",
       "isRootInstanceSpecification"
     ],
+    "IRPMatrixView": [
+      "getCellElements",
+      "getCellString",
+      "getColumnCount",
+      "getRowCount",
+      "updateViewOnServer"
+    ],
     "IRPModelElement": [
       "getRmmUrl"
     ],

@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 288 |
+| match | 290 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -915,3 +915,15 @@ review rather than a failure.
 | --- | --- | --- |
 | — | — | — |
 
+## IRPMatrixView
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `include_descendants_from_scope` | `includeDescendantsFromScope` | property | property | match |
+| `include_descendants_to_scope` | `includeDescendantsToScope` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
