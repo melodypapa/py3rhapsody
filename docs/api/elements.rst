@@ -63,6 +63,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_collaboration
    com/telelogic/rhapsody/core/irp_collection
    com/telelogic/rhapsody/core/irp_comment
+   com/telelogic/rhapsody/core/irp_condition_mark
    com/telelogic/rhapsody/core/irp_component
    com/telelogic/rhapsody/core/irp_component_instance
    com/telelogic/rhapsody/core/irp_configuration

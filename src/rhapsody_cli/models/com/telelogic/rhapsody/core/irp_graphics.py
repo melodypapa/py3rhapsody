@@ -26,17 +26,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort
 
 
-class IRPConditionMark(IRPMessage):
-    """Wraps ``IRPConditionMark``: represents condition marks in sequence diagrams."""
-
-    # IRPConditionMark method parity checklist:
-    # [inherited] irp_message methods (covered by rp_message checklist)
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # No deprecated IRPConditionMark methods.
-
-    pass
-
-
 class IRPConnector(IRPStateVertex):
     """Wraps ``IRPConnector``: represents connector elements in a statechart.
 
@@ -3053,7 +3042,6 @@ class IRPGraphNode(IRPGraphElement):
         self.call_com(lambda: self._com.showAllPorts())
 
 
-IRPModelElement.register_wrapper("ConditionMark", IRPConditionMark)
 IRPModelElement.register_wrapper("Connector", IRPConnector)
 IRPModelElement.register_wrapper("GraphElement", IRPGraphElement)
 IRPModelElement.register_wrapper("GraphicalProperty", IRPGraphicalProperty)

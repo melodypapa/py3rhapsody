@@ -1,7 +1,6 @@
 """Tests for graphics package — IRPGraphElement, IRPGraphEdge, and 12 other classes (Task 15)."""
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
-    IRPConditionMark,
     IRPConnector,
     IRPGraphEdge,
     IRPGraphElement,
@@ -326,20 +325,6 @@ class TestRPPinTask15:
         pin = IRPPin(fake)
         pin.set_pin_type(IRPClass(classifier))
         fake.setPinType.assert_called_once_with(classifier)
-
-
-class TestRPConditionMarkTask15:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("ConditionMark", properties={"name": "cm1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPConditionMark)
-
-    def test_is_message(self) -> None:
-        fake = make_fake_element("ConditionMark", properties={"name": "cm1"})
-        cm = IRPConditionMark(fake)
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPMessage
-
-        assert isinstance(cm, IRPMessage)
 
 
 class TestRPGraphicalPropertyTask15:

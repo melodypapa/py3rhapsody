@@ -38,7 +38,7 @@ Merged from `Group-graphics-1.md`, `Group-graphics-2.md`; the per-row content is
 | 11 | `irp_pin_api_report` | IRPPin | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 4 | 6 | 1/8 (②) | ⬜ open |
 | 12 | `irp_graphical_property_api_report` | IRPGraphicalProperty | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 2 | 3 | 1/8 (②) | ⬜ open |
 | 13 | `irp_message_point_api_report` | IRPMessagePoint | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 5 | 1/8 (②) | ⬜ open |
-| 14 | `irp_condition_mark_api_report` | IRPConditionMark | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 0 | 1/8 (②) | ⬜ open |
+| 14 | `irp_condition_mark_api_report` | IRPConditionMark | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 0 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
 
 ## Row details
 
@@ -251,17 +251,17 @@ Merged from `Group-graphics-1.md`, `Group-graphics-2.md`; the per-row content is
 </details>
 
 <details>
-<summary><code>irp_condition_mark_api_report</code> · IRPConditionMark · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_condition_mark_api_report</code> · IRPConditionMark · 7/8 steps · ⚠️ pending live</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 11 src / 4 test refs, 0 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-29):** split to canonical `irp_condition_mark.py`; 0 owned members; unit suite 100% (2 passed); API report regenerated; integration case collects only (needs Windows + jpype), so ⑤ stays open.
+- **Note:** usage 11 src / 4 test refs, 0 owned methods. Inherited `IRPMessage`/`IRPModelElement` behavior is covered by their own mirrored files; this class's only live assertion is meta-class registration on a real condition mark.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ③ §3
+- [x] ④ §4
+- [ ] ⑤ §5 — collect-only on macOS; run `pytest tests/integration/.../test_irp_condition_mark.py` on Windows
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>

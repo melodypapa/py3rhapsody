@@ -555,3 +555,8 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | --- | --- | --- | --- |
 | `target` | — | none | MISSING |
 | `url` | — | none | MISSING |
+
+## IRPConditionMark
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |

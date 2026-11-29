@@ -39,6 +39,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_comment import IRPComment
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component import IRPComponent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component_instance import IRPComponentInstance
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_condition_mark import IRPConditionMark
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_configuration import IRPConfiguration
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_constraint import IRPConstraint
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency import IRPDependency
@@ -64,7 +65,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_generalization import IRPGeneralization
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import (
-        IRPConditionMark,
         IRPConnector,
         IRPGraphEdge,
         IRPGraphElement,
@@ -163,7 +163,7 @@ _EXPORT_MODULES = {
     "IRPComponent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component",
     "IRPComponentDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
     "IRPComponentInstance": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component_instance",
-    "IRPConditionMark": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
+    "IRPConditionMark": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_condition_mark",
     "IRPConfiguration": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_configuration",
     "IRPConnector": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
     "IRPConstraint": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_constraint",
