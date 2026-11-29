@@ -5,7 +5,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPExecutionOccurrence,
     IRPGuard,
     IRPInteractionOperand,
-    IRPTrigger,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
@@ -89,51 +88,6 @@ class TestRPInteractionOperand:
         iop = IRPInteractionOperand(fake)
         iop.set_interaction_constraint("x > 0")
         fake.setInteractionConstraint.assert_called_once_with("x > 0")
-
-
-class TestRPTrigger:
-    def test_is_model_element(self) -> None:
-        fake = make_fake_element("Trigger", properties={"name": "Trg1"})
-        trg = IRPTrigger(fake)
-        assert isinstance(trg, IRPModelElement)
-        assert trg.name == "Trg1"
-
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("Trigger", properties={"name": "Trg1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPTrigger)
-
-    def test_get_body_returns_string(self) -> None:
-        fake = make_fake_element("Trigger", getBody="evt")
-        trg = IRPTrigger(fake)
-        assert trg.get_body() == "evt"
-
-    def test_get_its_operation_wraps_result(self) -> None:
-        fake = make_fake_element("Trigger")
-        op = make_fake_element("InterfaceItem", properties={"name": "op1"})
-        fake.getItsOperation.return_value = op
-        trg = IRPTrigger(fake)
-        result = trg.get_its_operation()
-        assert result.name == "op1"
-
-    def test_is_operation_returns_int(self) -> None:
-        fake = make_fake_element("Trigger", isOperation=True)
-        trg = IRPTrigger(fake)
-        assert trg.is_operation() == 1
-        fake.isOperation.assert_called_once_with()
-
-    def test_is_timeout_returns_int(self) -> None:
-        fake = make_fake_element("Trigger", isTimeout=True)
-        trg = IRPTrigger(fake)
-        assert trg.is_timeout() == 1
-        fake.isTimeout.assert_called_once_with()
-
-    def test_set_body_delegates(self) -> None:
-        fake = make_fake_element("Trigger")
-        fake.setBody.return_value = None
-        trg = IRPTrigger(fake)
-        trg.set_body("evt")
-        fake.setBody.assert_called_once_with("evt")
 
 
 class TestRPDestructionEvent:

@@ -732,3 +732,9 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | --- | --- | --- | --- |
 | `message_points` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_interaction_occurrence.py::test_message_points` | identity/value | OK |
 | `reference_sequence_diagram` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_interaction_occurrence.py::test_reference_sequence_diagram` | identity/value | OK |
+
+## IRPTrigger
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `body` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_trigger.py::test_body` | identity/value | OK |

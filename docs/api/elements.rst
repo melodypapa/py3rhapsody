@@ -110,6 +110,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_table_layout
    com/telelogic/rhapsody/core/irp_table_view
    com/telelogic/rhapsody/core/irp_transition
+   com/telelogic/rhapsody/core/irp_trigger
    com/telelogic/rhapsody/core/irp_sysml_port
    com/telelogic/rhapsody/core/irp_type
    com/telelogic/rhapsody/core/irp_unit

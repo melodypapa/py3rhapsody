@@ -9,9 +9,10 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action import IRPAction
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPGuard, IRPTrigger
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPGuard
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState, IRPStateVertex
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_trigger import IRPTrigger
 
 
 class IRPTransition(IRPModelElement):
@@ -232,7 +233,7 @@ class IRPTransition(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPTransition::getItsTrigger()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPTrigger
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_trigger import IRPTrigger
 
         return cast(IRPTrigger, self.wrap(self.call_com(lambda: self._com.getItsTrigger())))
 
@@ -388,7 +389,7 @@ class IRPTransition(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPTransition::setItsTrigger(java.lang.String trigger)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPTrigger
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_trigger import IRPTrigger
 
         return cast(IRPTrigger, self.wrap(self.call_com(lambda: self._com.setItsTrigger(trigger))))
 

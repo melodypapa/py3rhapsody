@@ -128,7 +128,7 @@ class TestIRPTransitionIntegration:
             current = transition.get_its_trigger()
 
             assert current is not None
-            assert current.get_body() == created.get_body()
+            assert current.body == created.body
         finally:
             package.delete_from_project()
 
@@ -243,6 +243,6 @@ class TestIRPTransitionIntegration:
 
             created = transition.set_its_trigger("evt")
 
-            assert created.get_body() == "evt"
+            assert created.body == "evt"
         finally:
             package.delete_from_project()
