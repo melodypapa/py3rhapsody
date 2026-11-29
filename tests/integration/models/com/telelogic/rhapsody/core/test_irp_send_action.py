@@ -27,7 +27,7 @@ class TestIRPSendActionIntegration:
         root = statechart.root_state
         assert root is not None
         state = root.add_state(f"State_{uuid.uuid4().hex[:8]}")
-        state.set_state_type("EventState")
+        state.state_type = "EventState"
         send_action = state.get_send_action()
         assert isinstance(send_action, IRPSendAction)
         return pkg, owner, send_action

@@ -140,7 +140,7 @@ class TestIRPTransitionIntegration:
             owner = transition.get_of_state()
 
             assert owner is not None
-            assert owner.get_its_statechart() is not None
+            assert owner.its_statechart is not None
         finally:
             package.delete_from_project()
 

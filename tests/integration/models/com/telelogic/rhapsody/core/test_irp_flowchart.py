@@ -93,7 +93,7 @@ class TestIRPFlowchartIntegration:
             referenced = self._activity(pkg)
             created = flowchart.add_call_behavior(referenced)
             assert isinstance(created, IRPState)
-            target = created.get_reference_to_activity()
+            target = created.reference_to_activity
             assert target is not None
             assert target.binary_id == referenced.binary_id
         finally:
@@ -126,7 +126,7 @@ class TestIRPFlowchartIntegration:
             referenced = self._activity(pkg)
             created = flowchart.add_reference_activity(referenced)
             assert isinstance(created, IRPState)
-            target = created.get_reference_to_activity()
+            target = created.reference_to_activity
             assert target is not None
             assert target.binary_id == referenced.binary_id
         finally:
