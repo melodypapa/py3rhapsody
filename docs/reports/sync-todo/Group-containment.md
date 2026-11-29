@@ -1,6 +1,6 @@
 # Sync todo — `containment`
 
-**11 classes** · ✅ 6 archived · ⬜ 5 open
+**11 classes** · ✅ 8 archived · ⬜ 3 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -25,17 +25,17 @@ Merged from `Group-containment-1.md`, `Group-containment-2.md`; the per-row cont
 
 ## At a glance
 
-| 1 | `irp_component_api_report` | IRPComponent | `elements/containment/model_component.py` | 17 | 43 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
-| 2 | `irp_collaboration_api_report` | IRPCollaboration | `elements/containment/model_collaboration.py` | 1 | 39 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
-| 3 | `irp_configuration_api_report` | IRPConfiguration | `rhapsody_cli/models/elements/containment/model_configuration.py` | 23 | 46 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
-| 4 | `irp_node_api_report` | IRPNode | `rhapsody_cli/models/elements/containment/model_node.py` | 2 | 6 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 5 | `irp_component_instance_api_report` | IRPComponentInstance | `rhapsody_cli/models/elements/containment/model_component_instance.py` | 0 | 3 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 6 | `irp_profile_api_report` | IRPProfile | `rhapsody_cli/models/elements/containment/model_profile.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 1 | `irp_component_api_report` | IRPComponent | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_component.py` | 17 | 43 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
+| 2 | `irp_collaboration_api_report` | IRPCollaboration | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_collaboration.py` | 1 | 39 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
+| 3 | `irp_configuration_api_report` | IRPConfiguration | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_configuration.py` | 23 | 46 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
+| 4 | `irp_node_api_report` | IRPNode | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_node.py` | 2 | 6 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 5 | `irp_component_instance_api_report` | IRPComponentInstance | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_component_instance.py` | 0 | 3 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 6 | `irp_profile_api_report` | IRPProfile | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_profile.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 7 | `irp_module_api_report` | IRPModule | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_module.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ evidenced |
-| 8 | `irp_package_remediation` | IRPPackage | — | — | 69 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
-| 9 | `irp_project_remediation` | IRPProject | — | — | — | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
-| 10 | `irp_package_api_report` | IRPPackage | `models/elements/containment/model_package.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 11 | `irp_project_api_report` | IRPProject | `models/elements/containment/model_project.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 8 | `irp_package_remediation` | IRPPackage | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_package.py` | — | 69 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ superseded by `irp_package_api_report` |
+| 9 | `irp_project_remediation` | IRPProject | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_project.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ superseded by `irp_project_api_report` |
+| 10 | `irp_package_api_report` | IRPPackage | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_package.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 11 | `irp_project_api_report` | IRPProject | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_project.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 
 ## Row details
 
@@ -44,11 +44,12 @@ Merged from `Group-containment-1.md`, `Group-containment-2.md`; the per-row cont
 
 - **Status (2026-11-27):** verify_sync passes; 7/8 steps complete. §5 stays open on two populated-getter blockers.
 - **Note:** core structural element (118 src / 29 test, 43 JavaDoc members). Wrapper stays canonical; 12 accessor pairs migrated to COM properties, three JavaDoc-only members become documented `NotImplementedError` stubs.
+- **Re-sync (2026-11-29):** 18 members had a JavaDoc-vs-wrapper signature deviation (`add_file`/`add_folder`/`get_file`/`get_package_file` now return `IRPFile`; `get_file`/`get_file_name`/`get_model_element_file_name`/`get_package_file` take their documented `IRPClassifier`/`IRPPackage`/index arguments; `add_to_scope` takes file + two collections; `get_variant`/`set_variant`/`get_possible_variants`/`is_directory_per_model_component` take the variation-point element; `all_elements_in_scope` is a void method; scope helpers take `IRPModelElement`; the three stubs keep their JavaDoc parameter lists). Unit tests re-written first, 42 passed at 100% (115 statements, 0 branches); `panel_diagrams` and `variation_points` remain the only blockers.
 - [x] ① §1 — 43 owned members reconciled; 12 getter-matrix rows covered (10 populated, 2 blocked).
 - [x] ② §2 — canonical wrapper/tests/exports verified; no module move required.
-- [x] ③ §3 — report regenerated from authority: 0 actionable deviations, 2 expected binding differences; `get_path`, `set_path`, `update_contained_diagrams_on_server` recorded in the stub ledger.
-- [x] ④ §4 — 42 fake-COM unit tests, 100% statements/branches (110 statements, 0 branches); full unit suite 2231 passed.
-- [ ] ⑤ §5 — 13 integration tests with real components/configurations/files/scope elements; `panel_diagrams` and `variation_points` have no documented child-attachment API (P0 blockers in `index.md`); live execution is Windows-only.
+- [x] ③ §3 — report regenerated from authority: 0 actionable deviations, 2 expected binding differences; `get_path`, `set_path`, `update_contained_diagrams_on_server` recorded in the stub ledger; every owned signature re-checked against the JavaDoc `PRE` blocks.
+- [x] ④ §4 — 42 fake-COM unit tests, 100% statements/branches (115 statements, 0 branches); full unit suite green.
+- [ ] ⑤ §5 — 13 integration tests with real components/configurations/files/scope elements; file, folder, scope add/remove and delete flows exercise the corrected signatures; `panel_diagrams` and `variation_points` have no documented child-attachment API (P0 blockers in `index.md`); live execution is Windows-only.
 - [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_component.md`.
 - [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_component.rst` documents all 37 public members; toctree entry added.
 - [x] ⑧ §8 — validator 0 actionable; `verify_sync.py IRPComponent --strict-getters` green; skill harness 90 passed; integration collection 13 tests; ruff/black/mypy clean.
@@ -60,11 +61,12 @@ Merged from `Group-containment-1.md`, `Group-containment-2.md`; the per-row cont
 
 - **Status (2026-11-27):** verify_sync passes; 7/8 steps complete. §5 stays open on read-only getter blockers.
 - **Note:** common containment wrapper (77 src / 11 test, 39 owned members). Ten JavaDoc getters map to pywin32 properties; the rest stay method-shaped.
-- [x] ① §1 — 39 owned members reconciled; 10 getter-matrix rows (1 populated, 9 blocked).
+- **Re-sync (2026-11-29):** 26 members were bound with name-only signatures that contradicted the JavaDoc. The `add*` methods now take the documented `IRPClassifierRole`/`IRPInterfaceItem`/`IRPSysMLPort`/`IRPMessage` arguments with the documented `IRPMessage`/`IRPActionBlock`/`IRPClassifierRole`/`IRPInteractionOccurrence`/`IRPInteractionOperator` results (`addInteractionOccurrence`/`addInteractionOperator`/`addSystemBorder` are zero-argument); `getActivation*`/`getPredecessor`/`getSuccessor`/`getConcurrentGroup`/`getActivator` take their `IRPMessage`. Unit tests re-written first: 43 passed, 100% (132 statements, 6 branches). `interaction_occurrences` and `interaction_operators` now use the documented factories as populated fixtures; 22 integration tests (macOS collection-only).
+- [x] ① §1 — 39 owned members reconciled; 10 getter-matrix rows (3 populated, 7 blocked).
 - [x] ② §2 — canonical wrapper/tests/exports verified; no module move required.
-- [x] ③ §3 — report regenerated from authority: 0 actionable deviations.
-- [x] ④ §4 — 43 fake-COM unit tests, 100% statements/branches (104 statements, 6 branches); full unit suite 2277 passed.
-- [ ] ⑤ §5 — 10 integration tests with a real collaboration; `messages` populated via `add_message`, nine read-only getters blocked by absent population APIs (P0 in `index.md`); live execution is Windows-only.
+- [x] ③ §3 — report regenerated from authority: 0 actionable deviations; every owned signature re-checked against the JavaDoc `PRE` blocks.
+- [x] ④ §4 — 43 fake-COM unit tests, 100% statements/branches (132 statements, 6 branches); full unit suite green.
+- [ ] ⑤ §5 — 22 integration tests with a real collaboration; `messages`, `interaction_occurrences`, `interaction_operators` populated through documented factories; seven read-only getters remain blocked (P0 in `index.md`); live execution is Windows-only.
 - [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_collaboration.md`.
 - [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_collaboration.rst` documents all 39 public members; toctree entry added.
 - [x] ⑧ §8 — validator 0 actionable; `verify_sync.py IRPCollaboration --strict-getters` green; ruff/black/mypy clean.
@@ -76,11 +78,12 @@ Merged from `Group-containment-1.md`, `Group-containment-2.md`; the per-row cont
 
 - **Status (2026-11-27):** verify_sync passes; 7/8 steps complete. §5 stays open on read-only getter blockers.
 - **Note:** usage 73 src / 16 test refs, 46 owned members. Sixteen accessor pairs mapped to COM properties; `get_path`/`set_path` are documented unavailable stubs.
-- [x] ① §1 — 46 owned members reconciled; 16 getter-matrix rows (all empty/default with blockers).
+- **Re-sync (2026-11-29):** 10 members corrected to the JavaDoc signatures: `getDirectory(fullpath, name)` / `setDirectory(fullpath, name)` / `getMakefileName(fullpath)` / `getTargetName(fullpath)` / `getPath(fullPath)` now take their index arguments, and `addInitialInstance`/`deleteInitialInstance`/`addPackageToInstrumentationScope`/`addToInstrumentationScope`/`removeFromInstrumentationScope`/`removePackageFromInstrumentationScope` take `IRPModelElement`/`IRPPackage`/`IRPClassifier`. Unit tests updated first: 48 passed, 100% (129 statements, 0 branches). `initial_instances`, `instrumentation_scope`, and `all_elements_in_instrumentation_scope` now use the documented factories as populated fixtures.
+- [x] ① §1 — 46 owned members reconciled; 16 getter-matrix rows (4 populated, 12 blocked).
 - [x] ② §2 — canonical wrapper/tests/exports verified; no module move required.
-- [x] ③ §3 — report regenerated from authority: 0 actionable deviations; path stubs recorded in the ledger.
-- [x] ④ §4 — 48 fake-COM unit tests, 100% statements/branches (129 statements, 0 branches); full unit suite 2315 passed.
-- [ ] ⑤ §5 — 17 integration tests with a real configuration; populated fixtures for read-only getters blocked by absent APIs (P0 in `index.md`); live execution is Windows-only.
+- [x] ③ §3 — report regenerated from authority: 0 actionable deviations; path stubs recorded in the ledger; every owned signature re-checked against the JavaDoc `PRE` blocks.
+- [x] ④ §4 — 48 fake-COM unit tests, 100% statements/branches (129 statements, 0 branches); full unit suite green.
+- [ ] ⑤ §5 — 17 integration tests with a real configuration; `initial_instances` and `instrumentation_scope` populated through documented add/remove APIs; the remaining string/integer properties keep their empty/default assertions (P0 in `index.md`); live execution is Windows-only.
 - [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_configuration.md`.
 - [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_configuration.rst` documents all 33 public members; toctree entry added.
 - [x] ⑧ §8 — validator 0 actionable; `verify_sync.py IRPConfiguration --strict-getters` green; skill harness 90 passed; ruff/black/mypy clean.
@@ -92,11 +95,12 @@ Merged from `Group-containment-1.md`, `Group-containment-2.md`; the per-row cont
 
 - **Status (2026-11-27):** verify_sync passes; all steps archived.
 - **Note:** usage 30 src / 13 test refs, 6 owned members. Two accessor pairs mapped to pywin32 properties; component-instance methods stay method-shaped.
+- **Re-sync (2026-11-29):** `delete_component_instance` now takes the JavaDoc `name` string instead of a wrapper object; `cpu_type` is recorded as a documented alias (`getCPUtype`) in `pywin32_authority.json` so the validator stays at 0 actionable; new live test deletes an instance and verifies `find_component_instance` returns `None`. Unit suite 8 passed at 100% (27 statements, 2 branches).
 - [x] ① §1
 - [x] ② §2 — canonical wrapper unchanged; tests/exports verified.
 - [x] ③ §3 — report regenerated from authority: 0 actionable deviations.
 - [x] ④ §4 — 8 fake-COM unit tests, 100% statements/branches; full unit suite 2314 passed.
-- [x] ⑤ §5 — 3 integration tests with real nodes and component instances; macOS = collection-only.
+- [x] ⑤ §5 — 4 integration tests with real nodes and component instances (add/find/delete round-trip); macOS = collection-only.
 - [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_node.md`.
 - [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_node.rst` + toctree entry.
 - [x] ⑧ §8 — validator 0 actionable; verify_sync + --strict-getters green; ruff/black/mypy clean.
@@ -152,9 +156,9 @@ Merged from `Group-containment-1.md`, `Group-containment-2.md`; the per-row cont
 </details>
 
 <details>
-<summary><code>irp_package_remediation</code> · IRPPackage · 5/8 steps · ⬜ open</summary>
+<summary><code>irp_package_remediation</code> · IRPPackage · 8/8 steps · ✅ superseded by <code>irp_package_api_report</code></summary>
 
-- **Status (2026-11-26):** verify_sync passes; 7/8 steps complete; §5 remains open on the Design Manager getter precondition.
+- **Status (2026-11-29):** superseded — the archived `irp_package_api_report` row below carries the same 8-step evidence; this row is retained only for history. The bullets below are the original remediation-run log.
 - **Baseline:** 8 arity mismatches; 8 disallowed integration exception assertions; 30 property-shape conversions; add_association is a COM-only extension (D2 default: retain and document).
 - [x] ① §1 — member checklist and getter matrix published.
 - [x] ② §2
@@ -168,9 +172,9 @@ Merged from `Group-containment-1.md`, `Group-containment-2.md`; the per-row cont
 </details>
 
 <details>
-<summary><code>irp_project_remediation</code> · IRPProject · 6/8 steps · ⬜ open</summary>
+<summary><code>irp_project_remediation</code> · IRPProject · 8/8 steps · ✅ superseded by <code>irp_project_api_report</code></summary>
 
-- **Status (2026-03-19):** validator reports zero actionable deviations; five JavaDoc-only pywin32-absent methods are documented stubs. The write-only unique-stereotype cache setter test now matches the COM shape; Step 5 remains open for the other live preconditions listed below.
+- **Status (2026-11-29):** superseded — the archived `irp_project_api_report` row below carries the same 8-step evidence; this row is retained only for history. The bullets below are the original remediation-run log.
 - **Baseline:** 2201 unit tests and 493 live integration tests passed before this sync; the validator had 12 actionable deviations.
 - [x] ① §1 — direct JavaDoc inventory and owned getter matrix are recorded in the API report and getter matrix; inherited package members are not child-owned.
 - [x] ② §2 — canonical wrapper/test/doc paths and `IRPPackage` inheritance verified.
