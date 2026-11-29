@@ -251,17 +251,17 @@ git commit -m "feat(cli): add offline help and schema introspection over the pac
 - Create: `src/rhapsody_cli/config.py`, `tests/unit/test_config.py`
 - Modify: `src/rhapsody_cli/cli/cli.py`, `src/rhapsody_cli/actions/session/connect.py` (`_get_timeout` delegates to the shared loader; behaviour-identical)
 
-- [ ] **Step 1: Failing tests** — `load_config()` returns keys from `SessionManager.SESSION_DIR / "config.json"`, ignores unknown keys, and **preserves the documented priority chain** (flag > file > `RHAPSODY_CLI_TIMEOUT` env > default) as a pure, injectable function; `init_config(...)` writes valid JSON, refuses to overwrite without `--force`, rejects `default_format` outside `{table,json,csv}`. Keys: `attach_only`, `timeout_minutes`, `hidden_ui`, `default_format` — **no `prog_id`** (no facade plumbing; revisit only with an explicit `RhapsodyApplication.connect(prog_id=...)` change). Use `tmp_path`/monkeypatched `SESSION_DIR`; no COM.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — extract the resolution chain from `_get_timeout` into `config.py` verbatim (all four tiers, warnings included), then generalize to all keys; `connect` keeps its CLI flags and calls the loader; `config init` is a root action writing the same file the chain already reads. Keep the session file format untouched and `RHAPSODY_CLI_TIMEOUT` working (it is load-bearing today).
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — `load_config()` returns keys from `SessionManager.SESSION_DIR / "config.json"`, ignores unknown keys, and **preserves the documented priority chain** (flag > file > `RHAPSODY_CLI_TIMEOUT` env > default) as a pure, injectable function; `init_config(...)` writes valid JSON, refuses to overwrite without `--force`, rejects `default_format` outside `{table,json,csv}`. Keys: `attach_only`, `timeout_minutes`, `hidden_ui`, `default_format` — **no `prog_id`** (no facade plumbing; revisit only with an explicit `RhapsodyApplication.connect(prog_id=...)` change). Use `tmp_path`/monkeypatched `SESSION_DIR`; no COM.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — extract the resolution chain from `_get_timeout` into `config.py` verbatim (all four tiers, warnings included), then generalize to all keys; `connect` keeps its CLI flags and calls the loader; `config init` is a root action writing the same file the chain already reads. Keep the session file format untouched and `RHAPSODY_CLI_TIMEOUT` working (it is load-bearing today).
+- [x] **Step 4: Gate & commit**
 
 ```bash
 scripts/ci-local.sh
 git add src/rhapsody_cli/config.py src/rhapsody_cli/cli/cli.py src/rhapsody_cli/actions/session/connect.py tests/unit/test_config.py
 git commit -m "feat(cli): consolidate config resolution and persist connection defaults with config init"
 ```
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/config.py src/rhapsody_cli/cli/cli.py src/rhapsody_cli/actions/session/connect.py tests/unit/test_config.py

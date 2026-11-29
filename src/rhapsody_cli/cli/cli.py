@@ -11,6 +11,7 @@ from rhapsody_cli.actions.transfer import ExportAction, ImportAction
 from rhapsody_cli.cli.logging_config import CliLoggingConfigurator
 from rhapsody_cli.commands.attribute_command import AttributeCommand
 from rhapsody_cli.commands.class_command import ClassCommand
+from rhapsody_cli.commands.config_command import ConfigCommand
 from rhapsody_cli.commands.operation_command import OperationCommand
 from rhapsody_cli.commands.package_command import PackageCommand
 from rhapsody_cli.commands.port_command import PortCommand
@@ -39,6 +40,7 @@ def build_registry() -> Dict[str, CliEntry]:
         "disconnect": DisconnectAction(),
         "status": StatusAction(),
         "version": VersionAction(),
+        "config": ConfigCommand(),
         "help": HelpAction(),
         "schema": SchemaAction(),
         "doctor": DoctorAction(),
