@@ -3,7 +3,6 @@
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPConnector,
     IRPGraphElement,
-    IRPGraphicalProperty,
     IRPGraphNode,
     IRPImageMap,
     IRPLink,
@@ -275,27 +274,6 @@ class TestRPPinTask15:
         pin = IRPPin(fake)
         pin.set_pin_type(IRPClass(classifier))
         fake.setPinType.assert_called_once_with(classifier)
-
-
-class TestRPGraphicalPropertyTask15:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("GraphicalProperty", properties={"name": "gp1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPGraphicalProperty)
-
-    def test_get_key_returns_str(self) -> None:
-        # Pattern A
-        fake = make_fake_element("GraphicalProperty")
-        fake.getKey.return_value = "FillColor"
-        gp = IRPGraphicalProperty(fake)
-        assert gp.get_key() == "FillColor"
-
-    def test_get_value_returns_str(self) -> None:
-        # Pattern A
-        fake = make_fake_element("GraphicalProperty")
-        fake.getValue.return_value = "255,0,0"
-        gp = IRPGraphicalProperty(fake)
-        assert gp.get_value() == "255,0,0"
 
 
 class TestRPImageMapTask15:

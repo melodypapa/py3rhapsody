@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphical_property import IRPGraphicalProperty
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import (
         IRPInteractionOccurrence,
@@ -570,58 +571,6 @@ class IRPGraphElement(IRPModelElement):
             com.telelogic.rhapsody.core.IRPGraphElement::setSelectedImage(java.lang.String selectedImage)
         """
         self._set_method_or_property(self._com, "setSelectedImage", "selectedImage", selected_image)
-
-
-class IRPGraphicalProperty(IRPModelElement):
-    """Wraps ``IRPGraphicalProperty``."""
-
-    # IRPGraphicalProperty method parity checklist:
-    # [ ] get_interface_name             [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [x] get_key                       [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_value                     [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # No deprecated IRPGraphicalProperty methods.
-
-    def get_interface_name(self) -> str:
-        """Returns the interface name of this graphical property.
-
-        Returns:
-            The interface name of this graphical property.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPGraphicalProperty::getInterfaceName()
-        """
-        return str(self.get_com_property(self._com, "interfaceName"))
-
-    def get_key(self) -> str:
-        """Returns the key of this graphical property.
-
-        Returns:
-            The key of this graphical property.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPGraphicalProperty::getKey()
-        """
-        return str(self._get_method_or_property(self._com, "getKey", "key"))
-
-    def get_value(self) -> str:
-        """Returns the value of this graphical property.
-
-        Returns:
-            The value of this graphical property.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPGraphicalProperty::getValue()
-        """
-        return str(self._get_method_or_property(self._com, "getValue", "value"))
 
 
 class IRPImageMap(IRPModelElement):
@@ -2957,7 +2906,6 @@ class IRPGraphNode(IRPGraphElement):
 
 IRPModelElement.register_wrapper("Connector", IRPConnector)
 IRPModelElement.register_wrapper("GraphElement", IRPGraphElement)
-IRPModelElement.register_wrapper("GraphicalProperty", IRPGraphicalProperty)
 IRPModelElement.register_wrapper("ImageMap", IRPImageMap)
 IRPModelElement.register_wrapper("Link", IRPLink)
 IRPModelElement.register_wrapper("MatrixLayout", IRPMatrixLayout)

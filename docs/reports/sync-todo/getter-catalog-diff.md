@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 253 |
+| match | 256 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -774,6 +774,20 @@ review rather than a failure.
 | --- | --- | --- | --- | --- |
 | `source` | `source` | property | property | match |
 | `target` | `target` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPGraphicalProperty
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `interface_name` | `interfaceName` | property | property | match |
+| `key` | `key` | property | property | match |
+| `value` | `value` | property | property | match |
 
 ### Catalog properties with no matching Python property
 
