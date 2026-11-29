@@ -5,7 +5,8 @@ import pytest
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPUnit
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphEdge, IRPGraphElement, IRPGraphNode
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement, IRPGraphNode
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 

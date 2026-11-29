@@ -64,9 +64,9 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow_item import IRPFlowItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_generalization import IRPGeneralization
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import (
         IRPConnector,
-        IRPGraphEdge,
         IRPGraphElement,
         IRPGraphicalProperty,
         IRPGraphNode,
@@ -190,7 +190,7 @@ _EXPORT_MODULES = {
     "IRPFlowItem": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow_item",
     "IRPFlowchart": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart",
     "IRPGeneralization": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_generalization",
-    "IRPGraphEdge": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
+    "IRPGraphEdge": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge",
     "IRPGraphElement": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
     "IRPGraphNode": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
     "IRPGraphicalProperty": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",

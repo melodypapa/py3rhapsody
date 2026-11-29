@@ -71,6 +71,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_dependency
    com/telelogic/rhapsody/core/irp_enumeration_literal
    com/telelogic/rhapsody/core/irp_generalization
+   com/telelogic/rhapsody/core/irp_graph_edge
    com/telelogic/rhapsody/core/irp_hyperlink
    com/telelogic/rhapsody/core/irp_instance
    com/telelogic/rhapsody/core/irp_instance_specification

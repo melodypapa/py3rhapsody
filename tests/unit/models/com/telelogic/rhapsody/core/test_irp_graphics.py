@@ -1,8 +1,7 @@
-"""Tests for graphics package — IRPGraphElement, IRPGraphEdge, and 12 other classes (Task 15)."""
+"""Tests for graphics package — IRPGraphElement and 12 other classes (Task 15)."""
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPConnector,
-    IRPGraphEdge,
     IRPGraphElement,
     IRPGraphicalProperty,
     IRPGraphNode,
@@ -119,55 +118,6 @@ class TestRPGraphElementTask15:
         ge = IRPGraphElement(fake)
         ge.set_property_value("key", "value")
         fake.setPropertyValue.assert_called_once_with("key", "value")
-
-
-class TestRPGraphEdgeTask15:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("GraphEdge", properties={"name": "edge1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPGraphEdge)
-
-    def test_is_graph_element(self) -> None:
-        # IRPGraphEdge extends IRPGraphElement
-        fake = make_fake_element("GraphEdge", properties={"name": "edge1"})
-        edge = IRPGraphEdge(fake)
-        assert isinstance(edge, IRPGraphElement)
-
-    def test_get_source_wraps_result(self) -> None:
-        # Pattern B — no-arg getter returning wrapped element
-        fake = make_fake_element("GraphEdge")
-        src = make_fake_element("GraphNode", properties={"name": "src"})
-        fake.getSource.return_value = src
-        edge = IRPGraphEdge(fake)
-        wrapped = edge.get_source()
-        assert wrapped.name == "src"
-
-    def test_get_target_wraps_result(self) -> None:
-        # Pattern B
-        fake = make_fake_element("GraphEdge")
-        tgt = make_fake_element("GraphNode", properties={"name": "tgt"})
-        fake.getTarget.return_value = tgt
-        edge = IRPGraphEdge(fake)
-        wrapped = edge.get_target()
-        assert wrapped.name == "tgt"
-
-    def test_embed_new_flow_returns_self(self) -> None:
-        # Pattern E — no-arg method returning wrapped element (self)
-        fake = make_fake_element("GraphEdge")
-        fake.embedNewFlow.return_value = fake  # returns the same edge
-        edge = IRPGraphEdge(fake)
-        result = edge.embed_new_flow()
-        fake.embedNewFlow.assert_called_once_with()
-        assert result is not None
-
-    def test_get_containing_arrow_wraps_result(self) -> None:
-        # Pattern B
-        fake = make_fake_element("GraphEdge")
-        arrow = make_fake_element("GraphEdge", properties={"name": "arrow"})
-        fake.getContainingArrow.return_value = arrow
-        edge = IRPGraphEdge(fake)
-        wrapped = edge.get_containing_arrow()
-        assert wrapped.name == "arrow"
 
 
 class TestRPGraphNodeTask15:

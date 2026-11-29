@@ -7,7 +7,8 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCo
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphEdge, IRPGraphElement, IRPGraphNode
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphElement, IRPGraphNode
 
 
 class IRPDiagram(IRPUnit):
@@ -169,7 +170,7 @@ class IRPDiagram(IRPUnit):
                 int xSrcPosition, int ySrcPosition, com.telelogic.rhapsody.core.IRPGraphElement trg,
                 int xTrgPosition, int yTrgPosition)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphEdge
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
 
         return IRPGraphEdge(self.call_com(lambda: self._com.AddNewEdgeByType(type_, source._com, source_x, source_y, target._com, target_x, target_y)))
 
@@ -194,7 +195,7 @@ class IRPDiagram(IRPUnit):
                 int xSrcPosition, int ySrcPosition, com.telelogic.rhapsody.core.IRPGraphNode trg,
                 int xTrgPosition, int yTrgPosition)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphEdge
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
 
         return IRPGraphEdge(self.call_com(lambda: self._com.AddNewEdgeForElement(element._com, source._com, source_x, source_y, target._com, target_x, target_y)))
 

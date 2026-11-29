@@ -560,3 +560,11 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
+
+## IRPGraphEdge
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `source` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_edge.py::test_source` | identity/value | OK |
+| `target` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_edge.py::test_target` | identity/value | OK |
+
