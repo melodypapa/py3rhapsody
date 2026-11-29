@@ -86,24 +86,41 @@ class TestIRPInstanceIntegration:
         finally:
             pkg.delete_from_project()
 
-    @pytest.mark.skip(reason="Approved live blocker (#202): addRelationToTheWhole returns None for a global object created from its classifier.")
+    @pytest.mark.skip(reason="Approved live blocker (#202): AddRelationToTheWhole returns None for a part object linked through a Composition association to a whole; the in-link fixture is verified.")
     def test_add_relation_to_the_whole(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("WholePkg"))
-        cls = pkg.add_class(self._unique("WholeCls"))
+        whole_class = pkg.add_class(self._unique("WholeCls"))
+        part_class = pkg.add_class(self._unique("PartCls"))
         try:
-            object_element = pkg.add_global_object(self._unique("WholeObject"), cls.name, pkg.name)
-            instance = IRPInstance(object_element._com)
-            relation = instance.add_relation_to_the_whole(self._unique("WholeRel"))
+            whole_part_relation = whole_class.add_relation_to(
+                part_class,
+                self._unique("PartRole"),
+                "Association",
+                "*",
+                self._unique("WholeRole"),
+                "Composition",
+                "1",
+                "",
+            )
+            whole_object = pkg.add_global_object(self._unique("WholeObject"), whole_class.name, pkg.name)
+            part_object = pkg.add_global_object(self._unique("PartObject"), part_class.name, pkg.name)
+            whole_instance = IRPInstance(whole_object._com)
+            part_instance = IRPInstance(part_object._com)
+            link = pkg.add_link(whole_instance, part_instance, whole_part_relation, None, None)
+            assert link in list(part_instance.get_in_links())
+
+            relation = part_instance.add_relation_to_the_whole(self._unique("WholeRel"))
+
             assert isinstance(relation, IRPRelation)
         finally:
             pkg.delete_from_project()
 
-    @pytest.mark.skip(reason="Approved live blocker (#202): setInstantiatedBy does not persist; getter remains None on a global object.")
+    @pytest.mark.skip(reason="Approved live blocker (#202): setInstantiatedBy accepts a same-class void() constructor on a typed object, but getter readback remains None.")
     def test_instantiated_by_roundtrip(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("InstByPkg"))
         cls = pkg.add_class(self._unique("InstByCls"))
         try:
-            operation = cls.add_constructor("")
+            operation = cls.add_constructor("void()")
             assert isinstance(operation, IRPOperation)
             object_element = pkg.add_global_object(self._unique("InstByInst"), cls.name, pkg.name)
             instance = IRPInstance(object_element._com)

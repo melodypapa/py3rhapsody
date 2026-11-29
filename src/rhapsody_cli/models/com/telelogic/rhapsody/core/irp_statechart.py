@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Optional, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPClass
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import IRPAXViewCtrl
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
@@ -15,6 +14,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPStatechartDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPGraphEdge, IRPGraphElement, IRPGraphNode
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import IRPAXViewCtrl
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
 
@@ -281,15 +281,18 @@ class IRPStatechart(IRPClass):
         return IRPGraphElement(raw_text_box)
 
     def open_diagram_view(self) -> IRPAXViewCtrl:
-        """Opens the statechart view in the Rhapsody-Eclipse integration.
+        """Rejects the Eclipse-internal view API in standalone COM automation.
 
-        Returns:
-            The ActiveX view controller for the opened diagram.
+        ``openDiagramView`` is used internally by the Rhapsody-Eclipse
+        integration and is not supported by the standalone COM wrapper.
+
+        Raises:
+            NotImplementedError: The Rhapsody-Eclipse integration is required.
 
         Reference:
             com.telelogic.rhapsody.core.IRPStatechart::openDiagramView()
         """
-        return IRPAXViewCtrl(self.call_com(lambda: self._com.OpenDiagramView()))
+        raise NotImplementedError("openDiagramView is internal to the Rhapsody-Eclipse integration and is not supported by standalone COM automation.")
 
     def close_diagram(self) -> None:
         """Closes the statechart diagram.

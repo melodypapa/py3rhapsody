@@ -58,7 +58,7 @@
 | is_main_behavior (property) -> isMainBehavior | getIsMainBehavior (method) | isMainBehavior (property) | MATCH | — |
 | is_overridden (property) -> isOverridden | getIsOverridden (method) | isOverridden (property) | MATCH | — |
 | its_class (property) -> itsClass | getItsClass (method) | itsClass (property) | MATCH | — |
-| open_diagram_view() -> OpenDiagramView | openDiagramView (method) | OpenDiagramView (method) | MATCH | — |
+| open_diagram_view() -> OpenDiagramView | openDiagramView (method) | OpenDiagramView (method) | MATCH | JavaDoc scopes this method to internal Rhapsody-Eclipse use; standalone wrapper raises `NotImplementedError` before dispatch. |
 | populate_diagram() -> populateDiagram | populateDiagram (method) | populateDiagram (method) | MATCH | — |
 | root_state (property) -> rootState | getRootState (method) | rootState (property) | MATCH | — |
 | set_as_main_behavior() -> setAsMainBehavior | setAsMainBehavior (method) | setAsMainBehavior (method) | MATCH | — |
@@ -67,4 +67,4 @@
 </details>
 
 ## AI Fix Guidance
-No deviations require changes.
+No binding deviations require changes. Runtime scope decision: `open_diagram_view` is exposed in the typelib but JavaDoc describes it as internal to Rhapsody-Eclipse integration, so standalone COM automation raises `NotImplementedError` before dispatch.

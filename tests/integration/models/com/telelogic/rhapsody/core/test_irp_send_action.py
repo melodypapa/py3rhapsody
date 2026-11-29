@@ -44,7 +44,7 @@ class TestIRPSendActionIntegration:
         finally:
             pkg.delete_from_project()
 
-    @pytest.mark.skip(reason="Approved live blocker (#202): after EventState, event, object target, and class-owned operation are set, invokedOperation readback remains None.")
+    @pytest.mark.skip(reason="Approved live blocker (#202): after a valid EventState, event, matching target object, and class-owned operation are set, invokedOperation readback remains None.")
     def test_invoked_operation(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("InvokedPkg"))
         try:

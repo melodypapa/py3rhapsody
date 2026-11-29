@@ -10,9 +10,6 @@ catalog bindings are retained and the blockers stay open in issue #202.
 
 import pytest
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_class import IRPClass
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
-
 
 @pytest.mark.integration
 class TestIRPAssociationRoleIntegration:
@@ -24,15 +21,9 @@ class TestIRPAssociationRoleIntegration:
             "See P0 blocker ledger and issue #202."
         )
     )
-    def test_get_classifier_roles_is_user_approved_skip(self, test_project: IRPProject) -> None:
-        """Intended check: the getter returns the real classifier roles linked by the role."""
-        package = test_project.add_package("AssociationRoleClassifierRoles")
-        try:
-            source = package.add_class("RoleSource")
-            target = package.add_class("RoleTarget")
-            assert isinstance(source, IRPClass) and isinstance(target, IRPClass)
-        finally:
-            package.delete_from_project()
+    def test_get_classifier_roles_is_user_approved_skip(self) -> None:
+        """Guard against reporting a pass without an authentic AssociationRole fixture."""
+        pytest.fail("No supported live AssociationRole fixture exists; keep this case skipped until one is available.")
 
     @pytest.mark.skip(
         reason=(
@@ -42,15 +33,9 @@ class TestIRPAssociationRoleIntegration:
             "See P0 blocker ledger and issue #202."
         )
     )
-    def test_get_formal_relations_is_user_approved_skip(self, test_project: IRPProject) -> None:
-        """Intended check: the getter returns the real association ends of the role."""
-        package = test_project.add_package("AssociationRoleFormalRelations")
-        try:
-            source = package.add_class("FormalSource")
-            target = package.add_class("FormalTarget")
-            assert isinstance(source, IRPClass) and isinstance(target, IRPClass)
-        finally:
-            package.delete_from_project()
+    def test_get_formal_relations_is_user_approved_skip(self) -> None:
+        """Guard against reporting a pass without an authentic AssociationRole fixture."""
+        pytest.fail("No supported live AssociationRole fixture exists; keep this case skipped until one is available.")
 
     @pytest.mark.skip(
         reason=(
@@ -60,11 +45,6 @@ class TestIRPAssociationRoleIntegration:
             "See P0 blocker ledger and issue #202."
         )
     )
-    def test_role_type_is_user_approved_skip(self, test_project: IRPProject) -> None:
-        """Intended check: the read-only property resolves the real role-type classifier."""
-        package = test_project.add_package("AssociationRoleType")
-        try:
-            role_type = package.add_class("RoleType")
-            assert isinstance(role_type, IRPClass)
-        finally:
-            package.delete_from_project()
+    def test_role_type_is_user_approved_skip(self) -> None:
+        """Guard against reporting a pass without an authentic AssociationRole fixture."""
+        pytest.fail("No supported live AssociationRole fixture exists; keep this case skipped until one is available.")
