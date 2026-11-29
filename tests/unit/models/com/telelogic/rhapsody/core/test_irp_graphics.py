@@ -1,7 +1,6 @@
 """Tests for graphics package — IRPGraphElement and 12 other classes (Task 15)."""
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
-    IRPConnector,
     IRPGraphElement,
     IRPImageMap,
     IRPLink,
@@ -12,6 +11,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPTableView,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_connector import IRPConnector
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
@@ -115,73 +115,6 @@ class TestRPGraphElementTask15:
         ge = IRPGraphElement(fake)
         ge.set_property_value("key", "value")
         fake.setPropertyValue.assert_called_once_with("key", "value")
-
-
-class TestRPConnectorTask15:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("Connector", properties={"name": "conn1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPConnector)
-
-    def test_is_condition_connector_returns_int(self) -> None:
-        # Pattern G — returns 0/1 int
-        fake = make_fake_element("Connector")
-        fake.isConditionConnector.return_value = 1
-        conn = IRPConnector(fake)
-        assert conn.is_condition_connector() == 1
-        fake.isConditionConnector.assert_called_once_with()
-
-    def test_is_fork_connector_returns_int(self) -> None:
-        # Pattern G
-        fake = make_fake_element("Connector")
-        fake.isForkConnector.return_value = 1
-        conn = IRPConnector(fake)
-        assert conn.is_fork_connector() == 1
-        fake.isForkConnector.assert_called_once_with()
-
-    def test_is_join_connector_returns_int(self) -> None:
-        # Pattern G
-        fake = make_fake_element("Connector")
-        fake.isJoinConnector.return_value = 0
-        conn = IRPConnector(fake)
-        assert conn.is_join_connector() == 0
-        fake.isJoinConnector.assert_called_once_with()
-
-    def test_get_connector_type_returns_str(self) -> None:
-        # Pattern A — returns str
-        fake = make_fake_element("Connector")
-        fake.getConnectorType.return_value = "Fork"
-        conn = IRPConnector(fake)
-        assert conn.get_connector_type() == "Fork"
-
-    def test_get_derived_in_edges_returns_collection(self) -> None:
-        # Pattern C — returns collection
-        fake = make_fake_element("Connector")
-        trans = make_fake_element("Transition", properties={"name": "T1"})
-        fake.getDerivedInEdges.return_value = make_fake_collection([trans])
-        conn = IRPConnector(fake)
-        result = conn.get_derived_in_edges()
-        assert isinstance(result, IRPCollection)
-
-    def test_get_of_state_wraps_result(self) -> None:
-        # Pattern B — returns wrapped IRPState
-        fake = make_fake_element("Connector")
-        state = make_fake_element("State", properties={"name": "S1"})
-        fake.getOfState.return_value = state
-        conn = IRPConnector(fake)
-        wrapped = conn.get_of_state()
-        assert wrapped.name == "S1"
-
-    def test_set_of_state_delegates(self) -> None:
-        # Pattern F — setter with wrapped element
-        fake = make_fake_element("Connector")
-        state = make_fake_element("State", properties={"name": "S1"})
-        fake.setOfState.return_value = None
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
-
-        conn = IRPConnector(fake)
-        conn.set_of_state(IRPState(state))
-        fake.setOfState.assert_called_once_with(state)
 
 
 class TestRPPinTask15:

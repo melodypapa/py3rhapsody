@@ -592,3 +592,8 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `is_panel_widget` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_node.py::test_is_panel_widget` | identity/value | OK |
 | `panel_widget_instance_path` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_graph_node.py::test_panel_widget_instance_path` | weak | WEAK |
 
+## IRPConnector
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `connector_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_connector.py::test_connector_type` | identity/value | OK |

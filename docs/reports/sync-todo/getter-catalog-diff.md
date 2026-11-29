@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 262 |
+| match | 263 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -816,6 +816,18 @@ review rather than a failure.
 | --- | --- | --- | --- | --- |
 | `is_panel_widget` | `isPanelWidget` | property | property | match |
 | `panel_widget_instance_path` | `panelWidgetInstancePath` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPConnector
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `connector_type` | `connectorType` | property | property | match |
 
 ### Catalog properties with no matching Python property
 
