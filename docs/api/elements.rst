@@ -68,6 +68,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_constraint
    com/telelogic/rhapsody/core/irp_dependency
    com/telelogic/rhapsody/core/irp_enumeration_literal
+   com/telelogic/rhapsody/core/irp_generalization
    com/telelogic/rhapsody/core/irp_instance
    com/telelogic/rhapsody/core/irp_instance_specification
    com/telelogic/rhapsody/core/irp_instance_slot

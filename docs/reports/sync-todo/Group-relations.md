@@ -1,6 +1,6 @@
 # Sync todo — `relations`
 
-**8 classes** · ✅ 2 archived · ⚠️ 3 complete with deviation · ⬜ 3 open
+**8 classes** · ✅ 2 archived · ⚠️ 4 complete with deviation · ⬜ 2 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -26,7 +26,7 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 | 1 | `irp_instance_api_report` | IRPInstance | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_instance.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 2 | `irp_relation_api_report` | IRPRelation | `elements/relations/model_relation.py` | 27 | 31 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 3 | `irp_dependency_api_report` | IRPDependency | `rhapsody_cli/models/elements/relations/model_dependency.py` | 2 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 4 | `irp_generalization_api_report` | IRPGeneralization | `rhapsody_cli/models/elements/relations/model_generalization.py` | 5 | 10 | 1/8 (②) | ⬜ open |
+| 4 | `irp_generalization_api_report` | IRPGeneralization | `rhapsody_cli/models/elements/relations/model_generalization.py` | 5 | 10 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 5 | `irp_association_role_api_report` | IRPAssociationRole | `rhapsody_cli/models/elements/relations/model_association_role.py` | 3 | 3 | 1/8 (②) | ⬜ open |
 | 6 | `irp_hyper_link_api_report` | IRPHyperLink | `rhapsody_cli/models/elements/relations/model_hyperlink.py` | 2 | 5 | 1/8 (②) | ⬜ open |
 | 7 | `irp_port_remediation` | IRPPort | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
@@ -81,18 +81,17 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 </details>
 
 <details>
-<summary><code>irp_generalization_api_report</code> · IRPGeneralization · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_generalization_api_report</code> · IRPGeneralization · 8/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 24 src / 8 test refs, 10 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
-- [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- **Status (2026-11-29):** wrapper migrated to COM-shaped properties, docs/tests/regenerated report landed, live integration passes; one `extension_point` blocker stays open, so the class is complete with deviation.
+- [x] ① §1 — 10 owned JavaDoc members inventoried; report Summary declares `- Java package: com.telelogic.rhapsody.core`; getter matrix rows seeded for all 5 owned properties.
+- [x] ② §2 — canonical wrapper and mirrored unit/integration tests confirmed; no shim needed.
+- [x] ③ §3 — report regenerated from authority; validator 0 actionable deviations. All five JavaDoc accessor pairs are COM properties (`baseClass`, `derivedClass`, `extensionPoint`, `isVirtual`, `visibility`), all writable per the generated typelib's `_prop_map_put_`.
+- [x] ④ §4 — new fake-COM property tests written first (5 red), then the five legacy `_get_method_or_property` sites replaced with `get_com_property` / `set_com_property` bindings; focused unit 7 passed with `PYTHONPATH=src python -m pytest tests/unit/models/com/telelogic/rhapsody/core/test_irp_generalization.py --cov=rhapsody_cli.models.com.telelogic.rhapsody.core.irp_generalization --cov-report=term-missing -q -o addopts=` → 36 statements, 0 branches, 0 missing/partial, 100.00%; full unit suite 2427 passed. Exchange exporter/importer and their unit tests migrated to the property surface; test_irp_class.py updated.
+- [x] ⑤ §5 — Windows live run 2026-11-29 on a freshly launched Rhapsody 10.03 (`--rhapsody-hidden-ui`): `PYTHONPATH=src python -m pytest tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py --rhapsody-hidden-ui -q -o addopts=` → **4 passed** in 27.59s, 0 failed / 0 skipped / 0 xfail. Populated identity assertions for `base_class` / `derived_class` on a real class generalization; `visibility` / `is_virtual` round-trip live. Open member-level blocker: `extension_point` — JavaDoc and COM both type it as `String` (not `IRPExtensionPoint`); a fresh generalization reads `""` and Rhapsody 10.03 rejects every string write with `-2147221494`, so no populated value is obtainable. P0 row added; exact catalog binding retained.
+- [x] ⑥ §6 — created `docs/requirements/com/telelogic/rhapsody/core/irp_generalization.md` with `SWR_ELEM_00063`.
+- [x] ⑦ §7 — created `docs/api/com/telelogic/rhapsody/core/irp_generalization.rst` with the verifier-recognized anchor, five `autoproperty` directives, and an entry in the `elements.rst` toctree.
+- [x] ⑧ §8 — `verify_sync.py IRPGeneralization --strict-getters` green (1 advisory inherited-member-only note); skill harness 90 passed; full unit 2427 passed; live 4 passed; ruff/black/mypy clean.
 
 </details>
 

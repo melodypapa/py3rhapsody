@@ -435,9 +435,9 @@ class TestExportGeneralization:
         gen = MagicMock()
         gen.meta_class = "Generalization"
         gen.name = "gen1"
-        gen.get_base_class.return_value = base
-        gen.get_visibility.return_value = "public"
-        gen.get_is_virtual.return_value = True
+        gen.base_class = base
+        gen.visibility = "public"
+        gen.is_virtual = True
         gen.stereotypes = []
         gen.all_tags = []
         exporter = _make_exporter()

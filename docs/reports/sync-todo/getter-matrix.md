@@ -532,3 +532,13 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
+
+## IRPGeneralization
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `base_class` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py::test_base_class_and_derived_class_identity` | identity/value | OK |
+| `derived_class` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py::test_base_class_and_derived_class_identity` | identity/value | OK |
+| `extension_point` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py::test_extension_point_is_empty_string_on_a_fresh_generalization` | none | MISSING |
+| `is_virtual` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py::test_visibility_and_is_virtual_round_trip` | identity/value | OK |
+| `visibility` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_generalization.py::test_visibility_and_is_virtual_round_trip` | identity/value | OK |
