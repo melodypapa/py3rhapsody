@@ -116,7 +116,7 @@ class TestIRPTransitionIntegration:
             current = transition.get_its_guard()
 
             assert current is not None
-            assert current.get_body() == created.get_body()
+            assert current.body == created.body
         finally:
             package.delete_from_project()
 
@@ -221,7 +221,7 @@ class TestIRPTransitionIntegration:
 
             created = transition.set_its_guard("x > 0")
 
-            assert created.get_body() == "x > 0"
+            assert created.body == "x > 0"
         finally:
             package.delete_from_project()
 

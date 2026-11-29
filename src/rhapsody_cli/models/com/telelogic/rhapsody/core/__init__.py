@@ -72,6 +72,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphical_property import IRPGraphicalProperty
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_guard import IRPGuard
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_hyperlink import IRPHyperLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
         IRPAXViewCtrl,
@@ -94,7 +95,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator import IRPInteractionOperator
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import (
         IRPDestructionEvent,
-        IRPGuard,
         IRPInteractionOperand,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
@@ -192,7 +192,7 @@ _EXPORT_MODULES = {
     "IRPGraphElement": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element",
     "IRPGraphNode": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node",
     "IRPGraphicalProperty": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphical_property",
-    "IRPGuard": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
+    "IRPGuard": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_guard",
     "IRPHyperLink": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_hyperlink",
     "IRPImageMap": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_image_map",
     "IRPInstance": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance",

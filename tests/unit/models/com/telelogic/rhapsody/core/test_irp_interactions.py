@@ -2,37 +2,11 @@
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPDestructionEvent,
-    IRPGuard,
     IRPInteractionOperand,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
-
-
-class TestRPGuard:
-    def test_is_model_element(self) -> None:
-        fake = make_fake_element("Guard", properties={"name": "G1"})
-        g = IRPGuard(fake)
-        assert isinstance(g, IRPModelElement)
-        assert g.name == "G1"
-
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("Guard", properties={"name": "G1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPGuard)
-
-    def test_get_body_returns_string(self) -> None:
-        fake = make_fake_element("Guard", getBody="x > 0")
-        g = IRPGuard(fake)
-        assert g.get_body() == "x > 0"
-
-    def test_set_body_delegates(self) -> None:
-        fake = make_fake_element("Guard")
-        fake.setBody.return_value = None
-        g = IRPGuard(fake)
-        g.set_body("x > 0")
-        fake.setBody.assert_called_once_with("x > 0")
 
 
 class TestRPInteractionOperand:

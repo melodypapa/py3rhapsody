@@ -9,7 +9,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action import IRPAction
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPGuard
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_guard import IRPGuard
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState, IRPStateVertex
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_trigger import IRPTrigger
@@ -217,7 +217,7 @@ class IRPTransition(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPTransition::getItsGuard()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPGuard
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_guard import IRPGuard
 
         return cast(IRPGuard, self.wrap(self.call_com(lambda: self._com.getItsGuard())))
 
@@ -354,7 +354,7 @@ class IRPTransition(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPTransition::setItsGuard(java.lang.String guard)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPGuard
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_guard import IRPGuard
 
         return cast(IRPGuard, self.wrap(self.call_com(lambda: self._com.setItsGuard(guard))))
 

@@ -11,22 +11,6 @@ if TYPE_CHECKING:
     pass
 
 
-class IRPGuard(IRPModelElement):
-    """Wraps ``IRPGuard``."""
-
-    # IRPGuard method parity checklist:
-    # [ ] get_body                      [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_body                      [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # No deprecated IRPGuard methods.
-
-    def get_body(self) -> str:
-        return str(self._get_method_or_property(self._com, "getBody", "body"))
-
-    def set_body(self, body: str) -> None:
-        self._set_method_or_property(self._com, "setBody", "body", body)
-
-
 class IRPInteractionOperand(IRPCollaboration):
     """Wraps ``IRPInteractionOperand``: represents interaction operands in Rhapsody models."""
 
@@ -59,6 +43,5 @@ class IRPDestructionEvent(IRPMessage):
     pass
 
 
-IRPModelElement.register_wrapper("Guard", IRPGuard)
 IRPModelElement.register_wrapper("DestructionEvent", IRPDestructionEvent)
 IRPModelElement.register_wrapper("InteractionOperand", IRPInteractionOperand)
