@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_annotation import IRPAnnotation
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirements import IRPAnnotation
 
 
 def _cast_requirement_dispatch(com_obj: object) -> object:

@@ -5197,6 +5197,9 @@
       "setGlobalConfiguration",
       "setResolveOnDemand"
     ],
+    "IRPState": [
+      "createSubStatechart"
+    ],
     "IRPStatechart": [
       "addNewAcceptEventAction",
       "addNewAcceptTimeEvent"

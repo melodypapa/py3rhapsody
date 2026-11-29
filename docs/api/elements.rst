@@ -52,6 +52,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_action_block
    com/telelogic/rhapsody/core/irp_activity_diagram
    com/telelogic/rhapsody/core/irp_actor
+   com/telelogic/rhapsody/core/irp_annotation
    com/telelogic/rhapsody/core/irp_application
    com/telelogic/rhapsody/core/irp_argument
    com/telelogic/rhapsody/core/irp_association_class
@@ -115,6 +116,8 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_relation
    com/telelogic/rhapsody/core/irp_requirement
    com/telelogic/rhapsody/core/irp_sequence_diagram
+   com/telelogic/rhapsody/core/irp_state
+   com/telelogic/rhapsody/core/irp_state_vertex
    com/telelogic/rhapsody/core/irp_statechart
    com/telelogic/rhapsody/core/irp_statechart_diagram
    com/telelogic/rhapsody/core/irp_stereotype

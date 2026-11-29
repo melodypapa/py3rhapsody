@@ -824,3 +824,34 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
+
+## IRPStateVertex
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `parent` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_state_vertex.py::test_parent` | identity/value | OK |
+
+## IRPState
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `default_transition` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_state.py::test_default_transition` | identity/value | OK |
+| `entry_action` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_state.py::test_entry_action` | identity/value | OK |
+| `exit_action` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_state.py::test_exit_action` | identity/value | OK |
+| `is_overridden` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_state.py::test_is_overridden` | identity/value | OK |
+| `is_reference_activity` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_state.py::test_is_reference_activity` | identity/value | OK |
+| `its_statechart` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_state.py::test_its_statechart` | identity/value | OK |
+| `its_swimlane` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_state.py::test_its_swimlane` | identity/value | OK |
+| `nested_statechart` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_state.py::test_nested_statechart` | identity/value | OK |
+| `reference_to_activity` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_state.py::test_reference_to_activity` | identity/value | OK |
+| `state_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_state.py::test_state_type` | identity/value | OK |
+| `sub_state_vertices` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_state.py::test_sub_state_vertices` | identity/value | OK |
+
+## IRPAnnotation
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `anchored_by_me` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_annotation.py::test_anchored_by_me` | identity/value | OK |
+| `body` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_annotation.py::test_body` | identity/value | OK |
+| `specification` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_annotation.py::test_specification` | identity/value | OK |
+| `specification_rtf` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_annotation.py::test_specification_rtf` | identity/value | OK |

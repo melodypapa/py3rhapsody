@@ -10,8 +10,9 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action import IRPAction
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_guard import IRPGuard
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state_vertex import IRPStateVertex
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState, IRPStateVertex
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_trigger import IRPTrigger
 
 
@@ -92,7 +93,7 @@ class IRPTransition(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPTransition::getItsSource()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPStateVertex
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state_vertex import IRPStateVertex
 
         return cast(IRPStateVertex, self.wrap(self.get_com_property(self._com, "itsSource")))
 
@@ -156,7 +157,7 @@ class IRPTransition(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPTransition::getItsTarget()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPStateVertex
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state_vertex import IRPStateVertex
 
         return cast(IRPStateVertex, self.wrap(self.get_com_property(self._com, "itsTarget")))
 
@@ -249,7 +250,7 @@ class IRPTransition(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPTransition::getOfState()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
 
         return cast(IRPState, self.wrap(self.call_com(lambda: self._com.getOfState())))
 

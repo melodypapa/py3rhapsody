@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_call_operation import IRPCallOperation
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
 from tests.unit.models.fakes import make_fake_element
 
 if TYPE_CHECKING:
