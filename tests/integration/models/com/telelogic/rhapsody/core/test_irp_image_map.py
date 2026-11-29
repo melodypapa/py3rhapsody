@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from rhapsody_cli import RhapsodyApplication
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_image_map import IRPImageMap
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject

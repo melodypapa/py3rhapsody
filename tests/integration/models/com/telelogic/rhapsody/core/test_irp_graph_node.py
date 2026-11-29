@@ -4,7 +4,7 @@ import uuid
 
 import pytest
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject

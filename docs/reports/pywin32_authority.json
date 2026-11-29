@@ -5144,6 +5144,16 @@
       "isNeedToMigrate",
       "setLinkType"
     ],
+    "IRPDiagram": [
+      "createDiagramView",
+      "getCustomViews",
+      "getDiagramViewOf",
+      "getDiagramViews",
+      "isDiagramView",
+      "rearrangePorts",
+      "setCustomViews",
+      "updateViewOnServer"
+    ],
     "IRPInstance": [
       "getAllNestedElements",
       "updateContainedDiagramsOnServer"

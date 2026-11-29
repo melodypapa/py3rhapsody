@@ -261,6 +261,14 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | IRPClass | `add_event_reception_with_event` | `addEventReceptionWithEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPClass | `update_contained_diagrams_on_server` | `updateContainedDiagramsOnServer` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPCollection | `to_list` | `toList` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `create_diagram_view` | `createDiagramView` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `get_custom_views` | `getCustomViews` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `get_diagram_view_of` | `getDiagramViewOf` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `get_diagram_views` | `getDiagramViews` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `is_diagram_view` | `isDiagramView` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `rearrange_ports` | `rearrangePorts` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `set_custom_views` | `setCustomViews` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `update_view_on_server` | `updateViewOnServer` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPModelElement | `constraints_by_him` | `constraintsByHim` | runtime-stub | Java API documents it as internal-only; the user's explicit decision on 2026-11-24 keeps the stub before COM dispatch. | 2026-11-24 |
 | IRPModelElement | `hyper_links` | `hyperLinks` | runtime-stub | Live retrieval could not be established through the documented APIs; the user's explicit decision on 2026-11-24 keeps the stub before COM dispatch. | 2026-11-24 |
 | IRPModelElement | `get_rmm_url` | `getRmmUrl` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |

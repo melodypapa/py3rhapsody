@@ -26,7 +26,7 @@ def test_importing_package_registers_all_core_element_wrappers() -> None:
         ("Instance", "IRPInstance", "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance"),
         ("Statechart", "IRPStatechart", "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart"),
         ("Requirement", "IRPRequirement", "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirement"),
-        ("ActivityDiagram", "IRPDiagram", "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams"),
+        ("ActivityDiagram", "IRPDiagram", "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram"),
     ]:
         fake = make_fake_element(meta_class, properties={"name": "X"})
         wrapped = IRPModelElement.wrap(fake)

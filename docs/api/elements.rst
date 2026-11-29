@@ -71,6 +71,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_constraint
    com/telelogic/rhapsody/core/irp_dependency
    com/telelogic/rhapsody/core/irp_destruction_event
+   com/telelogic/rhapsody/core/irp_diagram
    com/telelogic/rhapsody/core/irp_enumeration_literal
    com/telelogic/rhapsody/core/irp_event
    com/telelogic/rhapsody/core/irp_event_reception

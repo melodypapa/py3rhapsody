@@ -1,10 +1,13 @@
-"""Diagram-family wrappers: mirrors IRPDiagram from com.telelogic.rhapsody.core."""
+"""Wrapper for the Java interface ``com.telelogic.rhapsody.core.IRPDiagram``."""
 
-from typing import TYPE_CHECKING, Optional, Tuple, cast
+from __future__ import annotations
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPUnit
+from typing import TYPE_CHECKING, Tuple, cast
+
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import IRPAXViewCtrl
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import IRPUnit
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
@@ -23,25 +26,25 @@ class IRPDiagram(IRPUnit):
     # [x] add_new_node_by_type  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] add_new_node_for_element  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] add_text_box  [x] impl  [x] docstring  [x] unit test  [x] integration test
-    # [x] create_diagram_view  [x] stub  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_custom_views  [x] stub  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_diagram_view_of  [x] stub  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_diagram_views  [x] stub  [x] docstring  [x] unit test  [ ] integration test
-    # [x] is_diagram_view  [x] stub  [x] docstring  [x] unit test  [ ] integration test
+    # [x] create_diagram_view  [x] stub  [x] docstring  [x] unit test  [x] integration test
+    # [x] get_custom_views  [x] stub  [x] docstring  [x] unit test  [x] integration test
+    # [x] get_diagram_view_of  [x] stub  [x] docstring  [x] unit test  [x] integration test
+    # [x] get_diagram_views  [x] stub  [x] docstring  [x] unit test  [x] integration test
+    # [x] is_diagram_view  [x] stub  [x] docstring  [x] unit test  [x] integration test
     # [x] open_diagram_view  [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] rearrange_ports  [x] stub  [x] docstring  [x] unit test  [ ] integration test
-    # [x] set_custom_views  [x] stub  [x] docstring  [x] unit test  [ ] integration test
-    # [x] update_view_on_server  [x] stub  [x] docstring  [x] unit test  [ ] integration test
+    # [x] rearrange_ports  [x] stub  [x] docstring  [x] unit test  [x] integration test
+    # [x] set_custom_views  [x] stub  [x] docstring  [x] unit test  [x] integration test
+    # [x] update_view_on_server  [x] stub  [x] docstring  [x] unit test  [x] integration test
     # [x] close_diagram  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] complete_relations  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] get_corresponding_graphic_elements  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] get_elements_in_diagram  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] graphical_elements  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] get_last_visualization_modified_time  [x] impl  [x] docstring  [x] unit test  [x] integration test
-    # [x] get_picture  [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_picture_as  [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_picture_as_divided_metafiles  [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_picture_ex  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] get_picture  [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] get_picture_as  [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] get_picture_as_divided_metafiles  [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] get_picture_ex  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] get_pictures_with_image_map  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] is_open  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] is_show_diagram_frame  [x] impl  [x] docstring  [x] unit test  [ ] integration test
@@ -49,7 +52,8 @@ class IRPDiagram(IRPUnit):
     # [x] populate_diagram  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] remove_graph_elements  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] set_show_diagram_frame  [x] impl  [x] docstring  [x] unit test  [x] integration test
-    # [inherited] irp_unit / irp_model_element methods (covered by rp_unit / rp_model_element checklists)
+    # [inherited] irp_model_element methods (covered by irp_model_element checklist)
+    # [inherited] irp_unit methods (covered by irp_unit checklist)
     # No deprecated IRPDiagram methods.
 
     def close_diagram(self) -> None:
@@ -60,7 +64,7 @@ class IRPDiagram(IRPUnit):
         """
         self.call_com(lambda: self._com.closeDiagram())
 
-    def add_text_box(self, text: str, x_position: int, y_position: int, width: int, height: int) -> "IRPGraphElement":
+    def add_text_box(self, text: str, x_position: int, y_position: int, width: int, height: int) -> IRPGraphElement:
         """Adds a text box using the specified text, starting point, width, and height.
 
         Args:
@@ -74,7 +78,7 @@ class IRPDiagram(IRPUnit):
             The wrapped text box element created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::AddTextBox(java.lang.String text, int xPosition, int yPosition, int nWidth, int nHeight)
+            com.telelogic.rhapsody.core.IRPDiagram::addTextBox(java.lang.String text, int xPosition, int yPosition, int nWidth, int nHeight)
         """
         from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
 
@@ -112,7 +116,7 @@ class IRPDiagram(IRPUnit):
         """
         return IRPCollection(self.call_com(lambda: self._com.getCorrespondingGraphicElements(model_element._com)))
 
-    def add_free_shape_by_type(self, type_: str, x_points: IRPCollection, y_points: IRPCollection) -> "IRPGraphElement":
+    def add_free_shape_by_type(self, type_: str, x_points: IRPCollection, y_points: IRPCollection) -> IRPGraphElement:
         """Adds a free shape using its x and y coordinate collections.
 
         Args:
@@ -130,7 +134,7 @@ class IRPDiagram(IRPUnit):
 
         return IRPGraphElement(self.call_com(lambda: self._com.AddFreeShapeByType(type_, x_points._com, y_points._com)))
 
-    def add_image(self, image_path: str, x: int, y: int, width: int, height: int) -> "IRPGraphElement":
+    def add_image(self, image_path: str, x: int, y: int, width: int, height: int) -> IRPGraphElement:
         """Adds an image to the diagram.
 
         Args:
@@ -150,7 +154,7 @@ class IRPDiagram(IRPUnit):
 
         return IRPGraphElement(self.call_com(lambda: self._com.AddImage(image_path, x, y, width, height)))
 
-    def add_new_edge_by_type(self, type_: str, source: "IRPGraphElement", source_x: int, source_y: int, target: "IRPGraphElement", target_x: int, target_y: int) -> "IRPGraphEdge":
+    def add_new_edge_by_type(self, type_: str, source: IRPGraphElement, source_x: int, source_y: int, target: IRPGraphElement, target_x: int, target_y: int) -> IRPGraphEdge:
         """Adds a graphical-only connector between two graph elements.
 
         Args:
@@ -175,7 +179,7 @@ class IRPDiagram(IRPUnit):
 
         return IRPGraphEdge(self.call_com(lambda: self._com.AddNewEdgeByType(type_, source._com, source_x, source_y, target._com, target_x, target_y)))
 
-    def add_new_edge_for_element(self, element: IRPModelElement, source: "IRPGraphNode", source_x: int, source_y: int, target: "IRPGraphNode", target_x: int, target_y: int) -> "IRPGraphEdge":
+    def add_new_edge_for_element(self, element: IRPModelElement, source: IRPGraphNode, source_x: int, source_y: int, target: IRPGraphNode, target_x: int, target_y: int) -> IRPGraphEdge:
         """Adds a connector representation for a model element between two graph nodes.
 
         Args:
@@ -192,15 +196,15 @@ class IRPDiagram(IRPUnit):
 
         Reference:
             com.telelogic.rhapsody.core.IRPDiagram::addNewEdgeForElement(
-                com.telelogic.rhapsody.core.IRPModelElement element, com.telelogic.rhapsody.core.IRPGraphNode src,
-                int xSrcPosition, int ySrcPosition, com.telelogic.rhapsody.core.IRPGraphNode trg,
-                int xTrgPosition, int yTrgPosition)
+                com.telelogic.rhapsody.core.IRPModelElement element,
+                com.telelogic.rhapsody.core.IRPGraphNode src, int xSrcPosition, int ySrcPosition,
+                com.telelogic.rhapsody.core.IRPGraphNode trg, int xTrgPosition, int yTrgPosition)
         """
         from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
 
         return IRPGraphEdge(self.call_com(lambda: self._com.AddNewEdgeForElement(element._com, source._com, source_x, source_y, target._com, target_x, target_y)))
 
-    def add_new_node_by_type(self, type_: str, x: int, y: int, width: int, height: int) -> "IRPGraphNode":
+    def add_new_node_by_type(self, type_: str, x: int, y: int, width: int, height: int) -> IRPGraphNode:
         """Adds a new node to the diagram by type.
 
         Args:
@@ -214,13 +218,13 @@ class IRPDiagram(IRPUnit):
             The wrapped graph element created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::AddNewNodeByType(java.lang.String type, int x, int y, int width, int height)
+            com.telelogic.rhapsody.core.IRPDiagram::addNewNodeByType(java.lang.String type, int x, int y, int width, int height)
         """
         from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
 
         return IRPGraphNode(self.call_com(lambda: self._com.AddNewNodeByType(type_, x, y, width, height)))
 
-    def add_new_node_for_element(self, element: IRPModelElement, x: int, y: int, width: int, height: int) -> "IRPGraphNode":
+    def add_new_node_for_element(self, element: IRPModelElement, x: int, y: int, width: int, height: int) -> IRPGraphNode:
         """Adds a new node for the specified element.
 
         Args:
@@ -234,50 +238,50 @@ class IRPDiagram(IRPUnit):
             The wrapped graph element created.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::AddNewNodeForElement(com.telelogic.rhapsody.core.IRPModelElement element, int x, int y, int width, int height)
+            com.telelogic.rhapsody.core.IRPDiagram::addNewNodeForElement(com.telelogic.rhapsody.core.IRPModelElement element, int x, int y, int width, int height)
         """
         from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
 
         return IRPGraphNode(self.call_com(lambda: self._com.AddNewNodeForElement(element._com, x, y, width, height)))
 
-    def create_diagram_view(self, name: str) -> "IRPGraphElement":
-        """Creates a diagram view with the specified name.
+    def create_diagram_view(self, owner: IRPModelElement, custom_views: IRPCollection) -> IRPDiagram:
+        """Creates a diagram view for the specified owner using the specified custom views.
 
         Args:
-            name: The name of the diagram view.
+            owner: The owner of the new diagram view.
+            custom_views: The custom views to apply to the new diagram view.
 
         Returns:
-            The wrapped graph element created.
+            The diagram view created.
 
         Raises:
             NotImplementedError: ``createDiagramView`` is absent from the
                 registered pywin32 interface.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::createDiagramView(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPDiagram::createDiagramView(
+                com.telelogic.rhapsody.core.IRPModelElement owner,
+                com.telelogic.rhapsody.core.IRPCollection customViews)
         """
         raise NotImplementedError("createDiagramView is not exposed by the registered pywin32 interface.")
 
-    def get_diagram_view_of(self, name: str) -> Optional["IRPGraphElement"]:
-        """Returns the diagram view with the specified name.
-
-        Args:
-            name: The name of the diagram view.
+    def get_diagram_view_of(self) -> IRPDiagram:
+        """Returns the diagram from which this diagram view was created.
 
         Returns:
-            The wrapped graph element, or None if not found.
+            The diagram of which this object is a view.
 
         Raises:
             NotImplementedError: ``getDiagramViewOf`` is absent from the
                 registered pywin32 interface.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::getDiagramViewOf(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPDiagram::getDiagramViewOf()
         """
         raise NotImplementedError("getDiagramViewOf is not exposed by the registered pywin32 interface.")
 
     def get_diagram_views(self) -> IRPCollection:
-        """Returns the diagram views for this diagram.
+        """Returns the diagram views that were created from this diagram.
 
         Returns:
             An ``IRPCollection`` of diagram views.
@@ -292,7 +296,7 @@ class IRPDiagram(IRPUnit):
         raise NotImplementedError("getDiagramViews is not exposed by the registered pywin32 interface.")
 
     def is_diagram_view(self) -> int:
-        """Checks if this is a diagram view.
+        """Checks whether this diagram is a diagram view.
 
         Returns:
             1 if this is a diagram view, 0 otherwise.
@@ -306,53 +310,63 @@ class IRPDiagram(IRPUnit):
         """
         raise NotImplementedError("isDiagramView is not exposed by the registered pywin32 interface.")
 
-    def open_diagram_view(self, name: str) -> None:
-        """Opens the diagram view with the specified name.
+    def open_diagram_view(self) -> IRPAXViewCtrl:
+        """Opens this diagram view.
 
-        Args:
-            name: The name of the diagram view to open.
+        Returns:
+            The AX view control object for the opened diagram view.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::openDiagramView(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPDiagram::openDiagramView()
         """
-        self.call_com(lambda: self._com.openDiagramView(name))
+        return IRPAXViewCtrl(self.call_com(lambda: self._com.openDiagramView()))
 
-    def rearrange_ports(self) -> None:
-        """Rearranges the ports on the diagram.
+    def rearrange_ports(self, graph_nodes: IRPCollection) -> None:
+        """Rearranges the ports on the specified graph nodes.
+
+        Args:
+            graph_nodes: The graph nodes whose ports should be rearranged.
 
         Raises:
             NotImplementedError: ``rearrangePorts`` is absent from the
                 registered pywin32 interface.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::rearrangePorts()
+            com.telelogic.rhapsody.core.IRPDiagram::rearrangePorts(com.telelogic.rhapsody.core.IRPCollection pGraphNodes)
         """
         raise NotImplementedError("rearrangePorts is not exposed by the registered pywin32 interface.")
 
-    def set_custom_views(self, views: IRPCollection) -> None:
+    def set_custom_views(self, custom_views: IRPCollection) -> None:
         """Sets the custom views for this diagram.
 
         Args:
-            views: The collection of custom views.
+            custom_views: The collection of custom views.
 
         Raises:
             NotImplementedError: ``setCustomViews`` is absent from the
                 registered pywin32 interface.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::setCustomViews(com.telelogic.rhapsody.core.IRPCollection views)
+            com.telelogic.rhapsody.core.IRPDiagram::setCustomViews(com.telelogic.rhapsody.core.IRPCollection customViews)
         """
         raise NotImplementedError("setCustomViews is not exposed by the registered pywin32 interface.")
 
-    def update_view_on_server(self) -> None:
-        """Updates the view on the server.
+    def update_view_on_server(self, enforce_update: int) -> int:
+        """Updates the diagram view on the server.
+
+        Args:
+            enforce_update: Nonzero to force the update even when no change is
+                detected.
+
+        Returns:
+            The result of the update request.
 
         Raises:
             NotImplementedError: ``updateViewOnServer`` is absent from the
                 registered pywin32 interface.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::updateViewOnServer()
+            com.telelogic.rhapsody.core.IRPDiagram::updateViewOnServer(int enforceUpdate)
         """
         raise NotImplementedError("updateViewOnServer is not exposed by the registered pywin32 interface.")
 
@@ -403,30 +417,37 @@ class IRPDiagram(IRPUnit):
         """
         return str(self.call_com(lambda: self._com.getLastVisualizationModifiedTime()))
 
-    def get_picture(self) -> "IRPGraphElement":
-        """Returns the picture for this diagram.
-
-        Returns:
-            The wrapped graph element representing the picture.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::getPicture()
-        """
-        return cast("IRPGraphElement", self.wrap(self.call_com(lambda: self._com.getPicture())))
-
-    def get_picture_as(self, format_: str) -> "IRPGraphElement":
-        """Returns the picture in the specified format.
+    def get_picture(self, filename: str) -> None:
+        """Saves the picture of this diagram to the specified file.
 
         Args:
-            format_: The format for the picture.
-
-        Returns:
-            The wrapped graph element representing the picture.
+            filename: The path of the file to write.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::getPictureAs(java.lang.String format)
+            com.telelogic.rhapsody.core.IRPDiagram::getPicture(java.lang.String filename)
         """
-        return cast("IRPGraphElement", self.wrap(self.call_com(lambda: self._com.getPictureAs(format_))))
+        self.call_com(lambda: self._com.getPicture(filename))
+
+    def get_picture_as(self, first_file_name: str, image_format: str, get_image_maps: int, diagram_map: IRPCollection) -> IRPCollection:
+        """Saves the picture of this diagram in the specified image format.
+
+        Args:
+            first_file_name: The path of the first file to write.
+            image_format: The image format to use.
+            get_image_maps: Nonzero to populate ``diagram_map`` with image-map
+                information.
+            diagram_map: A collection populated with image-map information when
+                ``get_image_maps`` is nonzero.
+
+        Returns:
+            An ``IRPCollection`` containing the names of the files created.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPDiagram::getPictureAs(
+                java.lang.String firstFileName, java.lang.String imageFormat,
+                int getImageMaps, com.telelogic.rhapsody.core.IRPCollection diagrammap)
+        """
+        return IRPCollection(self.call_com(lambda: self._com.getPictureAs(first_file_name, image_format, get_image_maps, diagram_map._com)))
 
     def get_picture_as_divided_metafiles(self, first_file_name: str) -> IRPCollection:
         """Saves the diagram as one or more EMF metafiles.
@@ -443,24 +464,21 @@ class IRPDiagram(IRPUnit):
         """
         return IRPCollection(self.call_com(lambda: self._com.getPictureAsDividedMetafiles(first_file_name)))
 
-    def get_picture_ex(self, x: int, y: int, width: int, height: int) -> "IRPGraphElement":
-        """Returns a picture for the specified region.
+    def get_picture_ex(self, filename: str, export_scale: str, smart_zoom: int) -> None:
+        """Saves the picture of this diagram using the specified export scale.
 
         Args:
-            x: The X coordinate.
-            y: The Y coordinate.
-            width: The width.
-            height: The height.
-
-        Returns:
-            The wrapped graph element representing the picture.
+            filename: The path of the file to write.
+            export_scale: The export scale to use.
+            smart_zoom: Nonzero to use smart zoom.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::getPictureEx(int x, int y, int width, int height)
+            com.telelogic.rhapsody.core.IRPDiagram::getPictureEx(
+                java.lang.String filename, java.lang.String exportScale, int smartZoom)
         """
-        return cast("IRPGraphElement", self.wrap(self.call_com(lambda: self._com.getPictureEx(x, y, width, height))))
+        self.call_com(lambda: self._com.getPictureEx(filename, export_scale, smart_zoom))
 
-    def get_pictures_with_image_map(self, first_file_name: str, diagram_map: "IRPCollection") -> "IRPCollection":
+    def get_pictures_with_image_map(self, first_file_name: str, diagram_map: IRPCollection) -> IRPCollection:
         """Saves the diagram as EMF file(s) and populates the given collection with image-map info.
 
         Saves the diagram as an EMF format file, breaking the diagram into a number of

@@ -1,13 +1,14 @@
-"""Tests for rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams.IRPDiagram."""
+"""Tests for rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram.IRPDiagram."""
 
 import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPUnit
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import IRPAXViewCtrl
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
@@ -39,6 +40,52 @@ def test_diagram_get_picture_as_divided_metafiles_passes_first_filename() -> Non
 
     fake.getPictureAsDividedMetafiles.assert_called_once_with("first-page.emf")
     assert isinstance(result, IRPCollection)
+
+
+def test_diagram_get_picture_passes_filename() -> None:
+    fake = make_fake_element("ActivityDiagram")
+    diagram = IRPDiagram(fake)
+
+    diagram.get_picture("diagram.emf")
+
+    fake.getPicture.assert_called_once_with("diagram.emf")
+
+
+def test_diagram_get_picture_as_passes_format_and_map_collection() -> None:
+    fake = make_fake_element("ActivityDiagram")
+    returned_files = make_fake_collection([])
+    diagram_map_com = make_fake_collection([])
+    fake.getPictureAs.return_value = returned_files
+    diagram = IRPDiagram(fake)
+    diagram_map = IRPCollection(diagram_map_com)
+
+    result = diagram.get_picture_as("diagram.png", "PNG", 1, diagram_map)
+
+    fake.getPictureAs.assert_called_once_with("diagram.png", "PNG", 1, diagram_map_com)
+    assert isinstance(result, IRPCollection)
+    assert result._com is returned_files
+
+
+def test_diagram_get_picture_ex_passes_export_scale_and_smart_zoom() -> None:
+    fake = make_fake_element("ActivityDiagram")
+    diagram = IRPDiagram(fake)
+
+    diagram.get_picture_ex("diagram.emf", "1.0", 1)
+
+    fake.getPictureEx.assert_called_once_with("diagram.emf", "1.0", 1)
+
+
+def test_diagram_open_diagram_view_returns_ax_view_ctrl() -> None:
+    fake = make_fake_element("ActivityDiagram")
+    view_ctrl = make_fake_element("AXViewCtrl")
+    fake.openDiagramView.return_value = view_ctrl
+    diagram = IRPDiagram(fake)
+
+    result = diagram.open_diagram_view()
+
+    fake.openDiagramView.assert_called_once_with()
+    assert isinstance(result, IRPAXViewCtrl)
+    assert result._com is view_ctrl
 
 
 def test_diagram_add_text_box_delegates_to_authoritative_add_text_box_member() -> None:
@@ -194,7 +241,7 @@ def test_diagram_create_diagram_view_is_documented_unavailable() -> None:
     diagram = IRPDiagram(fake)
 
     with pytest.raises(NotImplementedError, match="createDiagramView is not exposed"):
-        diagram.create_diagram_view("View1")
+        diagram.create_diagram_view(IRPModelElement(make_fake_element("Class")), IRPCollection(make_fake_collection([])))
 
 
 def test_diagram_get_diagram_view_of_is_documented_unavailable() -> None:
@@ -203,7 +250,7 @@ def test_diagram_get_diagram_view_of_is_documented_unavailable() -> None:
     diagram = IRPDiagram(fake)
 
     with pytest.raises(NotImplementedError, match="getDiagramViewOf is not exposed"):
-        diagram.get_diagram_view_of("View1")
+        diagram.get_diagram_view_of()
 
 
 def test_diagram_get_diagram_views_is_documented_unavailable() -> None:
@@ -230,7 +277,7 @@ def test_diagram_rearrange_ports_is_documented_unavailable() -> None:
     diagram = IRPDiagram(fake)
 
     with pytest.raises(NotImplementedError, match="rearrangePorts is not exposed"):
-        diagram.rearrange_ports()
+        diagram.rearrange_ports(IRPCollection(make_fake_collection([])))
 
 
 def test_diagram_set_custom_views_is_documented_unavailable() -> None:
@@ -249,7 +296,66 @@ def test_diagram_update_view_on_server_is_documented_unavailable() -> None:
     diagram = IRPDiagram(fake)
 
     with pytest.raises(NotImplementedError, match="updateViewOnServer is not exposed"):
-        diagram.update_view_on_server()
+        diagram.update_view_on_server(1)
+
+
+def test_diagram_get_elements_in_diagram_returns_collection() -> None:
+    fake = make_fake_element("ActivityDiagram")
+    element = make_fake_element("Class", properties={"name": "Widget"})
+    fake.getElementsInDiagram.return_value = make_fake_collection([element])
+    diagram = IRPDiagram(fake)
+
+    elements = diagram.get_elements_in_diagram()
+
+    fake.getElementsInDiagram.assert_called_once_with()
+    assert isinstance(elements, IRPCollection)
+    assert elements[0].name == "Widget"
+
+
+def test_diagram_is_open_delegates_to_com() -> None:
+    fake = make_fake_element("ActivityDiagram")
+    fake.isOpen.return_value = 1
+    diagram = IRPDiagram(fake)
+
+    assert diagram.is_open() == 1
+    fake.isOpen.assert_called_once_with()
+
+
+def test_diagram_is_show_diagram_frame_delegates_to_com() -> None:
+    fake = make_fake_element("ActivityDiagram")
+    fake.isShowDiagramFrame.return_value = 0
+    diagram = IRPDiagram(fake)
+
+    assert diagram.is_show_diagram_frame() == 0
+    fake.isShowDiagramFrame.assert_called_once_with()
+
+
+def test_diagram_open_diagram_delegates_to_com() -> None:
+    fake = make_fake_element("ActivityDiagram")
+    diagram = IRPDiagram(fake)
+
+    diagram.open_diagram()
+
+    fake.openDiagram.assert_called_once_with()
+
+
+def test_diagram_remove_graph_elements_passes_collection() -> None:
+    fake = make_fake_element("ActivityDiagram")
+    diagram = IRPDiagram(fake)
+    elements = IRPCollection(make_fake_collection([]))
+
+    diagram.remove_graph_elements(elements)
+
+    fake.removeGraphElements.assert_called_once_with(elements._com)
+
+
+def test_diagram_set_show_diagram_frame_passes_flag() -> None:
+    fake = make_fake_element("ActivityDiagram")
+    diagram = IRPDiagram(fake)
+
+    diagram.set_show_diagram_frame(1)
+
+    fake.setShowDiagramFrame.assert_called_once_with(1)
 
 
 def test_diagram_is_registered_for_meta_class_activity_diagram() -> None:

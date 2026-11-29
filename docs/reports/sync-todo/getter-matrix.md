@@ -762,3 +762,10 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
+
+## IRPDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `graphical_elements` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_diagram.py::test_graphical_elements` | identity/value | OK |
+
