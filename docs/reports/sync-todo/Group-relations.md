@@ -1,6 +1,6 @@
 # Sync todo — `relations`
 
-**8 classes** · ✅ 2 archived · ⚠️ 2 complete with deviation · ⬜ 4 open
+**8 classes** · ✅ 2 archived · ⚠️ 3 complete with deviation · ⬜ 3 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -29,7 +29,7 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 | 4 | `irp_generalization_api_report` | IRPGeneralization | `rhapsody_cli/models/elements/relations/model_generalization.py` | 5 | 10 | 1/8 (②) | ⬜ open |
 | 5 | `irp_association_role_api_report` | IRPAssociationRole | `rhapsody_cli/models/elements/relations/model_association_role.py` | 3 | 3 | 1/8 (②) | ⬜ open |
 | 6 | `irp_hyper_link_api_report` | IRPHyperLink | `rhapsody_cli/models/elements/relations/model_hyperlink.py` | 2 | 5 | 1/8 (②) | ⬜ open |
-| 7 | `irp_port_remediation` | IRPPort | — | — | — | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
+| 7 | `irp_port_remediation` | IRPPort | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 8 | `irp_port_api_report` | IRPPort | `models/elements/relations/model_port.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 
 ## Row details
@@ -129,18 +129,19 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 </details>
 
 <details>
-<summary><code>irp_port_remediation</code> · IRPPort · 7/8 steps · ⬜ open</summary>
+<summary><code>irp_port_remediation</code> · IRPPort · 8/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-03-19):** the two baseline live failures are resolved; strict getter verification passes. Step 5 remains open for populated provided/required interface retrieval.
+- **Status (2026-11-29):** all non-skipped live tests and all gates pass; the two populated-collection getters stay blocked in the P0 table, so the class is complete with deviation, not archived.
 - **Baseline:** both failures came from a generic `IRPModelElement` dispatch lacking `isBehavioral` / `providedInterfaces`; `IRPInstance.__init__` now casts to the concrete `IRPPort` interface. Focused integration is 2 passed. The separate mutator/populated-collection limitation remains tracked in the requirement and P0 index.
 - [x] ① §1 — member checklist and getter matrix published.
 - [x] ② §2
 - [x] ③ §3 — five property bindings and both dispatch failures reconciled against JavaDoc/catalog; no IRPPort binding change was needed.
 - [x] ④ §4 — fake-COM unit module: 17 passed; `irp_port.py` coverage is 100% statements and branches.
-- [ ] ⑤ §5 — existing live tests pass, but no documented fixture populates `provided_interfaces` / `required_interfaces`; the four interface mutators remain blocked on this Rhapsody build.
+- [x] ⑤ §5 — Windows live run 2026-11-29 on a freshly launched Rhapsody 10.03 (`--rhapsody-hidden-ui`): `PYTHONPATH=src python -m pytest tests/integration/models/com/telelogic/rhapsody/core/test_irp_port.py --rhapsody-hidden-ui -q -o addopts=` → **2 passed** in 28.42s, 0 failed / 0 skipped / 0 xfail. `is_behavioral`, `is_reversed`, and `port_contract` round-trip with real ports. Open member-level blockers: no documented fixture populates `provided_interfaces` / `required_interfaces` — the four interface mutators return `E_FAIL` for Class and Interface arguments on this build; both getter rows stay `MISSING` in the getter matrix and are recorded in the P0 table with issue #202. No skip, xfail, or exception assertion was substituted.
 - [x] ⑥ §6 — `irp_port.md` checked; the mutator deviation remains explicit.
 - [x] ⑦ §7 — `irp_port.rst` checked for every public member.
 - [x] ⑧ §8 — validator has 0 actionable deviations; `verify_sync.py IRPPort --strict-getters`, skill harness (90 passed), focused integration (2 passed), unit/coverage, Ruff, Black, and mypy pass. The P0 getter/mutator blocker remains open.
+- [x] ⑧ §8 (re-run 2026-11-29, branch `feature/relations-api-sync`, Windows) — `validate_interface.py IRPPort --source authority`: no actionable deviations; `verify_sync.py IRPPort --strict-getters` green (`provided_interfaces` / `required_interfaces` MISSING recorded in the P0 table). Focused unit 17 passed → 42 statements, 8 branches, 0 missing/partial, 100.00%; skill harness 90 passed; full unit suite 2422 passed; live integration 2 passed / 0 failed / 0 skipped. No wrapper, test, report, requirement, or RST changes were needed — this run records evidence and closes §5 with deviation.
 
 </details>
 
