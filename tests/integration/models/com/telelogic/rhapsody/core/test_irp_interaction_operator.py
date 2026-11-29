@@ -21,7 +21,7 @@ class TestIRPInteractionOperatorIntegration:
     def _operator(self, pkg: IRPPackage) -> IRPInteractionOperator:
         diagram = pkg.add_collaboration_diagram(self._unique("OperatorDiagram"))
         collaboration = IRPCollaboration(diagram.get_logical_collaboration()._com)
-        operator = collaboration.add_interaction_operator(self._unique("Operator"))
+        operator = collaboration.add_interaction_operator()
         assert isinstance(operator, IRPInteractionOperator)
         return operator
 

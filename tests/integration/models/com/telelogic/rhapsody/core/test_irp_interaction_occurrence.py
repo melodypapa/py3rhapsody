@@ -21,7 +21,7 @@ class TestIRPInteractionOccurrenceIntegration:
     def _occurrence(self, pkg: IRPPackage) -> IRPInteractionOccurrence:
         diagram = pkg.add_collaboration_diagram(self._unique("OccurrenceDiagram"))
         collaboration = IRPCollaboration(diagram.get_logical_collaboration()._com)
-        occurrence = collaboration.add_interaction_occurrence(self._unique("Occurrence"))
+        occurrence = collaboration.add_interaction_occurrence()
         assert isinstance(occurrence, IRPInteractionOccurrence)
         return occurrence
 

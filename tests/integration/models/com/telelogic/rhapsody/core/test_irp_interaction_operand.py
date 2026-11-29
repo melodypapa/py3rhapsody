@@ -22,7 +22,7 @@ class TestIRPInteractionOperandIntegration:
     def _operand(self, pkg: IRPPackage) -> IRPInteractionOperand:
         diagram = pkg.add_collaboration_diagram(self._unique("OperandDiagram"))
         collaboration = IRPCollaboration(diagram.get_logical_collaboration()._com)
-        operator = collaboration.add_interaction_operator(self._unique("OperandOperator"))
+        operator = collaboration.add_interaction_operator()
         operands = operator.interaction_operands
         assert operands.count >= 1
         operand = cast(IRPInteractionOperand, operands[0])
