@@ -762,3 +762,65 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
+
+## IRPDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `graphical_elements` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_diagram.py::test_graphical_elements` | identity/value | OK |
+
+## IRPSequenceDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+
+## IRPActivityDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+
+## IRPStatechartDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+
+## IRPTimingDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `is_elaborated` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_timing_diagram.py::test_is_elaborated` | identity/value | OK |
+
+## IRPCollaborationDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+
+## IRPUseCaseDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+
+## IRPObjectModelDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+
+## IRPDeploymentDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+
+## IRPComponentDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+
+## IRPPanelDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+
+## IRPStructureDiagram
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |

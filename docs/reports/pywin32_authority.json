@@ -5095,6 +5095,9 @@
     ]
   },
   "documented_unavailable": {
+    "IRPActivityDiagram": [
+      "decomposeSwimlane"
+    ],
     "IRPActor": [
       "addEventReceptionWithEvent",
       "updateContainedDiagramsOnServer"
@@ -5143,6 +5146,16 @@
     "IRPDependency": [
       "isNeedToMigrate",
       "setLinkType"
+    ],
+    "IRPDiagram": [
+      "createDiagramView",
+      "getCustomViews",
+      "getDiagramViewOf",
+      "getDiagramViews",
+      "isDiagramView",
+      "rearrangePorts",
+      "setCustomViews",
+      "updateViewOnServer"
     ],
     "IRPInstance": [
       "getAllNestedElements",

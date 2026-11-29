@@ -7,12 +7,12 @@ Execution ledger for the 19 committed interface reports under `docs/reports/<jav
 | Metric | Value |
 | --- | --- |
 | Interfaces with a committed API report | 19 |
-| Group files | 23 |
+| Group files | 22 |
 | Rows tracked | 146 |
 | Rows archived | 20 (18 unique + 2 preserved duplicate remediation rows) |
-| Rows complete with deviation | 6 |
-| Rows open | 120 |
-| Step checks ticked | 345 / 1168 |
+| Rows complete with deviation | 17 |
+| Rows open | 109 |
+| Step checks ticked | 422 / 1168 |
 | NotImplementedError evidence rows | 62 |
 | P0 blocker rows | 62 (25 interfaces) |
 | `verify_sync.py` sweep | 19 / 19 interfaces pass |
@@ -42,8 +42,7 @@ were mapped to their legacy category by class name. All 146 tracked rows are pre
 | [Group-containment-1.md](Group-containment-1.md) | `containment` | 10 | ⬜ 9 open · ✅ 1 archived |
 | [Group-containment-2.md](Group-containment-2.md) | `containment` | 1 | ✅ all archived |
 | [Group-core-1.md](Group-core-1.md) | `core` | 7 | ✅ all archived |
-| [Group-diagrams-1.md](Group-diagrams-1.md) | `diagrams` | 10 | ⬜ 10 open |
-| [Group-diagrams-2.md](Group-diagrams-2.md) | `diagrams` | 2 | ⬜ 2 open |
+| [Group-diagrams.md](Group-diagrams.md) | `diagrams` | 12 | ⚠️ 12 complete with deviation |
 | [Group-graphics-1.md](Group-graphics-1.md) | `graphics` | 10 | ⬜ 10 open |
 | [Group-graphics-2.md](Group-graphics-2.md) | `graphics` | 4 | ⬜ 4 open |
 | [Group-interactions-1.md](Group-interactions-1.md) | `interactions` | 10 | ⬜ 10 open |
@@ -261,6 +260,15 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | IRPClass | `add_event_reception_with_event` | `addEventReceptionWithEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPClass | `update_contained_diagrams_on_server` | `updateContainedDiagramsOnServer` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPCollection | `to_list` | `toList` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPActivityDiagram | `decompose_swimlane` | `decomposeSwimlane` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `create_diagram_view` | `createDiagramView` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `get_custom_views` | `getCustomViews` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `get_diagram_view_of` | `getDiagramViewOf` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `get_diagram_views` | `getDiagramViews` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `is_diagram_view` | `isDiagramView` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `rearrange_ports` | `rearrangePorts` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `set_custom_views` | `setCustomViews` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `update_view_on_server` | `updateViewOnServer` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPModelElement | `constraints_by_him` | `constraintsByHim` | runtime-stub | Java API documents it as internal-only; the user's explicit decision on 2026-11-24 keeps the stub before COM dispatch. | 2026-11-24 |
 | IRPModelElement | `hyper_links` | `hyperLinks` | runtime-stub | Live retrieval could not be established through the documented APIs; the user's explicit decision on 2026-11-24 keeps the stub before COM dispatch. | 2026-11-24 |
 | IRPModelElement | `get_rmm_url` | `getRmmUrl` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |

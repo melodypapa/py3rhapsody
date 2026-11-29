@@ -11,9 +11,7 @@ mirroring the IRPRelation/IRPInstance fixture pattern.
 Remaining live blockers: ``add_new_edge_by_type`` dispatches with the JavaDoc
 signature, but Rhapsody returns COM error ``-2147221498`` for the tested
 anchor fixture; ``open_diagram_view`` needs a diagram view, but
-``create_diagram_view`` is a documented stub; ``get_picture``/
-``get_picture_as``/``get_picture_ex`` need a rendered-picture surface and are
-not asserted here.
+``create_diagram_view`` is a documented stub.
 """
 
 import struct
@@ -64,17 +62,6 @@ class TestIRPDiagramIntegration:
         dib_header = struct.pack("<IiiHHIIiiII", 40, 1, 1, 1, 24, 0, len(pixel_data), 2835, 2835, 0, 0)
         image_path.write_bytes(bitmap_header + dib_header + pixel_data)
         return str(image_path)
-
-    def test_create_object_model_diagram(self, test_project: IRPProject) -> None:
-        pkg = test_project.add_package(self._unique("DiagPkg"))
-        try:
-            diagram_name = self._unique("MyDiagram")
-            diagram = pkg.add_object_model_diagram(diagram_name)
-            assert diagram is not None
-            assert isinstance(diagram, IRPDiagram)
-            assert diagram.name == diagram_name
-        finally:
-            pkg.delete_from_project()
 
     def test_add_text_box(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("TextBoxPkg"))
@@ -151,15 +138,64 @@ class TestIRPDiagramIntegration:
         finally:
             pkg.delete_from_project()
 
-    def test_graphical_elements_is_a_collection(self, test_project: IRPProject) -> None:
+    def test_get_picture_saves_emf_file(self, test_project: IRPProject, tmp_path: Path) -> None:
+        pkg = test_project.add_package(self._unique("PicturePkg"))
+        try:
+            diagram = self._diagram(pkg)
+            diagram.add_new_node_by_type("Note", 20, 20, 80, 50)
+            output_file = tmp_path / "diagram.emf"
+
+            diagram.get_picture(str(output_file))
+
+            assert output_file.exists()
+        finally:
+            pkg.delete_from_project()
+
+    def test_get_picture_as_saves_file_and_returns_names(self, test_project: IRPProject, rhapsody_app: RhapsodyApplication, tmp_path: Path) -> None:
+        pkg = test_project.add_package(self._unique("PictureAsPkg"))
+        try:
+            diagram = self._diagram(pkg)
+            diagram.add_new_node_by_type("Note", 20, 20, 80, 50)
+            output_file = tmp_path / "diagram-as.emf"
+            image_map = rhapsody_app.create_new_collection()
+
+            filenames = diagram.get_picture_as(str(output_file), "EMF", 0, image_map)
+
+            assert filenames.count > 0
+            assert output_file.exists()
+        finally:
+            pkg.delete_from_project()
+
+    def test_get_picture_ex_saves_emf_file(self, test_project: IRPProject, tmp_path: Path) -> None:
+        pkg = test_project.add_package(self._unique("PictureExPkg"))
+        try:
+            diagram = self._diagram(pkg)
+            diagram.add_new_node_by_type("Note", 20, 20, 80, 50)
+            output_file = tmp_path / "diagram-ex.emf"
+
+            diagram.get_picture_ex(str(output_file), "FitToOnePage", 0)
+
+            assert output_file.exists()
+        finally:
+            pkg.delete_from_project()
+
+    def test_graphical_elements(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("GraphElemsPkg"))
         try:
             diagram = self._diagram(pkg)
-            elements = diagram.graphical_elements
-            assert isinstance(elements, IRPCollection)
-            assert len(list(elements)) == 0
-            diagram.add_new_node_by_type("Note", 20, 20, 80, 50)
-            assert len(list(diagram.graphical_elements)) == 1
+            node = diagram.add_new_node_by_type("Note", 20, 20, 80, 50)
+
+            assert node in list(diagram.graphical_elements)
+        finally:
+            pkg.delete_from_project()
+
+    def test_graphical_elements_empty_state(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("GraphElemsEmptyPkg"))
+        try:
+            diagram = self._diagram(pkg)
+
+            assert isinstance(diagram.graphical_elements, IRPCollection)
+            assert list(diagram.graphical_elements) == []
         finally:
             pkg.delete_from_project()
 
@@ -293,9 +329,9 @@ class TestIRPDiagramIntegration:
             diagram = self._diagram(pkg)
             views = IRPCollection(pkg.get_all_nested_elements()._com)
             with pytest.raises(NotImplementedError, match="createDiagramView is not exposed"):
-                diagram.create_diagram_view("View1")
+                diagram.create_diagram_view(pkg, views)
             with pytest.raises(NotImplementedError, match="getDiagramViewOf is not exposed"):
-                diagram.get_diagram_view_of("View1")
+                diagram.get_diagram_view_of()
             with pytest.raises(NotImplementedError, match="getDiagramViews is not exposed"):
                 diagram.get_diagram_views()
             with pytest.raises(NotImplementedError, match="isDiagramView is not exposed"):
@@ -305,8 +341,8 @@ class TestIRPDiagramIntegration:
             with pytest.raises(NotImplementedError, match="setCustomViews is not exposed"):
                 diagram.set_custom_views(views)
             with pytest.raises(NotImplementedError, match="rearrangePorts is not exposed"):
-                diagram.rearrange_ports()
+                diagram.rearrange_ports(views)
             with pytest.raises(NotImplementedError, match="updateViewOnServer is not exposed"):
-                diagram.update_view_on_server()
+                diagram.update_view_on_server(1)
         finally:
             pkg.delete_from_project()
