@@ -401,10 +401,10 @@ class TestApplyGeneralizationExtras:
             parent,
         )
 
-        generalization.set_derived_class.assert_called_once_with(parent)
-        generalization.set_base_class.assert_called_once_with(base)
-        generalization.set_visibility.assert_called_once_with("public")
-        generalization.set_is_virtual.assert_called_once_with(True)
+        assert generalization.derived_class is parent
+        assert generalization.base_class is base
+        assert generalization.visibility == "public"
+        assert generalization.is_virtual is True
 
 
 class TestApplyRelationExtras:

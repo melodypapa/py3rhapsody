@@ -296,12 +296,12 @@ class RhapsodyImporter(RhapsodyModelHelper):
 
     def _apply_generalization_extras(self, generalization: IRPModelElement, spec: Dict[str, object], parent: IRPModelElement) -> None:
         """Apply Generalization-specific fields: derived_class (parent), base_class, visibility, is_virtual."""
-        generalization.set_derived_class(parent)  # type: ignore[attr-defined]
+        generalization.derived_class = parent  # type: ignore[attr-defined]
         if "base_class" in spec:
             base_class = cast(str, spec["base_class"])
             target = self.resolve_classifier(base_class)
             if target is not None:
-                generalization.set_base_class(target)  # type: ignore[attr-defined]
+                generalization.base_class = target  # type: ignore[attr-defined]
             else:
                 self._warn(
                     "Cannot resolve base_class '%s' for generalization '%s'",
@@ -309,9 +309,9 @@ class RhapsodyImporter(RhapsodyModelHelper):
                     generalization.name,
                 )
         if "visibility" in spec:
-            generalization.set_visibility(cast(str, spec["visibility"]))  # type: ignore[attr-defined]
+            generalization.visibility = cast(str, spec["visibility"])  # type: ignore[attr-defined]
         if "is_virtual" in spec:
-            generalization.set_is_virtual(cast(bool, spec["is_virtual"]))  # type: ignore[attr-defined]
+            generalization.is_virtual = cast(bool, spec["is_virtual"])  # type: ignore[attr-defined]
 
     def _apply_relation_extras(self, relation: IRPModelElement, spec: Dict[str, object], parent: IRPModelElement) -> None:
         """Apply Relation-specific fields: from (source), to (target), relation_type, multiplicity, etc."""

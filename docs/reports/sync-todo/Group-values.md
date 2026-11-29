@@ -1,6 +1,6 @@
 # Sync todo — `values`
 
-**5 classes** · ✅ 3 archived · ⚠️ 2 complete with deviation · ⬜ 0 open
+**5 classes** · ✅ 5 archived · ⚠️ 0 complete with deviation · ⬜ 0 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -24,8 +24,8 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `irp_literal_specification_api_report` | IRPLiteralSpecification | `rhapsody_cli/models/elements/values/model_values.py` | 2 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 2 | `irp_instance_specification_api_report` | IRPInstanceSpecification | `rhapsody_cli/models/elements/values/model_values.py` | 0 | 6 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
-| 3 | `irp_instance_slot_api_report` | IRPInstanceSlot | `rhapsody_cli/models/elements/values/model_values.py` | 0 | 5 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
+| 2 | `irp_instance_specification_api_report` | IRPInstanceSpecification | `rhapsody_cli/models/elements/values/model_values.py` | 0 | 6 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 3 | `irp_instance_slot_api_report` | IRPInstanceSlot | `rhapsody_cli/models/elements/values/model_values.py` | 0 | 5 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 4 | `irp_instance_value_api_report` | IRPInstanceValue | `rhapsody_cli/models/elements/values/model_values.py` | 0 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 5 | `irp_value_specification_api_report` | IRPValueSpecification | `rhapsody_cli/models/elements/values/model_values.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 
@@ -48,34 +48,34 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 </details>
 
 <details>
-<summary><code>irp_instance_specification_api_report</code> · IRPInstanceSpecification · 8/8 steps · ⚠️ complete with deviation</summary>
+<summary><code>irp_instance_specification_api_report</code> · IRPInstanceSpecification · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-29):** verify_sync/--strict-getters/validator pass; 3 approved live skips recorded in the P0 blocker ledger — not live-verified.
+- **Status (2026-11-29):** all 3 former live skips resolved through a Java-API-created InstanceSpecification fixture; 5/5 live tests pass, 0 skipped. P0 blocker row removed.
 - **Note:** split out of `irp_values.py`. JavaDoc getter/setter pairs for `classifier` and `instanceSlots` bound as pywin32 properties; `populateSlots` bound as a method; `addInstanceSlot` and `isRootInstanceSpecification` are `not-exposed` `NotImplementedError` stubs (`documented_unavailable` + stub ledger). Unit coverage 100% (20 stmts, 2 branches); focused live integration 2 passed / 3 approved skips; full live integration 590 passed / 17 skipped / 4 pre-existing CLI failures; ruff/black/mypy ✓.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [x] ⑤ §5 — approved skips: `classifier`, `instance_slots` populated getters and `populate_slots` live call; no pywin32 API creates an instance specification.
+- [x] ⑤ §5 — Java API probe showed `IRPPackage.addInstanceSpecification(String, IRPClassifier)` creates the element even though pywin32 does not expose it. The session fixture creates the specification through Java, finds it through pywin32, and casts to the concrete COM interface. Windows live run: `PYTHONPATH=src python -m pytest tests/integration/models/com/telelogic/rhapsody/core/test_irp_instance_specification.py --rhapsody-hidden-ui -q -o addopts=` → 5 passed / 0 skipped. Populated identity assertions for `classifier` and `instance_slots`; `populate_slots` succeeds.
 - [x] ⑥ §6
 - [x] ⑦ §7
-- [x] ⑧ §8
+- [x] ⑧ §8 — `verify_sync.py <INTERFACE> --strict-getters` green after getter-matrix rows moved to `identity/value`/`OK`; P0 blocker rows removed; skill harness 90 passed; ruff/black/mypy clean.
 
 </details>
 
 <details>
-<summary><code>irp_instance_slot_api_report</code> · IRPInstanceSlot · 8/8 steps · ⚠️ complete with deviation</summary>
+<summary><code>irp_instance_slot_api_report</code> · IRPInstanceSlot · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-29):** verify_sync/--strict-getters/validator pass; 4 approved live skips recorded in the P0 blocker ledger — not live-verified.
+- **Status (2026-11-29):** all 4 former live skips resolved through a Java-API-created instance slot fixture; 7/7 live tests pass, 0 skipped. P0 blocker row removed.
 - **Note:** split out of `irp_values.py`. JavaDoc getter/setter pairs for `slotProperty` and `values` bound as pywin32 properties; `addElementValue`/`addStringValue` remain method bindings. Unit coverage 100% (21 stmts, 4 branches); focused live integration 4 approved skips; ruff/black/mypy ✓.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [x] ⑤ §5 — approved skips: `slot_property`, `values` populated getters and `add_element_value`, `add_string_value` live calls; no pywin32 API creates an instance slot.
+- [x] ⑤ §5 — Java API probe showed `IRPInstanceSpecification.addInstanceSlot` works on a Java-created specification, and `addElementValue` requires another InstanceSpecification as the value. The shared Java fixture casts the real slot and a second specification through pywin32. Windows live run: `PYTHONPATH=src python -m pytest tests/integration/models/com/telelogic/rhapsody/core/test_irp_instance_slot.py --rhapsody-hidden-ui -q -o addopts=` → 4 passed / 0 skipped. Populated identity assertions for `slot_property` and `values`; both add-methods verified.
 - [x] ⑥ §6
 - [x] ⑦ §7
-- [x] ⑧ §8
+- [x] ⑧ §8 — `verify_sync.py <INTERFACE> --strict-getters` green after getter-matrix rows moved to `identity/value`/`OK`; P0 blocker rows removed; skill harness 90 passed; ruff/black/mypy clean.
 
 </details>
 

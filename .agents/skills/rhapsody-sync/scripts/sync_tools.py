@@ -1092,7 +1092,7 @@ def write_getter_catalog_diff(root: Path, interface_name: str, report_path: Path
 
 _NOT_IMPLEMENTED_LEDGER_RELATIVE = Path("docs") / "reports" / "sync-todo" / "index.md"
 _NOT_IMPLEMENTED_LEDGER_HEADING = "## NotImplementedError stubs"
-_NOT_IMPLEMENTED_BASES = {"not-exposed", "java-doc-unimplemented", "runtime-stub"}
+_NOT_IMPLEMENTED_BASES = {"not-exposed", "java-doc-unimplemented", "runtime-stub", "java-api-not-implemented"}
 _ISO_DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _COM_REFERENCE_PATTERN = re.compile(r"::(\w+)\(")
 
@@ -1182,15 +1182,17 @@ def _test_asserts_not_implemented(path: Path, member: str) -> bool:
 def verify_not_implemented_evidence(root: Path, interface_name: str, wrapper_source: str, unit_test_path: Optional[Path], integration_test_path: Optional[Path]) -> List[str]:
     """Check every NotImplementedError stub against its ledger evidence row.
 
-    SKILL section 4 permits a stub only in one of three evidence states:
+    SKILL section 4 permits a stub in one of four evidence states:
     ``not-exposed`` (the Java member is absent from the pywin32 catalog and is
     listed in ``documented_unavailable``), ``java-doc-unimplemented`` (JavaDoc
-    itself declares the member unimplemented), or ``runtime-stub`` (pywin32
+    itself declares the member unimplemented), ``runtime-stub`` (pywin32
     exposes the member but the documented call is proven ineffective and the
-    user approved the deviation with a date). ``docs/reports/sync-todo/index.md``
-    records one row per stub; a missing row, a stale row, a basis inconsistent
-    with the catalog, a runtime stub without an approval date, or a stub that
-    neither mirrored test asserts fails Step 8.
+    user approved the deviation with a date), or ``java-api-not-implemented``
+    (the Java API reports ``RhapsodyRuntimeException: Not implemented`` for a
+    catalog-exposed member). ``docs/reports/sync-todo/index.md`` records one row
+    per stub; a missing row, a stale row, a basis inconsistent with the
+    catalog, a runtime stub without an approval date, or a stub that neither
+    mirrored test asserts fails Step 8.
     """
     stubs = _collect_not_implemented_stubs(wrapper_source)
     ledger_rows, parse_issues = _parse_not_implemented_ledger(root, interface_name)
@@ -1246,6 +1248,18 @@ def verify_not_implemented_evidence(root: Path, interface_name: str, wrapper_sou
                 issues.append(f"{interface_name}.{member} runtime stub has no user approval date in the ledger (expected YYYY-MM-DD, found '{approved}')")
             if "pywin32" not in docstring.lower() and "catalog" not in docstring.lower():
                 issues.append(f"{interface_name}.{member} runtime stub docstring does not cite the pywin32 catalog entry")
+        elif basis == "java-api-not-implemented":
+            if reference and reference.lower() in unavailable_names:
+                issues.append(f"{interface_name}.{member} is recorded 'java-api-not-implemented' but '{reference}' is listed in documented_unavailable")
+            if not exposed:
+                issues.append(f"{interface_name}.{member} is recorded 'java-api-not-implemented' but the catalog exposes no member among {', '.join(sorted(candidates))}")
+            docstring_lower = docstring.lower()
+            if "java api" not in docstring_lower and "java-api" not in docstring_lower:
+                issues.append(f"{interface_name}.{member} java-api-not-implemented docstring does not cite the Java API probe")
+            if "not implemented" not in docstring_lower:
+                issues.append(f"{interface_name}.{member} java-api-not-implemented docstring does not quote the Java API 'Not implemented' message")
+            if not evidence or "java" not in evidence.lower():
+                issues.append(f"{interface_name}.{member} java-api-not-implemented ledger has no Java API evidence text")
         else:
             if "not implemented" not in docstring.lower():
                 issues.append(f"{interface_name}.{member} is recorded 'java-doc-unimplemented' but its docstring does not quote the JavaDoc's 'not implemented' statement")

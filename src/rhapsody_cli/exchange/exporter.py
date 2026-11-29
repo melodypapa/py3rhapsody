@@ -187,14 +187,14 @@ class RhapsodyExporter(RhapsodyModelHelper):
 
     def _export_generalization(self, gen: IRPModelElement) -> Dict[str, object]:
         spec: Dict[str, object] = {"name": gen.name, "type": "Generalization"}
-        base = self._safe_get(gen, "get_base_class")
+        base = self._safe_prop(gen, "base_class")
         base_name = self._classifier_name(base)
         if base_name:
             spec["base_class"] = base_name
-        visibility = self._safe_get(gen, "get_visibility")
+        visibility = self._safe_prop(gen, "visibility")
         if visibility:
             spec["visibility"] = visibility
-        is_virtual = self._safe_get(gen, "get_is_virtual")
+        is_virtual = self._safe_prop(gen, "is_virtual")
         if is_virtual is not None:
             spec["is_virtual"] = bool(is_virtual)
         return spec

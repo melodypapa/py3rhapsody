@@ -1,50 +1,65 @@
 """Wraps ``com.telelogic.rhapsody.core.IRPHyperLink``."""
 
-from typing import TYPE_CHECKING, Optional
+from __future__ import annotations
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency import IRPDependency
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
-
-if TYPE_CHECKING:
-    pass
 
 
 class IRPHyperLink(IRPDependency):
     """Wraps ``IRPHyperLink``: a hyperlink that extends ``IRPDependency``."""
 
-    # IRPHyperLink method parity checklist:
-    # [deprecated] get_text_to_display  - skipped (deprecated in Rhapsody Java API; see deprecated-list.html)
-    # [deprecated] get_text_to_display_type  - skipped (deprecated in Rhapsody Java API; see deprecated-list.html)
-    # [deprecated] get_display_option  - skipped (deprecated in Rhapsody Java API; see deprecated-list.html)
-    # [ ] get_target  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_url  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] set_display_option  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] set_target  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] set_url  [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [inherited] irp_dependency / irp_model_element methods (covered by rp_dependency / rp_model_element checklists)
-    # Deprecated IRPHyperLink methods listed above.
+    # IRPHyperLink member parity checklist:
+    # [deprecated] get_text_to_display, get_text_to_display_type, get_display_option - skipped (deprecated in Rhapsody Java API)
+    # [x] url               [x] impl (property)  [x] docstring  [x] unit test  [x] integration test
+    # [x] target            [x] impl (property)  [x] docstring  [x] unit test  [x] integration test
+    # [x] get_display_option [x] impl (method)   [x] docstring  [x] unit test  [x] integration test
+    # [x] set_display_option [x] impl (method)   [x] docstring  [x] unit test  [x] integration test
+    # [inherited] irp_dependency / irp_model_element methods (covered by their own checklists)
 
-    def get_target(self) -> Optional[IRPModelElement]:
-        """Returns the target element of the hyperlink.
-
-        Returns:
-            The wrapped target model element, or None if not set.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPHyperLink::getTarget()
-        """
-        return self.wrap(self._get_method_or_property(self._com, "getTarget", "target"))
-
-    def get_url(self) -> str:
-        """Returns the URL of the hyperlink.
-
-        Returns:
-            The URL string.
+    @property
+    def url(self) -> str:
+        """The URL of the hyperlink.
 
         Reference:
             com.telelogic.rhapsody.core.IRPHyperLink::getURL()
         """
-        return str(self._get_method_or_property(self._com, "getURL", "url"))
+        return str(self.get_com_property(self._com, "URL"))
+
+    @url.setter
+    def url(self, url: str) -> None:
+        """Sets the URL of the hyperlink.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPHyperLink::setURL(java.lang.String url)
+        """
+        self.set_com_property(self._com, "URL", url)
+
+    @property
+    def target(self) -> IRPModelElement | None:
+        """The target model element of the hyperlink, or ``None`` if unset.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPHyperLink::getTarget()
+        """
+        return self.wrap(self.get_com_property(self._com, "target"))
+
+    @target.setter
+    def target(self, target: IRPModelElement) -> None:
+        """Sets the target model element of the hyperlink.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPHyperLink::setTarget(com.telelogic.rhapsody.core.IRPModelElement target)
+        """
+        self.set_com_property(self._com, "target", target._com)
+
+    def get_display_option(self) -> int:
+        """Returns the display option for the hyperlink.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPHyperLink::getDisplayOption()
+        """
+        return int(self.call_com(lambda: self._com.getDisplayOption()))
 
     def set_display_option(self, display_option: int) -> None:
         """Sets the display option for the hyperlink.
@@ -56,28 +71,6 @@ class IRPHyperLink(IRPDependency):
             com.telelogic.rhapsody.core.IRPHyperLink::setDisplayOption(int displayOption)
         """
         self.call_com(lambda: self._com.setDisplayOption(display_option))
-
-    def set_target(self, target: IRPModelElement) -> None:
-        """Sets the target element of the hyperlink.
-
-        Args:
-            target: The wrapped target model element.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPHyperLink::setTarget(com.telelogic.rhapsody.core.IRPModelElement target)
-        """
-        self.call_com(lambda: self._com.setTarget(target._com))
-
-    def set_url(self, url: str) -> None:
-        """Sets the URL of the hyperlink.
-
-        Args:
-            url: The URL string to set.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPHyperLink::setURL(java.lang.String url)
-        """
-        self.call_com(lambda: self._com.setURL(url))
 
 
 IRPModelElement.register_wrapper("HyperLink", IRPHyperLink)
