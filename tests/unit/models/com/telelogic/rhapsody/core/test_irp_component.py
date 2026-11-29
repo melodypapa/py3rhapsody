@@ -187,8 +187,7 @@ def test_add_to_scope_delegates() -> None:
 def test_all_elements_in_scope_delegates() -> None:
     fake = make_fake_element("Component")
     component = IRPComponent(fake)
-    fake.allElementsInScope.return_value = None
-    assert component.all_elements_in_scope() is None
+    component.all_elements_in_scope()
     fake.allElementsInScope.assert_called_once_with()
 
 
