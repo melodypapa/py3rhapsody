@@ -74,7 +74,6 @@ if TYPE_CHECKING:
         IRPLink,
         IRPMatrixLayout,
         IRPMatrixView,
-        IRPMessagePoint,
         IRPPin,
         IRPTableLayout,
         IRPTableView,
@@ -110,6 +109,7 @@ if TYPE_CHECKING:
         IRPTrigger,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_literal_specification import IRPLiteralSpecification
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message_point import IRPMessagePoint
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_module import IRPModule
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_node import IRPNode
@@ -213,7 +213,7 @@ _EXPORT_MODULES = {
     "IRPMatrixLayout": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
     "IRPMatrixView": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
     "IRPMessage": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
-    "IRPMessagePoint": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
+    "IRPMessagePoint": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message_point",
     "IRPModelElement": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element",
     "IRPModule": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_module",
     "IRPNode": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_node",

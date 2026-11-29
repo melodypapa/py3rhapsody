@@ -4,21 +4,15 @@ from typing import TYPE_CHECKING, Optional, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPUnit
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPMessage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPStateVertex
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphical_property import IRPGraphicalProperty
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import (
-        IRPInteractionOccurrence,
-        IRPInteractionOperator,
-        IRPTransition,
-    )
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPTransition
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port import IRPPort
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
@@ -1477,89 +1471,6 @@ class IRPMatrixView(IRPUnit):
         self._set_method_or_property(self._com, "setIncludeDescendantsToScope", "includeDescendantsToScope", include_descendants_to_scope)
 
 
-class IRPMessagePoint(IRPModelElement):
-    """Wraps ``IRPMessagePoint``."""
-
-    # IRPMessagePoint method parity checklist:
-    # [ ] get_classifier_role            [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_interaction_occurrence     [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_interaction_operator       [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [x] get_message                   [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_type                      [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # No deprecated IRPMessagePoint methods.
-
-    def get_classifier_role(self) -> "IRPClassifierRole":
-        """Returns the classifier role associated with this message point.
-
-        Returns:
-            The classifier role associated with this message point.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMessagePoint::getClassifierRole()
-        """
-        return cast("IRPClassifierRole", self.wrap(self.call_com(lambda: self._com.getClassifierRole())))
-
-    def get_interaction_occurrence(self) -> "IRPInteractionOccurrence":
-        """Returns the interaction occurrence associated with this message point.
-
-        Returns:
-            The interaction occurrence associated with this message point.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMessagePoint::getInteractionOccurrence()
-        """
-        return cast("IRPInteractionOccurrence", self.wrap(self.call_com(lambda: self._com.getInteractionOccurrence())))
-
-    def get_interaction_operator(self) -> "IRPInteractionOperator":
-        """Returns the interaction operator associated with this message point.
-
-        Returns:
-            The interaction operator associated with this message point.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMessagePoint::getInteractionOperator()
-        """
-        return cast("IRPInteractionOperator", self.wrap(self.call_com(lambda: self._com.getInteractionOperator())))
-
-    def get_message(self) -> "IRPMessage":
-        """Returns the message associated with this message point.
-
-        Returns:
-            The message associated with this message point.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMessagePoint::getMessage()
-        """
-        return cast("IRPMessage", self.wrap(self.call_com(lambda: self._com.getMessage())))
-
-    def get_type(self) -> str:
-        """Returns the type of this message point.
-
-        Returns:
-            The type of this message point.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPMessagePoint::getType()
-        """
-        return str(self._get_method_or_property(self._com, "getType", "type"))
-
-
 class IRPTableLayout(IRPUnit):
     """Wraps ``IRPTableLayout``."""
 
@@ -2910,7 +2821,6 @@ IRPModelElement.register_wrapper("ImageMap", IRPImageMap)
 IRPModelElement.register_wrapper("Link", IRPLink)
 IRPModelElement.register_wrapper("MatrixLayout", IRPMatrixLayout)
 IRPModelElement.register_wrapper("MatrixView", IRPMatrixView)
-IRPModelElement.register_wrapper("MessagePoint", IRPMessagePoint)
 IRPModelElement.register_wrapper("TableLayout", IRPTableLayout)
 IRPModelElement.register_wrapper("TableView", IRPTableView)
 IRPModelElement.register_wrapper("Pin", IRPPin)

@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 256 |
+| match | 260 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -788,6 +788,21 @@ review rather than a failure.
 | `interface_name` | `interfaceName` | property | property | match |
 | `key` | `key` | property | property | match |
 | `value` | `value` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPMessagePoint
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `interaction_occurrence` | `interactionOccurrence` | property | property | match |
+| `interaction_operator` | `interactionOperator` | property | property | match |
+| `message` | `message` | property | property | match |
+| `type` | `type` | property | property | match |
 
 ### Catalog properties with no matching Python property
 

@@ -80,6 +80,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_instance_value
    com/telelogic/rhapsody/core/irp_interface_item
    com/telelogic/rhapsody/core/irp_literal_specification
+   com/telelogic/rhapsody/core/irp_message_point
    com/telelogic/rhapsody/core/irp_model_element
    com/telelogic/rhapsody/core/irp_module
    com/telelogic/rhapsody/core/irp_node

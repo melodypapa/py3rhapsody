@@ -8,7 +8,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPLink,
     IRPMatrixLayout,
     IRPMatrixView,
-    IRPMessagePoint,
     IRPPin,
     IRPTableLayout,
     IRPTableView,
@@ -342,29 +341,6 @@ class TestRPLinkTask15:
         link = IRPLink(fake)
         link.set_end1_name("NewEnd1")
         fake.setEnd1Name.assert_called_once_with("NewEnd1")
-
-
-class TestRPMessagePointTask15:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("MessagePoint", properties={"name": "mp1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPMessagePoint)
-
-    def test_get_type_returns_str(self) -> None:
-        # Pattern A
-        fake = make_fake_element("MessagePoint")
-        fake.getType.return_value = "Send"
-        mp = IRPMessagePoint(fake)
-        assert mp.get_type() == "Send"
-
-    def test_get_message_wraps_result(self) -> None:
-        # Pattern B — returns wrapped IRPMessage
-        fake = make_fake_element("MessagePoint")
-        message = make_fake_element("Message", properties={"name": "Msg1"})
-        fake.getMessage.return_value = message
-        mp = IRPMessagePoint(fake)
-        wrapped = mp.get_message()
-        assert wrapped.name == "Msg1"
 
 
 class TestRPTableLayoutTask15:
