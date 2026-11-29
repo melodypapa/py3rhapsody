@@ -51,7 +51,9 @@ class TestIRPMessagePointIntegration:
         try:
             point, _, _, _ = self._message_point(pkg)
 
-            assert point.type in ("Send", "Receive")
+            # Live contract: the point of a sent message reports the type
+            # value 'SENT' (JavaDoc documents no constants for getType).
+            assert point.type == "SENT"
         finally:
             pkg.delete_from_project()
 

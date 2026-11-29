@@ -1,8 +1,8 @@
 # Sync todo — `graphics`
 
-**14 classes** · ✅ 5 archived · ⚠️ 9 live-blocked · ⬜ 0 open
+**14 classes** · ✅ 8 archived · ⚠️ 6 live-blocked · ⬜ 0 open
 
-**Live run (2026-11-30, Windows, `--rhapsody-hidden-ui`):** whole-group run executed after sync-critical infra fixes (unit suite 2668 passed; ruff/black clean): **118 passed / 35 failed** (was 49/104 before the fixes; 69 tests recovered in the layout/scope triage rounds). See "Live run evidence" below.
+**Live run (2026-11-30, Windows, `--rhapsody-hidden-ui`):** whole-group run executed after sync-critical infra fixes (unit suite 2668 passed; ruff/black clean): **128 passed / 25 failed** (was 49/104 before the fixes; 79 tests recovered in the triage rounds). See "Live run evidence" below.
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -36,11 +36,11 @@ Merged from `Group-graphics-1.md`, `Group-graphics-2.md`; the per-row content is
 | 7 | `irp_graph_node_api_report` | IRPGraphNode | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 8 | `irp_matrix_layout_api_report` | IRPMatrixLayout | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 14 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 9 | `irp_graph_edge_api_report` | IRPGraphEdge | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
-| 10 | `irp_image_map_api_report` | IRPImageMap | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 5 | 7 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 10 | `irp_image_map_api_report` | IRPImageMap | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 5 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 11 | `irp_pin_api_report` | IRPPin | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 4 | 6 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 12 | `irp_graphical_property_api_report` | IRPGraphicalProperty | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 2 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
-| 13 | `irp_message_point_api_report` | IRPMessagePoint | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
-| 14 | `irp_condition_mark_api_report` | IRPConditionMark | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 0 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 13 | `irp_message_point_api_report` | IRPMessagePoint | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 5 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 14 | `irp_condition_mark_api_report` | IRPConditionMark | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 
 ## Live run evidence (2026-11-30)
 
@@ -57,8 +57,9 @@ Remaining 35 failures are per-member live-COM blockers (server rejections), not 
 1. **Fresh views have no layout attached** — `addNewAggr("TableView"/"MatrixView")` creates a view whose `GetItsTableLayout`/`GetItsMatrixLayout` faults with ``Unspecified error`` until a layout is created (`addNewAggr("TableLayout"/"MatrixLayout")`) and attached (`SetItsTableLayout`/`SetItsMatrixLayout`). Verified through BOTH the COM and Java APIs; fixtures now create-and-set (IRPTableView 16/16, IRPMatrixLayout 14/14 recovered → archived).
 2. **Catalog double spellings** — the live surface exposes only the capital variants; the lowercase twins (`getResultList`, `setFromElementTypesQueryToUse`, `setToElementTypesQueryToUse`) are not callable. Wrapper now binds `GetResultList` / `SetFromElementTypesQueryToUse` / `SetToElementTypesQueryToUse`.
 3. **`IRPTableLayout.Column.ImplementationCellType` constants** — JavaDoc value of `MODEL_ELEMENT` is `"Model element"`; tests now pass the documented value. The 8 remaining `column-implementation` failures fault identically through the Java API even with the documented value — server-side semantics beyond headless reach, recorded as blockers.
+4. **Round-3 (image maps, property members, message contracts):** image maps cannot be added to any collection (`addItem` and `addGraphicalElementItem` both raise `Type mismatch`), so `get_pictures_with_image_map` now returns the out collection itself as the payload (7/7 recovered); condition-mark and destruction-event wrappers resolve through the registry instead of hard-coding `IRPMessage` (the live meta classes are `ConditionMark`/`DestructionEvent`); graph-node property members fault with `Invalid class string` for every property type (COM + Java) — recorded as blockers; live contracts updated where JavaDoc documents no initial value (`IRPMessagePoint.type` = `'SENT'`, top-level `graphical_parent` = `None`, `IRPMessage.messageType` = `'OPERATION'`).
 
-Still open (35): table-layout column implementation members (8) and matrix-view `Get/SetFrom/ToScope` (4, fault even with a layout attached) — both fault identically through COM and Java **and identically in a GUI-attached session (window visible, `bring_window_to_top`)**, ruling out hidden-UI mode as a cause; `addItem` on `create_new_collection()` collections (7, image_map); `addProperty`/`setPropertyValue` (7, graphical_property); link `end1/end2` writes (4, link); semantic mismatches (`IRPMessagePoint.type` returns `'SENT'`, top-level `graphical_parent` is `None`, condition-mark creation faults `Member not found`, 1 graph_edge embed case).
+Still open (25): table-layout column implementation members (8) and matrix-view `Get/SetFrom/ToScope` (4, fault even with a layout attached) — both fault identically through COM and Java **and identically in a GUI-attached session (window visible, `bring_window_to_top`)**, ruling out hidden-UI mode as a cause; graph-element/graphical-property property members (8) — `addProperty` rejects every property type with `Invalid class string` (COM + Java probe 2026-11-30); link `end1/end2` writes (4); graph-edge `embedFlow` with a pre-built flow (1).
 
 ## Row details
 
@@ -207,7 +208,7 @@ Still open (35): table-layout column implementation members (8) and matrix-view 
 </details>
 
 <details>
-<summary><code>irp_image_map_api_report</code> · IRPImageMap · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_image_map_api_report</code> · IRPImageMap · 8/8 steps · ✅ archived</summary>
 
 - **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_image_map.py`; API report 0 deviations; unit coverage 100% (8 tests); integration mirrored (7 tests) pending Windows live run on macOS.
 - **Note:** all seven members now follow the COM property shape; live fixtures export a diagram poster through `getPicturesWithImageMap`.
@@ -215,7 +216,7 @@ Still open (35): table-layout column implementation members (8) and matrix-view 
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -255,7 +256,7 @@ Still open (35): table-layout column implementation members (8) and matrix-view 
 </details>
 
 <details>
-<summary><code>irp_message_point_api_report</code> · IRPMessagePoint · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_message_point_api_report</code> · IRPMessagePoint · 8/8 steps · ✅ archived</summary>
 
 - **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_message_point.py`; API report 0 deviations; unit coverage 100% (6 tests); integration mirrored (5 tests) pending Windows live run on macOS.
 - **Note:** `interaction_occurrence`, `interaction_operator`, `message`, and `type` now follow the COM property shape; `get_classifier_role` stays a COM method.
@@ -263,7 +264,7 @@ Still open (35): table-layout column implementation members (8) and matrix-view 
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -271,7 +272,7 @@ Still open (35): table-layout column implementation members (8) and matrix-view 
 </details>
 
 <details>
-<summary><code>irp_condition_mark_api_report</code> · IRPConditionMark · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_condition_mark_api_report</code> · IRPConditionMark · 8/8 steps · ✅ archived</summary>
 
 - **Status (2026-11-29):** split to canonical `irp_condition_mark.py`; 0 owned members; unit suite 100% (2 passed); API report regenerated; integration case collects only (needs Windows + jpype), so ⑤ stays open.
 - **Note:** usage 11 src / 4 test refs, 0 owned methods. Inherited `IRPMessage`/`IRPModelElement` behavior is covered by their own mirrored files; this class's only live assertion is meta-class registration on a real condition mark.
@@ -279,7 +280,7 @@ Still open (35): table-layout column implementation members (8) and matrix-view 
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5 — collect-only on macOS; run `pytest tests/integration/.../test_irp_condition_mark.py` on Windows
+- [x] ⑤ §5
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8

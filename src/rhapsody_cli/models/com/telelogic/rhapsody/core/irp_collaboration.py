@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action_block import IRPActionBlock
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
@@ -173,7 +173,10 @@ class IRPCollaboration(IRPUnit):
         """
         from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-        return IRPMessage(self.call_com(lambda: self._com.addConditionMark(classifier._com)))
+        # Live objects report meta class "ConditionMark"; resolve through the
+        # registry so the concrete IRPConditionMark wrapper (an IRPMessage) is
+        # returned rather than a hard-coded IRPMessage.
+        return cast(IRPMessage, self.wrap(self.call_com(lambda: self._com.addConditionMark(classifier._com))))
 
     def add_ctor(self, inter_item: IRPInterfaceItem, actual_param_list: str, sender: IRPClassifierRole, receiver: IRPClassifierRole) -> IRPMessage:
         """Adds a constructor message to the collaboration.
@@ -235,7 +238,10 @@ class IRPCollaboration(IRPUnit):
         """
         from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 
-        return IRPMessage(self.call_com(lambda: self._com.addDestructionEvent(classifier._com)))
+        # Live objects report meta class "DestructionEvent"; resolve through the
+        # registry so the concrete IRPDestructionEvent wrapper (an IRPMessage) is
+        # returned rather than a hard-coded IRPMessage.
+        return cast(IRPMessage, self.wrap(self.call_com(lambda: self._com.addDestructionEvent(classifier._com))))
 
     def add_dtor(self, inter_item: IRPInterfaceItem, actual_param_list: str, sender: IRPClassifierRole, receiver: IRPClassifierRole) -> IRPMessage:
         """Adds a destructor message to the collaboration.

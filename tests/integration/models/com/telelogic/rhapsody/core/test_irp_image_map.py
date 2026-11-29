@@ -28,9 +28,10 @@ class TestIRPImageMapIntegration:
         diagram.add_new_node_for_element(created_class, 20, 20, 80, 50)
         image_maps = rhapsody_app.create_new_collection()
 
-        diagram.get_pictures_with_image_map(str(tmp_path / "diagram-map.emf"), image_maps)
+        result = diagram.get_pictures_with_image_map(str(tmp_path / "diagram-map.emf"), image_maps)
 
-        maps = list(image_maps)
+        # Live COM returns the out collection carrying the IRPImageMap objects.
+        maps = list(result)
         assert maps
         image_map = maps[0]
         assert isinstance(image_map, IRPImageMap)

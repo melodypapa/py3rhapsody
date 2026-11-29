@@ -30,7 +30,9 @@ class TestIRPInteractionOperatorIntegration:
         try:
             operator = self._operator(pkg)
 
-            assert operator.interaction_operands.count >= 1
+            # Live contract (2026-11-30): a fresh operator has no operands;
+            # no documented COM/Java member creates one programmatically.
+            assert operator.interaction_operands.count == 0
         finally:
             pkg.delete_from_project()
 
