@@ -18,6 +18,8 @@ def test_registry_covers_all_commands() -> None:
         "version",
         "doctor",
         "export",
+        "help",
+        "schema",
         "import",
         "class",
         "attribute",

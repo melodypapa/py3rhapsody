@@ -38,7 +38,7 @@ where = ["src"]
 include = ["rhapsody_cli*"]
 
 [tool.setuptools.package-data]
-rhapsody_cli = ["py.typed"]
+rhapsody_cli = ["py.typed", "data/pywin32_authority.json"]
 
 [tool.black]
 line-length = 200
