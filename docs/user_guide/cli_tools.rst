@@ -4,586 +4,515 @@ CLI Tools
 Overview
 --------
 
-rhapsody-cli provides a command-line interface for common Rhapsody operations. The CLI is built using Python's standard-library argparse and supports multiple output formats.
+rhapsody-cli exposes the Rhapsody COM API as a scriptable command line. The
+command surface is registry-driven: every top-level entry is declared in
+``rhapsody_cli.cli.cli.build_registry()``, so ``rhapsody-cli help`` and the
+parser can never drift apart.
 
-Command Structure
------------------
+The CLI is designed for both humans and agents:
 
-The CLI has two types of commands:
+* every command accepts the global ``--format {table,json,csv}`` flag;
+* success payloads are written to **stdout** as bare data (no wrapper);
+* failures are written to **stderr**, as a JSON envelope under ``--format json``;
+* destructive commands support ``--dry-run`` and ``--yes`` and never block an
+  agent on an interactive prompt.
 
-* **Single-Level Commands**: Direct actions (connect, disconnect, status, version)
-* **Two-Level Commands**: Action groups with subcommands (project, package, class, attribute, operation, port)
+Command Model
+-------------
 
-Session Management Commands
-----------------------------
+There are two command shapes:
 
-``connect`` - Connect to Rhapsody
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+* **Root commands** — one action, no subcommand, e.g. ``status``, ``doctor``,
+  ``export``, ``import``, ``schema``.
+* **Command groups** — a group with subcommands, e.g. ``class create``,
+  ``codegen generate``, ``project export``.
 
-.. code-block:: bash
+The full top level is:
 
-   rhapsody-cli connect [OPTIONS]
-
-Connects to Rhapsody. If an instance is already running, attaches to it.
-Otherwise, launches a new instance.
-
-**Options:**
-
-* ``--attach-only`` - Only attach to an existing instance (don't launch if none running)
-* ``--timeout MINUTES`` - Set session timeout (default: 30 minutes)
-* ``--no-gui`` - Keep Rhapsody GUI hidden
-* ``-v, --verbose`` - Enable debug logging
-
-**Example:**
-
-.. code-block:: bash
-
-   rhapsody-cli connect
-   rhapsody-cli connect --attach-only
-   rhapsody-cli connect --timeout 60 --no-gui
-   rhapsody-cli connect --verbose
-
-``disconnect`` - Disconnect from Rhapsody
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. code-block:: bash
-
-   rhapsody-cli disconnect [OPTIONS]
-
-Disconnects from the current Rhapsody session.
-
-**Options:**
-
-* ``-v, --verbose`` - Enable debug logging
-
-**Example:**
-
-.. code-block:: bash
-
-   rhapsody-cli disconnect
-   rhapsody-cli disconnect --verbose
-
-``status`` - Show Connection Status
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. code-block:: bash
-
-   rhapsody-cli status [OPTIONS]
-
-Shows the current connection status and open projects.
-
-**Options:**
-
-* ``-v, --verbose`` - Enable debug logging
-
-**Example:**
-
-.. code-block:: bash
-
-   rhapsody-cli status
-   rhapsody-cli status --verbose
-
-``version`` - Show CLI Version
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. code-block:: bash
-
-   rhapsody-cli version [OPTIONS]
-
-Displays the installed rhapsody-cli version.
-
-**Options:**
-
-* ``-v, --verbose`` - Enable debug logging
-
-**Example:**
-
-.. code-block:: bash
-
-   rhapsody-cli version
-
-
-
-Getting Started
----------------
-
-View Help
-~~~~~~~~~
-
-.. code-block:: bash
-
-   rhapsody-cli --help
-
-View Subcommand Help
-~~~~~~~~~~~~~~~~~~~~
-
-.. code-block:: bash
-
-   rhapsody-cli project --help
-   rhapsody-cli package --help
-   rhapsody-cli class --help
-
-Output Formats
---------------
-
-The ``--format`` option (for two-level commands) controls the output format:
-
-* ``table`` (default) - Human-readable table
-* ``json`` - JSON format
-* ``csv`` - Comma-separated values
-
-Examples
-~~~~~~~~
-
-.. code-block:: bash
-
-   # Table format (default)
-   rhapsody-cli project list
-
-   # JSON format
-   rhapsody-cli package view --path Sensors --format json
-
-   # CSV format
-   rhapsody-cli class list --path Sensors --format csv
+``connect``, ``disconnect``, ``status``, ``version``, ``config``, ``help``,
+``schema``, ``doctor``, ``export``, ``import``, ``class``, ``attribute``,
+``operation``, ``package``, ``port``, ``codegen``, ``model``, ``project``,
+``report``, ``requirement``, ``history``, ``diagram``.
 
 Global Options
+--------------
+
+======================  =====================================================
+Option                  Meaning
+======================  =====================================================
+``--format FORMAT``     ``table`` (default), ``json`` or ``csv``.
+``-v, --verbose``       Enable debug logging.
+``-h, --help``          Show help for the current command.
+======================  =====================================================
+
+.. important::
+
+   ``--format`` and ``--verbose`` are **global and must appear before the
+   command**::
+
+      rhapsody-cli --format json class list --path Sensors
+      rhapsody-cli --format json -v model search Widget
+
+   Placing them after the command (``class list --path Sensors --format json``)
+   is an argparse error (exit code 2). Every command reads the value from the
+   parsed namespace, so the placement rule is uniform.
+
+Output Contract
 ---------------
 
-* ``--format {table,json,csv}`` - Output format for two-level commands (default: table)
-* ``-v, --verbose`` - Enable debug logging for any command
-* ``-h, --help`` - Show help message
+Success
+~~~~~~~
 
+Result data goes to stdout only, using the selected format. Nothing else is
+interleaved, so stdout can be piped or redirected safely::
+
+   rhapsody-cli --format json package view --path Sensors > sensors.json
+
+.. note::
+
+   ``export --file -`` and ``project export --file -`` are the one case where
+   stdout carries a YAML document instead of a JSON/table payload; the summary
+   is deliberately omitted so the stream stays valid YAML.
+
+Failures
+~~~~~~~~
+
+With ``--format json``, a failure emits exactly one JSON object on **stderr**::
+
+   {"ok": false, "error": {"category": "validation", "message": "...", "hint": "..."}}
+
+``category`` is one of ``execution``, ``validation``, ``diagnostics`` or
+``internal``. The hint is a suggested next step (usually the exact command to
+re-run with ``--yes`` or the missing flag). In table mode the same message is
+logged to stderr without the envelope.
+
+Exit Codes
+~~~~~~~~~~
+
+========  ==============================================================
+Code      Meaning
+========  ==============================================================
+``0``     Success.
+``1``     Execution failure (COM error, unresolved reference under
+          ``--strict``, model-check errors, nothing to undo/redo).
+``2``     Usage or validation error (bad arguments, missing ``--yes``,
+          overwrite without ``--force``, unknown ``schema`` member).
+``3``     ``doctor`` critical failure (Rhapsody not reachable).
+``130``   Interrupted (Ctrl+C).
+========  ==============================================================
+
+Session Commands
+----------------
+
+``connect``
+~~~~~~~~~~~
+
+.. code-block:: bash
+
+   rhapsody-cli connect [--timeout MINUTES] [--attach-only] [--as {attach,launch}] [--no-gui]
+
+Connect to a running Rhapsody instance or launch a new one.
+
+* ``--timeout MINUTES`` — session timeout (default: 5, ``0`` = no timeout).
+* ``--attach-only`` — never launch; equivalent to ``--as attach``.
+* ``--as {attach,launch}`` — explicit connection intent.
+* ``--no-gui`` — keep the GUI hidden when launching.
+
+``disconnect``
+~~~~~~~~~~~~~~
+
+Disconnects the CLI session. It does not quit a Rhapsody instance the CLI did
+not launch.
+
+``status``
+~~~~~~~~~~
+
+Shows the CLI session and, when connected, the live Rhapsody details.
+
+``--format json`` returns::
+
+   {
+     "connected": true,
+     "session": {"instance_type": "...", "connected_at": "...", "last_activity": "...", "timeout_minutes": 30},
+     "rhapsody": {"running": true, "version": "...", "active_project": "...", "hidden_ui": false}
+   }
+
+Table mode keeps the legacy human-readable output
+(``Connected to Rhapsody (instance type: ...)``, timestamps, timeout,
+``Rhapsody version: ...``).
+
+``status`` never fails when Rhapsody is stopped; it reports
+``running: false`` instead.
+
+``version``
+~~~~~~~~~~~
+
+Prints the installed rhapsody-cli version.
+
+Diagnostics and Introspection
+-----------------------------
+
+``doctor``
+~~~~~~~~~~
+
+.. code-block:: bash
+
+   rhapsody-cli --format json doctor
+
+Runs offline and live checks and prints ``{"checks": {...}}``. Each check is
+``{"ok": bool, "detail": str}``; keys are ``python``, ``session_file``,
+``session_valid``, ``rhapsody_running``, ``version``, ``active_project`` and
+``license_hint``.
+
+Exit code is ``0`` when the critical checks pass and ``3`` otherwise. ``doctor``
+does **not** throw when Rhapsody is stopped — it reports the failure and lets
+the exit code carry it.
+
+``help``
+~~~~~~~~
+
+Prints the command catalog derived from the live registry. Use the global flag
+for machine-readable output::
+
+   rhapsody-cli --format json help
+
+Each entry contains ``name``, ``help`` and ``arguments``.
+
+``schema``
+~~~~~~~~~~
+
+.. code-block:: bash
+
+   rhapsody-cli schema IRPApplication.checkModel
+
+Looks up one COM member **offline** in the packaged pywin32 authority catalog
+(``pywin32_authority.json``) and reports::
+
+   {"interface": "IRPApplication", "member": "checkModel", "kind": "method", "source": "pywin32_authority.json"}
+
+``kind`` is ``method``, ``property`` or ``unavailable`` (documented in the Java
+API but not exposed by the registered pywin32 interface). Unknown interfaces,
+unknown members and malformed targets exit ``2``.
+
+``config init``
+~~~~~~~~~~~~~~~
+
+Writes connection defaults to ``config.json``::
+
+   rhapsody-cli config init [--attach-only] [--timeout MINUTES] [--hidden-ui] [--default-format FORMAT] [--force]
+
+Resolution order is CLI flag > ``~/.rhapsody-cli/config.json`` >
+``RHAPSODY_CLI_TIMEOUT`` > built-in default. ``--force`` overwrites an existing
+file.
 
 Project Commands
 ----------------
 
-``project new`` - Create a New Empty Project
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+``project new``
+~~~~~~~~~~~~~~~
 
 .. code-block:: bash
 
    rhapsody-cli project new <PROJECT_LOCATION> <PROJECT_NAME>
 
-Creates a new empty Rhapsody project in ``PROJECT_LOCATION`` and names it
-``PROJECT_NAME``. The new project becomes the active project.
+Creates an empty project and makes it active.
 
-**Example:**
-
-.. code-block:: bash
-
-   rhapsody-cli project new "C:\MyModels" MyNewProject
-
-``project open`` - Open a Rhapsody Project
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+``project open``
+~~~~~~~~~~~~~~~~
 
 .. code-block:: bash
 
    rhapsody-cli project open <PROJECT_PATH>
 
-Opens the specified Rhapsody project file (.rpy).
+Opens an existing project file.
 
-**Example:**
+``project list``
+~~~~~~~~~~~~~~~~
 
-.. code-block:: bash
+Lists the open projects.
 
-   rhapsody-cli project open "C:\MyModels\myproject.rpy"
+``project close``
+~~~~~~~~~~~~~~~~~
 
-``project list`` - List Open Projects
+Closes the active project. Supports ``--dry-run`` and ``--yes``; without
+``--yes`` a non-interactive run exits ``2`` instead of hanging on a prompt.
+
+``project export`` / ``project import``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. code-block:: bash
+Export or import the **whole active project** as YAML::
 
-   rhapsody-cli project list
+   rhapsody-cli project export --file model.yaml [--force]
+   rhapsody-cli project import --file model.yaml [--dry-run] [--no-save] [--strict] [--yes]
 
-Lists all currently open Rhapsody projects.
+* ``--file -`` writes YAML to stdout on export and reads YAML from stdin on
+  import.
+* ``--force`` is required to overwrite an existing export file.
+* Import saves the project by default; ``--no-save`` opts out and reports
+  ``saved: false``.
+* Import runs inside an undo transaction.
+* ``--strict`` fails (exit ``1``) when any reference in the YAML cannot be
+  resolved. Without it, unresolved references are reported in the payload.
 
-**Example:**
-
-.. code-block:: bash
-
-   rhapsody-cli project list
-   rhapsody-cli --output json project list
-
-``project close`` - Close Active Project
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. code-block:: bash
-
-   rhapsody-cli project close
-
-Closes the currently active project.
-
-**Example:**
-
-.. code-block:: bash
-
-   rhapsody-cli project close
-
-Element Commands
+Package Commands
 ----------------
 
-Multi-Level Paths
+All package commands except ``create`` require ``--path``. ``package create``
+defaults to the project root when ``--path`` is omitted.
+
+``package create``
 ~~~~~~~~~~~~~~~~~~
 
-The ``--path`` option (on ``add`` and ``query``) and the ``path`` argument
-(on ``view`` and ``delete``) accept "/" or "\\"-separated paths to navigate
-nested packages, e.g. ``parent-pkg/pkg/child-pkg``. An optional leading
-``Root`` segment is accepted and ignored. When ``--path`` is omitted on
-``add`` or ``query``, the project root is used.
-
-``element add`` - Add New Element(s)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
 .. code-block:: bash
 
-   rhapsody-cli element add --type TYPE --name NAME [--path PATH]
-   rhapsody-cli element add --type TYPE --bulk FILE [--path PATH]
+   rhapsody-cli package create '{"name": "Sensors"}'
+   rhapsody-cli package create --path pkg '{"name": "Sensors"}'
+   rhapsody-cli package create --path pkg --input packages.json
 
-Create one new element (``--name``) or many elements at once (``--bulk``)
-in the active project. ``--path`` selects the destination container;
-defaults to the project root.
+``ATTRIBUTES``/``--input`` accepts inline JSON (one object or an array) or a
+JSON file path. Recognized keys: ``name`` (required), ``description``,
+``description_html``, ``description_rtf``, ``display_name``,
+``display_name_rtf``, ``properties``, ``stereotypes``, ``tags``.
 
-**Examples:**
-
-.. code-block:: bash
-
-   # Single element at the root
-   rhapsody-cli element add --type class --name MyClass
-
-   # Single element in a nested package
-   rhapsody-cli element add --type class --name MyClass --path parent-pkg/pkg
-
-   # Bulk-create classes from a file
-   rhapsody-cli element add --type class --bulk items.txt --path pkg
-
-``items.txt`` contains one element name per line, blank lines are skipped::
-
-   Class1
-   Class2
-   Class3
-
-Output on success::
-
-   Added 3 items:
-     ✓ Class1 created at pkg/Class1
-     ✓ Class2 created at pkg/Class2
-     ✓ Class3 created at pkg/Class3
-
-Output with per-item errors (creation continues past failures)::
-
-   Added 2/3 items. Errors:
-     Line 2 (Class2): duplicate name
-
-``element view`` - View Element Details
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. code-block:: bash
-
-   rhapsody-cli element view --path PATH
-
-Display detailed information about a specific element addressed by a
-multi-level path.
-
-**Example:**
-
-.. code-block:: bash
-
-   rhapsody-cli element view --path pkg/subpkg/MyClass
-   rhapsody-cli --output json element view --path pkg/subpkg/MyClass
-
-``element query`` - Query Model Elements
+``package view | list | update | delete``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: bash
 
-   rhapsody-cli element query [PATTERN] [--path PATH] [--recursive]
-
-Query and list elements directly under ``--path`` (default: project root).
-Add ``--recursive`` to include elements nested at any depth; recursive
-output includes each element's full path.
-
-**Example:**
-
-.. code-block:: bash
-
-   # List direct children of the root
-   rhapsody-cli element query
-
-   # List direct children of a nested package
-   rhapsody-cli element query --path pkg/subpkg
-
-   # List the entire hierarchy under a package
-   rhapsody-cli element query --path pkg --recursive
-
-   # JSON output
-   rhapsody-cli --output json element query --recursive
-
-``element delete`` - Delete Element(s)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. code-block:: bash
-
-   rhapsody-cli element delete PATH [--recursive] [--force]
-
-Delete the element addressed by ``PATH``. Add ``--recursive`` to also
-delete every element nested within it; without ``--force`` this prompts
-for confirmation showing how many nested elements will be removed.
-
-**Example:**
-
-.. code-block:: bash
-
-   # Delete a single element
-   rhapsody-cli element delete pkg/subpkg/MyClass
-
-   # Delete a package and everything inside it (with confirmation prompt)
-   rhapsody-cli element delete pkg/subpkg --recursive
-
-   # Same, but skip the confirmation prompt
-   rhapsody-cli element delete pkg/subpkg --recursive --force
-
-Package Commands
------------------
-
-Packages have their own dedicated command group (``package``). All
-``package`` subcommands except ``create`` require ``--path``, which must
-resolve to an *existing* Package. The ``package create`` command has
-an optional ``--path``: when omitted, packages are created directly at
-the project root.
-
-``package create`` - Create a Package
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. code-block:: bash
-
-   rhapsody-cli package create ATTRIBUTES
-   rhapsody-cli package create --path PARENT_PATH ATTRIBUTES
-   rhapsody-cli package create --input FILE
-   rhapsody-cli package create --path PARENT_PATH --input FILE
-
-Create one or more packages. When ``--path`` is omitted, packages are
-created at the **project root**. When ``--path`` is given, packages are
-created nested under the package at ``PARENT_PATH``.
-
-``ATTRIBUTES``/``--input`` accepts either inline JSON (an object for a
-single package, or an array for several) or the path to a JSON file.
-Recognized attribute keys: ``name`` (required), ``description``,
-``description_html``, ``description_rtf``, ``display_name``,
-``display_name_rtf``, ``properties``, ``stereotypes``, ``tags``.
-
-**Examples:**
-
-.. code-block:: bash
-
-   # Create at project root (no --path)
-   rhapsody-cli package create '{"name": "TopLevel"}'
-
-   # Create at project root with description
-   rhapsody-cli package create '{"name": "TopLevel", "description": "Top-level package"}'
-
-   # Create nested under an existing package
-   rhapsody-cli package create --path pkg '{"name": "Sensors"}'
-
-   # Create nested with extra attributes
-   rhapsody-cli package create --path pkg '{"name": "Sensors", "description": "Sensor models"}'
-
-   # Multiple packages from an inline JSON array (at project root)
-   rhapsody-cli package create '[{"name": "Sensors"}, {"name": "Actuators"}]'
-
-   # Multiple packages nested under existing package
-   rhapsody-cli package create --path pkg '[{"name": "Sensors"}, {"name": "Actuators"}]'
-
-   # From an external JSON file (at project root)
-   rhapsody-cli package create --input packages.json
-
-   # From an external JSON file (nested under existing package)
-   rhapsody-cli package create --path pkg --input packages.json
-
-``package delete`` - Delete a Package
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. code-block:: bash
-
-   rhapsody-cli package delete --path PATH
-
-Delete the package at ``PATH`` (and everything nested within it).
-
-**Example:**
-
-.. code-block:: bash
-
-   rhapsody-cli package delete --path pkg/Sensors
-
-``package view`` - View Package Details
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. code-block:: bash
-
-   rhapsody-cli package view --path PATH [--format table|json|csv] [--output FILE]
-
-Display a package's name, GUID, description, metaclass, and full path.
-``--format`` selects the rendering (independent of the global
-``--output`` flag); ``--output FILE`` writes the result to a file
-instead of stdout.
-
-**Example:**
-
-.. code-block:: bash
-
-   rhapsody-cli package view --path pkg/Sensors
-   rhapsody-cli package view --path pkg/Sensors --format json
-
-``package list`` - List Nested Packages
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. code-block:: bash
-
-   rhapsody-cli package list --path PATH [--format table|json|csv] [--output FILE]
-
-List the names of packages directly nested under ``PATH``.
-
-**Example:**
-
-.. code-block:: bash
-
+   rhapsody-cli package view --path pkg
    rhapsody-cli package list --path pkg
-   rhapsody-cli package list --path pkg --format json --output nested.json
+   rhapsody-cli package update --path pkg '{"description": "Updated"}'
+   rhapsody-cli package delete --path pkg [--dry-run] [--yes]
 
-Common Use Cases
-----------------
+Model Element Groups
+--------------------
 
-Create a New Project with Model
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+``class``, ``attribute``, ``operation`` and ``port`` share the same CRUD shape:
 
 .. code-block:: bash
 
-   # Open project
-   rhapsody-cli project open myproject.rpy
+   rhapsody-cli class create --path pkg '{"name": "Widget"}'
+   rhapsody-cli class view --path pkg/Widget
+   rhapsody-cli class list --path pkg
+   rhapsody-cli class update --path pkg/Widget '{"description": "Updated"}'
+   rhapsody-cli class delete --path pkg/Widget [--dry-run] [--yes]
 
-   # Add a package nested inside an existing top-level package
-   rhapsody-cli package create --path ExistingPackage '{"name": "MyPackage"}'
+   rhapsody-cli attribute create --path pkg/Widget '{"name": "count", "type": "int"}'
+   rhapsody-cli operation create --path pkg/Widget '{"name": "reset"}'
+   rhapsody-cli port create --path pkg/Widget '{"name": "pOut"}'
 
-   # Add a class inside the new package
-   rhapsody-cli element add --type class --name MyClass --path ExistingPackage/MyPackage
+``view`` and ``update`` accept an element path (``--path``) or a GUID
+(``--guid``). For ``attribute``, ``operation`` and ``port``, the parent
+classifier is given with ``--path`` and the member with ``--name``.
 
-   # View what we created
-   rhapsody-cli element query --path ExistingPackage/MyPackage
+``class link`` adds or removes a generalization::
 
-   # Close project
-   rhapsody-cli project close
+   rhapsody-cli class link --path pkg/Child --add Base
+   rhapsody-cli class link --path pkg/Child --remove Base
 
-Query and Export
+Paths use ``/`` (or ``\``) separators. An optional leading ``Root`` segment is
+ignored. The project name is not a path segment.
+
+Model Commands
+--------------
+
+``model search``
 ~~~~~~~~~~~~~~~~
 
 .. code-block:: bash
 
-   # Open project
-   rhapsody-cli project open myproject.rpy
+   rhapsody-cli model search Widget [--scope pkg] [--type Class] [--ignore-case]
 
-   # Query all elements recursively (JSON format)
-   rhapsody-cli --output json element query --recursive > elements.json
+Searches the whole model (or the ``--scope`` subtree) and returns
+``{name, meta_class, guid}`` rows. It never opens the Rhapsody search dialog.
 
-   # Close project
-   rhapsody-cli project close
-
-Script Integration
-------------------
-
-Using CLI in Scripts
-~~~~~~~~~~~~~~~~~~~~
-
-Example bash script (Windows):
+``model check``
+~~~~~~~~~~~~~~~
 
 .. code-block:: bash
 
-   @echo off
-   REM Open project
-   rhapsody-cli project open "C:\MyModels\myproject.rpy"
+   rhapsody-cli model check
 
-   REM Query elements and save to file
-   rhapsody-cli --output json element query > elements.json
+Runs the Rhapsody model check, clears the output window first, and parses the
+result into ``{errors, warnings, raw}``. Errors are reported on stdout/stderr
+and the command exits ``1`` when any error line is found.
 
-   REM Close project
-   rhapsody-cli project close
+Code Generation
+---------------
 
-   echo Done!
+.. code-block:: bash
 
-Example Python integration:
+   rhapsody-cli codegen generate [--scope pkg/Widget] [--dry-run]
+   rhapsody-cli codegen build [--dry-run]
+   rhapsody-cli codegen clean [--dry-run]
 
-.. code-block:: python
+``generate`` regenerates the whole project by default, or one element via
+``--scope``. ``build`` and ``clean`` are project-wide. ``--dry-run`` prints the
+planned COM call and exits without touching Rhapsody, which is the safe default
+for agents.
 
-   import subprocess
-   import json
+Report, Requirement, History and Diagram
+----------------------------------------
 
-   # Query elements via CLI
-   result = subprocess.run(
-       ["rhapsody-cli", "--output", "json", "element", "query"],
-       capture_output=True,
-       text=True
-   )
+``report generate``
+~~~~~~~~~~~~~~~~~~~
 
-   if result.returncode == 0:
-       elements = json.loads(result.stdout)
-       print(f"Found {len(elements)} elements")
-   else:
-       print(f"Error: {result.stderr}")
+.. code-block:: bash
 
-Advanced Tips
--------------
+   rhapsody-cli report generate --template report.tpl --file out.html \
+       [--doc-type html] [--scope pkg] [--show] [--dry-run] [--yes]
 
-Using Redirection
+``show_document`` is off and ``silent_mode`` on by default, so automation is
+never blocked by the Rhapsody report viewer.
+
+``requirement get-by-id``
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: bash
+
+   rhapsody-cli requirement get-by-id REQ-001 [--first]
+
+Returns every requirement with that ID, or only the first match with
+``--first``. Rows contain ``name``, ``meta_class`` and ``guid``.
+
+``history undo`` / ``history redo``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Undo or redo the last model change. Both check ``can_undo()``/``can_redo()``
+first and exit ``1`` with a clear message when there is nothing to do.
+
+``diagram export``
 ~~~~~~~~~~~~~~~~~~
 
-Save CLI output to file:
+.. code-block:: bash
+
+   rhapsody-cli diagram export --path pkg/MyDiagram --file out.emf [--split] [--dry-run] [--yes]
+
+Exports a diagram as EMF (the only image format the COM API writes). ``--file``
+is the base file name; ``--path`` is required at run time (it is validated by
+the action so ``--dry-run`` still works). ``--split`` uses
+``getPictureAsDividedMetafiles`` for large diagrams; otherwise
+``getPicturesWithImageMap`` is used and the command reports the produced
+``files`` and ``image_map_entries``.
+
+Destructive Command Safety
+--------------------------
+
+Commands that delete, overwrite, close or generate support an agent-safe gate:
+
+* ``--dry-run`` prints what would happen and exits ``0`` without changing the
+  model;
+* ``--yes`` confirms non-interactively;
+* on a TTY without either flag the CLI asks ``Proceed? [y/N]``;
+* in a non-interactive session (piped or agent) without ``--yes`` the command
+  refuses with exit ``2`` and a hint — it never blocks forever.
+
+Export/import overwrite guards follow the same rule: an existing ``--file`` is
+rejected with exit ``2`` until ``--force`` is passed.
+
+Export and Import Scope
+-----------------------
+
+Two surfaces share the same YAML schema (version 2):
+
+* ``rhapsody-cli export --path <package> --file model.yaml`` exports one
+  package subtree (``--path`` defaults to the project root).
+* ``rhapsody-cli project export --file model.yaml`` exports the whole active
+  project.
+
+The matching imports mirror them: ``rhapsody-cli import`` targets a package
+subtree, ``rhapsody-cli project import`` targets the active project root. Both
+accept ``--file -`` to write YAML to stdout or read YAML from stdin for
+pipe-friendly agent use::
+
+   rhapsody-cli export --path Sensors --file - | ssh build-host 'rhapsody-cli import --file - --yes'
+
+The YAML top level is ``{version, project, rhapsody-model}``. Schema v2 adds
+Actor, UseCase, Statechart, Requirement and Constraint (19 element types total).
+The importer accepts v1 and v2; an older CLI refuses a v2 file instead of
+silently dropping the new element types.
+
+Imports are two-phase: structure is created first, references are wired second,
+so a Type declared after the Operation that uses it still binds correctly.
+Unresolved references are listed in the payload (or fail the run under
+``--strict``).
+
+Scripting Examples
+------------------
+
+Check the exit code and read the JSON envelope on failure:
 
 .. code-block:: bash
 
-   rhapsody-cli project list > projects.txt
-   rhapsody-cli --output json element query > elements.json
+   if ! rhapsody-cli --format json model check > check.json 2> error.json; then
+       cat error.json
+       exit 1
+   fi
 
-Piping Output
-~~~~~~~~~~~~~
-
-Process output with other tools:
-
-.. code-block:: bash
-
-   rhapsody-cli --output json element query | python -m json.tool
-
-Environment Variables
-~~~~~~~~~~~~~~~~~~~~~
-
-Set default output format:
+Dry-run a destructive command before executing it:
 
 .. code-block:: bash
 
-   set RHAPSODY_OUTPUT=json
-   rhapsody-cli element query
+   rhapsody-cli package delete --path Sensors --dry-run
+   rhapsody-cli package delete --path Sensors --yes
+
+System Test Coverage
+--------------------
+
+Every command above has a subprocess system test under ``tests/system/cli/``
+(``test_doctor_cli.py``, ``test_status_cli.py``, ``test_schema_cli.py``,
+``test_model_cli.py``, ``test_codegen_cli.py``, ``test_transfer_cli.py``,
+``test_registry_cli.py``). They invoke the real CLI binary and assert on exit
+codes and JSON payloads.
+
+They require Windows plus a licensed Rhapsody instance and are skipped
+elsewhere. Run them with the hidden UI::
+
+   pytest tests/system/cli -v --rhapsody-hidden-ui
+
+On macOS/Linux only the offline contract can be checked::
+
+   pytest tests/system --collect-only -q
 
 Troubleshooting
 ---------------
 
 Command Not Found
-~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
 
 **Problem**: ``rhapsody-cli: command not found``
 
-**Solution**: Ensure package is installed:
+**Solution**: Install the package (with the CLI extras):
 
 .. code-block:: bash
 
-   pip install rhapsody-cli
+   pip install -e ".[cli]"
+
+Unrecognized Arguments
+~~~~~~~~~~~~~~~~~~~~~~
+
+**Problem**: ``error: unrecognized arguments: --format json``
+
+**Solution**: Global flags go before the command::
+
+   rhapsody-cli --format json class list --path Sensors
 
 Project Not Found
 ~~~~~~~~~~~~~~~~~
 
 **Problem**: ``Error: Project file not found``
 
-**Solution**: Use full path to project:
-
-.. code-block:: bash
+**Solution**: Use the full path to the project file::
 
    rhapsody-cli project open "C:\full\path\to\project.rpy"
+
+Refused Without ``--yes``
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Problem**: a destructive command exits ``2`` in a script.
+
+**Solution**: This is intentional for non-interactive runs. Re-run with
+``--yes``, or preview with ``--dry-run`` first.
 
 See Also
 --------

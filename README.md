@@ -15,7 +15,7 @@ knowledge and documentation transfer directly.
 - **Complete API Mirroring**: Method names and signatures match the Rhapsody Java API exactly (converted to snake_case)
 - **Object-Oriented Design**: Clean Python classes wrapping COM objects with proper type hints
 - **Comprehensive Element Support**: 96 Rhapsody element types wrapped with full method coverage
-- **CLI Tools**: Single-level commands for session management (connect, disconnect, status, version) and two-level commands for project, package, class, operation, attribute, and port management
+- **CLI Tools**: registry-driven root commands (session, diagnostics, YAML exchange) plus command groups for model elements, code generation, search, reports, requirements and history
 - **Multi-Level Path Navigation**: Navigate hierarchical model structures using `/` or `\` separators
 - **Bulk Operations**: Create multiple elements, list recursively, and delete with safety confirmations
 - **Robust Error Handling**: Automatic COM error translation with user-friendly exception messages
@@ -84,11 +84,11 @@ app.quit()
 
 ### Command-Line Interface
 
-The CLI provides **single-level commands** for session management and **two-level commands** for model element operations:
+The CLI has **root commands** (no subcommand) and **command groups**:
 
-**Single-Level Commands**: `connect`, `disconnect`, `status`, `version`
+**Root commands**: `connect`, `disconnect`, `status`, `version`, `config`, `help`, `schema`, `doctor`, `export`, `import`
 
-**Two-Level Commands**: `project`, `package`, `class`, `attribute`, `operation`, `port`
+**Command groups**: `project`, `package`, `class`, `attribute`, `operation`, `port`, `model`, `codegen`, `report`, `requirement`, `history`, `diagram`
 
 #### Session Management (Single-Level Commands)
 
@@ -132,8 +132,8 @@ rhapsody-cli project close
 rhapsody-cli package create --path Sensors '{"name":"Actuators"}'
 
 # View / list packages (supports table, json, csv output)
-rhapsody-cli package view --path Sensors/Actuators --format json
-rhapsody-cli package list --path Sensors --format table
+rhapsody-cli --format json package view --path Sensors/Actuators
+rhapsody-cli package list --path Sensors
 
 # Update or delete a package
 rhapsody-cli package update --path Sensors/Actuators '{"description":"Updated"}'
@@ -144,7 +144,7 @@ rhapsody-cli package delete --path Sensors/Actuators
 
 ```bash
 rhapsody-cli class create --path Sensors '{"name":"TemperatureSensor"}'
-rhapsody-cli class view --path Sensors/TemperatureSensor --format json
+rhapsody-cli --format json class view --path Sensors/TemperatureSensor
 rhapsody-cli class list --path Sensors
 rhapsody-cli class link --path Sensors/TemperatureSensor --add BaseSensor
 rhapsody-cli class update --path Sensors/TemperatureSensor '{"isAbstract":true}'
@@ -165,29 +165,77 @@ rhapsody-cli attribute update --path Sensors/TemperatureSensor --name threshold 
 rhapsody-cli attribute delete --path Sensors/TemperatureSensor --name threshold
 ```
 
+#### Diagnostics and Introspection
+
+```bash
+rhapsody-cli --format json doctor          # environment checks; exit 3 on critical failure
+rhapsody-cli --format json help            # command catalog from the live registry
+rhapsody-cli schema IRPApplication.checkModel   # offline COM member lookup
+rhapsody-cli config init --timeout 30 --hidden-ui
+```
+
+#### Search, Model Check and Code Generation
+
+```bash
+rhapsody-cli model search Temperature --type Class --ignore-case
+rhapsody-cli --format json model check     # exit 1 when errors are reported
+rhapsody-cli codegen generate --dry-run    # print the planned call, no COM
+rhapsody-cli codegen generate --scope Sensors/TemperatureSensor
+rhapsody-cli codegen build
+rhapsody-cli codegen clean --dry-run
+```
+
+#### Reports, Requirements, History and Diagrams
+
+```bash
+rhapsody-cli report generate --template report.tpl --file out.html --dry-run
+rhapsody-cli --format json requirement get-by-id REQ-001 --first
+rhapsody-cli history undo
+rhapsody-cli history redo
+rhapsody-cli diagram export --path Sensors/MyDiagram --file out.emf --split
+```
+
+#### YAML Exchange
+
+Two scopes share schema version 2 (the importer still accepts v1):
+
+```bash
+# Package subtree
+rhapsody-cli export --path Sensors --file sensors.yaml --force
+rhapsody-cli import --path Sensors --file sensors.yaml --yes
+
+# Whole active project
+rhapsody-cli project export --file project.yaml
+rhapsody-cli project import --file project.yaml --dry-run
+
+# Pipe-friendly: '-' means stdout on export, stdin on import
+rhapsody-cli export --path Sensors --file - | rhapsody-cli import --file - --yes
+```
+
+`import` saves by default (`--no-save` opts out), runs inside an undo
+transaction, and reports `unresolved` references; `--strict` turns any
+unresolved reference into exit 1.
+
 ### Command Options
 
-#### Two-Level Commands
-
-`--verbose`/`-v` and `--format {table,json,csv}` are specified **after** the command group name:
-
-```bash
-# Enable verbose logging
-rhapsody-cli class list --path Sensors --verbose
-
-# Specify output format
-rhapsody-cli package view --path Sensors --format json
-```
-
-#### Single-Level Commands
-
-`--verbose`/`-v` is available on all session management commands:
+`--verbose`/`-v` and `--format {table,json,csv}` are **global** and must be
+specified **before** the command:
 
 ```bash
-# Enable verbose logging
-rhapsody-cli status --verbose
-rhapsody-cli connect --verbose
+rhapsody-cli --format json class list --path Sensors
+rhapsody-cli --format json -v package view --path Sensors
 ```
+
+Putting them after the command is an argparse error (exit 2). Success payloads
+go to stdout as bare data; with `--format json`, failures emit
+`{"ok": false, "error": {"category", "message", "hint"}}` on stderr. Exit codes:
+`0` success, `1` execution failure, `2` usage/validation, `3` doctor critical,
+`130` interrupted.
+
+Destructive commands (`delete`, `close`, `import`, `report generate`,
+`diagram export`) support `--dry-run` to preview and `--yes` to confirm
+non-interactively; without `--yes` a piped/agent run exits 2 instead of
+blocking on a prompt.
 
 ### Multi-Instance Support
 
@@ -210,7 +258,7 @@ project2 = app2.open_project("project2.rpy")
 ### Running Tests
 
 ```bash
-# Run all unit tests (1621 tests, no Rhapsody installation required)
+# Run all unit tests (no Rhapsody installation required)
 pytest tests/unit
 
 # Run with coverage

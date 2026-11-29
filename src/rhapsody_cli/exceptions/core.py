@@ -28,15 +28,23 @@ class CliExecutionError(Exception):
     entry point (``rhapsody_cli.cli.cli.main``) is the only place that
     catches ``CliExecutionError`` and translates it into a process exit via
     ``sys.exit(exit_code)``.
+
+    With the global ``--format json`` flag, ``main()`` emits the failure as
+    a machine-readable envelope built from ``category``/``hint``.
     """
 
-    def __init__(self, message: str, exit_code: int = 1) -> None:
-        """Store the user-facing message and the desired process exit code.
+    def __init__(self, message: str, exit_code: int = 1, *, category: str = "execution", hint: str = "") -> None:
+        """Store the user-facing message plus the agent-facing metadata.
 
         Args:
             message: The user-facing error message (no "Error:" prefix needed;
                 the top-level handler formats and logs it).
             exit_code: The process exit code ``main()`` should use.
+            category: Stable failure class for agent consumers
+                (e.g. ``connection``, ``validation``, ``execution``).
+            hint: Optional actionable next step for the caller.
         """
         super().__init__(message)
         self.exit_code = exit_code
+        self.category = category
+        self.hint = hint

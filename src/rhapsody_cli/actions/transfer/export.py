@@ -4,6 +4,8 @@ SWR_XCH_001: Import/Export CLI Actions
 """
 
 import argparse
+import sys
+from pathlib import Path
 
 from rhapsody_cli.actions.abstract_action import RootCommandAction
 from rhapsody_cli.actions.package.base import AbstractPackageAction
@@ -22,18 +24,41 @@ class ExportAction(RootCommandAction, AbstractPackageAction):
         """Register the 'export' subcommand and its arguments."""
         parser = sub_parser.add_parser(self.command_id, help="Export a package to a YAML file")
         self.add_path_argument(parser, required=False, help_text="Path to package (defaults to root)")
-        parser.add_argument("--file", required=True, help="Output YAML file path")
+        parser.add_argument("--file", required=True, help="Output YAML file path (use '-' for stdout)")
+        parser.add_argument("--force", action="store_true", help="Overwrite an existing file")
 
     def execute(self, args: argparse.Namespace) -> None:
         """Export the resolved package to the given YAML file."""
         super().execute(args)
+        to_stdout = args.file == "-"
+        if not to_stdout and Path(args.file).exists() and not getattr(args, "force", False):
+            raise CliExecutionError(
+                f"Output file already exists: {args.file}",
+                exit_code=2,
+                category="validation",
+                hint="Re-run with --force to overwrite.",
+            )
         try:
             app = self._connect_app()
             package = self._resolve_and_validate_package(args.path)
             exporter = RhapsodyExporter(app=app)
             data = exporter.export(package)
             yaml_io = RhapsodyYaml()
+            if to_stdout:
+                # Stdout carries the YAML document only; the summary would corrupt it.
+                sys.stdout.write(yaml_io.dumps(data))
+                self.logger.info("Exported package to stdout")
+                return
             yaml_io.write(args.file, data)
+            stats = exporter.exchange_stats
+            payload = {
+                "file": args.file,
+                "scope_path": args.path if args.path else "(project root)",
+                "elements": stats["elements"],
+                "skipped": stats["skipped"],
+            }
+            self.output_format = getattr(args, "format", "table")
+            self._print_formatted_output(payload, ["Field", "Value"], [[key, str(value)] for key, value in payload.items()])
             self.logger.info("Exported package to %s", args.file)
         except RhapsodyConnectionError as e:
             self._handle_connection_error(e, "export package")

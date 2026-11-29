@@ -4,6 +4,7 @@ import argparse
 import logging
 
 from rhapsody_cli.actions.classifier.base import AbstractClassAction
+from rhapsody_cli.actions.support import confirm_or_dry_run
 from rhapsody_cli.exceptions import CliExecutionError
 
 logger = logging.getLogger(__name__)
@@ -25,6 +26,8 @@ class ClassDeleteAction(AbstractClassAction):
         parser = sub_parser.add_parser("delete", help="Delete a class")
         self.add_path_argument(parser, required=False, help_text="Class path to delete")
         parser.add_argument("--guid", default=None, help="Class GUID to delete")
+        parser.add_argument("--dry-run", action="store_true", help="Preview what would be deleted without deleting")
+        parser.add_argument("--yes", action="store_true", help="Proceed without confirmation prompt")
 
     def execute(self, args: argparse.Namespace) -> None:
         """Execute class deletion."""
@@ -40,6 +43,8 @@ class ClassDeleteAction(AbstractClassAction):
         else:
             cls = self._resolve_and_validate_class(args.path)
             label = args.path
+
+        confirm_or_dry_run(args, f"delete class {label}")
 
         try:
             cls.delete_from_project()

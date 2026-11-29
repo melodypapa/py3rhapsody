@@ -1,19 +1,27 @@
 """Main CLI entry point: registry-driven root parser (PanGu style)."""
 
 import argparse
+import json
 import logging
 import sys
 from typing import Dict, Protocol
 
-from rhapsody_cli.actions.session import ConnectAction, DisconnectAction, StatusAction, VersionAction
+from rhapsody_cli.actions.session import ConnectAction, DisconnectAction, DoctorAction, HelpAction, SchemaAction, StatusAction, VersionAction
 from rhapsody_cli.actions.transfer import ExportAction, ImportAction
 from rhapsody_cli.cli.logging_config import CliLoggingConfigurator
 from rhapsody_cli.commands.attribute_command import AttributeCommand
 from rhapsody_cli.commands.class_command import ClassCommand
+from rhapsody_cli.commands.codegen_command import CodegenCommand
+from rhapsody_cli.commands.config_command import ConfigCommand
+from rhapsody_cli.commands.diagram_command import DiagramCommand
+from rhapsody_cli.commands.history_command import HistoryCommand
+from rhapsody_cli.commands.model_command import ModelCommand
 from rhapsody_cli.commands.operation_command import OperationCommand
 from rhapsody_cli.commands.package_command import PackageCommand
 from rhapsody_cli.commands.port_command import PortCommand
 from rhapsody_cli.commands.project_command import ProjectCommand
+from rhapsody_cli.commands.report_command import ReportCommand
+from rhapsody_cli.commands.requirement_command import RequirementCommand
 from rhapsody_cli.exceptions import CliExecutionError
 
 logger = logging.getLogger(__name__)
@@ -38,6 +46,10 @@ def build_registry() -> Dict[str, CliEntry]:
         "disconnect": DisconnectAction(),
         "status": StatusAction(),
         "version": VersionAction(),
+        "config": ConfigCommand(),
+        "help": HelpAction(),
+        "schema": SchemaAction(),
+        "doctor": DoctorAction(),
         "export": ExportAction(),
         "import": ImportAction(),
         "class": ClassCommand(),
@@ -45,7 +57,13 @@ def build_registry() -> Dict[str, CliEntry]:
         "operation": OperationCommand(),
         "package": PackageCommand(),
         "port": PortCommand(),
+        "codegen": CodegenCommand(),
+        "model": ModelCommand(),
         "project": ProjectCommand(),
+        "report": ReportCommand(),
+        "requirement": RequirementCommand(),
+        "history": HistoryCommand(),
+        "diagram": DiagramCommand(),
     }
 
 
@@ -71,6 +89,15 @@ def build_root_parser(commands: Dict[str, CliEntry]) -> argparse.ArgumentParser:
     return parser
 
 
+def _emit_error_envelope(category: str, message: str, hint: str) -> None:
+    """Write the failure envelope as one JSON object on stderr.
+
+    Result data stays on stdout; the envelope never mixes with it.
+    """
+    envelope = {"ok": False, "error": {"category": category, "message": message, "hint": hint}}
+    print(json.dumps(envelope, default=str), file=sys.stderr)
+
+
 def main() -> None:
     """Main CLI entry point."""
     root_parser = build_root_parser(build_registry())
@@ -90,10 +117,16 @@ def main() -> None:
         # The single legitimate place sys.exit() is called for our own
         # errors: all CLI actions/commands raise CliExecutionError instead
         # of calling sys.exit() directly.
-        logger.error(str(e))
+        if namespace.format == "json":
+            _emit_error_envelope(e.category, str(e), e.hint)
+        else:
+            logger.error(str(e))
         sys.exit(e.exit_code)
     except Exception as e:
-        logger.error("Command failed: %s", e)
+        if namespace.format == "json":
+            _emit_error_envelope("internal", str(e), "")
+        else:
+            logger.error("Command failed: %s", e)
         sys.exit(1)
 
 

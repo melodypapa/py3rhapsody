@@ -4,6 +4,7 @@ import argparse
 import json
 from datetime import datetime, timedelta
 from pathlib import Path
+from typing import Any, Optional
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -95,7 +96,7 @@ class TestConnectAction:
             action.execute(args)
 
             # Verify connect was called with attach_only=True
-            mock_connect.assert_called_once_with(attach_only=True, show_gui=True)
+            mock_connect.assert_called_once_with(attach_only=True, show_gui=True, launch_only=False)
 
     def test_connect_attach_only_no_instance(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         """Connect with --attach-only fails when no instance running."""
@@ -127,7 +128,7 @@ class TestConnectAction:
             action.execute(args)
 
             # Verify connect was called with show_gui=False
-            mock_connect.assert_called_once_with(attach_only=False, show_gui=False)
+            mock_connect.assert_called_once_with(attach_only=False, show_gui=False, launch_only=False)
 
     def test_connect_timeout_from_config(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         """Connect uses timeout from config file when not specified on CLI."""
@@ -542,3 +543,202 @@ class TestVersionAction:
         assert "rhapsody-cli version:" in captured.out
         # Should not crash, just not show Rhapsody version
         assert "Rhapsody version" not in captured.out
+
+
+class TestConnectConfigDefaults:
+    """Task 5: connect reads attach_only/hidden_ui/timeout defaults from config.json; flags win."""
+
+    def _write_config(self, session_dir: Path, data: "dict[str, object]") -> None:
+        session_dir.mkdir(parents=True, exist_ok=True)
+        (session_dir / "config.json").write_text(json.dumps(data))
+
+    @pytest.mark.no_session
+    def test_timeout_from_config(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        self._write_config(session_dir, {"timeout_minutes": 42})
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app):
+            action = ConnectAction()
+            action.execute(argparse.Namespace(timeout=None, attach_only=False, no_gui=False))
+
+        session_data = json.loads((session_dir / "session.json").read_text())
+        assert session_data["timeout_minutes"] == 42
+
+    @pytest.mark.no_session
+    def test_timeout_flag_beats_config(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        self._write_config(session_dir, {"timeout_minutes": 42})
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app):
+            action = ConnectAction()
+            action.execute(argparse.Namespace(timeout=7, attach_only=False, no_gui=False))
+
+        session_data = json.loads((session_dir / "session.json").read_text())
+        assert session_data["timeout_minutes"] == 7
+
+    @pytest.mark.no_session
+    def test_attach_only_from_config(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        self._write_config(session_dir, {"attach_only": True})
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app) as mock_connect:
+            action = ConnectAction()
+            action.execute(argparse.Namespace(timeout=None, attach_only=False, no_gui=False))
+
+        assert mock_connect.call_args.kwargs["attach_only"] is True
+
+    @pytest.mark.no_session
+    def test_attach_only_flag_beats_config(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        self._write_config(session_dir, {"attach_only": False})
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app) as mock_connect:
+            action = ConnectAction()
+            action.execute(argparse.Namespace(timeout=None, attach_only=True, no_gui=False))
+
+        assert mock_connect.call_args.kwargs["attach_only"] is True
+
+    @pytest.mark.no_session
+    def test_hidden_ui_from_config(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        self._write_config(session_dir, {"hidden_ui": True})
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app) as mock_connect:
+            action = ConnectAction()
+            action.execute(argparse.Namespace(timeout=None, attach_only=False, no_gui=False))
+
+        assert mock_connect.call_args.kwargs["show_gui"] is False
+
+
+class TestConnectAs:
+    """Task 9: --as attach|launch makes the connection intent explicit."""
+
+    def _args(
+        self,
+        connect_as: Optional[str] = None,
+        attach_only: bool = False,
+        no_gui: bool = False,
+        timeout: Optional[int] = None,
+    ) -> Any:
+        import argparse as _argparse
+
+        return _argparse.Namespace(connect_as=connect_as, attach_only=attach_only, no_gui=no_gui, timeout=timeout)
+
+    @pytest.mark.no_session
+    def test_as_attach_never_launches(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+        mock_app.get_application_connection_string.return_value = "RAP-001"
+
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app) as mc:
+            ConnectAction().execute(self._args(connect_as="attach"))
+
+        assert mc.call_args.kwargs["attach_only"] is True
+        assert mc.call_args.kwargs.get("launch_only") is False
+
+    @pytest.mark.no_session
+    def test_as_launch_never_attaches(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+        mock_app.get_application_connection_string.return_value = "RAP-002"
+
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app) as mc:
+            ConnectAction().execute(self._args(connect_as="launch"))
+
+        assert mc.call_args.kwargs["attach_only"] is False
+        assert mc.call_args.kwargs.get("launch_only") is True
+
+    @pytest.mark.no_session
+    def test_omit_as_keeps_current_behavior(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app) as mc:
+            ConnectAction().execute(self._args())
+
+        assert mc.call_args.kwargs["attach_only"] is False
+        assert mc.call_args.kwargs.get("launch_only", False) is False
+
+    @pytest.mark.no_session
+    def test_attach_only_flag_still_works(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app) as mc:
+            ConnectAction().execute(self._args(attach_only=True))
+
+        assert mc.call_args.kwargs["attach_only"] is True
+
+    @pytest.mark.no_session
+    def test_as_composes_with_no_gui(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app) as mc:
+            ConnectAction().execute(self._args(connect_as="launch", no_gui=True))
+
+        assert mc.call_args.kwargs["show_gui"] is False
+
+    @pytest.mark.no_session
+    def test_connection_string_recorded_in_session(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        session_dir = tmp_path / ".rhapsody-cli"
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+        mock_app = MagicMock()
+        mock_app.version.return_value = "9.0.0"
+        mock_app.get_application_connection_string.return_value = "RAP-XYZ"
+
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app):
+            ConnectAction().execute(self._args(connect_as="attach"))
+
+        session_data = json.loads((session_dir / "session.json").read_text())
+        assert session_data.get("connection_string") == "RAP-XYZ"
+
+
+class TestFacadeLaunchOnly:
+    """connect(launch_only=True) never attempts _attach."""
+
+    def test_launch_only_skips_attach(self) -> None:
+        from rhapsody_cli.application import RhapsodyApplication
+
+        with patch.object(RhapsodyApplication, "_attach") as mock_attach:
+            with patch.object(RhapsodyApplication, "_launch") as mock_launch:
+                mock_launch.return_value = MagicMock()
+                RhapsodyApplication.connect(attach_only=False, launch_only=True, show_gui=False)
+
+        mock_attach.assert_not_called()
+        mock_launch.assert_called_once_with()
+
+    def test_default_still_attach_first(self) -> None:
+        from rhapsody_cli.application import RhapsodyApplication
+
+        with patch.object(RhapsodyApplication, "_attach", side_effect=RhapsodyConnectionError("no instance")):
+            with patch.object(RhapsodyApplication, "_launch") as mock_launch:
+                mock_launch.return_value = MagicMock()
+                RhapsodyApplication.connect(attach_only=False, show_gui=False)
+
+        mock_launch.assert_called_once_with()

@@ -113,3 +113,47 @@ def apply_tags(element: object, attrs: "dict[str, object]") -> None:
     if tags is not None:
         for key, val in cast("dict[str, str]", tags).items():
             element.set_property_value(key, val)  # type: ignore[attr-defined]
+
+
+def confirm_or_dry_run(args: object, description: str) -> str:
+    """Gate a destructive command behind --dry-run / --yes / interactive confirm.
+
+    Priority (agent-UX Task 10):
+    1. ``args.dry_run`` truthy → print the plan and return ``"dry"``; the
+       caller must then return without performing the action.
+    2. ``args.yes`` truthy → return ``"confirmed"`` without prompting.
+    3. Interactive TTY (``sys.stdin.isatty()``) → prompt ``Proceed? [y/N]``;
+       anything other than y/yes aborts with a validation error.
+    4. Non-interactive (piped/agent) → refuse with a ``--yes`` hint; an
+       agent must never be left hanging on a prompt it cannot answer.
+
+    Args:
+        args: Parsed argparse namespace with ``dry_run`` and ``yes`` flags.
+        description: Human-readable plan line (what will happen).
+
+    Returns:
+        ``"dry"`` when it was a dry run; ``"confirmed"`` when the caller
+        should proceed.
+
+    Raises:
+        CliExecutionError: ``category="validation"``, ``exit_code=2`` when
+            the user aborts or a non-interactive session omits ``--yes``.
+    """
+    if getattr(args, "dry_run", False):
+        print(f"DRY RUN: would {description}")
+        return "dry"
+    if getattr(args, "yes", False):
+        return "confirmed"
+    import sys
+
+    if sys.stdin.isatty():
+        answer = input(f"Proceed to {description}? [y/N] ").strip().lower()
+        if answer in ("y", "yes"):
+            return "confirmed"
+        raise CliExecutionError("Aborted by user", exit_code=2, category="validation")
+    raise CliExecutionError(
+        f"Refusing to {description} without confirmation",
+        exit_code=2,
+        category="validation",
+        hint="Non-interactive session: re-run with --yes to proceed (or --dry-run to preview).",
+    )

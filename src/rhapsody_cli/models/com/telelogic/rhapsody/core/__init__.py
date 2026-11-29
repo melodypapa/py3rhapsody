@@ -93,6 +93,9 @@ if TYPE_CHECKING:
         IRPSelection,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot import IRPInstanceSlot
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification import IRPInstanceSpecification
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_value import IRPInstanceValue
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import (
         IRPDestructionEvent,
         IRPEvent,
@@ -106,6 +109,7 @@ if TYPE_CHECKING:
         IRPTransition,
         IRPTrigger,
     )
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_literal_specification import IRPLiteralSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_module import IRPModule
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_node import IRPNode
@@ -127,7 +131,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import AddToModelMode, IRPUnit
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case import IRPUseCase
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_usecase import IRPExtensionPoint
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values import IRPInstanceSlot, IRPInstanceSpecification, IRPInstanceValue, IRPLiteralSpecification, IRPValueSpecification
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification import IRPValueSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables import IRPTag, IRPVariable
 _EXPORT_MODULES = {
     "IRPASCIIFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files",
@@ -194,9 +198,9 @@ _EXPORT_MODULES = {
     "IRPHyperLink": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_hyperlink",
     "IRPImageMap": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
     "IRPInstance": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance",
-    "IRPInstanceSlot": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values",
-    "IRPInstanceSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values",
-    "IRPInstanceValue": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values",
+    "IRPInstanceSlot": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot",
+    "IRPInstanceSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification",
+    "IRPInstanceValue": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_value",
     "IRPIntegrator": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPInteractionOccurrence": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
     "IRPInteractionOperand": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
@@ -205,7 +209,7 @@ _EXPORT_MODULES = {
     "IRPInternalOEMPlugin": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPJavaPlugins": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPLink": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
-    "IRPLiteralSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values",
+    "IRPLiteralSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_literal_specification",
     "IRPMatrixLayout": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
     "IRPMatrixView": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
     "IRPMessage": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
@@ -255,7 +259,7 @@ _EXPORT_MODULES = {
     "IRPUnit": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit",
     "IRPUseCase": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case",
     "IRPUseCaseDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
-    "IRPValueSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values",
+    "IRPValueSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification",
     "IRPVariable": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables",
     "IRPowListListener": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPowPaneMgr": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",

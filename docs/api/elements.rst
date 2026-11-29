@@ -69,7 +69,11 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_dependency
    com/telelogic/rhapsody/core/irp_enumeration_literal
    com/telelogic/rhapsody/core/irp_instance
+   com/telelogic/rhapsody/core/irp_instance_specification
+   com/telelogic/rhapsody/core/irp_instance_slot
+   com/telelogic/rhapsody/core/irp_instance_value
    com/telelogic/rhapsody/core/irp_interface_item
+   com/telelogic/rhapsody/core/irp_literal_specification
    com/telelogic/rhapsody/core/irp_model_element
    com/telelogic/rhapsody/core/irp_module
    com/telelogic/rhapsody/core/irp_node
@@ -87,3 +91,4 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_type
    com/telelogic/rhapsody/core/irp_unit
    com/telelogic/rhapsody/core/irp_use_case
+   com/telelogic/rhapsody/core/irp_value_specification

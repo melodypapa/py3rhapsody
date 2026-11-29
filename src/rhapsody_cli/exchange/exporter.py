@@ -5,13 +5,20 @@ SWR_XCH_003: Project Export
 """
 
 import logging
-from typing import Dict, List, Optional, cast
+from typing import Dict, List, Optional, TypedDict, cast
 
 from rhapsody_cli.exchange.core import RhapsodyModelHelper
 from rhapsody_cli.exchange.schema import PROJECT_KEY, RHAPSODY_MODEL_KEY, SCHEMA_VERSION, VERSION_KEY
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 _LOGGER = logging.getLogger(__name__)
+
+
+class ExchangeStats(TypedDict):
+    """Export fidelity summary (command output only; never written to the YAML)."""
+
+    elements: int
+    skipped: List[Dict[str, Optional[str]]]
 
 
 class RhapsodyExporter(RhapsodyModelHelper):
@@ -28,12 +35,14 @@ class RhapsodyExporter(RhapsodyModelHelper):
             A dict with keys: version, project, rhapsody-model.
         """
         wrapped = self._wrap_if_needed(container)
+        self.exchange_stats: ExchangeStats = {"elements": 0, "skipped": []}
         project_name = self._get_project_name(wrapped)
         children = self._collect_children(wrapped)
         model_list: List[Dict[str, object]] = []
         for child in children:
             spec = self._export_element(child)
             if spec is not None:
+                self.exchange_stats["elements"] += 1
                 model_list.append(spec)
         return {
             VERSION_KEY: SCHEMA_VERSION,
@@ -72,10 +81,22 @@ class RhapsodyExporter(RhapsodyModelHelper):
             "Port": self._export_port,
             "Event": self._export_event,
             "EventReception": self._export_event_reception,
+            "Actor": self._export_actor,
+            "UseCase": self._export_use_case,
+            "Statechart": self._export_statechart,
+            "Requirement": self._export_requirement,
+            "Constraint": self._export_constraint,
         }
         exporter = dispatch.get(meta_class)
         if exporter is None:
             _LOGGER.warning("Skipping unsupported metaclass: %s", meta_class)
+            stats = getattr(self, "exchange_stats", None)
+            if stats is not None:
+                try:
+                    name = wrapped.name
+                except Exception:
+                    name = None
+                stats["skipped"].append({"name": name, "meta_class": meta_class})
             return None
         spec = exporter(wrapped)
         self._attach_common_fields(spec, wrapped)
@@ -244,6 +265,37 @@ class RhapsodyExporter(RhapsodyModelHelper):
         if event_name:
             spec["event"] = event_name
         return spec
+
+    def _export_actor(self, actor: IRPModelElement) -> Dict[str, object]:
+        """Actors are classifier containers; children (ports, operations) round-trip."""
+        return self._export_container(actor, "Actor")
+
+    def _export_use_case(self, use_case: IRPModelElement) -> Dict[str, object]:
+        """Use cases are classifier containers; children (operations) round-trip."""
+        return self._export_container(use_case, "UseCase")
+
+    def _export_statechart(self, statechart: IRPModelElement) -> Dict[str, object]:
+        """Export a statechart shell (name/type); state contents remain out of scope."""
+        spec: Dict[str, object] = {"name": statechart.name, "type": "Statechart"}
+        is_main = self._safe_prop(statechart, "is_main_behavior")
+        if is_main is not None:
+            spec["is_main_behavior"] = bool(is_main)
+        return spec
+
+    def _export_requirement(self, requirement: IRPModelElement) -> Dict[str, object]:
+        """Export a requirement's ID and free-text body."""
+        spec: Dict[str, object] = {"name": requirement.name, "type": "Requirement"}
+        requirement_id = self._safe_prop(requirement, "requirement_id")
+        if requirement_id:
+            spec["requirement_id"] = requirement_id
+        body = self._safe_get(requirement, "get_body")
+        if body:
+            spec["body"] = body
+        return spec
+
+    def _export_constraint(self, constraint: IRPModelElement) -> Dict[str, object]:
+        """Export a constraint element (name/type plus common stereotypes/tags)."""
+        return {"name": constraint.name, "type": "Constraint"}
 
     def _export_stereotypes(self, element: IRPModelElement) -> List[str]:
         result: List[str] = []

@@ -5145,6 +5145,10 @@
       "getAllNestedElements",
       "updateContainedDiagramsOnServer"
     ],
+    "IRPInstanceSpecification": [
+      "addInstanceSlot",
+      "isRootInstanceSpecification"
+    ],
     "IRPModelElement": [
       "getRmmUrl"
     ],
