@@ -6,7 +6,7 @@ import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPMessage
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message_point import IRPMessagePoint
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject

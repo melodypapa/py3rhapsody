@@ -9,7 +9,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_send_action import IRPS
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
 if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPEvent
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
 
 

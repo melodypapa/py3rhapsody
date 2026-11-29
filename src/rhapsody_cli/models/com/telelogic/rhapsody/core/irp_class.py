@@ -8,7 +8,8 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPCl
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPEvent, IRPEventReception
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception import IRPEventReception
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type import IRPType
@@ -135,7 +136,7 @@ class IRPClass(IRPClassifier):
         Reference:
             com.telelogic.rhapsody.core.IRPClass::addEventReception(java.lang.String name)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPEventReception
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception import IRPEventReception
 
         return cast(IRPEventReception, self.wrap(self.call_com(lambda: self._com.addEventReception(name))))
 
@@ -249,7 +250,7 @@ class IRPClass(IRPClassifier):
         Reference:
             com.telelogic.rhapsody.core.IRPClass::addReception(java.lang.String name)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPEventReception
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception import IRPEventReception
 
         return cast(IRPEventReception, self.wrap(self.call_com(lambda: self._com.addReception(name))))
 

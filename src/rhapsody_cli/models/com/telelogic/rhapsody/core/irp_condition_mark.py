@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPMessage
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 
@@ -14,7 +14,7 @@ class IRPConditionMark(IRPMessage):
     """
 
     # IRPConditionMark method parity checklist:
-    # [inherited] irp_message methods (covered by irp_interactions checklist)
+    # [inherited] irp_message methods (covered by irp_message checklist)
     # [inherited] irp_model_element methods (covered by irp_model_element checklist)
     # No deprecated IRPConditionMark methods.
 
