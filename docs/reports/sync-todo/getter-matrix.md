@@ -671,3 +671,29 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
 | `column_count` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_table_layout.py::test_column_count` | identity/value | OK |
+
+## IRPMessage
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `actual_parameter_list` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_actual_parameter_list` | identity/value | OK |
+| `communication_connection` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_communication_connection` | identity/value | OK |
+| `condition` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_condition` | identity/value | OK |
+| `duration_constraint` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_duration_constraint` | identity/value | OK |
+| `duration_observation` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_duration_observation` | identity/value | OK |
+| `flow_port` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_flow_port` | identity/value | OK |
+| `formal_interface_item` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_formal_interface_item` | identity/value | OK |
+| `formal_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_formal_type` | identity/value | OK |
+| `invariant` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_invariant` | identity/value | OK |
+| `message_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_message_type` | identity/value | OK |
+| `port` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_port` | identity/value | OK |
+| `return_value` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_return_value` | identity/value | OK |
+| `sequence_number` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_sequence_number` | identity/value | OK |
+| `source` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_source` | identity/value | OK |
+| `source_execution_occurrence` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_source_execution_occurrence` | identity/value | OK |
+| `target` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_target` | identity/value | OK |
+| `target_execution_occurrence` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_target_execution_occurrence` | identity/value | OK |
+| `time_constraint` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_time_constraint` | identity/value | OK |
+| `time_observation` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_time_observation` | identity/value | OK |
+| `timer_value` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_message.py::test_timer_value` | identity/value | OK |
+

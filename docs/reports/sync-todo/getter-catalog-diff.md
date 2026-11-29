@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 297 |
+| match | 317 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -950,6 +950,37 @@ review rather than a failure.
 | Python getter | COM member | Binding shape | Catalog shape | Status |
 | --- | --- | --- | --- | --- |
 | `column_count` | `ColumnCount` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPMessage
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `actual_parameter_list` | `actualParameterList` | property | property | match |
+| `communication_connection` | `communicationConnection` | property | property | match |
+| `condition` | `condition` | property | property | match |
+| `duration_constraint` | `durationConstraint` | property | property | match |
+| `duration_observation` | `durationObservation` | property | property | match |
+| `flow_port` | `flowPort` | property | property | match |
+| `formal_interface_item` | `formalInterfaceItem` | property | property | match |
+| `formal_type` | `formalType` | property | property | match |
+| `invariant` | `invariant` | property | property | match |
+| `message_type` | `messageType` | property | property | match |
+| `port` | `Port` | property | property | match |
+| `return_value` | `returnValue` | property | property | match |
+| `sequence_number` | `sequenceNumber` | property | property | match |
+| `source` | `source` | property | property | match |
+| `source_execution_occurrence` | `sourceExecutionOccurrence` | property | property | match |
+| `target` | `target` | property | property | match |
+| `target_execution_occurrence` | `targetExecutionOccurrence` | property | property | match |
+| `time_constraint` | `timeConstraint` | property | property | match |
+| `time_observation` | `timeObservation` | property | property | match |
+| `timer_value` | `timerValue` | property | property | match |
 
 ### Catalog properties with no matching Python property
 

@@ -1,23 +1,18 @@
 """Interactions model-element wrappers (auto-generated stubs)."""
 
-from typing import TYPE_CHECKING, Optional, cast
+from typing import TYPE_CHECKING, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action import IRPAction
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_role import (
-        IRPAssociationRole,
-    )
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPSequenceDiagram
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port import IRPPort
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState, IRPStateVertex
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort
 
 
 class IRPEvent(IRPInterfaceItem):
@@ -153,158 +148,6 @@ class IRPInteractionOperator(IRPModelElement):
 
     def set_interaction_type(self, interaction_type: str) -> None:
         self._set_method_or_property(self._com, "setInteractionType", "interactionType", interaction_type)
-
-
-class IRPMessage(IRPModelElement):
-    """Wraps ``IRPMessage``."""
-
-    # IRPMessage method parity checklist:
-    # [ ] add_source_execution_occurrence [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] add_target_execution_occurrence [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_actual_parameter_list       [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_communication_connection   [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_condition                 [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_duration_constraint        [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_duration_observation       [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_flow_port                  [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_formal_interface_item       [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_formal_type                [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_invariant                 [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_message_type               [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_port                      [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_return_value               [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_sequence_number            [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_signature                 [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_source                    [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_source_execution_occurrence [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_target                    [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_target_execution_occurrence [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_time_constraint            [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_time_observation           [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_timer_value                [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] reroute                      [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_actual_parameter_list       [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_duration_constraint        [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_duration_observation       [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_flow_port                  [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_formal_interface_item       [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_formal_type                [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_invariant                 [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_port                      [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_return_value               [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_time_constraint            [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_time_observation           [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_timer_value                [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # No deprecated IRPMessage methods.
-
-    def add_source_execution_occurrence(self) -> "IRPExecutionOccurrence":
-        return cast("IRPExecutionOccurrence", self.wrap(self.call_com(lambda: self._com.addSourceExecutionOccurrence())))
-
-    def add_target_execution_occurrence(self) -> "IRPExecutionOccurrence":
-        return cast("IRPExecutionOccurrence", self.wrap(self.call_com(lambda: self._com.addTargetExecutionOccurrence())))
-
-    def get_actual_parameter_list(self) -> "IRPCollection":
-        return IRPCollection(self._get_method_or_property(self._com, "getActualParameterList", "actualParameterList"))
-
-    def get_communication_connection(self) -> "IRPAssociationRole":
-        return cast("IRPAssociationRole", self.wrap(self._get_method_or_property(self._com, "getCommunicationConnection", "communicationConnection")))
-
-    def get_condition(self) -> str:
-        return str(self._get_method_or_property(self._com, "getCondition", "condition"))
-
-    def get_duration_constraint(self) -> str:
-        return str(self._get_method_or_property(self._com, "getDurationConstraint", "durationConstraint"))
-
-    def get_duration_observation(self) -> str:
-        return str(self._get_method_or_property(self._com, "getDurationObservation", "durationObservation"))
-
-    def get_flow_port(self) -> "IRPSysMLPort":
-        return cast("IRPSysMLPort", self.wrap(self._get_method_or_property(self._com, "getFlowPort", "flowPort")))
-
-    def get_formal_interface_item(self) -> "IRPInterfaceItem":
-        return cast("IRPInterfaceItem", self.wrap(self._get_method_or_property(self._com, "getFormalInterfaceItem", "formalInterfaceItem")))
-
-    def get_formal_type(self) -> "Optional[IRPModelElement]":
-        return self.wrap(self._get_method_or_property(self._com, "getFormalType", "formalType"))
-
-    def get_invariant(self) -> str:
-        return str(self._get_method_or_property(self._com, "getInvariant", "invariant"))
-
-    def get_message_type(self) -> str:
-        return str(self._get_method_or_property(self._com, "getMessageType", "messageType"))
-
-    def get_port(self) -> "IRPPort":
-        return cast("IRPPort", self.wrap(self._get_method_or_property(self._com, "getPort", "port")))
-
-    def get_return_value(self) -> str:
-        return str(self._get_method_or_property(self._com, "getReturnValue", "returnValue"))
-
-    def get_sequence_number(self) -> str:
-        return str(self._get_method_or_property(self._com, "getSequenceNumber", "sequenceNumber"))
-
-    def get_signature(self) -> str:
-        return str(self._get_method_or_property(self._com, "getSignature", "signature"))
-
-    def get_source(self) -> "IRPClassifierRole":
-        return cast("IRPClassifierRole", self.wrap(self._get_method_or_property(self._com, "getSource", "source")))
-
-    def get_source_execution_occurrence(self) -> "IRPExecutionOccurrence":
-        return cast("IRPExecutionOccurrence", self.wrap(self._get_method_or_property(self._com, "getSourceExecutionOccurrence", "sourceExecutionOccurrence")))
-
-    def get_target(self) -> "IRPClassifierRole":
-        return cast("IRPClassifierRole", self.wrap(self._get_method_or_property(self._com, "getTarget", "target")))
-
-    def get_target_execution_occurrence(self) -> "IRPExecutionOccurrence":
-        return cast("IRPExecutionOccurrence", self.wrap(self._get_method_or_property(self._com, "getTargetExecutionOccurrence", "targetExecutionOccurrence")))
-
-    def get_time_constraint(self) -> str:
-        return str(self._get_method_or_property(self._com, "getTimeConstraint", "timeConstraint"))
-
-    def get_time_observation(self) -> str:
-        return str(self._get_method_or_property(self._com, "getTimeObservation", "timeObservation"))
-
-    def get_timer_value(self) -> str:
-        return str(self._get_method_or_property(self._com, "getTimerValue", "timerValue"))
-
-    def reroute(self) -> None:
-        self.call_com(lambda: self._com.reroute())
-
-    def set_actual_parameter_list(self, p_val: "IRPCollection") -> None:
-        self.call_com(lambda: self._com.setActualParameterList(p_val._com))
-
-    def set_duration_constraint(self, duration_constraint: str) -> None:
-        self._set_method_or_property(self._com, "setDurationConstraint", "durationConstraint", duration_constraint)
-
-    def set_duration_observation(self, duration_observation: str) -> None:
-        self._set_method_or_property(self._com, "setDurationObservation", "durationObservation", duration_observation)
-
-    def set_flow_port(self, flow_port: "IRPSysMLPort") -> None:
-        self._set_method_or_property(self._com, "setFlowPort", "flowPort", flow_port._com)
-
-    def set_formal_interface_item(self, new_val: "IRPInterfaceItem") -> None:
-        self._set_method_or_property(self._com, "setFormalInterfaceItem", "formalInterfaceItem", new_val._com)
-
-    def set_formal_type(self, formal_type: "IRPModelElement") -> None:
-        self._set_method_or_property(self._com, "setFormalType", "formalType", formal_type._com)
-
-    def set_invariant(self, invariant: str) -> None:
-        self._set_method_or_property(self._com, "setInvariant", "invariant", invariant)
-
-    def set_port(self, port: "IRPPort") -> None:
-        self._set_method_or_property(self._com, "setPort", "port", port._com)
-
-    def set_return_value(self, return_value: str) -> None:
-        self._set_method_or_property(self._com, "setReturnValue", "returnValue", return_value)
-
-    def set_time_constraint(self, time_constraint: str) -> None:
-        self._set_method_or_property(self._com, "setTimeConstraint", "timeConstraint", time_constraint)
-
-    def set_time_observation(self, time_observation: str) -> None:
-        self._set_method_or_property(self._com, "setTimeObservation", "timeObservation", time_observation)
-
-    def set_timer_value(self, timer_value: str) -> None:
-        self._set_method_or_property(self._com, "setTimerValue", "timerValue", timer_value)
 
 
 class IRPTransition(IRPModelElement):
@@ -446,7 +289,6 @@ class IRPDestructionEvent(IRPMessage):
     pass
 
 
-IRPModelElement.register_wrapper("Message", IRPMessage)
 IRPModelElement.register_wrapper("Event", IRPEvent)
 IRPModelElement.register_wrapper("Transition", IRPTransition)
 IRPModelElement.register_wrapper("Trigger", IRPTrigger)

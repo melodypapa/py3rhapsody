@@ -1,7 +1,7 @@
 """Fake-COM unit tests for the IRPActionBlock wrapper."""
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action_block import IRPActionBlock
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPMessage
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_element
 

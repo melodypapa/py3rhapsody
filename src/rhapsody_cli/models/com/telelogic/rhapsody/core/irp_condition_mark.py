@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import IRPMessage
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 
