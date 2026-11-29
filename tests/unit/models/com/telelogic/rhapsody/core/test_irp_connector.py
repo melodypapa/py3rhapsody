@@ -2,7 +2,8 @@
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPConnector
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState, IRPStateVertex
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state_vertex import IRPStateVertex
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_swimlane import IRPSwimlane
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 

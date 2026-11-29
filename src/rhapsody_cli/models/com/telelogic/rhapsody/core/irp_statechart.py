@@ -17,8 +17,8 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import IRPAXViewCtrl
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart_diagram import IRPStatechartDiagram
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
 
 
 class IRPStatechart(IRPClass):
@@ -499,7 +499,7 @@ class IRPStatechart(IRPClass):
         Reference:
             com.telelogic.rhapsody.core.IRPStatechart::getRootState()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
 
         return cast(Optional[IRPState], self.wrap(self.get_com_property(self._com, "rootState")))
 

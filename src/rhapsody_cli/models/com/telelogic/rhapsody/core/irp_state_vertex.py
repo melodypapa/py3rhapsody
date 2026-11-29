@@ -8,7 +8,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCo
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_transition import IRPTransition
 
 
@@ -112,7 +112,7 @@ class IRPStateVertex(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPStateVertex::getParent()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
 
         return cast(IRPState, self.wrap(self.get_com_property(self._com, "parent")))
 

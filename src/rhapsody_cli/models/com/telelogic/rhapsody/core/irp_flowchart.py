@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_event_action import IRPAcceptEventAction

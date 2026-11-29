@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 336 |
+| match | 347 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -1176,6 +1176,28 @@ review rather than a failure.
 | Python getter | COM member | Binding shape | Catalog shape | Status |
 | --- | --- | --- | --- | --- |
 | `parent` | `parent` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPState
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `default_transition` | `defaultTransition` | property | property | match |
+| `entry_action` | `entryAction` | property | property | match |
+| `exit_action` | `exitAction` | property | property | match |
+| `is_overridden` | `isOverridden` | property | property | match |
+| `is_reference_activity` | `isReferenceActivity` | property | property | match |
+| `its_statechart` | `itsStatechart` | property | property | match |
+| `its_swimlane` | `itsSwimlane` | property | property | match |
+| `nested_statechart` | `nestedStatechart` | property | property | match |
+| `reference_to_activity` | `referenceToActivity` | property | property | match |
+| `state_type` | `stateType` | property | property | match |
+| `sub_state_vertices` | `subStateVertices` | property | property | match |
 
 ### Catalog properties with no matching Python property
 
