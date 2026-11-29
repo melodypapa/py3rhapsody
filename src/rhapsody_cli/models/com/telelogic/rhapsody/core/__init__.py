@@ -46,11 +46,11 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_connector import IRPConnector
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_constraint import IRPConstraint
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency import IRPDependency
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_deployment_diagram import IRPDeploymentDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_destruction_event import IRPDestructionEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import (
         IRPComponentDiagram,
-        IRPDeploymentDiagram,
         IRPPanelDiagram,
         IRPStructureDiagram,
     )
@@ -166,7 +166,7 @@ _EXPORT_MODULES = {
     "IRPContextSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_context_specification",
     "IRPControlledFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files",
     "IRPDependency": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency",
-    "IRPDeploymentDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPDeploymentDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_deployment_diagram",
     "IRPDestructionEvent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_destruction_event",
     "IRPDiagSynthAPI": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram",
