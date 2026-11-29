@@ -351,118 +351,6 @@ class IRPGraphElement(IRPModelElement):
         self._set_method_or_property(self._com, "setSelectedImage", "selectedImage", selected_image)
 
 
-class IRPImageMap(IRPModelElement):
-    """Wraps ``IRPImageMap``."""
-
-    # IRPImageMap method parity checklist:
-    # [ ] get_interface_name             [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [x] get_is_guid                    [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_name                      [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [ ] get_picture_file_name           [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [ ] get_points                    [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # [x] get_shape                     [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [ ] get_target                    [x] impl  [x] docstring  [ ] unit test  [ ] integration test
-    # No deprecated IRPImageMap methods.
-
-    def get_interface_name(self) -> str:
-        """Returns the interface name of this image map.
-
-        Returns:
-            The interface name of this image map.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPImageMap::getInterfaceName()
-        """
-        return str(self.get_com_property(self._com, "interfaceName"))
-
-    def get_is_guid(self) -> int:
-        """Returns whether this image map uses a GUID.
-
-        Returns:
-            Whether this image map uses a GUID.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPImageMap::getIsGUID()
-        """
-        return int(self._get_method_or_property(self._com, "getIsGUID", "isGUID"))
-
-    def get_name(self) -> str:
-        """Returns the name of this image map.
-
-        Returns:
-            The name of this image map.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPImageMap::getName()
-        """
-        return str(self.get_com_property(self._com, "name"))
-
-    def get_picture_file_name(self) -> str:
-        """Returns the picture file name of this image map.
-
-        Returns:
-            The picture file name of this image map.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPImageMap::getPictureFileName()
-        """
-        return str(self._get_method_or_property(self._com, "getPictureFileName", "pictureFileName"))
-
-    def get_points(self) -> str:
-        """Returns the points of this image map.
-
-        Returns:
-            The points of this image map.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPImageMap::getPoints()
-        """
-        return str(self._get_method_or_property(self._com, "getPoints", "points"))
-
-    def get_shape(self) -> str:
-        """Returns the shape of this image map.
-
-        Returns:
-            The shape of this image map.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPImageMap::getShape()
-        """
-        return str(self._get_method_or_property(self._com, "getShape", "shape"))
-
-    def get_target(self) -> str:
-        """Returns the target of this image map.
-
-        Returns:
-            The target of this image map.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPImageMap::getTarget()
-        """
-        return str(self._get_method_or_property(self._com, "getTarget", "target"))
-
-
 class IRPLink(IRPUnit):
     """Wraps ``IRPLink``: represents links in Rhapsody models."""
 
@@ -2413,7 +2301,6 @@ class IRPTableView(IRPUnit):
 
 
 IRPModelElement.register_wrapper("GraphElement", IRPGraphElement)
-IRPModelElement.register_wrapper("ImageMap", IRPImageMap)
 IRPModelElement.register_wrapper("Link", IRPLink)
 IRPModelElement.register_wrapper("MatrixLayout", IRPMatrixLayout)
 IRPModelElement.register_wrapper("MatrixView", IRPMatrixView)

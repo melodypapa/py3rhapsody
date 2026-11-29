@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 266 |
+| match | 273 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -842,6 +842,24 @@ review rather than a failure.
 | `is_parameter` | `isParameter` | property | property | match |
 | `pin_direction` | `pinDirection` | property | property | match |
 | `pin_type` | `pinType` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPImageMap
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `interface_name` | `interfaceName` | property | property | match |
+| `is_guid` | `isGUID` | property | property | match |
+| `name` | `name` | property | property | match |
+| `picture_file_name` | `pictureFileName` | property | property | match |
+| `points` | `points` | property | property | match |
+| `shape` | `shape` | property | property | match |
+| `target` | `target` | property | property | match |
 
 ### Catalog properties with no matching Python property
 

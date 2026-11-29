@@ -70,7 +70,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphical_property import IRPGraphicalProperty
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import (
         IRPGraphElement,
-        IRPImageMap,
         IRPLink,
         IRPMatrixLayout,
         IRPMatrixView,
@@ -90,6 +89,7 @@ if TYPE_CHECKING:
         IRPProgressBar,
         IRPSelection,
     )
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_image_map import IRPImageMap
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot import IRPInstanceSlot
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification import IRPInstanceSpecification
@@ -196,7 +196,7 @@ _EXPORT_MODULES = {
     "IRPGraphicalProperty": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphical_property",
     "IRPGuard": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
     "IRPHyperLink": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_hyperlink",
-    "IRPImageMap": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics",
+    "IRPImageMap": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_image_map",
     "IRPInstance": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance",
     "IRPInstanceSlot": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot",
     "IRPInstanceSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification",

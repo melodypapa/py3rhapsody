@@ -605,3 +605,15 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `is_parameter` | — | none | MISSING |
 | `pin_direction` | — | none | MISSING |
 | `pin_type` | — | none | MISSING |
+
+## IRPImageMap
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_image_map.py::test_interface_name` | identity/value | OK |
+| `is_guid` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_image_map.py::test_is_guid` | identity/value | OK |
+| `name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_image_map.py::test_name` | identity/value | OK |
+| `picture_file_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_image_map.py::test_picture_file_name` | identity/value | OK |
+| `points` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_image_map.py::test_points` | identity/value | OK |
+| `shape` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_image_map.py::test_shape` | identity/value | OK |
+| `target` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_image_map.py::test_target` | identity/value | OK |

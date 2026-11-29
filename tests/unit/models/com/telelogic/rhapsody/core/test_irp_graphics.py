@@ -2,7 +2,6 @@
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPGraphElement,
-    IRPImageMap,
     IRPLink,
     IRPMatrixLayout,
     IRPMatrixView,
@@ -113,34 +112,6 @@ class TestRPGraphElementTask15:
         ge = IRPGraphElement(fake)
         ge.set_property_value("key", "value")
         fake.setPropertyValue.assert_called_once_with("key", "value")
-
-
-class TestRPImageMapTask15:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("ImageMap", properties={"name": "im1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPImageMap)
-
-    def test_get_name_returns_str(self) -> None:
-        # Pattern A
-        fake = make_fake_element("ImageMap")
-        fake.name = "MyImageMap"
-        im = IRPImageMap(fake)
-        assert im.get_name() == "MyImageMap"
-
-    def test_get_shape_returns_str(self) -> None:
-        # Pattern A
-        fake = make_fake_element("ImageMap")
-        fake.getShape.return_value = "rect"
-        im = IRPImageMap(fake)
-        assert im.get_shape() == "rect"
-
-    def test_get_is_guid_returns_int(self) -> None:
-        # Pattern G
-        fake = make_fake_element("ImageMap")
-        fake.getIsGUID.return_value = 1
-        im = IRPImageMap(fake)
-        assert im.get_is_guid() == 1
 
 
 class TestRPLinkTask15:
