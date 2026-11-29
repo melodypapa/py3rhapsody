@@ -7,6 +7,7 @@ IRPCollection (:434), ``set_search_text`` (:1593), ``set_search_scope_object``
 No COM in unit tests; no ``search_and_show_results`` (it opens a GUI dialog).
 """
 
+from typing import List
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -19,7 +20,7 @@ def _action() -> ModelSearchAction:
     return ModelSearchAction()
 
 
-def _app_with_results(results: list[object]) -> MagicMock:
+def _app_with_results(results: List[object]) -> MagicMock:
     app = MagicMock()
     manager = app.get_search_manager.return_value
     collection = MagicMock()

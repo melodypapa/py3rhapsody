@@ -10,7 +10,7 @@ import subprocess
 import sys
 import uuid
 from pathlib import Path
-from typing import Any, Generator, Optional
+from typing import Any, Generator, List, Optional
 from unittest.mock import patch
 
 import pytest
@@ -31,8 +31,8 @@ def _run_cli(*args: str) -> "subprocess.CompletedProcess[str]":
     """
     # Global flags are accepted only before the command. Normalize callers that
     # append ``--format`` after the subcommand so both styles work in tests.
-    remaining: list[str] = []
-    format_flag: list[str] = []
+    remaining: List[str] = []
+    format_flag: List[str] = []
     index = 0
     while index < len(args):
         if args[index] == "--format" and index + 1 < len(args) and args[index + 1] in {"json", "table", "csv"}:
