@@ -1,7 +1,7 @@
 # CLI Capability & Agent-UX Improvement Plan
 
 - **Date:** 2026-11-28
-- **Status:** Draft — reviewed 2026-11-28, all findings applied; planning only, no source changes yet
+- **Status:** Stages 0–3 executed (Tasks 1–10c verified 2026-11-29). Task 11a (P2 commands) and Task 11b (exchange extensions) landed 2026-11-29; Task 12 system-test skeletons landed and collect offline (85 system tests). Open: **Task 13** (local `cli_tools.rst`/AGENTS/README docs update) and **Task 14** (Windows-only live system-test evidence).
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task (Ray's standing preference is direct in-session execution, no subagent fan-out). Steps use checkbox (`- [ ]`) syntax for tracking.
 - **Scope:** `src/rhapsody_cli/cli/`, `src/rhapsody_cli/commands/`, `src/rhapsody_cli/actions/`, `src/rhapsody_cli/exceptions/`, their unit tests, and CLI-related docs
@@ -145,7 +145,7 @@ def test_json_error_is_emitted_on_stderr(capsys: pytest.CaptureFixture) -> None:
     assert payload["error"]["category"] == "validation"
 ```
 
-(The entry must be wired through a mocked `build_root_parser`: a bare `MagicMock` registry entry adds no subparser, so the real parser would reject the command word with `SystemExit(2)` before `entry.run` is ever reached — the pattern is `test_cli.py::test_main_runs_selected_entry`.)```
+(The entry must be wired through a mocked `build_root_parser`: a bare `MagicMock` registry entry adds no subparser, so the real parser would reject the command word with `SystemExit(2)` before `entry.run` is ever reached — the pattern is `test_cli.py::test_main_runs_selected_entry`.)
 
 - [x] **Step 2: Run to verify FAIL**
 
@@ -159,9 +159,8 @@ Extend `CliExecutionError` with `category: str = "execution"` and `hint: str = "
 
 - [x] **Step 4: Verify & commit**
 
-`scripts/ci-local.sh`
-
 ```bash
+scripts/ci-local.sh
 git add src/rhapsody_cli/exceptions/core.py src/rhapsody_cli/cli/cli.py tests/unit/cli/test_output_envelope.py
 git commit -m "feat(cli): structured error envelope for JSON output"
 ```
@@ -178,7 +177,8 @@ git commit -m "feat(cli): structured error envelope for JSON output"
 - [x] **Step 4: Gate & commit**
 
 ```bash
-git add src/rhapsody_cli/actions/session/status.py tests/unit/actions/test_status_output.py
+scripts/ci-local.sh
+git add src/rhapsody_cli/actions/session/status.py src/rhapsody_cli/actions/abstract_action.py tests/unit/actions/test_status_output.py tests/unit/actions/test_session_action.py
 git commit -m "feat(cli): status supports JSON output and live probes"
 ```
 
@@ -261,12 +261,6 @@ scripts/ci-local.sh
 git add src/rhapsody_cli/config.py src/rhapsody_cli/cli/cli.py src/rhapsody_cli/actions/session/connect.py tests/unit/test_config.py
 git commit -m "feat(cli): consolidate config resolution and persist connection defaults with config init"
 ```
-- [x] **Step 4: Gate & commit**
-
-```bash
-git add src/rhapsody_cli/config.py src/rhapsody_cli/cli/cli.py src/rhapsody_cli/actions/session/connect.py tests/unit/test_config.py
-git commit -m "feat(cli): persist connection defaults with config init"
-```
 
 ### Stage 2 — New read/write commands (wrappers already exist)
 
@@ -278,10 +272,10 @@ git commit -m "feat(cli): persist connection defaults with config init"
 
 **Files:** Create `src/rhapsody_cli/actions/model/{__init__,search}.py`, `tests/unit/actions/test_model_search.py`; modify `src/rhapsody_cli/commands/` (new `ModelCommand`) and `src/rhapsody_cli/cli/cli.py`.
 
-- [ ] **Step 1: Failing tests** — mock `app.get_search_manager()`, `create_search_query()`, `set_search_text()`, `search()` → `IRPCollection` fake; assert query configured before search, results rendered as `{name, meta_class, guid}` rows, `json` output parses, empty collection gives `[]`.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — `query.set_search_text(text)`; optional `set_search_scope_object()` / `add_filter_element_type()`; `results = manager.search(query)`; iterate `IRPCollection` (1-based) using existing wrapper. No `search_and_show_results()` (would open a GUI dialog).
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — mock `app.get_search_manager()`, `create_search_query()`, `set_search_text()`, `search()` → `IRPCollection` fake; assert query configured before search, results rendered as `{name, meta_class, guid}` rows, `json` output parses, empty collection gives `[]`.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — `query.set_search_text(text)`; optional `set_search_scope_object()` / `add_filter_element_type()`; `results = manager.search(query)`; iterate `IRPCollection` (1-based) using existing wrapper. No `search_and_show_results()` (would open a GUI dialog).
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/actions/model/ src/rhapsody_cli/commands/ src/rhapsody_cli/cli/cli.py tests/unit/actions/test_model_search.py
@@ -292,10 +286,10 @@ git commit -m "feat(cli): add model search command"
 
 **Files:** `src/rhapsody_cli/actions/model/check.py`, `tests/unit/actions/test_model_check.py`, group + registry updates.
 
-- [ ] **Step 1: Failing tests** — `app.check_model()` called once; `get_output_window_text()` parsed into `{errors: [...], warnings: [...], raw: str}`; exit code 1 when errors found, 0 otherwise; `--format json` payload stable.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — snapshot is solved: `clear_output_window(title)` exists (`irp_application.py:822`, unit-tested in `test_irp_application.py::test_clear_output_window`), so the sequence is clear → `check_model()` → `get_output_window_text()`. Parse lines with a conservative pattern (e.g. `error:`/`warning:`); keep `raw` for unrecognised output. **Live gate required** (Tasks 12–13): `model check`'s automated system test asserts exit-code behaviour on a real project, and Task 13's manual smoke validates the parsed line shapes against real check output — the parse reliability of live output is still the open risk, not the snapshot mechanics.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — `app.check_model()` called once; `get_output_window_text()` parsed into `{errors: [...], warnings: [...], raw: str}`; exit code 1 when errors found, 0 otherwise; `--format json` payload stable.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — snapshot is solved: `clear_output_window(title)` exists (`irp_application.py:822`, unit-tested in `test_irp_application.py::test_clear_output_window`), so the sequence is clear → `check_model()` → `get_output_window_text()`. Parse lines with a conservative pattern (e.g. `error:`/`warning:`); keep `raw` for unrecognised output. **Live gate required** (Tasks 12–13): `model check`'s automated system test asserts exit-code behaviour on a real project, and Task 13's manual smoke validates the parsed line shapes against real check output — the parse reliability of live output is still the open risk, not the snapshot mechanics.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/actions/model/check.py src/rhapsody_cli/actions/model/__init__.py src/rhapsody_cli/commands/ src/rhapsody_cli/cli/cli.py tests/unit/actions/test_model_check.py
@@ -306,10 +300,10 @@ git commit -m "feat(cli): add model check command backed by checkModel"
 
 **Files:** `src/rhapsody_cli/actions/codegen/{__init__,generate,build,clean}.py`, `tests/unit/actions/test_codegen.py`, `src/rhapsody_cli/commands/codegen_command.py`, `src/rhapsody_cli/cli/cli.py`.
 
-- [ ] **Step 1: Failing tests** — each subcommand calls the exact wrapper (`generate` / `generate_entire_project`, `build` / `build_entire_project`, `clean`); `--scope element` uses `generate_elements` for generate only and raises `CliExecutionError` for build/clean if no element-level equivalent exists; `--dry-run` prints the planned call without invoking it.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — thin dispatch only; no new COM logic. Add `--dry-run` here and in Task 10 as the first destructive commands to adopt it.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — each subcommand calls the exact wrapper (`generate` / `generate_entire_project`, `build` / `build_entire_project`, `clean`); `--scope element` uses `generate_elements` for generate only and raises `CliExecutionError` for build/clean if no element-level equivalent exists; `--dry-run` prints the planned call without invoking it.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — thin dispatch only; no new COM logic. Add `--dry-run` here and in Task 10 as the first destructive commands to adopt it.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/actions/codegen/ src/rhapsody_cli/commands/codegen_command.py src/rhapsody_cli/cli/cli.py tests/unit/actions/test_codegen.py
@@ -322,10 +316,10 @@ git commit -m "feat(cli): add codegen generate/build/clean commands"
 
 **Files:** Modify `src/rhapsody_cli/actions/session/connect.py`, `tests/unit/actions/test_session_action.py` (the real home of the connect tests — `test_connect.py` does not exist; every existing test constructs `Namespace(timeout=…, attach_only=…, no_gui=…)` and must gain the new attribute or it will `AttributeError`).
 
-- [ ] **Step 1: Failing tests** — `--as attach` never calls `Dispatch`; `--as launch` never calls `GetActiveObject`; omitting `--as` keeps the current behaviour (attach-first fallback); `--as` composes with `--no-gui`; **`--as attach` and `--attach-only` are accepted together as synonyms (same target state), and `--as` defaults to `None` so every existing `Namespace` keeps working via `getattr(args, "as", None)`**; `get_application_connection_string()` is recorded in the session payload when available.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — add `--as {attach,launch}` (dest `connect_as`, mutually exclusive within itself; `--attach-only` remains accepted and maps to the same resolved intent — document the alias in `--help`); replace the heuristic comment at `connect.py:50-61` with explicit selection. Keep the fallback when `--as` is omitted to avoid a breaking change.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — `--as attach` never calls `Dispatch`; `--as launch` never calls `GetActiveObject`; omitting `--as` keeps the current behaviour (attach-first fallback); `--as` composes with `--no-gui`; **`--as attach` and `--attach-only` are accepted together as synonyms (same target state), and `--as` defaults to `None` so every existing `Namespace` keeps working via `getattr(args, "as", None)`**; `get_application_connection_string()` is recorded in the session payload when available.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — add `--as {attach,launch}` (dest `connect_as`, mutually exclusive within itself; `--attach-only` remains accepted and maps to the same resolved intent — document the alias in `--help`); replace the heuristic comment at `connect.py:50-61` with explicit selection. Keep the fallback when `--as` is omitted to avoid a breaking change.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/actions/session/connect.py tests/unit/actions/test_session_action.py
@@ -336,10 +330,10 @@ git commit -m "feat(cli): explicit connect --as attach|launch"
 
 **Files:** Modify `src/rhapsody_cli/actions/{classifier,package,attribute,operation,port}/delete.py`, `create.py`, `update.py`, `src/rhapsody_cli/actions/transfer/importer.py`, `src/rhapsody_cli/actions/project/importer.py` (imports YAML into the active project then `save_all()` — destructive), and `src/rhapsody_cli/actions/project/close.py`; add `tests/unit/actions/test_dry_run.py`. (The `project` group has no `delete` action — `close` and `import` are its destructive candidates.) `package create` keeps its `--input`/positional contract intact — `tests/system/cli/test_package_cli.py` drives `--input` via subprocess — and its dry-run plan prints the resolved input source.
 
-- [ ] **Step 1: Failing tests** — with `--dry-run`, no COM mutation call occurs and the plan is printed; with `--yes`, no confirmation prompt; without both on a destructive command: **interactive TTY** (`sys.stdin.isatty()`) raises the confirmation prompt through the single shared helper (never `input()` deep in an action); **non-interactive** (piped/agent) refuses immediately with `CliExecutionError(category="validation", exit_code=2)` and hint `re-run with --yes` — an agent must never be left hanging on a prompt.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — one shared helper in `src/rhapsody_cli/actions/support.py`, e.g. `confirm_or_dry_run(args, description) -> bool`; register flags on each destructive subparser. `delete` and `import` first; `create`/`update` only if the confirmation is meaningful.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — with `--dry-run`, no COM mutation call occurs and the plan is printed; with `--yes`, no confirmation prompt; without both on a destructive command: **interactive TTY** (`sys.stdin.isatty()`) raises the confirmation prompt through the single shared helper (never `input()` deep in an action); **non-interactive** (piped/agent) refuses immediately with `CliExecutionError(category="validation", exit_code=2)` and hint `re-run with --yes` — an agent must never be left hanging on a prompt.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — one shared helper in `src/rhapsody_cli/actions/support.py`, e.g. `confirm_or_dry_run(args, description) -> bool`; register flags on each destructive subparser. `delete` and `import` first; `create`/`update` only if the confirmation is meaningful.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/actions/ tests/unit/actions/test_dry_run.py
@@ -354,10 +348,10 @@ git commit -m "feat(cli): dry-run and confirmation for destructive commands"
 - Modify: `src/rhapsody_cli/exchange/yaml_utils.py`, `src/rhapsody_cli/actions/transfer/export.py`, `src/rhapsody_cli/actions/transfer/importer.py`, `src/rhapsody_cli/actions/project/export.py`, `src/rhapsody_cli/actions/project/importer.py`
 - Modify: `tests/unit/exchange/test_yaml_utils.py`, `tests/unit/actions/test_transfer.py`
 
-- [ ] **Step 1: Failing tests** — (a) **atomic write**: a write failure mid-serialization leaves the previous file intact (`yaml_utils.write` writes to a sibling temp file then `os.replace`); (b) **overwrite guard**: `export --file existing.yaml` refuses with `CliExecutionError(category="validation")` and hint `use --force` unless `--force` is passed; (c) **import transaction**: `import_template` runs inside `start_undo_transaction()`/`end_undo_transaction()` (wrappers exist, `irp_application.py:2617/:1232`), with `end_undo_transaction` in a `finally` so a mid-import failure still closes the transaction; (d) **`--no-save`**: the import actions' unconditional `app.save_all()` is skipped and the payload reports `saved: false` (default stays save, compatibility preserved); (e) `--dry-run` on import validates the YAML against the packaged schema and prints created-vs-found counts **without touching COM** (reuses Task 10's helper; Task 10c upgrades this into a full reference-resolution report).
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — per (a)–(e). The undo-transaction semantics must be confirmed live (Task 13): if Rhapsody's transaction API proves unsuitable for programmatic wrapping, the documented fallback is fail-loud — on any `import_template` exception the command raises (in-memory partial state is never auto-saved today because `save_all` is skipped on failure; the risk is a later unrelated save persisting it, which the transaction prevents).
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — (a) **atomic write**: a write failure mid-serialization leaves the previous file intact (`yaml_utils.write` writes to a sibling temp file then `os.replace`); (b) **overwrite guard**: `export --file existing.yaml` refuses with `CliExecutionError(category="validation")` and hint `use --force` unless `--force` is passed; (c) **import transaction**: `import_template` runs inside `start_undo_transaction()`/`end_undo_transaction()` (wrappers exist, `irp_application.py:2617/:1232`), with `end_undo_transaction` in a `finally` so a mid-import failure still closes the transaction; (d) **`--no-save`**: the import actions' unconditional `app.save_all()` is skipped and the payload reports `saved: false` (default stays save, compatibility preserved); (e) `--dry-run` on import validates the YAML against the packaged schema and prints created-vs-found counts **without touching COM** (reuses Task 10's helper; Task 10c upgrades this into a full reference-resolution report).
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — per (a)–(e). The undo-transaction semantics must be confirmed live (Task 14): if Rhapsody's transaction API proves unsuitable for programmatic wrapping, the documented fallback is fail-loud — on any `import_template` exception the command raises (in-memory partial state is never auto-saved today because `save_all` is skipped on failure; the risk is a later unrelated save persisting it, which the transaction prevents).
+- [x] **Step 4: Gate & commit**
 
 ```bash
 scripts/ci-local.sh
@@ -375,10 +369,10 @@ git commit -m "feat(cli): atomic YAML writes, overwrite guards and transactional
 - Modify: `src/rhapsody_cli/exchange/importer.py`, `src/rhapsody_cli/exchange/exporter.py`, `src/rhapsody_cli/actions/transfer/importer.py`, `src/rhapsody_cli/actions/project/importer.py`
 - Modify: `tests/unit/exchange/test_importer.py`, `tests/unit/exchange/test_exporter.py`, `tests/unit/actions/test_transfer.py`
 
-- [ ] **Step 1: Failing tests** — (a) **shuffled-order YAML**: `Type MyType` declared AFTER the Operation referencing it → after import, the operation's return type **is bound** (today it is silently lost); (b) same for Relation endpoints declared before the target class; (c) a name that exists nowhere → import completes, payload carries `unresolved: [{element, field, name}]`, exit 0; with `--strict` → `CliExecutionError` listing ALL unresolved references (not just the first); (d) Task 10b's dry-run now reports would-create/would-find **plus the full resolution report** (`unresolved` included) without mutating the model; (e) exporter ordering mitigation: `_export_container` emits Type children before Attribute/Operation children (verified by asserting the exported YAML child order).
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — split `_process_element` into `_create_element` (phase 1: dispatch `find_or_create_*`, no extras) and `_wire_element` (phase 2: the 12 `_apply_*_extras` calls); `import_template` walks the whole tree in phase 1, then phase 2; phase 2 returns unresolved entries instead of warning-and-continue; `unresolved` joins the Task 2b payload; `--strict` flag on both import commands (root + `project import`); exporter Type-children-first ordering. Cross-package references keep working unchanged — `resolve_classifier` already searches the whole project, and after phase 1 everything the file declares exists.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — (a) **shuffled-order YAML**: `Type MyType` declared AFTER the Operation referencing it → after import, the operation's return type **is bound** (today it is silently lost); (b) same for Relation endpoints declared before the target class; (c) a name that exists nowhere → import completes, payload carries `unresolved: [{element, field, name}]`, exit 0; with `--strict` → `CliExecutionError` listing ALL unresolved references (not just the first); (d) Task 10b's dry-run now reports would-create/would-find **plus the full resolution report** (`unresolved` included) without mutating the model; (e) exporter ordering mitigation: `_export_container` emits Type children before Attribute/Operation children (verified by asserting the exported YAML child order).
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — split `_process_element` into `_create_element` (phase 1: dispatch `find_or_create_*`, no extras) and `_wire_element` (phase 2: the 12 `_apply_*_extras` calls); `import_template` walks the whole tree in phase 1, then phase 2; phase 2 returns unresolved entries instead of warning-and-continue; `unresolved` joins the Task 2b payload; `--strict` flag on both import commands (root + `project import`); exporter Type-children-first ordering. Cross-package references keep working unchanged — `resolve_classifier` already searches the whole project, and after phase 1 everything the file declares exists.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 scripts/ci-local.sh
@@ -388,19 +382,38 @@ git commit -m "fix(exchange): two-phase import preserves forward type references
 
 ### Stage 4 — P2 commands (only after the P0 and P1 stages are green)
 
-#### Task 11: `report generate`, `requirement get-by-id`, `history undo|redo`, `diagram export`
+#### Task 11a: `report generate`, `requirement get-by-id`, `history undo|redo`, `diagram export`
 
 **Files:** `src/rhapsody_cli/actions/report/`, `src/rhapsody_cli/actions/requirement/`, `src/rhapsody_cli/actions/history/`, `src/rhapsody_cli/actions/diagram/`, their tests, command groups + registry.
 
-- [ ] **Step 1: Failing tests per command** — `report generate` passes all **6** args of `generate_report()` in order (`show_document=0`, `silent_mode=1` by default for CI); `requirement get-by-id` passes `return_first_found_only=0` for list and `1` for `--first`; `history undo|redo` checks `can_undo()`/`can_redo()` before calling and reports a clear error when unavailable; `diagram export --file out.emf [--path pkg]` uses `getPicturesWithImageMap` / `getPictureAsDividedMetafiles` (EMF-only — live-verified file-writing members; no raster export exists, see evidence §1.1).
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — thin actions over existing wrappers. Confirm transaction semantics of Rhapsody undo before exposing `start_undo_transaction`/`end_undo_transaction`; if unclear, ship `undo`/`redo` only.
-- [ ] **Step 3b: exchange coverage extensions (P2)** — (a) **metaclass coverage**: the 14-type dispatch omits Statechart, Actor, UseCase, Requirement, Constraint and more — actor/use case are classifier-family (cheap to add: one `_export_*` + one `find_or_create_*` each), Statechart is the most valuable; (b) **`--file -`**: export to stdout / import from stdin for pipe-friendly agent use; (c) **document `project export|import` vs root `export|import`** (whole active project vs subtree) or unify behind a `--scope project` option — currently two near-duplicate surfaces. Each new metaclass bumps `SCHEMA_VERSION` (additive-type versioning policy: old CLIs refuse newer files with the existing clear version-mismatch error).
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests per command** — `report generate` passes all **6** args of `generate_report()` in order (`show_document=0`, `silent_mode=1` by default for CI); `requirement get-by-id` passes `return_first_found_only=0` for list and `1` for `--first`; `history undo|redo` checks `can_undo()`/`can_redo()` before calling and reports a clear error when unavailable; `diagram export --file out.emf [--path pkg]` uses `getPicturesWithImageMap` / `getPictureAsDividedMetafiles` (EMF-only — live-verified file-writing members; no raster export exists, see evidence §1.1).
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — thin actions over existing wrappers. Confirm transaction semantics of Rhapsody undo before exposing `start_undo_transaction`/`end_undo_transaction`; if unclear, ship `undo`/`redo` only. `report generate` and `diagram export` reuse the Task 10 `confirm_or_dry_run` helper for their file-writing side effects.
+- [x] **Step 4: Gate & commit**
 
 ```bash
-git add src/rhapsody_cli/actions/report/ src/rhapsody_cli/actions/requirement/ src/rhapsody_cli/actions/history/ src/rhapsody_cli/commands/ src/rhapsody_cli/cli/cli.py tests/unit/actions/
-git commit -m "feat(cli): add report, requirement and history commands"
+scripts/ci-local.sh
+git add src/rhapsody_cli/actions/report/ src/rhapsody_cli/actions/requirement/ src/rhapsody_cli/actions/history/ src/rhapsody_cli/actions/diagram/ src/rhapsody_cli/commands/ src/rhapsody_cli/cli/cli.py tests/unit/actions/
+git commit -m "feat(cli): add report, requirement, history and diagram commands"
+```
+
+#### Task 11b: exchange coverage extensions (P2)
+
+**Dependency:** after Task 11a (shares registry/command-group changes) and Task 10c (two-phase import).
+
+**Files:**
+- Modify: `src/rhapsody_cli/exchange/exporter.py`, `src/rhapsody_cli/exchange/importer.py`, `src/rhapsody_cli/exchange/schema.py`, `src/rhapsody_cli/actions/transfer/{export,importer}.py`, `docs/user_guide/cli_tools.rst`
+- Modify: `tests/unit/exchange/test_exporter.py`, `tests/unit/exchange/test_importer.py`, `tests/unit/actions/test_transfer.py`
+
+- [x] **Step 1: Failing tests** — (a) **metaclass coverage**: actor, use case, statechart, requirement and constraint round-trip through export→import (Statechart is the highest-value addition); (b) **`--file -`**: export writes YAML to stdout with no log lines mixed in, import reads YAML from stdin; (c) **version policy**: bumping `SCHEMA_VERSION` makes an older file/CLI combination fail with the existing version-mismatch error, not a silent partial import; (d) **scope documentation**: `project export|import` (whole active project) vs root `export|import` (subtree) is either documented or unified behind `--scope project`.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — one `_export_*` + one `find_or_create_*` per new metaclass; `-` handling in the transfer actions; bump `SCHEMA_VERSION`; document the two scopes (no alias). Deviations: `SCHEMA_VERSION` bumped to 2 with `MIN_SCHEMA_VERSION = 1` so existing v1 files stay importable; also closed the Task 10b/10c gap for `project import` (`--dry-run`/`--no-save`/`--strict` + undo transaction) and the `project export` overwrite guard.
+- [x] **Step 4: Gate & commit**
+
+```bash
+scripts/ci-local.sh
+git add src/rhapsody_cli/exchange/ src/rhapsody_cli/actions/transfer/ tests/unit/exchange/ tests/unit/actions/test_transfer.py docs/user_guide/cli_tools.rst
+git commit -m "feat(exchange): extend metaclass coverage, stdin/stdout pipes and scope docs"
 ```
 
 ### Stage 5 — Verification and documentation
@@ -408,23 +421,23 @@ git commit -m "feat(cli): add report, requirement and history commands"
 #### Task 12: Automated system tests for the new commands (`tests/system/cli/`)
 
 **Files:**
-- Create: `tests/system/cli/test_doctor_cli.py`, `test_status_cli.py`, `test_schema_cli.py`, `test_model_cli.py`, `test_codegen_cli.py`, `test_transfer_cli.py`
+- Create: `tests/system/cli/test_doctor_cli.py`, `test_status_cli.py`, `test_schema_cli.py`, `test_model_cli.py`, `test_codegen_cli.py`, `test_transfer_cli.py`, `test_registry_cli.py`
 - Modify: `tests/system/cli/conftest.py` (only if a shared helper is genuinely missing — the existing `_run_cli` / `_unique_name` / session-scoped live project suffice for most cases)
 
-- [ ] **Step 1: Follow the established pattern** — these are **subprocess** tests via `_run_cli(...)` (like every existing `tests/system/cli/test_*_cli.py`), asserting on `returncode`, `json.loads(stdout)`, and stderr when relevant. They invoke the real CLI binary, so they are contract-agnostic to internals; they need Windows + Rhapsody and are auto-skipped elsewhere (`@pytest.mark.system`). Run with the hidden-UI option per `AGENTS.md` when driving codegen.
-- [ ] **Step 2: Write the failing system tests** (collect-only must pass on macOS; execution is Windows-only):
+- [x] **Step 1: Follow the established pattern** — these are **subprocess** tests via `_run_cli(...)` (like every existing `tests/system/cli/test_*_cli.py`), asserting on `returncode`, `json.loads(stdout)`, and stderr when relevant. They invoke the real CLI binary, so they are contract-agnostic to internals; they need Windows + Rhapsody and are auto-skipped elsewhere (`@pytest.mark.system`). Run with the hidden-UI option per `AGENTS.md` when driving codegen.
+- [x] **Step 2: Write the failing system tests** (collect-only must pass on macOS; execution is Windows-only):
 
     | File | Asserts |
     |---|---|
     | `test_doctor_cli.py` | exit 0 with a live instance; `--format json` stdout parses; `rhapsody.running is True`; `active_project` non-null |
     | `test_status_cli.py` | `--format json` stdout parses with `connected: true`, non-empty `rhapsody.version`; table mode unchanged (assert a known human-readable line) |
     | `test_schema_cli.py` | `schema IRPApplication.checkModel` exits 0 with `kind: method`; unknown member exits 2; runs **offline** (no COM — also exercises the packaged catalog) |
-    | `test_model_cli.py` | `model search <fixture name>` returns the element created via the session project; `model check` exits 0 on the clean test project and 1 when an error is seeded |
-    | `test_codegen_cli.py` | `codegen generate --dry-run` prints the plan and exits 0 **without** invoking COM (no generated artifacts); a real `codegen generate` on the scratch project exits 0 |
+    | `test_model_cli.py` | `model search <fixture name>` returns the element created via the session project; `model check` exits 0 on the clean test project (the seeded-error case needs a live model defect and moves to the Task 14 Windows pass) |
+    | `test_codegen_cli.py` | `codegen generate --dry-run` prints the plan and exits 0 **without** invoking COM (no generated artifacts); a real `codegen generate` on the scratch project exits 0. Step 2 surfaced that `--dry-run` was never registered on `generate`/`build`/`clean`; the flag is now declared and unit-covered. |
     | `test_transfer_cli.py` | the strongest E2E available: `export` a package to YAML → `import` it back under a new name → assert the imported element exists via the session project API; also assert the Task 2b payloads (`elements`/`skipped` on export, `created`/`found`/`saved` on import), the Task 10b behaviour (`--force` overwrite guard, `--no-save` reports `saved: false`, dry-run validates without COM), and the Task 10c guarantee: a shuffled-order YAML (Type declared after its referencing Operation) imports with the type binding intact and `unresolved` empty |
-    | (in-file, first class) | sanity pass: all six pre-existing groups still respond via subprocess after the registry growth (`class --help`-style invocations exit 0) |
+    | `test_registry_cli.py` | sanity pass: all pre-existing groups still respond via subprocess after the registry growth (`class --help`-style invocations exit 0) |
 
-- [ ] **Step 3: Gate & commit** — locally only `--collect-only` runs; full execution is the Windows live pass (Task 13 records the run).
+- [x] **Step 3: Gate & commit** — locally only `--collect-only` runs; full execution is the Windows live pass (Task 14 records the run). `.venv-ci/bin/python` exists only after `scripts/ci-local.sh --setup-only`; run that first on a fresh checkout.
 
 ```bash
 .venv-ci/bin/python -m pytest tests/system --collect-only -q   # offline contract: imports + markers resolve
@@ -433,20 +446,39 @@ git add tests/system/cli/
 git commit -m "test(system): subprocess E2E for doctor/status/schema/model/codegen/transfer"
 ```
 
-#### Task 13: Docs + manual live smoke (Windows, licensed Rhapsody)
+#### Task 13: CLI guide docs update (local, no Rhapsody)
 
-**Files:** Modify `docs/user_guide/cli_tools.rst`, `AGENTS.md`, `README.md`, `docs/reports/`.
+**Files:** Modify `docs/user_guide/cli_tools.rst`, `AGENTS.md`, `README.md`.
 
-- [ ] **Step 1: Fix drift** — `docs/user_guide/cli_tools.rst` still documents the pre-reorg surface (`--format` placement, `status` behaviour, timeout defaults). Regenerate the command list from `build_registry()`; document the JSON envelope, exit codes, `help`/`schema`, `doctor`, `config init`, `--dry-run`, `--as`, the global-flag rule, and that `tests/system/cli/` now covers every command end-to-end.
-- [ ] **Step 2: Run the Task 12 suite live and record the pass** — `pytest tests/system/cli -v` on Windows with a licensed instance and hidden UI; capture stdout/stderr per test into `docs/reports/` (the automated evidence; replaces the old hand-run smoke).
-- [ ] **Step 3: Manual observations only** — the two things automation cannot judge: (a) no modal dialogs block any invocation (watch the full Task 12 run with hidden UI per `IRPApplication.setHiddenUI`); (b) the `doctor` `license_hint` text matches real connection-failure wording. Anything else discovered goes into a follow-up task, not this one.
-- [ ] **Step 4: Final gate & commit**
+- [x] **Step 1: Fix drift** — `docs/user_guide/cli_tools.rst` still documents the pre-reorg surface (`--format` placement, `status` behaviour, timeout defaults). Regenerate the command list from `build_registry()`; document the JSON envelope, exit codes, `help`/`schema`, `doctor`, `config init`, `--dry-run`, `--as`, the global-flag rule, the root-vs-project exchange scopes, and that `tests/system/cli/` covers every command end-to-end. Done 2026-11-29: the guide was rewritten from live `--help` output, and the stale command lists/global-flag advice in `README.md` and `AGENTS.md` were corrected.
+- [x] **Step 2: Final gate & commit**
 
 ```bash
 scripts/ci-local.sh
-git add docs/user_guide/cli_tools.rst AGENTS.md README.md docs/reports/
+git add docs/user_guide/cli_tools.rst AGENTS.md README.md
 git commit -m "docs: update CLI guide for agent-friendly commands and output contract"
 ```
+
+---
+
+#### Task 14: Windows live system-test evidence (licensed Rhapsody)
+
+**Dependency:** after Task 13 (docs land first so the evidence links stable sections). Cannot run on macOS/Linux.
+
+**Files:** Modify `tests/system/cli/` (only if a live failure exposes a test-contract bug), add captured output under `docs/reports/`.
+
+- [ ] **Step 1: Automated live run** — `pytest tests/system/cli -v --rhapsody-hidden-ui` on Windows with a licensed instance; capture stdout/stderr per test into `docs/reports/` (the automated evidence; replaces the old hand-run smoke).
+- [ ] **Step 2: Seeded `model check` error** — seed a real model defect (e.g. duplicate name) and assert `model check` exits 1 with a populated `errors` list; keep the clean-project case passing. Skeleton landed 2026-11-29 in `test_model_cli.py::test_check_seeded_error_exits_one` (skipped; duplicate-name seed waits for live confirmation).
+- [ ] **Step 3: Manual observations only** — the two things automation cannot judge: (a) no modal dialogs block any invocation (watch the full Task 12 run with hidden UI per `IRPApplication.setHiddenUI`); (b) the `doctor` `license_hint` text matches real connection-failure wording. Anything else discovered goes into a follow-up task, not this one.
+- [ ] **Step 4: Gate & commit**
+
+```bash
+scripts/ci-local.sh
+git add tests/system/cli/ docs/reports/
+git commit -m "test(system): record Windows live evidence for the agent-UX CLI"
+```
+
+If no Windows host is available, leave this task open as an explicit blocker in the PR.
 
 ---
 
@@ -468,7 +500,7 @@ git commit -m "docs: update CLI guide for agent-friendly commands and output con
 - **`status`'s live probe pre-exists** (`status.py:55-61`, fail-soft) — Task 2 restructures it into payload keys; it does not add a probe.
 - **Config consolidation preserves the existing chain** — CLI flag > `~/.rhapsody-cli/config.json` > `RHAPSODY_CLI_TIMEOUT` > default (already implemented for `timeout_minutes` in `connect._get_timeout`); generalized verbatim to all keys. `prog_id` is dropped from config (no facade plumbing; `_PROG_ID` is a module constant).
 - **Exchange stats live in command output, never in the YAML file** — the file schema stays `{version, project, rhapsody-model}` at version 1; fidelity/summary data is command payload only (decided 2026-11-28 exchange review).
-- **Exchange hardening defaults**: atomic YAML write always; `--file` overwrite requires `--force`; import default saves (`--no-save` to opt out) and runs inside an undo transaction pending live verification (Task 13), with fail-loud as the documented fallback.
+- **Exchange hardening defaults**: atomic YAML write always; `--file` overwrite requires `--force`; import default saves (`--no-save` to opt out) and runs inside an undo transaction pending live verification (Task 14), with fail-loud as the documented fallback.
 - **Adding exchange metaclasses bumps `SCHEMA_VERSION`** — additive types are a version change by definition (old CLIs must refuse newer files with the existing clear version-mismatch error rather than silently skip).
 - **Import is two-phase; unresolved references are reported, never silent.** Phase 1 creates structure, phase 2 wires references; unresolved names land in the payload's `unresolved` list (import completes) or fail under `--strict`. Export additionally emits Type children before Attribute/Operation children. Decided 2026-11-28 exchange review (Ray flagged the forward-reference failure mode).
 

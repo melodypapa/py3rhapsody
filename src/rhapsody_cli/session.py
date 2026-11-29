@@ -9,7 +9,17 @@ from typing import Optional, TypedDict, cast
 logger = logging.getLogger(__name__)
 
 
-class Session(TypedDict):
+class _SessionRequired(TypedDict):
+    """Required session keys (see :class:`Session`)."""
+
+    connected: bool
+    instance_type: str
+    connected_at: str
+    last_activity: str
+    timeout_minutes: int
+
+
+class Session(_SessionRequired, total=False):
     """Session state stored in session.json.
 
     Attributes:
@@ -18,13 +28,13 @@ class Session(TypedDict):
         connected_at: ISO 8601 timestamp when connection was established.
         last_activity: ISO 8601 timestamp of last command execution.
         timeout_minutes: Session timeout duration in minutes (0 = no timeout).
+        connection_string: COM connection string from the live instance
+            (absent/None on older sessions or when the instance does not
+            expose it). Optional key for backward compatibility with older
+            session files.
     """
 
-    connected: bool
-    instance_type: str
-    connected_at: str
-    last_activity: str
-    timeout_minutes: int
+    connection_string: Optional[str]
 
 
 class SessionManager:

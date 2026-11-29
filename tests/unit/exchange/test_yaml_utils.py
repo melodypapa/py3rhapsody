@@ -9,6 +9,7 @@ UTS_XCH_00007: RhapsodyYaml.write failure
 UTS_XCH_00008: RhapsodyYaml round-trip
 """
 
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -104,3 +105,53 @@ class TestRhapsodyYamlRoundTrip:
         result = yaml_io.read(str(yaml_file))
 
         assert result == data
+
+
+class TestAtomicWrite:
+    """Task 10b: write serializes in memory then atomically replaces."""
+
+    def test_write_failure_leaves_previous_file_intact(self, tmp_path: Path) -> None:
+        from unittest.mock import patch
+
+        from rhapsody_cli.exchange.yaml_utils import RhapsodyYaml
+
+        target = tmp_path / "out.yaml"
+        target.write_text("previous: content", encoding="utf-8")
+
+        with patch("rhapsody_cli.exchange.yaml_utils.os.replace", side_effect=OSError("disk full")):
+            with pytest.raises(CliExecutionError, match="Failed to write"):
+                RhapsodyYaml().write(str(target), {"name": "new"})
+
+        assert target.read_text() == "previous: content"
+
+    def test_no_temp_file_left_behind(self, tmp_path: Path) -> None:
+        from rhapsody_cli.exchange.yaml_utils import RhapsodyYaml
+
+        target = tmp_path / "out.yaml"
+        RhapsodyYaml().write(str(target), {"name": "new"})
+        leftovers = [p.name for p in tmp_path.iterdir() if p.name.startswith("out.yaml")]
+        assert leftovers == ["out.yaml"]  # no .tmp sibling remains
+
+
+class TestStdinStdoutHelpers:
+    """Task 11b: dumps/loads back the ``--file -`` pipe support."""
+
+    def test_dumps_and_loads_round_trip(self) -> None:
+        from rhapsody_cli.exchange.yaml_utils import RhapsodyYaml
+
+        yaml_io = RhapsodyYaml()
+        text = yaml_io.dumps({"version": 2, "rhapsody-model": []})
+
+        assert yaml_io.loads(text) == {"version": 2, "rhapsody-model": []}
+
+    def test_loads_rejects_non_mapping(self) -> None:
+        from rhapsody_cli.exchange.yaml_utils import RhapsodyYaml
+
+        with pytest.raises(CliExecutionError, match="Expected YAML mapping"):
+            RhapsodyYaml().loads("- just\n- a list\n")
+
+    def test_loads_rejects_invalid_yaml(self) -> None:
+        from rhapsody_cli.exchange.yaml_utils import RhapsodyYaml
+
+        with pytest.raises(CliExecutionError, match="Invalid YAML"):
+            RhapsodyYaml().loads("bad: : : indent")

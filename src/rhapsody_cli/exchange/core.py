@@ -189,6 +189,55 @@ class RhapsodyModelHelper:
         self._record(True)
         return parent.add_new_aggr("EventReception", name)
 
+    def find_or_create_actor(self, parent: IRPModelElement, name: str) -> IRPModelElement:
+        """Find or create an Actor under parent (classifier container)."""
+        existing = self.find_child_by_name(parent, "Actor", name)
+        if existing is not None:
+            self._record(False)
+            return existing
+        self._record(True)
+        return parent.add_new_aggr("Actor", name)
+
+    def find_or_create_use_case(self, parent: IRPModelElement, name: str) -> IRPModelElement:
+        """Find or create a UseCase under parent (classifier container)."""
+        existing = self.find_child_by_name(parent, "UseCase", name)
+        if existing is not None:
+            self._record(False)
+            return existing
+        self._record(True)
+        return parent.add_new_aggr("UseCase", name)
+
+    def find_or_create_statechart(self, parent: IRPModelElement, name: str) -> IRPModelElement:
+        """Find or create a Statechart under parent.
+
+        Uses the generic ``addNewAggr`` contract; live confirmation of statechart
+        creation semantics is part of the Windows verification pass.
+        """
+        existing = self.find_child_by_name(parent, "Statechart", name)
+        if existing is not None:
+            self._record(False)
+            return existing
+        self._record(True)
+        return parent.add_new_aggr("Statechart", name)
+
+    def find_or_create_requirement(self, parent: IRPModelElement, name: str) -> IRPModelElement:
+        """Find or create a Requirement under parent. ID/body wiring handled by importer."""
+        existing = self.find_child_by_name(parent, "Requirement", name)
+        if existing is not None:
+            self._record(False)
+            return existing
+        self._record(True)
+        return parent.add_new_aggr("Requirement", name)
+
+    def find_or_create_constraint(self, parent: IRPModelElement, name: str) -> IRPModelElement:
+        """Find or create a Constraint under parent."""
+        existing = self.find_child_by_name(parent, "Constraint", name)
+        if existing is not None:
+            self._record(False)
+            return existing
+        self._record(True)
+        return parent.add_new_aggr("Constraint", name)
+
     # ------------------------------------------------------------------
     # Property application
     # ------------------------------------------------------------------

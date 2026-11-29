@@ -22,12 +22,18 @@ def test_registry_covers_all_commands() -> None:
         "help",
         "schema",
         "import",
+        "codegen",
+        "model",
         "class",
         "attribute",
         "operation",
         "package",
         "port",
         "project",
+        "report",
+        "requirement",
+        "history",
+        "diagram",
     }
 
 

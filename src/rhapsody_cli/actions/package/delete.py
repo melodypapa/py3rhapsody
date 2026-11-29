@@ -4,6 +4,7 @@ import argparse
 import logging
 
 from rhapsody_cli.actions.package.base import AbstractPackageAction
+from rhapsody_cli.actions.support import confirm_or_dry_run
 
 logger = logging.getLogger(__name__)
 
@@ -22,6 +23,8 @@ class PackageDeleteAction(AbstractPackageAction):
         """Register the 'delete' subcommand and its arguments."""
         parser = sub_parser.add_parser("delete", help="Delete a package")
         self.add_path_argument(parser, required=True, help_text="Package path to delete")
+        parser.add_argument("--dry-run", action="store_true", help="Preview what would be deleted without deleting")
+        parser.add_argument("--yes", action="store_true", help="Proceed without confirmation prompt")
 
     def execute(self, args: argparse.Namespace) -> None:
         """Execute package deletion."""
@@ -29,6 +32,7 @@ class PackageDeleteAction(AbstractPackageAction):
         self.logger.info("Starting package deletion...")
         self.logger.info("Resolving package path '%s'...", args.path)
         package = self._resolve_and_validate_package(args.path)
+        confirm_or_dry_run(args, f"delete package '{args.path}'")
 
         try:
             self.logger.info("Deleting package '%s'...", args.path)
