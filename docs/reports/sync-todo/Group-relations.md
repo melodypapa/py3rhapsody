@@ -1,6 +1,6 @@
 # Sync todo — `relations`
 
-**8 classes** · ✅ 2 archived · ⚠️ 1 complete with deviation · ⬜ 5 open
+**8 classes** · ✅ 2 archived · ⚠️ 2 complete with deviation · ⬜ 4 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -24,7 +24,7 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `irp_instance_api_report` | IRPInstance | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_instance.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
-| 2 | `irp_relation_api_report` | IRPRelation | `elements/relations/model_relation.py` | 27 | 31 | 1/8 (②) | ⬜ open |
+| 2 | `irp_relation_api_report` | IRPRelation | `elements/relations/model_relation.py` | 27 | 31 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 3 | `irp_dependency_api_report` | IRPDependency | `rhapsody_cli/models/elements/relations/model_dependency.py` | 2 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 4 | `irp_generalization_api_report` | IRPGeneralization | `rhapsody_cli/models/elements/relations/model_generalization.py` | 5 | 10 | 1/8 (②) | ⬜ open |
 | 5 | `irp_association_role_api_report` | IRPAssociationRole | `rhapsody_cli/models/elements/relations/model_association_role.py` | 3 | 3 | 1/8 (②) | ⬜ open |
@@ -51,18 +51,17 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 </details>
 
 <details>
-<summary><code>irp_relation_api_report</code> · IRPRelation · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_relation_api_report</code> · IRPRelation · 8/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** foundational relation type (108 src / 47 test, 31 owned methods). Do this before IRPInstance; 27 legacy sites make it the highest cleanup value in this group.
-- [ ] ① §1
-- [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- **Status (2026-11-29):** the 2026-11-26 ledger note was stale — canonical wrapper, committed package-path report, mirrored tests, requirement doc, and RST page all exist. All eight steps pass; one member-level getter blocker stays open, so the class is complete with deviation, not archived.
+- [x] ① §1 — 31 owned JavaDoc members inventoried; report Summary declares `- Java package: com.telelogic.rhapsody.core`; getter matrix has one row per owned property.
+- [x] ② §2 — canonical wrapper `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_relation.py` and mirrored tests confirmed; no shim needed.
+- [x] ③ §3 — report regenerated from authority; validator 0 actionable deviations; 20 MATCH bindings; no unavailable stubs for this interface.
+- [x] ④ §4 — focused unit 27 passed with `PYTHONPATH=src python -m pytest tests/unit/models/com/telelogic/rhapsody/core/test_irp_relation.py --cov=rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation --cov-report=term-missing -q -o addopts=` → 95 statements, 18 branches, 0 missing/partial, 100.00%; full unit suite 2422 passed.
+- [x] ⑤ §5 — Windows live run 2026-11-29 on a freshly launched Rhapsody 10.03 (`--rhapsody-hidden-ui`): `PYTHONPATH=src python -m pytest tests/integration/models/com/telelogic/rhapsody/core/test_irp_relation.py --rhapsody-hidden-ui -q -o addopts=` → **18 passed** in 28.17s, 0 failed / 0 skipped / 0 xfail. Added `test_qualifier_returns_name_of_attached_qualifier_element`: creates a real attribute on the association's source class, attaches it with the documented `add_qualifier`, and asserts the `qualifier` property returns that attribute's name (identity/value). Open member-level blocker: `object_as_object_type` — `IRPClassifier.addRelationTo` requires `IRPClassifier` endpoints so no object-typed relation fixture exists, and a live class-to-class association returns `None`; P0 row added, exact catalog binding retained.
+- [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_relation.md` present.
+- [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_relation.rst` present with the verifier-recognized anchor and all public members.
+- [x] ⑧ §8 — `verify_sync.py IRPRelation --strict-getters` green (2 advisory inherited-member-only notes); skill harness 90 passed; full unit 2422 passed; live 18 passed; ruff/black/mypy clean. Files changed this run: generated report, getter matrix, P0 index, group ledger, and the mirrored integration test only — no wrapper change was needed.
 
 </details>
 

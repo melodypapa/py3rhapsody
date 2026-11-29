@@ -294,7 +294,7 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `object_as_object_type` | — | none | MISSING |
 | `of_class` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_relation.py::test_of_class` | identity/value | OK |
 | `other_class` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_relation.py::test_other_class` | identity/value | OK |
-| `qualifier` | — | none | MISSING |
+| `qualifier` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_relation.py::test_qualifier_returns_name_of_attached_qualifier_element` | identity/value | OK |
 | `relation_label` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_relation.py::test_relation_label` | identity/value | OK |
 | `relation_link_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_relation.py::test_relation_link_name` | identity/value | OK |
 | `relation_role_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_relation.py::test_relation_role_name` | identity/value | OK |
