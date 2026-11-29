@@ -9,7 +9,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_message import IRPMessa
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPSequenceDiagram
+    pass
 
 
 class IRPExecutionOccurrence(IRPModelElement):
@@ -38,26 +38,6 @@ class IRPGuard(IRPModelElement):
 
     def set_body(self, body: str) -> None:
         self._set_method_or_property(self._com, "setBody", "body", body)
-
-
-class IRPInteractionOccurrence(IRPModelElement):
-    """Wraps ``IRPInteractionOccurrence``."""
-
-    # IRPInteractionOccurrence method parity checklist:
-    # [ ] get_message_points             [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] get_reference_sequence_diagram  [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [ ] set_reference_sequence_diagram  [x] impl  [ ] docstring  [x] unit test  [ ] integration test
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # No deprecated IRPInteractionOccurrence methods.
-
-    def get_message_points(self) -> "IRPCollection":
-        return IRPCollection(self._get_method_or_property(self._com, "getMessagePoints", "messagePoints"))
-
-    def get_reference_sequence_diagram(self) -> "IRPSequenceDiagram":
-        return cast("IRPSequenceDiagram", self.wrap(self._get_method_or_property(self._com, "getReferenceSequenceDiagram", "referenceSequenceDiagram")))
-
-    def set_reference_sequence_diagram(self, reference_sequence_diagram: "IRPSequenceDiagram") -> None:
-        self._set_method_or_property(self._com, "setReferenceSequenceDiagram", "referenceSequenceDiagram", reference_sequence_diagram._com)
 
 
 class IRPInteractionOperand(IRPCollaboration):
@@ -124,5 +104,4 @@ IRPModelElement.register_wrapper("Trigger", IRPTrigger)
 IRPModelElement.register_wrapper("Guard", IRPGuard)
 IRPModelElement.register_wrapper("DestructionEvent", IRPDestructionEvent)
 IRPModelElement.register_wrapper("ExecutionOccurrence", IRPExecutionOccurrence)
-IRPModelElement.register_wrapper("InteractionOccurrence", IRPInteractionOccurrence)
 IRPModelElement.register_wrapper("InteractionOperand", IRPInteractionOperand)

@@ -89,12 +89,12 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot import IRPInstanceSlot
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification import IRPInstanceSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_value import IRPInstanceValue
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_occurrence import IRPInteractionOccurrence
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator import IRPInteractionOperator
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions import (
         IRPDestructionEvent,
         IRPExecutionOccurrence,
         IRPGuard,
-        IRPInteractionOccurrence,
         IRPInteractionOperand,
         IRPTrigger,
     )
@@ -200,7 +200,7 @@ _EXPORT_MODULES = {
     "IRPInstanceSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification",
     "IRPInstanceValue": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_value",
     "IRPIntegrator": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
-    "IRPInteractionOccurrence": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
+    "IRPInteractionOccurrence": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_occurrence",
     "IRPInteractionOperand": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions",
     "IRPInteractionOperator": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator",
     "IRPInterfaceItem": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item",

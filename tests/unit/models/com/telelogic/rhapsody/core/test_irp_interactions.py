@@ -1,21 +1,15 @@
 """Tests for rhapsody_cli.models.com.telelogic.rhapsody.core.* classes."""
 
-from typing import TYPE_CHECKING, cast
-
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPDestructionEvent,
     IRPExecutionOccurrence,
     IRPGuard,
-    IRPInteractionOccurrence,
     IRPInteractionOperand,
     IRPTrigger,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
-
-if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPSequenceDiagram
 
 
 class TestRPExecutionOccurrence:
@@ -62,43 +56,6 @@ class TestRPGuard:
         g = IRPGuard(fake)
         g.set_body("x > 0")
         fake.setBody.assert_called_once_with("x > 0")
-
-
-class TestRPInteractionOccurrence:
-    def test_is_model_element(self) -> None:
-        fake = make_fake_element("InteractionOccurrence", properties={"name": "IO1"})
-        io = IRPInteractionOccurrence(fake)
-        assert isinstance(io, IRPModelElement)
-        assert io.name == "IO1"
-
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("InteractionOccurrence", properties={"name": "IO1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPInteractionOccurrence)
-
-    def test_get_message_points_returns_collection(self) -> None:
-        inner = make_fake_element("Class", properties={"name": "MP"})
-        fake = make_fake_element("InteractionOccurrence")
-        fake.getMessagePoints.return_value = make_fake_collection([inner])
-        io = IRPInteractionOccurrence(fake)
-        result = io.get_message_points()
-        assert isinstance(result, IRPCollection)
-
-    def test_get_reference_sequence_diagram_wraps_result(self) -> None:
-        fake = make_fake_element("InteractionOccurrence")
-        seq = make_fake_element("SequenceDiagram", properties={"name": "SD1"})
-        fake.getReferenceSequenceDiagram.return_value = seq
-        io = IRPInteractionOccurrence(fake)
-        result = io.get_reference_sequence_diagram()
-        assert result.name == "SD1"
-
-    def test_set_reference_sequence_diagram_delegates(self) -> None:
-        fake = make_fake_element("InteractionOccurrence")
-        seq = make_fake_element("SequenceDiagram", properties={"name": "SD1"})
-        fake.setReferenceSequenceDiagram.return_value = None
-        io = IRPInteractionOccurrence(fake)
-        io.set_reference_sequence_diagram(cast("IRPSequenceDiagram", IRPModelElement(seq)))
-        fake.setReferenceSequenceDiagram.assert_called_once_with(seq)
 
 
 class TestRPInteractionOperand:
