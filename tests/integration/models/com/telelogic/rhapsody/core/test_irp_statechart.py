@@ -346,6 +346,23 @@ class TestIRPStatechartIntegration:
         finally:
             package.delete_from_project()
 
+    def test_get_inherits_from_returns_base_statechart(self, test_project: IRPProject) -> None:
+        package = test_project.add_package(self._unique("InheritedStatechartPkg"))
+        base_class = package.add_class(self._unique("BaseClass"))
+        derived_class = package.add_class(self._unique("DerivedClass"))
+        try:
+            derived_class.add_generalization(base_class)
+            base_statechart = base_class.add_statechart()
+            assert base_statechart is not None
+            base_statechart.create_graphics()
+            base_statechart.set_as_main_behavior()
+
+            inherited_statechart = derived_class.statechart
+            assert inherited_statechart is not None
+            assert inherited_statechart.get_inherits_from() == base_statechart
+        finally:
+            package.delete_from_project()
+
     def test_populate_diagram_adds_selected_model_element(self, test_project: IRPProject, rhapsody_app: RhapsodyApplication) -> None:
         package, _, statechart = self._create_statechart(test_project, "PopulateDiagram")
         try:

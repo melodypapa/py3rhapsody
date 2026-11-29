@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.exceptions import RhapsodyRuntimeException  # noqa: F401
     from rhapsody_cli.models.com.telelogic.rhapsody.core import (
         IRPCodeGenSimplifiersRegistry,
+        IRPDiagram,
         IRPDiagSynthAPI,
         IRPExternalCheckRegistry,
         IRPExternalIDERegistry,
@@ -585,12 +586,12 @@ class IRPApplication(IRPModelElement):
             should_load: See JavaDoc for shouldLoad.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::allowRmmRemoteOslcLinksLoad
+            com.telelogic.rhapsody.core.IRPApplication::allowRmmRemoteOslcLinksLoad(int)
         """
-        self.call_com(lambda: self._com.allowRmmRemoteOslcLinksLoad(should_load))
+        raise NotImplementedError("allowRmmRemoteOslcLinksLoad is not exposed by the registered pywin32 interface.")
 
     def get_application_connection_string(self) -> str:
         """getApplicationConnectionString
@@ -688,12 +689,12 @@ class IRPApplication(IRPModelElement):
             int: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::applyWindowLayout
+            com.telelogic.rhapsody.core.IRPApplication::applyWindowLayout(java.lang.String)
         """
-        return int(self.call_com(lambda: self._com.applyWindowLayout(layout_name)))
+        raise NotImplementedError("applyWindowLayout is not exposed by the registered pywin32 interface.")
 
     def arc_check_out(self, filename: str, label: str, is_locked: int, is_recursive: int) -> None:
         """archive Check Out
@@ -979,12 +980,12 @@ class IRPApplication(IRPModelElement):
             int: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::createEmbeddedWebViewWindow
+            com.telelogic.rhapsody.core.IRPApplication::createEmbeddedWebViewWindow(java.lang.String, java.lang.String, java.lang.String)
         """
-        return int(self.call_com(lambda: self._com.createEmbeddedWebViewWindow(html_file, window_kind, window_location)))
+        raise NotImplementedError("createEmbeddedWebViewWindow is not exposed by the registered pywin32 interface.")
 
     def create_progress_bar(self, name: str) -> object:
         """Creates a new progress bar with the specified name
@@ -996,12 +997,12 @@ class IRPApplication(IRPModelElement):
             object: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::createProgressBar
+            com.telelogic.rhapsody.core.IRPApplication::createProgressBar(java.lang.String)
         """
-        return self.call_com(lambda: self._com.createProgressBar(name))
+        raise NotImplementedError("createProgressBar is not exposed by the registered pywin32 interface.")
 
     def get_dm_bool_property(self, p_key: str) -> int:
         """Deprecated. Support for Design Manager was removed from Rhapsody in release 8.4
@@ -1183,18 +1184,19 @@ class IRPApplication(IRPModelElement):
             int: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::deleteWindowLayout
+            com.telelogic.rhapsody.core.IRPApplication::deleteWindowLayout(java.lang.String)
         """
-        return int(self.call_com(lambda: self._com.deleteWindowLayout(layout_name)))
+        raise NotImplementedError("deleteWindowLayout is not exposed by the registered pywin32 interface.")
 
-    def get_diagram_of_selected_element(self) -> object:
-        """get diagram of selected element
+    def get_diagram_of_selected_element(self) -> IRPDiagram | None:
+        """Returns a wrapped diagram for the selected element.
 
         Returns:
-            object: See JavaDoc.
+            The selected element's diagram, or ``None`` when no diagram is
+            associated with the current selection.
 
         Raises:
             RhapsodyRuntimeException: If the underlying COM call fails.
@@ -1202,7 +1204,13 @@ class IRPApplication(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPApplication::getDiagramOfSelectedElement
         """
-        return self.call_com(lambda: self._com.getDiagramOfSelectedElement())
+        result = self.call_com(lambda: self._com.getDiagramOfSelectedElement())
+        if result is None:
+            return None
+
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+
+        return IRPDiagram(result)
 
     def disconnect_from_target(self) -> None:
         """disconnectFromTarget
@@ -1376,12 +1384,12 @@ class IRPApplication(IRPModelElement):
             int: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::exportWindowLayout
+            com.telelogic.rhapsody.core.IRPApplication::exportWindowLayout(java.lang.String, java.lang.String, int)
         """
-        return int(self.call_com(lambda: self._com.exportWindowLayout(layout_name, path_to_export, overwrite_if_exists)))
+        raise NotImplementedError("exportWindowLayout is not exposed by the registered pywin32 interface.")
 
     def fixpack(self) -> str:
         """Get Rhapsody fixpack
@@ -1468,12 +1476,12 @@ class IRPApplication(IRPModelElement):
             int: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::getHelperStatus
+            com.telelogic.rhapsody.core.IRPApplication::getHelperStatus(java.lang.String)
         """
-        return int(self.call_com(lambda: self._com.getHelperStatus(helper_name)))
+        raise NotImplementedError("getHelperStatus is not exposed by the registered pywin32 interface.")
 
     def set_helper_status(self, helper_name: str, b_enable: int) -> None:
         """Set enable/disable status for menu or toolbar button created by hep file
@@ -1483,12 +1491,12 @@ class IRPApplication(IRPModelElement):
             b_enable: See JavaDoc for bEnable.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::setHelperStatus
+            com.telelogic.rhapsody.core.IRPApplication::setHelperStatus(java.lang.String, int)
         """
-        self.call_com(lambda: self._com.setHelperStatus(helper_name, b_enable))
+        raise NotImplementedError("setHelperStatus is not exposed by the registered pywin32 interface.")
 
     def high_light_element(self, val: IRPModelElement) -> None:  # type: ignore[override]
         """highlight element
@@ -1594,12 +1602,12 @@ class IRPApplication(IRPModelElement):
             int: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::importWindowLayout
+            com.telelogic.rhapsody.core.IRPApplication::importWindowLayout(java.lang.String, int)
         """
-        return int(self.call_com(lambda: self._com.importWindowLayout(layout_file, overwrite_if_exists)))
+        raise NotImplementedError("importWindowLayout is not exposed by the registered pywin32 interface.")
 
     def get_ini_file_parameter_value(self, section_name: str, param_name: str) -> str:
         """getIniFileParameterValue
@@ -1769,12 +1777,12 @@ class IRPApplication(IRPModelElement):
             int: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::isValidWebView
+            com.telelogic.rhapsody.core.IRPApplication::isValidWebView(long)
         """
-        return int(self.call_com(lambda: self._com.isValidWebView(n_handle)))
+        raise NotImplementedError("isValidWebView is not exposed by the registered pywin32 interface.")
 
     @property
     def language(self) -> str:
@@ -2190,12 +2198,12 @@ class IRPApplication(IRPModelElement):
             object: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::getProgressBar
+            com.telelogic.rhapsody.core.IRPApplication::getProgressBar(java.lang.String)
         """
-        return self.call_com(lambda: self._com.getProgressBar(s_id))
+        raise NotImplementedError("getProgressBar is not exposed by the registered pywin32 interface.")
 
     def rebuild(self) -> None:
         """rebuild
@@ -2331,12 +2339,12 @@ class IRPApplication(IRPModelElement):
             int: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::removeProgressBar
+            com.telelogic.rhapsody.core.IRPApplication::removeProgressBar(com.telelogic.rhapsody.core.IRPProgressBar)
         """
-        return int(self.call_com(lambda: self._com.removeProgressBar(progress._com)))
+        raise NotImplementedError("removeProgressBar is not exposed by the registered pywin32 interface.")
 
     def rename_window_layout(self, old_layout_name: str, new_layout_name: str) -> int:
         """Renames the given layout with new layout name
@@ -2349,12 +2357,12 @@ class IRPApplication(IRPModelElement):
             int: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::renameWindowLayout
+            com.telelogic.rhapsody.core.IRPApplication::renameWindowLayout(java.lang.String, java.lang.String)
         """
-        return int(self.call_com(lambda: self._com.renameWindowLayout(old_layout_name, new_layout_name)))
+        raise NotImplementedError("renameWindowLayout is not exposed by the registered pywin32 interface.")
 
     def report(self, format: str, output_file_name: str) -> None:
         """report
@@ -2378,12 +2386,12 @@ class IRPApplication(IRPModelElement):
             int: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::resetWindowLayout
+            com.telelogic.rhapsody.core.IRPApplication::resetWindowLayout()
         """
-        return int(self.call_com(lambda: self._com.resetWindowLayout()))
+        raise NotImplementedError("resetWindowLayout is not exposed by the registered pywin32 interface.")
 
     def get_rhapsody_handle_error_function(self) -> int:
         """getRhapsodyHandleErrorFunction
@@ -2518,12 +2526,12 @@ class IRPApplication(IRPModelElement):
             severity_type: See JavaDoc for severityType.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::saveCheckModelResult
+            com.telelogic.rhapsody.core.IRPApplication::saveCheckModelResult(java.lang.String, int, int)
         """
-        self.call_com(lambda: self._com.saveCheckModelResult(csv_file_name, is_header, severity_type))
+        raise NotImplementedError("saveCheckModelResult is not exposed by the registered pywin32 interface.")
 
     def save_window_layout(self, layout_name: str, overwrite_if_exists: int) -> int:
         """Saves the current layout with given name to the Rhapsody window layout location
@@ -2536,12 +2544,12 @@ class IRPApplication(IRPModelElement):
             int: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::saveWindowLayout
+            com.telelogic.rhapsody.core.IRPApplication::saveWindowLayout(java.lang.String, int)
         """
-        return int(self.call_com(lambda: self._com.saveWindowLayout(layout_name, overwrite_if_exists)))
+        raise NotImplementedError("saveWindowLayout is not exposed by the registered pywin32 interface.")
 
     def select_graph_elements(self, graph_elements: IRPCollection) -> None:
         """Selects multiple elements in the most recently opened diagram
@@ -2867,12 +2875,12 @@ class IRPApplication(IRPModelElement):
             str: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::getWebViewURL
+            com.telelogic.rhapsody.core.IRPApplication::getWebViewURL(long)
         """
-        return str(self.call_com(lambda: self._com.getWebViewURL(n_handle)))
+        raise NotImplementedError("getWebViewURL is not exposed by the registered pywin32 interface.")
 
     def set_web_view_url(self, n_handle: object, s_url: str) -> None:
         """Set the URL to a webview, Load the html file or URL of webpage
@@ -2882,12 +2890,12 @@ class IRPApplication(IRPModelElement):
             s_url: See JavaDoc for sUrl.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::setWebViewURL
+            com.telelogic.rhapsody.core.IRPApplication::setWebViewURL(long, java.lang.String)
         """
-        self.call_com(lambda: self._com.setWebViewURL(n_handle, s_url))
+        raise NotImplementedError("setWebViewURL is not exposed by the registered pywin32 interface.")
 
     def get_window_layout_list(self) -> IRPCollection:
         """Returns a collection of all the window layouts saved in the Rhapsody window layout location
@@ -2896,12 +2904,12 @@ class IRPApplication(IRPModelElement):
             IRPCollection: See JavaDoc.
 
         Raises:
-            RhapsodyRuntimeException: If the underlying COM call fails.
+            NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPApplication::getWindowLayoutList
+            com.telelogic.rhapsody.core.IRPApplication::getWindowLayoutList()
         """
-        return IRPCollection(self.call_com(lambda: self._com.getWindowLayoutList()))
+        raise NotImplementedError("getWindowLayoutList is not exposed by the registered pywin32 interface.")
 
     def write_to_output_window(self, title: str, output_str: str) -> None:
         """Writes text to Rhapsody's Output window

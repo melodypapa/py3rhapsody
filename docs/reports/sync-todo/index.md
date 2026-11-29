@@ -13,8 +13,8 @@ Execution ledger for the 19 committed interface reports under `docs/reports/<jav
 | Rows complete with deviation | 6 |
 | Rows open | 120 |
 | Step checks ticked | 345 / 1168 |
-| NotImplementedError evidence rows | 30 |
-| P0 blocker rows | 56 (19 interfaces) |
+| NotImplementedError evidence rows | 62 |
+| P0 blocker rows | 60 (23 interfaces) |
 | `verify_sync.py` sweep | 19 / 19 interfaces pass |
 ## Contents
 
@@ -37,8 +37,7 @@ were mapped to their legacy category by class name. All 146 tracked rows are pre
 | --- | --- | --- | --- |
 | [Group-activity.md](Group-activity.md) | `activity` | 12 | ⚠️ 4 complete with deviation · ✅ 8 archived |
 | [Group-application-1.md](Group-application-1.md) | `application` | 1 | ✅ all archived |
-| [Group-classifiers-1.md](Group-classifiers-1.md) | `classifiers` | 10 | ⬜ 9 open · ✅ 1 archived |
-| [Group-classifiers-2.md](Group-classifiers-2.md) | `classifiers` | 6 | ✅ all archived |
+| [Group-classifiers.md](Group-classifiers.md) | `classifiers` | 16 | ⬜ 9 open · ✅ 7 archived |
 | [Group-common.md](Group-common.md) | `common` | 7 | ⬜ 2 open · ⚠️ 1 complete with deviation · ✅ 4 archived |
 | [Group-containment-1.md](Group-containment-1.md) | `containment` | 10 | ⬜ 9 open · ✅ 1 archived |
 | [Group-containment-2.md](Group-containment-2.md) | `containment` | 1 | ✅ all archived |
@@ -233,6 +232,25 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | Interface | Python member | COM member | Basis | Evidence | Approved |
 | --- | --- | --- | --- | --- | --- |
 | IRPActor | `add_event_reception_with_event` | `addEventReceptionWithEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `allow_rmm_remote_oslc_links_load` | `allowRmmRemoteOslcLinksLoad` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `apply_window_layout` | `applyWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `create_embedded_web_view_window` | `createEmbeddedWebViewWindow` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `create_progress_bar` | `createProgressBar` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `delete_window_layout` | `deleteWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `export_window_layout` | `exportWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `get_helper_status` | `getHelperStatus` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `set_helper_status` | `setHelperStatus` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `import_window_layout` | `importWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `is_valid_web_view` | `isValidWebView` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `get_progress_bar` | `getProgressBar` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `remove_progress_bar` | `removeProgressBar` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `rename_window_layout` | `renameWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `reset_window_layout` | `resetWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `save_check_model_result` | `saveCheckModelResult` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `save_window_layout` | `saveWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `get_web_view_url` | `getWebViewURL` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `set_web_view_url` | `setWebViewURL` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `get_window_layout_list` | `getWindowLayoutList` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPActor | `update_contained_diagrams_on_server` | `updateContainedDiagramsOnServer` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPComponent | `get_path` | `getPath` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPComponent | `set_path` | `setPath` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |

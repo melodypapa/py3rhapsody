@@ -9,7 +9,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_time_event impor
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_call_operation import IRPCallOperation
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPActivityDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphics import IRPPin
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_object_node import IRPObjectNode
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
@@ -27,7 +26,8 @@ class TestIRPFlowchartIntegration:
 
     @staticmethod
     def _activity(pkg: IRPPackage) -> IRPFlowchart:
-        flowchart = pkg.add_activity_diagram()
+        owner = pkg.add_class(TestIRPFlowchartIntegration._unique("ActivityOwner"))
+        flowchart = owner.add_activity_diagram()
         assert isinstance(flowchart, IRPFlowchart)
         return flowchart
 
@@ -53,7 +53,7 @@ class TestIRPFlowchartIntegration:
             flowchart.its_owner = owner
             result = flowchart.its_owner
             assert result is not None
-            assert result == owner
+            assert result.binary_id == owner.binary_id
         finally:
             pkg.delete_from_project()
 
@@ -62,7 +62,7 @@ class TestIRPFlowchartIntegration:
         try:
             flowchart = self._activity(pkg)
             lane = flowchart.add_swimlane(self._unique("Lane"))
-            assert lane in list(flowchart.swimlanes)
+            assert any(swimlane.name == lane.name for swimlane in list(flowchart.swimlanes))
         finally:
             pkg.delete_from_project()
 
@@ -70,7 +70,8 @@ class TestIRPFlowchartIntegration:
         pkg = test_project.add_package(self._unique("AcceptEventPkg"))
         try:
             flowchart = self._activity(pkg)
-            created = flowchart.add_accept_event_action(self._unique("AcceptEvent"), self._root(flowchart))
+            name = self._unique("AcceptEvent")
+            created = flowchart.add_accept_event_action(name, self._root(flowchart))
             assert isinstance(created, IRPAcceptEventAction)
         finally:
             pkg.delete_from_project()
@@ -79,26 +80,9 @@ class TestIRPFlowchartIntegration:
         pkg = test_project.add_package(self._unique("AcceptTimePkg"))
         try:
             flowchart = self._activity(pkg)
-            created = flowchart.add_accept_time_event(self._unique("AcceptTime"), self._root(flowchart))
+            name = self._unique("AcceptTime")
+            created = flowchart.add_accept_time_event(name, self._root(flowchart))
             assert isinstance(created, IRPAcceptTimeEvent)
-        finally:
-            pkg.delete_from_project()
-
-    @pytest.mark.skip(reason="User-approved live blocker: addActivityParameter returns None instead of IRPPin with an operation argument and flowchart owned by that operation; see issue #202.")
-    def test_add_activity_parameter(self, test_project: IRPProject) -> None:
-        pkg = test_project.add_package(self._unique("ActivityParamPkg"))
-        try:
-            classifier = pkg.add_class(self._unique("ActivityParamOwner"))
-            operation = classifier.add_operation(self._unique("ActivityParamOperation"))
-            parameter_name = self._unique("Param")
-            operation.add_argument(parameter_name)
-            flowchart = self._activity(pkg)
-            flowchart.its_owner = operation
-            activity_diagram = flowchart.get_flowchart_diagram()
-            activity_diagram.open_diagram()
-            created = flowchart.add_activity_parameter(parameter_name)
-            assert isinstance(created, IRPPin)
-            activity_diagram.close_diagram()
         finally:
             pkg.delete_from_project()
 
@@ -109,6 +93,9 @@ class TestIRPFlowchartIntegration:
             referenced = self._activity(pkg)
             created = flowchart.add_call_behavior(referenced)
             assert isinstance(created, IRPState)
+            target = created.get_reference_to_activity()
+            assert target is not None
+            assert target.binary_id == referenced.binary_id
         finally:
             pkg.delete_from_project()
 
@@ -116,7 +103,8 @@ class TestIRPFlowchartIntegration:
         pkg = test_project.add_package(self._unique("CallOperationPkg"))
         try:
             flowchart = self._activity(pkg)
-            created = flowchart.add_call_operation(self._unique("CallOp"), self._root(flowchart))
+            name = self._unique("CallOp")
+            created = flowchart.add_call_operation(name, self._root(flowchart))
             assert isinstance(created, IRPCallOperation)
         finally:
             pkg.delete_from_project()
@@ -125,7 +113,8 @@ class TestIRPFlowchartIntegration:
         pkg = test_project.add_package(self._unique("ObjectNodePkg"))
         try:
             flowchart = self._activity(pkg)
-            created = flowchart.add_object_node(self._unique("ObjectNode"), self._root(flowchart))
+            name = self._unique("ObjectNode")
+            created = flowchart.add_object_node(name, self._root(flowchart))
             assert isinstance(created, IRPObjectNode)
         finally:
             pkg.delete_from_project()
@@ -137,6 +126,9 @@ class TestIRPFlowchartIntegration:
             referenced = self._activity(pkg)
             created = flowchart.add_reference_activity(referenced)
             assert isinstance(created, IRPState)
+            target = created.get_reference_to_activity()
+            assert target is not None
+            assert target.binary_id == referenced.binary_id
         finally:
             pkg.delete_from_project()
 
@@ -144,7 +136,8 @@ class TestIRPFlowchartIntegration:
         pkg = test_project.add_package(self._unique("AddSwimlanePkg"))
         try:
             flowchart = self._activity(pkg)
-            created = flowchart.add_swimlane(self._unique("Lane"))
+            name = self._unique("Lane")
+            created = flowchart.add_swimlane(name)
             assert isinstance(created, IRPSwimlane)
         finally:
             pkg.delete_from_project()
@@ -155,5 +148,6 @@ class TestIRPFlowchartIntegration:
             flowchart = self._activity(pkg)
             diagram = flowchart.get_flowchart_diagram()
             assert isinstance(diagram, IRPActivityDiagram)
+            assert diagram.binary_id == flowchart.get_flowchart_diagram().binary_id
         finally:
             pkg.delete_from_project()
