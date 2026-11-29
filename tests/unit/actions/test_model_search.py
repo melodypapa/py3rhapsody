@@ -7,6 +7,7 @@ IRPCollection (:434), ``set_search_text`` (:1593), ``set_search_scope_object``
 No COM in unit tests; no ``search_and_show_results`` (it opens a GUI dialog).
 """
 
+from typing import List
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -19,7 +20,7 @@ def _action() -> ModelSearchAction:
     return ModelSearchAction()
 
 
-def _app_with_results(results: "list[MagicMock]") -> MagicMock:
+def _app_with_results(results: List[object]) -> MagicMock:
     app = MagicMock()
     manager = app.get_search_manager.return_value
     collection = MagicMock()
@@ -97,3 +98,19 @@ def test_search_requires_text() -> None:
             action.execute(MagicMock(text="", scope=None, element_type=None, format="json"))
     assert exc_info.value.exit_code == 2
     assert exc_info.value.category == "validation"
+
+
+def test_search_accepts_already_wrapped_elements(capsys: pytest.CaptureFixture) -> None:
+    import json
+
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_class import IRPClass
+    from tests.unit.models.fakes import make_fake_element
+
+    action = _action()
+    fake = make_fake_element("Class", properties={"name": "Wrapped", "metaClass": "Class", "GUID": "g-1"})
+    app = _app_with_results([IRPClass(fake)])
+
+    with patch.object(action, "_connect_app", return_value=app):
+        action.execute(MagicMock(text="Wrapped", scope=None, element_type=None, format="json"))
+
+    assert json.loads(capsys.readouterr().out) == [{"name": "Wrapped", "meta_class": "Class", "guid": "g-1"}]

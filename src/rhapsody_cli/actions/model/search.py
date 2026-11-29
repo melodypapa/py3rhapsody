@@ -54,7 +54,9 @@ class ModelSearchAction(RootCommandAction, SessionAwareAction, ElementManagement
         rows: List[List[str]] = []
         payload: List[Dict[str, str]] = []
         for element in results:
-            wrapped = IRPModelElement.wrap(element)
+            # IRPSearchManager.search already returns wrapped model elements;
+            # re-wrapping a wrapper would try to read COM properties off it.
+            wrapped = element if isinstance(element, IRPModelElement) else IRPModelElement.wrap(element)
             if wrapped is None:
                 continue
             payload.append({"name": wrapped.name, "meta_class": wrapped.meta_class, "guid": wrapped.guid})

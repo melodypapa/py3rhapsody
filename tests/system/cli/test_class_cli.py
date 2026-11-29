@@ -55,7 +55,7 @@ class TestClassCLI:
             classes = json.loads(list_result.stdout)
             assert cls_name in classes
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_class_view_existing(self, cli_project: str) -> None:
         """Test viewing an existing class."""
@@ -70,7 +70,7 @@ class TestClassCLI:
             data = json.loads(result.stdout)
             assert data["name"] == cls_name
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_class_view_nonexistent(self, cli_project: str) -> None:
         """Test viewing a non-existent class returns error."""
@@ -82,7 +82,7 @@ class TestClassCLI:
             assert result.returncode != 0
             assert "error" in result.stderr.lower() or "failed" in result.stderr.lower()
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_class_list_in_package(self, cli_project: str) -> None:
         """Test listing classes in a package."""
@@ -100,7 +100,7 @@ class TestClassCLI:
             assert cls1_name in classes
             assert cls2_name in classes
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_class_delete_existing(self, cli_project: str) -> None:
         """Test deleting an existing class."""
@@ -110,7 +110,7 @@ class TestClassCLI:
         cls_path = self._create_class(pkg_path, cls_name)
 
         try:
-            result = _run_cli("class", "delete", "--path", cls_path)
+            result = _run_cli("class", "delete", "--path", cls_path, "--yes")
             assert result.returncode == 0, f"Failed: {result.stderr}"
 
             # Verify class is gone
@@ -119,7 +119,7 @@ class TestClassCLI:
             classes = json.loads(list_result.stdout)
             assert cls_name not in classes
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_class_delete_nonexistent(self, cli_project: str) -> None:
         """Test deleting a non-existent class returns error."""
@@ -127,11 +127,11 @@ class TestClassCLI:
         pkg_path = self._create_package(pkg_name)
 
         try:
-            result = _run_cli("class", "delete", "--path", f"{pkg_path}/NonExistent_{uuid.uuid4().hex[:8]}")
+            result = _run_cli("class", "delete", "--path", f"{pkg_path}/NonExistent_{uuid.uuid4().hex[:8]}", "--yes")
             assert result.returncode != 0
             assert "error" in result.stderr.lower() or "failed" in result.stderr.lower()
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_class_link_generalization(self, cli_project: str) -> None:
         """Test adding a generalization link between nested classes.
@@ -174,7 +174,7 @@ class TestClassCLI:
             view_result = _run_cli("class", "view", "--path", child_path, "--format", "json")
             assert view_result.returncode == 0
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_class_create_with_attributes(self, cli_project: str) -> None:
         """Test creating a class with attributes and operations in JSON."""
@@ -201,7 +201,7 @@ class TestClassCLI:
             assert "attr2" in data["attributes"]
             assert "op1" in data["operations"]
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_class_create_invalid_json(self, cli_project: str) -> None:
         """Test that invalid JSON input returns error."""
@@ -213,4 +213,4 @@ class TestClassCLI:
             assert result.returncode != 0
             assert "json" in result.stderr.lower() or "error" in result.stderr.lower()
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")

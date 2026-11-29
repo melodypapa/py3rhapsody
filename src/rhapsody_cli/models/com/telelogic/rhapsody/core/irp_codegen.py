@@ -406,8 +406,22 @@ class IRPRoundTrip(IRPModelElement):
         return IRPCollection(self.call_com(lambda: self._com.roundtripFile(filename, re_generate_file)))
 
 
+def _cast_search_manager_dispatch(com_obj: object) -> object:
+    """Cast a generic pywin dispatch to the concrete search-manager interface."""
+    try:
+        from win32com.client import CastTo, DispatchBaseClass
+    except ImportError:
+        return com_obj
+    if isinstance(com_obj, DispatchBaseClass):
+        return CastTo(com_obj, "IRPSearchManager")
+    return com_obj
+
+
 class IRPSearchManager(IRPModelElement):
     """Wraps ``IRPSearchManager``: used to carry out a search in a Rhapsody model."""
+
+    def __init__(self, com_obj: object) -> None:
+        super().__init__(_cast_search_manager_dispatch(com_obj))
 
     # IRPSearchManager method parity checklist:
     # [x] create_search_query            [x] impl  [x] docstring  [x] unit test  [ ] integration test
@@ -429,7 +443,7 @@ class IRPSearchManager(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchManager::createSearchQuery()
         """
-        return IRPSearchQuery(self.call_com(lambda: self._com.createSearchQuery()))
+        return IRPSearchQuery(self.call_com(lambda: self._com.CreateSearchQuery()))
 
     def search(self, p_search_query: "IRPSearchQuery") -> "IRPCollection":
         """Searches the model using the specified search query.
@@ -446,7 +460,7 @@ class IRPSearchManager(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchManager::search(com.telelogic.rhapsody.core.IRPSearchQuery pSearchQuery)
         """
-        return IRPCollection(self.call_com(lambda: self._com.search(p_search_query._com)))
+        return IRPCollection(self.call_com(lambda: self._com.Search(p_search_query._com)))
 
     def search_and_show_results(self, p_search_query: "IRPSearchQuery") -> None:
         """Searches the model using the specified search query, and shows the
@@ -461,7 +475,7 @@ class IRPSearchManager(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchManager::searchAndShowResults(com.telelogic.rhapsody.core.IRPSearchQuery pSearchQuery)
         """
-        self.call_com(lambda: self._com.searchAndShowResults(p_search_query._com))
+        self.call_com(lambda: self._com.SearchAndShowResults(p_search_query._com))
 
     def search_async(self, p_search_query: "IRPSearchQuery") -> None:
         """Searches the model asynchronously, allowing you to continue working
@@ -476,7 +490,7 @@ class IRPSearchManager(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchManager::searchAsync(com.telelogic.rhapsody.core.IRPSearchQuery pSearchQuery)
         """
-        self.call_com(lambda: self._com.searchAsync(p_search_query._com))
+        self.call_com(lambda: self._com.SearchAsync(p_search_query._com))
 
 
 class IRPSearchQuery(IRPModelElement):
@@ -1403,7 +1417,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::getSearchText()
         """
-        return str(self._get_method_or_property(self._com, "getSearchText", "searchText"))
+        return str(self.get_com_property(self._com, "searchText"))
 
     def get_view_include_model_elements(self) -> int:
         """Checks whether the query specifies that the search results should
@@ -1602,7 +1616,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::setSearchText(java.lang.String searchText)
         """
-        self.call_com(lambda: self._com.setSearchText(search_text))
+        self.set_com_property(self._com, "searchText", search_text)
 
     def set_view_include_model_elements(self, view_include_model_elements: int) -> None:
         """Specifies whether the search results should also include model

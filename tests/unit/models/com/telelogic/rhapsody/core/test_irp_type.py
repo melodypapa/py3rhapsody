@@ -1,5 +1,9 @@
 """Tests for rhapsody_cli.models.com.telelogic.rhapsody.core.irp_other_model.IRPType."""
 
+import sys
+from types import ModuleType
+from unittest.mock import Mock, patch
+
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type import IRPType
@@ -259,3 +263,25 @@ class TestRPType:
         t = IRPType(fake)
         t.typedef_multiplicity = "0..1"
         assert fake.typedefMultiplicity == "0..1"
+
+
+def test_type_constructor_casts_generic_pywin_dispatch_to_type_interface() -> None:
+    class RawDispatch:
+        pass
+
+    class TypedTypeDispatch:
+        pass
+
+    raw = RawDispatch()
+    typed = TypedTypeDispatch()
+    cast_to = Mock(return_value=typed)
+    client_module = ModuleType("win32com.client")
+    client_module.__dict__.update({"CastTo": cast_to, "DispatchBaseClass": RawDispatch})
+    parent_module = ModuleType("win32com")
+    parent_module.__dict__["client"] = client_module
+
+    with patch.dict(sys.modules, {"win32com": parent_module, "win32com.client": client_module}):
+        wrapped = IRPType(raw)
+
+    cast_to.assert_called_once_with(raw, "IRPType")
+    assert wrapped._com is typed

@@ -164,23 +164,23 @@ class TestImportTransaction:
                             action.execute(args)
         return mock_app
 
-    def test_import_wraps_in_undo_transaction(self) -> None:
+    def test_import_does_not_open_undo_transaction(self) -> None:
         action = ImportAction()
         args = MagicMock(path=None, file="in.yaml", no_save=False, strict=False, dry_run=False, format="table")
 
         app = self._execute(action, args)
 
-        app.start_undo_transaction.assert_called_once_with()
-        app.end_undo_transaction.assert_called_once_with()
+        app.start_undo_transaction.assert_not_called()
+        app.end_undo_transaction.assert_not_called()
         app.save_all.assert_called_once()
 
-    def test_transaction_closes_and_save_skipped_on_failure(self) -> None:
+    def test_failure_skips_save_all(self) -> None:
         action = ImportAction()
         args = MagicMock(path=None, file="in.yaml", no_save=False, strict=False, dry_run=False, format="table")
 
         app = self._execute(action, args, import_raises=True)
 
-        app.end_undo_transaction.assert_called_once_with()  # finally
+        app.end_undo_transaction.assert_not_called()
         app.save_all.assert_not_called()
 
     def test_no_save_skips_save_all_and_reports(self) -> None:

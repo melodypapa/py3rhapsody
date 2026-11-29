@@ -267,3 +267,29 @@ def test_update_contained_diagrams_on_server_raises_not_implemented_without_com_
         IRPOperation(fake).update_contained_diagrams_on_server(1)
 
     fake.updateContainedDiagramsOnServer.assert_not_called()
+
+
+def test_operation_constructor_casts_generic_pywin_dispatch() -> None:
+    import sys
+    from types import ModuleType
+    from unittest.mock import Mock, patch
+
+    class RawDispatch:
+        pass
+
+    class TypedDispatch:
+        pass
+
+    raw = RawDispatch()
+    typed = TypedDispatch()
+    cast_to = Mock(return_value=typed)
+    client_module = ModuleType("win32com.client")
+    client_module.__dict__.update({"CastTo": cast_to, "DispatchBaseClass": RawDispatch})
+    parent_module = ModuleType("win32com")
+    parent_module.__dict__["client"] = client_module
+
+    with patch.dict(sys.modules, {"win32com": parent_module, "win32com.client": client_module}):
+        wrapped = IRPOperation(raw)
+
+    cast_to.assert_called_once_with(raw, "IRPOperation")
+    assert wrapped._com is typed

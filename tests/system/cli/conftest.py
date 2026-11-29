@@ -10,7 +10,7 @@ import subprocess
 import sys
 import uuid
 from pathlib import Path
-from typing import Any, Generator, Optional
+from typing import Any, Generator, List, Optional
 from unittest.mock import patch
 
 import pytest
@@ -29,7 +29,19 @@ def _run_cli(*args: str) -> "subprocess.CompletedProcess[str]":
     Returns:
         CompletedProcess with stdout, stderr, returncode.
     """
-    cmd = [sys.executable, "-m", "rhapsody_cli.cli.main", *args]
+    # Global flags are accepted only before the command. Normalize callers that
+    # append ``--format`` after the subcommand so both styles work in tests.
+    remaining: List[str] = []
+    format_flag: List[str] = []
+    index = 0
+    while index < len(args):
+        if args[index] == "--format" and index + 1 < len(args) and args[index + 1] in {"json", "table", "csv"}:
+            format_flag = ["--format", args[index + 1]]
+            index += 2
+            continue
+        remaining.append(args[index])
+        index += 1
+    cmd = [sys.executable, "-m", "rhapsody_cli.cli.main", *format_flag, *remaining]
     return subprocess.run(
         cmd,
         capture_output=True,
@@ -117,6 +129,9 @@ def cli_project(test_project_dir: Path, cli_connection: None) -> Generator[str, 
 
     # Attach to existing Rhapsody instance (launched by cli_connection)
     app = RhapsodyApplication.connect(attach_only=True)
+    # Integration tests may have left edits in the shared project. Persist them
+    # before switching projects, otherwise Rhapsody shows a modal save dialog.
+    app.save_all()
     project = app.create_new_project(str(test_project_dir), project_name)
     if project is None:
         raise RuntimeError("Rhapsody did not report an active project after project creation")

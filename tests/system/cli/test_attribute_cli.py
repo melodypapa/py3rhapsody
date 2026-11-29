@@ -59,7 +59,7 @@ class TestAttributeCLI:
             attributes = json.loads(list_result.stdout)
             assert attr_name in attributes
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_attribute_view_existing(self, cli_project: str) -> None:
         """Test viewing an existing attribute via --path + --name."""
@@ -78,7 +78,7 @@ class TestAttributeCLI:
             data = json.loads(result.stdout)
             assert data["name"] == attr_name
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_attribute_view_nonexistent(self, cli_project: str) -> None:
         """Test viewing a non-existent attribute returns error."""
@@ -99,7 +99,7 @@ class TestAttributeCLI:
             assert result.returncode != 0
             assert "error" in result.stderr.lower() or "failed" in result.stderr.lower()
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_attribute_list_in_class(self, cli_project: str) -> None:
         """Test listing attributes in a class."""
@@ -119,7 +119,7 @@ class TestAttributeCLI:
             assert attr1_name in attributes
             assert attr2_name in attributes
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_attribute_delete_existing(self, cli_project: str) -> None:
         """Test deleting an existing attribute via --path + --name."""
@@ -132,7 +132,7 @@ class TestAttributeCLI:
             _run_cli("attribute", "create", "--path", cls_path, "--input", json.dumps({"name": attr_name}))
 
             # Delete uses --path <class_path> --name <attr_name> (NOT a combined path)
-            result = _run_cli("attribute", "delete", "--path", cls_path, "--name", attr_name)
+            result = _run_cli("attribute", "delete", "--path", cls_path, "--name", attr_name, "--yes")
             assert result.returncode == 0, f"Failed: {result.stderr}"
 
             # Verify attribute is gone
@@ -141,7 +141,7 @@ class TestAttributeCLI:
             attributes = json.loads(list_result.stdout)
             assert attr_name not in attributes
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_attribute_delete_nonexistent(self, cli_project: str) -> None:
         """Test deleting a non-existent attribute returns error."""
@@ -162,7 +162,7 @@ class TestAttributeCLI:
             assert result.returncode != 0
             assert "error" in result.stderr.lower() or "failed" in result.stderr.lower()
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")
 
     def test_attribute_create_invalid_json(self, cli_project: str) -> None:
         """Test that invalid JSON input returns error."""
@@ -175,4 +175,4 @@ class TestAttributeCLI:
             assert result.returncode != 0
             assert "json" in result.stderr.lower() or "error" in result.stderr.lower()
         finally:
-            _run_cli("package", "delete", "--path", pkg_path)
+            _run_cli("package", "delete", "--path", pkg_path, "--yes")

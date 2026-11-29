@@ -196,20 +196,20 @@ class TestRPSearchManager:
     def test_create_search_query_delegates_to_com(self) -> None:
         fake = make_fake_element("SearchManager")
         inner = make_fake_element("X", properties={"name": "y"})
-        fake.createSearchQuery.return_value = inner
+        fake.CreateSearchQuery.return_value = inner
         obj = IRPSearchManager(fake)
         result = obj.create_search_query()
-        fake.createSearchQuery.assert_called_once_with()
+        fake.CreateSearchQuery.assert_called_once_with()
         assert isinstance(result, IRPSearchQuery)
 
     def test_search_delegates_to_com(self) -> None:
         fake = make_fake_element("SearchManager")
         target = make_fake_element("X")
         inner = make_fake_element("X", properties={"name": "y"})
-        fake.search.return_value = make_fake_collection([inner])
+        fake.Search.return_value = make_fake_collection([inner])
         obj = IRPSearchManager(fake)
         result = obj.search(cast(IRPSearchQuery, IRPModelElement.wrap(target)))
-        fake.search.assert_called_once_with(target)
+        fake.Search.assert_called_once_with(target)
         assert isinstance(result, IRPCollection)
         assert len(result) == 1
 
@@ -218,14 +218,14 @@ class TestRPSearchManager:
         target = make_fake_element("X")
         obj = IRPSearchManager(fake)
         obj.search_and_show_results(cast(IRPSearchQuery, IRPModelElement.wrap(target)))
-        fake.searchAndShowResults.assert_called_once_with(target)
+        fake.SearchAndShowResults.assert_called_once_with(target)
 
     def test_search_async_delegates_to_com(self) -> None:
         fake = make_fake_element("SearchManager")
         target = make_fake_element("X")
         obj = IRPSearchManager(fake)
         obj.search_async(cast(IRPSearchQuery, IRPModelElement.wrap(target)))
-        fake.searchAsync.assert_called_once_with(target)
+        fake.SearchAsync.assert_called_once_with(target)
 
 
 class TestRPSearchQuery:
@@ -583,7 +583,7 @@ class TestRPSearchQuery:
 
     def test_get_search_text_delegates_to_com(self) -> None:
         fake = make_fake_element("SearchQuery")
-        fake.getSearchText.return_value = "value"
+        fake.searchText = "value"
         obj = IRPSearchQuery(fake)
         assert obj.get_search_text() == "value"
 
@@ -665,7 +665,7 @@ class TestRPSearchQuery:
         fake = make_fake_element("SearchQuery")
         obj = IRPSearchQuery(fake)
         obj.set_search_text("file.txt")
-        fake.setSearchText.assert_called_once_with("file.txt")
+        assert fake.searchText == "file.txt"
 
     def test_set_view_include_model_elements_delegates_to_com(self) -> None:
         fake = make_fake_element("SearchQuery")
@@ -725,3 +725,29 @@ class TestRPExternalCodeGeneratorInvoker:
         obj = IRPExternalCodeGeneratorInvoker(fake)
         obj.notify_generation_done()
         fake.notifyGenerationDone.assert_called_once_with()
+
+
+def test_search_manager_constructor_casts_generic_pywin_dispatch() -> None:
+    import sys
+    from types import ModuleType
+    from unittest.mock import Mock, patch
+
+    class RawDispatch:
+        pass
+
+    class TypedDispatch:
+        pass
+
+    raw = RawDispatch()
+    typed = TypedDispatch()
+    cast_to = Mock(return_value=typed)
+    client_module = ModuleType("win32com.client")
+    client_module.__dict__.update({"CastTo": cast_to, "DispatchBaseClass": RawDispatch})
+    parent_module = ModuleType("win32com")
+    parent_module.__dict__["client"] = client_module
+
+    with patch.dict(sys.modules, {"win32com": parent_module, "win32com.client": client_module}):
+        wrapped = IRPSearchManager(raw)
+
+    cast_to.assert_called_once_with(raw, "IRPSearchManager")
+    assert wrapped._com is typed
