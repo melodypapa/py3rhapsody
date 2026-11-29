@@ -94,7 +94,7 @@ Global flags `--format {table,json,csv}` and `-v/--verbose` are **strictly globa
 - Modify: `src/rhapsody_cli/cli/cli.py`
 - Create: `tests/unit/cli/test_output_envelope.py`
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 ```python
 """The CLI must expose a stable JSON envelope for agent consumers."""
@@ -147,17 +147,17 @@ def test_json_error_is_emitted_on_stderr(capsys: pytest.CaptureFixture) -> None:
 
 (The entry must be wired through a mocked `build_root_parser`: a bare `MagicMock` registry entry adds no subparser, so the real parser would reject the command word with `SystemExit(2)` before `entry.run` is ever reached — the pattern is `test_cli.py::test_main_runs_selected_entry`.)```
 
-- [ ] **Step 2: Run to verify FAIL**
+- [x] **Step 2: Run to verify FAIL**
 
 `pytest tests/unit/cli/test_output_envelope.py -v` — expected FAIL (`CliExecutionError` has no `category`/`hint`).
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 Extend `CliExecutionError` with `category: str = "execution"` and `hint: str = ""` (keyword-only after `exit_code`; keep `str(exc)` unchanged). In `main()`'s `except CliExecutionError as e` branch, when `namespace.format == "json"`, write one JSON object to **stderr** and exit with `e.exit_code`; otherwise keep the current `logger.error(str(e))` path unchanged. Use `json.dumps(..., default=str)`; never mix log lines into stdout. The generic `except Exception` branch gets the same treatment with `category="internal"`.
 
     **Exit-code convention (binding for every task; extend only with new values):** `0` success · `1` generic execution failure (unchanged default) · `2` usage/validation error (argparse and `category="validation"`) · `3` diagnostics failed critical checks (`doctor`) · `130` interrupt (Ctrl+C, unchanged).
 
-- [ ] **Step 4: Verify & commit**
+- [x] **Step 4: Verify & commit**
 
 `scripts/ci-local.sh`
 
@@ -172,10 +172,10 @@ git commit -m "feat(cli): structured error envelope for JSON output"
 - Modify: `src/rhapsody_cli/actions/session/status.py`, `tests/unit/actions/test_session_action.py` (existing `TestStatusAction` asserts the current table lines)
 - Create: `tests/unit/actions/test_status_output.py`
 
-- [ ] **Step 1: Failing tests** — `status --format json` returns a JSON object with keys `connected`, `session` (dict or null), `rhapsody` (`running`, `version`, `active_project`, `hidden_ui`); with no session, `{"connected": false, ...}` still parses. Mock `SessionManager.load` and `RhapsodyApplication.connect`; never touch COM.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — first promote the shared renderer: move `_render_output` / `_print_formatted_output` (and the `output_format` default) from `RhapsodyContextAction` to `AbstractAction`, so `RootCommandAction` children (`status`, `doctor`, `version`, `help`) inherit formatted output with no MRO tricks. Then `execute()` builds one `payload` dict and calls `self._print_formatted_output(payload, ["Field", "Value"], rows`). **The live probe already exists** (`status.py:55-61`: `connect(attach_only=True)`, fail-soft via `except RhapsodyConnectionError`) — Task 2 restructures it into payload keys (`rhapsody.running`, `rhapsody.version`), it does not add a probe. Keep the exact human-readable text for `table` mode byte-identical: `test_session_action.py::TestStatusAction` asserts those lines (it already patches `session.status.RhapsodyApplication.connect`), so that file is updated in this task. Success outputs stay **bare payloads** — the `{ok: ...}` envelope is error-only (see decision log); `status` must keep not failing on a stopped server.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — `status --format json` returns a JSON object with keys `connected`, `session` (dict or null), `rhapsody` (`running`, `version`, `active_project`, `hidden_ui`); with no session, `{"connected": false, ...}` still parses. Mock `SessionManager.load` and `RhapsodyApplication.connect`; never touch COM.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — first promote the shared renderer: move `_render_output` / `_print_formatted_output` (and the `output_format` default) from `RhapsodyContextAction` to `AbstractAction`, so `RootCommandAction` children (`status`, `doctor`, `version`, `help`) inherit formatted output with no MRO tricks. Then `execute()` builds one `payload` dict and calls `self._print_formatted_output(payload, ["Field", "Value"], rows`). **The live probe already exists** (`status.py:55-61`: `connect(attach_only=True)`, fail-soft via `except RhapsodyConnectionError`) — Task 2 restructures it into payload keys (`rhapsody.running`, `rhapsody.version`), it does not add a probe. Keep the exact human-readable text for `table` mode byte-identical: `test_session_action.py::TestStatusAction` asserts those lines (it already patches `session.status.RhapsodyApplication.connect`), so that file is updated in this task. Success outputs stay **bare payloads** — the `{ok: ...}` envelope is error-only (see decision log); `status` must keep not failing on a stopped server.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/actions/session/status.py tests/unit/actions/test_status_output.py
@@ -191,10 +191,10 @@ git commit -m "feat(cli): status supports JSON output and live probes"
 - Modify: `tests/unit/exchange/test_exporter.py`, `tests/unit/exchange/test_importer.py`
 - Create: `tests/unit/actions/test_exchange_payload.py`
 
-- [ ] **Step 1: Failing tests** — `export()` keeps returning the YAML dict **unchanged in shape** (file schema stays version 1 — stats live in command output, never in the file) but the exporter also exposes stats: `element_count` and `skipped: [{name, meta_class}]` for every dispatch miss; `import_template()` returns `{"created": int, "found": int, "skipped": int, "warnings": [str]}` — each `find_or_create_*` records which happened (created vs found-by-name; the merge is already idempotent). CLI payloads: export → `{file, scope_path, elements, skipped}`; import → `{file, target_path, created, found, warnings, saved}`. Table mode renders the same data as summary rows; `--format json` emits the bare payload (decision log).
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — the 14 `find_or_create_*` methods each record created-vs-found (mechanical one-liners); `_process_element` collects per-element warnings instead of only logging them; both transfer and project actions render the payload through the shared renderer (Task 2's `AbstractAction` promotion is a prerequisite — execute Task 2 first).
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — `export()` keeps returning the YAML dict **unchanged in shape** (file schema stays version 1 — stats live in command output, never in the file) but the exporter also exposes stats: `element_count` and `skipped: [{name, meta_class}]` for every dispatch miss; `import_template()` returns `{"created": int, "found": int, "skipped": int, "warnings": [str]}` — each `find_or_create_*` records which happened (created vs found-by-name; the merge is already idempotent). CLI payloads: export → `{file, scope_path, elements, skipped}`; import → `{file, target_path, created, found, warnings, saved}`. Table mode renders the same data as summary rows; `--format json` emits the bare payload (decision log).
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — the 14 `find_or_create_*` methods each record created-vs-found (mechanical one-liners); `_process_element` collects per-element warnings instead of only logging them; both transfer and project actions render the payload through the shared renderer (Task 2's `AbstractAction` promotion is a prerequisite — execute Task 2 first).
+- [x] **Step 4: Gate & commit**
 
 ```bash
 scripts/ci-local.sh
@@ -209,10 +209,10 @@ git commit -m "feat(cli): machine-readable exchange result payloads and fidelity
 - Modify: `src/rhapsody_cli/actions/session/__init__.py`, `src/rhapsody_cli/cli/cli.py`
 - Create: `tests/unit/actions/test_doctor.py`
 
-- [ ] **Step 1: Failing tests** — checks dict has keys `python`, `session_file`, `session_valid`, `rhapsody_running`, `version`, `active_project`, `license_hint`; each check is `{ok: bool, detail: str}`; exit code 0 when all critical checks pass, 3 otherwise; deterministic under mocked `SessionManager` / `RhapsodyApplication`.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — `DoctorAction(RootCommandAction)`, `command_id="doctor"`, registered in `build_registry()`. Reuse `get_application_status()` / `active_project()` / `version()` / `is_hidden_ui()` wrappers; report a `license_hint` derived from connection failure text (do not guess a licence-specific HRESULT). No COM calls on non-Windows are attempted in unit tests because everything is injected.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — checks dict has keys `python`, `session_file`, `session_valid`, `rhapsody_running`, `version`, `active_project`, `license_hint`; each check is `{ok: bool, detail: str}`; exit code 0 when all critical checks pass, 3 otherwise; deterministic under mocked `SessionManager` / `RhapsodyApplication`.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — `DoctorAction(RootCommandAction)`, `command_id="doctor"`, registered in `build_registry()`. Reuse `get_application_status()` / `active_project()` / `version()` / `is_hidden_ui()` wrappers; report a `license_hint` derived from connection failure text (do not guess a licence-specific HRESULT). No COM calls on non-Windows are attempted in unit tests because everything is injected.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/actions/session/doctor.py src/rhapsody_cli/actions/session/__init__.py src/rhapsody_cli/cli/cli.py tests/unit/actions/test_doctor.py
@@ -228,14 +228,14 @@ git commit -m "feat(cli): add doctor command for environment diagnostics"
 - Create: `src/rhapsody_cli/cli/schema.py`, `src/rhapsody_cli/data/pywin32_authority.json`, `tests/unit/cli/test_schema.py`, `src/rhapsody_cli/actions/session/help.py`
 - Modify: `src/rhapsody_cli/cli/cli.py`, `pyproject.toml`, `docs/reports/` sync note
 
-- [ ] **Step 0: Catalog packaging** — make the decision above real (move + `package-data` + loader swap) with its own failing test (`lookup` works with `docs/` absent, simulating an installed wheel). Gate & commit before any command work.
-- [ ] **Step 0b: schema scope** — the loader exposes not only `catalog` but `documented_unavailable` (JavaDoc members the registered pywin32 interface does not expose — the runtime stubs raise `NotImplementedError`) and `documented_aliases`. `lookup_member` reports `kind: "unavailable"` for the former so agents never discover a stub by calling it.
-- [ ] **Step 0c: `help` reads the global flag** — the command is `help`; JSON output is selected by `rhapsody-cli --format json help`. No per-subcommand `--json` flag (locked global-flag decision, 2026-11-27).
+- [x] **Step 0: Catalog packaging** — make the decision above real (move + `package-data` + loader swap) with its own failing test (`lookup` works with `docs/` absent, simulating an installed wheel). Gate & commit before any command work.
+- [x] **Step 0b: schema scope** — the loader exposes not only `catalog` but `documented_unavailable` (JavaDoc members the registered pywin32 interface does not expose — the runtime stubs raise `NotImplementedError`) and `documented_aliases`. `lookup_member` reports `kind: "unavailable"` for the former so agents never discover a stub by calling it.
+- [x] **Step 0c: `help` reads the global flag** — the command is `help`; JSON output is selected by `rhapsody-cli --format json help`. No per-subcommand `--json` flag (locked global-flag decision, 2026-11-27).
 
-- [ ] **Step 1: Failing tests** — `build_command_catalog(registry)` returns sorted `{name, help, arguments}` entries from the real root parser; `lookup_member("IRPApplication", "checkModel")` returns `{"interface": ..., "member": ..., "kind": "method", "source": "pywin32_authority.json"}`; `lookup_member("IRPClass", "setIsAbstract")` (a documented-unavailable stub) returns `kind: "unavailable"`; unknown interface/member raises `CliExecutionError(category="validation", exit_code=2)`; works with no pywin32 / no COM installed and with `docs/` deleted (packaged catalog).
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — pure-offline functions reading the **packaged** catalog (`src/rhapsody_cli/data/pywin32_authority.json`) via `importlib.resources` — never a project-root-relative path, which breaks in installed wheels (no runtime COM probing, per `AGENTS.md`). `help` prints the command catalog, JSON selected by the global `--format json`; `schema` is a root command printing `OutputFormatter.json_format(...)`. Parse `<Interface>.<member>` strictly; document that existence is from Javadoc, method/property kind from the authority JSON, and that `kind: "unavailable"` rows are runtime stubs.
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — `build_command_catalog(registry)` returns sorted `{name, help, arguments}` entries from the real root parser; `lookup_member("IRPApplication", "checkModel")` returns `{"interface": ..., "member": ..., "kind": "method", "source": "pywin32_authority.json"}`; `lookup_member("IRPClass", "setIsAbstract")` (a documented-unavailable stub) returns `kind: "unavailable"`; unknown interface/member raises `CliExecutionError(category="validation", exit_code=2)`; works with no pywin32 / no COM installed and with `docs/` deleted (packaged catalog).
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — pure-offline functions reading the **packaged** catalog (`src/rhapsody_cli/data/pywin32_authority.json`) via `importlib.resources` — never a project-root-relative path, which breaks in installed wheels (no runtime COM probing, per `AGENTS.md`). `help` prints the command catalog, JSON selected by the global `--format json`; `schema` is a root command printing `OutputFormatter.json_format(...)`. Parse `<Interface>.<member>` strictly; document that existence is from Javadoc, method/property kind from the authority JSON, and that `kind: "unavailable"` rows are runtime stubs.
+- [x] **Step 4: Gate & commit**
 
 ```bash
 scripts/ci-local.sh
@@ -251,17 +251,17 @@ git commit -m "feat(cli): add offline help and schema introspection over the pac
 - Create: `src/rhapsody_cli/config.py`, `tests/unit/test_config.py`
 - Modify: `src/rhapsody_cli/cli/cli.py`, `src/rhapsody_cli/actions/session/connect.py` (`_get_timeout` delegates to the shared loader; behaviour-identical)
 
-- [ ] **Step 1: Failing tests** — `load_config()` returns keys from `SessionManager.SESSION_DIR / "config.json"`, ignores unknown keys, and **preserves the documented priority chain** (flag > file > `RHAPSODY_CLI_TIMEOUT` env > default) as a pure, injectable function; `init_config(...)` writes valid JSON, refuses to overwrite without `--force`, rejects `default_format` outside `{table,json,csv}`. Keys: `attach_only`, `timeout_minutes`, `hidden_ui`, `default_format` — **no `prog_id`** (no facade plumbing; revisit only with an explicit `RhapsodyApplication.connect(prog_id=...)` change). Use `tmp_path`/monkeypatched `SESSION_DIR`; no COM.
-- [ ] **Step 2: Run to verify FAIL.**
-- [ ] **Step 3: Implement** — extract the resolution chain from `_get_timeout` into `config.py` verbatim (all four tiers, warnings included), then generalize to all keys; `connect` keeps its CLI flags and calls the loader; `config init` is a root action writing the same file the chain already reads. Keep the session file format untouched and `RHAPSODY_CLI_TIMEOUT` working (it is load-bearing today).
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 1: Failing tests** — `load_config()` returns keys from `SessionManager.SESSION_DIR / "config.json"`, ignores unknown keys, and **preserves the documented priority chain** (flag > file > `RHAPSODY_CLI_TIMEOUT` env > default) as a pure, injectable function; `init_config(...)` writes valid JSON, refuses to overwrite without `--force`, rejects `default_format` outside `{table,json,csv}`. Keys: `attach_only`, `timeout_minutes`, `hidden_ui`, `default_format` — **no `prog_id`** (no facade plumbing; revisit only with an explicit `RhapsodyApplication.connect(prog_id=...)` change). Use `tmp_path`/monkeypatched `SESSION_DIR`; no COM.
+- [x] **Step 2: Run to verify FAIL.**
+- [x] **Step 3: Implement** — extract the resolution chain from `_get_timeout` into `config.py` verbatim (all four tiers, warnings included), then generalize to all keys; `connect` keeps its CLI flags and calls the loader; `config init` is a root action writing the same file the chain already reads. Keep the session file format untouched and `RHAPSODY_CLI_TIMEOUT` working (it is load-bearing today).
+- [x] **Step 4: Gate & commit**
 
 ```bash
 scripts/ci-local.sh
 git add src/rhapsody_cli/config.py src/rhapsody_cli/cli/cli.py src/rhapsody_cli/actions/session/connect.py tests/unit/test_config.py
 git commit -m "feat(cli): consolidate config resolution and persist connection defaults with config init"
 ```
-- [ ] **Step 4: Gate & commit**
+- [x] **Step 4: Gate & commit**
 
 ```bash
 git add src/rhapsody_cli/config.py src/rhapsody_cli/cli/cli.py src/rhapsody_cli/actions/session/connect.py tests/unit/test_config.py
