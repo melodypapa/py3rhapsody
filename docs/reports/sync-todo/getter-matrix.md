@@ -824,3 +824,9 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
+
+## IRPStateVertex
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `parent` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_state_vertex.py::test_parent` | identity/value | OK |

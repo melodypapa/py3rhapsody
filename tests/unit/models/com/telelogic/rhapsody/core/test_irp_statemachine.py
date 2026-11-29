@@ -2,9 +2,10 @@
 
 from typing import TYPE_CHECKING, cast
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPState, IRPStateVertex
+from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPState
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state_vertex import IRPStateVertex
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
 if TYPE_CHECKING:
@@ -12,80 +13,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_swimlane import IRPSwimlane
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_transition import IRPTransition
-
-
-class TestRPStateVertex:
-    def test_is_model_element(self) -> None:
-        fake = make_fake_element("StateVertex", properties={"name": "SV1"})
-        sv = IRPStateVertex(fake)
-        assert isinstance(sv, IRPModelElement)
-        assert sv.name == "SV1"
-
-    def test_add_flow_delegates_and_wraps(self) -> None:
-        fake = make_fake_element("StateVertex")
-        to = make_fake_element("StateVertex", properties={"name": "Target"})
-        result = make_fake_element("Transition", properties={"name": "Flow1"})
-        fake.addFlow.return_value = result
-        sv = IRPStateVertex(fake)
-        wrapped = sv.add_flow("ControlFlow", IRPStateVertex(to))
-        assert wrapped.name == "Flow1"
-        fake.addFlow.assert_called_once_with("ControlFlow", to)
-
-    def test_add_transition_delegates_and_wraps(self) -> None:
-        fake = make_fake_element("StateVertex")
-        to = make_fake_element("StateVertex", properties={"name": "Target"})
-        result = make_fake_element("Transition", properties={"name": "T1"})
-        fake.addTransition.return_value = result
-        sv = IRPStateVertex(fake)
-        wrapped = sv.add_transition(IRPStateVertex(to))
-        assert wrapped.name == "T1"
-        fake.addTransition.assert_called_once_with(to)
-
-    def test_delete_transition_delegates(self) -> None:
-        fake = make_fake_element("StateVertex")
-        trans = make_fake_element("Transition", properties={"name": "T1"})
-        fake.deleteTransition.return_value = None
-        sv = IRPStateVertex(fake)
-        sv.delete_transition(cast("IRPTransition", IRPModelElement(trans)))
-        fake.deleteTransition.assert_called_once_with(trans)
-
-    def test_get_in_transitions_returns_collection(self) -> None:
-        fake = make_fake_element("StateVertex")
-        trans = make_fake_element("Transition", properties={"name": "T1"})
-        fake.getInTransitions.return_value = make_fake_collection([trans])
-        sv = IRPStateVertex(fake)
-        result = sv.get_in_transitions()
-        assert isinstance(result, IRPCollection)
-
-    def test_get_out_transitions_returns_collection(self) -> None:
-        fake = make_fake_element("StateVertex")
-        trans = make_fake_element("Transition", properties={"name": "T1"})
-        fake.getOutTransitions.return_value = make_fake_collection([trans])
-        sv = IRPStateVertex(fake)
-        result = sv.get_out_transitions()
-        assert isinstance(result, IRPCollection)
-
-    def test_get_parent_wraps_result(self) -> None:
-        fake = make_fake_element("StateVertex")
-        parent = make_fake_element("State", properties={"name": "Parent"})
-        fake.getParent.return_value = parent
-        sv = IRPStateVertex(fake)
-        result = sv.get_parent()
-        assert isinstance(result, IRPState)
-        assert result.name == "Parent"
-
-    def test_set_parent_delegates(self) -> None:
-        fake = make_fake_element("StateVertex")
-        parent = make_fake_element("State", properties={"name": "Parent"})
-        fake.setParent.return_value = None
-        sv = IRPStateVertex(fake)
-        sv.set_parent(IRPState(parent))
-        fake.setParent.assert_called_once_with(parent)
-
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("StateVertex", properties={"name": "SV1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPStateVertex)
 
 
 class TestRPState:
