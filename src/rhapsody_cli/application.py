@@ -82,7 +82,7 @@ class RhapsodyApplication(IRPApplication):
         return cls(com_obj)
 
     @classmethod
-    def connect(cls, attach_only: bool = False, show_gui: bool = True) -> "RhapsodyApplication":
+    def connect(cls, attach_only: bool = False, show_gui: bool = True, launch_only: bool = False) -> "RhapsodyApplication":
         """Connect to Rhapsody, trying attach first with fallback to launch.
 
         Args:
@@ -91,15 +91,18 @@ class RhapsodyApplication(IRPApplication):
             show_gui: When a new instance is launched, controls whether its
                 GUI window is visible. Ignored when attaching to a running
                 instance.
+            launch_only: If True, always launch a new instance and never
+                attach (agent-UX Task 9: explicit ``--as launch`` intent).
 
         Returns:
             A RhapsodyApplication wrapping the connected COM object.
         """
-        try:
-            return cls._attach()
-        except RhapsodyConnectionError:
-            if attach_only:
-                raise
+        if not launch_only:
+            try:
+                return cls._attach()
+            except RhapsodyConnectionError:
+                if attach_only:
+                    raise
         app = cls._launch()
         if show_gui:
             app.set_hidden_ui(False)
