@@ -230,3 +230,41 @@ class TestImportDryRun:
         assert payload["dry_run"] is True
         assert payload["elements_by_type"] == {"Package": 1, "Class": 2}
         assert payload["total"] == 3
+
+
+class TestImportStrict:
+    """Task 10c: --strict fails all-at-once when references are unresolved."""
+
+    def test_strict_raises_with_unresolved_report(self) -> None:
+        action = ImportAction()
+        args = MagicMock(path=None, file="in.yaml", no_save=True, strict=True, dry_run=False, format="json")
+        stats = {"created": 1, "found": 0, "skipped": 0, "warnings": [], "unresolved": [{"name": "Missing"}]}
+
+        with patch.object(action, "_connect_app", return_value=MagicMock()):
+            with patch.object(action, "_resolve_and_validate_package", return_value=MagicMock()):
+                with patch("rhapsody_cli.actions.transfer.importer.RhapsodyImporter") as mock_importer_cls:
+                    with patch("rhapsody_cli.actions.transfer.importer.RhapsodyYaml"):
+                        mock_importer_cls.return_value.import_template.return_value = stats
+                        with pytest.raises(CliExecutionError) as exc_info:
+                            action.execute(args)
+
+        assert exc_info.value.exit_code == 1
+        assert "1 unresolved" in str(exc_info.value)
+
+    def test_non_strict_completes_with_unresolved_reported(self, capsys: pytest.CaptureFixture) -> None:
+        import json as _json
+
+        action = ImportAction()
+        args = MagicMock(path=None, file="in.yaml", no_save=True, strict=False, dry_run=False, format="json")
+        stats = {"created": 1, "found": 0, "skipped": 0, "warnings": [], "unresolved": [{"name": "Missing"}]}
+
+        with patch.object(action, "_connect_app", return_value=MagicMock()):
+            with patch.object(action, "_resolve_and_validate_package", return_value=MagicMock()):
+                with patch("rhapsody_cli.actions.transfer.importer.RhapsodyImporter") as mock_importer_cls:
+                    with patch("rhapsody_cli.actions.transfer.importer.RhapsodyYaml"):
+                        mock_importer_cls.return_value.import_template.return_value = stats
+                        action.execute(args)
+
+        payload = _json.loads(capsys.readouterr().out)
+        assert payload["unresolved"] == [{"name": "Missing"}]
+        assert payload["saved"] is False

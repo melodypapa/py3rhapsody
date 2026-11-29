@@ -714,3 +714,56 @@ class TestImportStats:
             stats = importer.import_template(data, root)
 
         assert any("Missing" in warning for warning in cast(List[str], stats["warnings"]))
+
+
+class TestTwoPhaseImport:
+    """Task 10c: phase 1 creates structure, phase 2 wires references.
+
+    Discriminator: resolve_classifier consults a registry that only
+    find_or_create_* populates. Single-pass: the Operation's extras run
+    before MyType exists -> resolve fails -> op.returns is never set.
+    Two-phase: extras run after all creation -> resolve succeeds.
+    """
+
+    def test_forward_type_reference_binds(self) -> None:
+        importer = _make_importer()
+        root = MagicMock()
+        root.get_nested_elements.return_value = []
+        registry: Dict[str, MagicMock] = {}
+        add_order: List[str] = []
+
+        def add_new_aggr(meta_class: str, name: str) -> MagicMock:
+            element = MagicMock()
+            element.get_nested_elements.return_value = []
+            element.add_new_aggr = add_new_aggr
+            element.add_global_function = add_new_aggr
+            add_order.append(name)
+            registry[name] = element
+            return element
+
+        root.add_new_aggr = add_new_aggr
+
+        def fake_find_by_name(parent: object, meta_class: str, name: str) -> object:
+            return registry.get(name)
+
+        with patch.object(importer, "find_child_by_name", side_effect=fake_find_by_name):
+            with patch.object(importer, "resolve_classifier", side_effect=lambda name: registry.get(name)):
+                data = {
+                    "version": 1,
+                    "rhapsody-model": [
+                        {
+                            "name": "Cls",
+                            "type": "Class",
+                            "children": [
+                                {"name": "op", "type": "Operation", "return_type": "MyType"},
+                            ],
+                        },
+                        {"name": "MyType", "type": "Type"},
+                    ],
+                }
+                stats = importer.import_template(data, root)
+
+        assert add_order == ["Cls", "op", "MyType"]  # file order preserved in phase 1
+        op = registry["op"]
+        assert op.returns is registry["MyType"]  # binding happened (attribute assignment)
+        assert stats["unresolved"] == []

@@ -8,7 +8,7 @@ SWR_XCH_009: Error Handling and Skip-on-Unsupported
 """
 
 import logging
-from typing import Dict, List, Optional, cast
+from typing import Dict, List, Optional, Tuple, cast
 
 from rhapsody_cli.exceptions import CliExecutionError
 from rhapsody_cli.exchange.core import RhapsodyModelHelper
@@ -29,13 +29,19 @@ class RhapsodyImporter(RhapsodyModelHelper):
     def import_template(self, data: Dict[str, object], root_element: IRPModelElement) -> Dict[str, object]:
         """Import elements from data['rhapsody-model'] as children of root_element.
 
+        Two-phase (Task 10c): phase 1 creates the whole structure in file
+        order; phase 2 applies the type-specific reference wiring — by then
+        every name the file declares exists, so forward references (a Type
+        declared after the Operation using it) bind instead of silently
+        dropping.
+
         Args:
             data: Parsed YAML dict (must have version and rhapsody-model keys).
             root_element: Container to import into (project root or package).
 
         Returns:
-            A stats dict: ``created``, ``found``, ``skipped`` counts and the
-            collected ``warnings`` list.
+            A stats dict: ``created``, ``found``, ``skipped`` counts,
+            the collected ``warnings`` list, and ``unresolved`` references.
 
         Raises:
             CliExecutionError: If schema version does not match SCHEMA_VERSION.
@@ -43,59 +49,101 @@ class RhapsodyImporter(RhapsodyModelHelper):
         version = data.get(VERSION_KEY)
         if version != SCHEMA_VERSION:
             raise CliExecutionError(f"Unsupported schema version: {version} (expected {SCHEMA_VERSION})")
-        self.exchange_stats: Dict[str, object] = {"created": 0, "found": 0, "skipped": 0, "warnings": []}
+        self.exchange_stats: Dict[str, object] = {"created": 0, "found": 0, "skipped": 0, "warnings": [], "unresolved": []}
         self.project = root_element  # type: ignore[assignment]
+        triples: List[Tuple[IRPModelElement, Dict[str, object], Optional[IRPModelElement]]] = []
         for spec in cast(List[Dict[str, object]], data.get(RHAPSODY_MODEL_KEY, [])):
-            self._process_element(root_element, spec)
+            self._create_tree(root_element, spec, triples)
+        for parent, spec, element in triples:
+            self._wire_element(parent, spec, element)
         return self.exchange_stats
 
-    def _process_element(self, parent: IRPModelElement, spec: Dict[str, object]) -> Optional[IRPModelElement]:
-        """Dispatch a single element spec to find_or_create_<type>, then apply extras.
+    def _warn(self, message: str, *args: object) -> None:
+        """Log a warning and collect it into the import stats payload.
 
-        Args:
-            parent: Container element to create under.
-            spec: Element spec dict (must have 'name' and 'type').
-
-        Returns:
-            The created/existing element, or None if the type is unsupported.
+        Degrades to log-only when called outside a full import (no stats).
         """
+        logger.warning(message, *args)
+        stats = getattr(self, "exchange_stats", None)
+        if stats is not None:
+            try:
+                stats["warnings"].append(str(message) % args if args else str(message))
+            except TypeError:
+                stats["warnings"].append(str(message))
+
+    def resolve_classifier(self, name: str) -> Optional[IRPModelElement]:
+        """Resolve a classifier by name, recording misses in the stats payload.
+
+        Overrides the helper so every reference site (return_type, data_type,
+        relations, ports, …) reports unresolved names instead of only logging.
+        """
+        element = super().resolve_classifier(name)
+        if element is None:
+            stats = getattr(self, "exchange_stats", None)
+            if stats is not None:
+                stats["unresolved"].append({"name": name})
+        return element
+
+    def _create_tree(
+        self,
+        parent: IRPModelElement,
+        spec: Dict[str, object],
+        triples: "List[Tuple[IRPModelElement, Dict[str, object], Optional[IRPModelElement]]]",
+    ) -> None:
+        """Phase 1: create this element and recursively create its children."""
+        element = self._create_element(parent, spec)
+        triples.append((parent, spec, element))
+        if element is None:
+            return
+        element_type = cast(str, spec["type"])
+        if element_type in ("Package", "Class", "Type"):
+            for child_spec in cast(List[Dict[str, object]], spec.get("children", [])):
+                self._create_tree(element, child_spec, triples)
+
+    def _create_element(self, parent: IRPModelElement, spec: Dict[str, object]) -> Optional[IRPModelElement]:
+        """Phase 1: dispatch a single spec to find_or_create_<type> (no wiring)."""
         element_type = cast(str, spec["type"])
         name = cast(str, spec["name"])
 
         if element_type == "Package":
-            element = self.find_or_create_package(parent, name)
-        elif element_type == "Class":
-            element = self.find_or_create_class(parent, name)
-        elif element_type == "Operation":
-            element = self.find_or_create_operation(parent, name)
-        elif element_type == "Attribute":
-            element = self.find_or_create_attribute(parent, name)
-        elif element_type == "Argument":
-            element = self.find_or_create_argument(parent, name)
-        elif element_type == "Type":
-            element = self.find_or_create_type(parent, name, cast(Optional[str], spec.get("kind")))
-        elif element_type == "Object":
-            element = self.find_or_create_object(parent, name)
-        elif element_type == "EnumerationLiteral":
-            element = self.find_or_create_enumeration_literal(parent, name)
-        elif element_type == "Dependency":
-            element = self.find_or_create_dependency(parent, name)
-        elif element_type == "Generalization":
-            element = self.find_or_create_generalization(parent, name)
-        elif element_type == "Relation":
-            element = self.find_or_create_relation(parent, name)
-        elif element_type == "Port":
-            element = self.find_or_create_port(parent, name)
-        elif element_type == "Event":
-            element = self.find_or_create_event(parent, name)
-        elif element_type == "EventReception":
-            element = self.find_or_create_event_reception(parent, name)
-        else:
-            logger.warning("Unsupported element type '%s'; skipping", element_type)
-            stats = getattr(self, "exchange_stats", None)
-            if stats is not None:
-                stats["skipped"] += 1
-            return None
+            return self.find_or_create_package(parent, name)
+        if element_type == "Class":
+            return self.find_or_create_class(parent, name)
+        if element_type == "Operation":
+            return self.find_or_create_operation(parent, name)
+        if element_type == "Attribute":
+            return self.find_or_create_attribute(parent, name)
+        if element_type == "Argument":
+            return self.find_or_create_argument(parent, name)
+        if element_type == "Type":
+            return self.find_or_create_type(parent, name, cast(Optional[str], spec.get("kind")))
+        if element_type == "Object":
+            return self.find_or_create_object(parent, name)
+        if element_type == "EnumerationLiteral":
+            return self.find_or_create_enumeration_literal(parent, name)
+        if element_type == "Dependency":
+            return self.find_or_create_dependency(parent, name)
+        if element_type == "Generalization":
+            return self.find_or_create_generalization(parent, name)
+        if element_type == "Relation":
+            return self.find_or_create_relation(parent, name)
+        if element_type == "Port":
+            return self.find_or_create_port(parent, name)
+        if element_type == "Event":
+            return self.find_or_create_event(parent, name)
+        if element_type == "EventReception":
+            return self.find_or_create_event_reception(parent, name)
+        logger.warning("Unsupported element type '%s'; skipping", element_type)
+        stats = getattr(self, "exchange_stats", None)
+        if stats is not None:
+            stats["skipped"] += 1
+        return None
+
+    def _wire_element(self, parent: IRPModelElement, spec: Dict[str, object], element: Optional[IRPModelElement]) -> None:
+        """Phase 2: apply common properties and type-specific reference wiring."""
+        if element is None:
+            return
+        element_type = cast(str, spec["type"])
 
         # Common properties
         self.apply_stereotypes(element, cast(List[str], spec.get("stereotypes", [])))
@@ -125,28 +173,19 @@ class RhapsodyImporter(RhapsodyModelHelper):
         elif element_type == "EventReception":
             self._apply_event_reception_extras(element, spec)
 
-        # Generic children (Package, Class, Type with kind=Structure)
-        if element_type in ("Package", "Class", "Type"):
+    def _process_element(self, parent: IRPModelElement, spec: Dict[str, object]) -> Optional[IRPModelElement]:
+        """Create and fully wire a single spec (single-spec convenience path).
+
+        import_template no longer uses this — it walks two phases. Kept for
+        callers/tests that wire one spec at a time.
+        """
+        element = self._create_element(parent, spec)
+        self._wire_element(parent, spec, element)
+        element_type = cast(str, spec["type"])
+        if element is not None and element_type in ("Package", "Class", "Type"):
             for child_spec in cast(List[Dict[str, object]], spec.get("children", [])):
                 self._process_element(element, child_spec)
         return element
-
-    # ------------------------------------------------------------------
-    # Type-specific extras (YAML spec fields -> element property setters)
-    # ------------------------------------------------------------------
-
-    def _warn(self, message: str, *args: object) -> None:
-        """Log a warning and collect it into the import stats payload.
-
-        Degrades to log-only when called outside a full import (no stats).
-        """
-        logger.warning(message, *args)
-        stats = getattr(self, "exchange_stats", None)
-        if stats is not None:
-            try:
-                stats["warnings"].append(str(message) % args if args else str(message))
-            except TypeError:
-                stats["warnings"].append(str(message))
 
     def _apply_operation_extras(self, operation: IRPModelElement, spec: Dict[str, object]) -> None:
         """Apply Operation-specific fields: return_type, is_static, arguments."""
