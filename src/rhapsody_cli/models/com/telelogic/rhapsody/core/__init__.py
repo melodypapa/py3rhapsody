@@ -36,6 +36,7 @@ if TYPE_CHECKING:
         IRPSearchResult,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration_diagram import IRPCollaborationDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_comment import IRPComment
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component import IRPComponent
@@ -48,7 +49,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_destruction_event import IRPDestructionEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import (
-        IRPCollaborationDiagram,
         IRPComponentDiagram,
         IRPDeploymentDiagram,
         IRPObjectModelDiagram,
@@ -153,7 +153,7 @@ _EXPORT_MODULES = {
     "IRPCodeGenSimplifiersRegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPCodeGenerator": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPCollaboration": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration",
-    "IRPCollaborationDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPCollaborationDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration_diagram",
     "IRPCollection": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection",
     "IRPComment": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_comment",
     "IRPComponent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component",
