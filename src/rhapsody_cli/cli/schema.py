@@ -9,7 +9,7 @@ authoring copy.
 """
 
 import json
-from importlib import resources
+import pkgutil
 from typing import Any, Dict, List
 
 from rhapsody_cli.exceptions import CliExecutionError
@@ -23,8 +23,17 @@ def load_authority_catalog() -> Dict[str, Any]:
         ``method``/``property``), ``documented_unavailable``,
         ``documented_aliases`` and ``signatures``.
     """
-    text = resources.files("rhapsody_cli").joinpath("data/pywin32_authority.json").read_text(encoding="utf-8")
-    document: Dict[str, Any] = json.loads(text)
+    # pkgutil.get_data works on every supported Python (3.8 lacks
+    # importlib.resources.files) and resolves package data identically for
+    # a source checkout and an installed wheel.
+    raw = pkgutil.get_data("rhapsody_cli", "data/pywin32_authority.json")
+    if raw is None:
+        raise CliExecutionError(
+            "The packaged authority catalog is missing (data/pywin32_authority.json)",
+            exit_code=1,
+            category="internal",
+        )
+    document: Dict[str, Any] = json.loads(raw.decode("utf-8"))
     return document
 
 
