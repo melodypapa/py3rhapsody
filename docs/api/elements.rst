@@ -118,6 +118,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_statechart
    com/telelogic/rhapsody/core/irp_statechart_diagram
    com/telelogic/rhapsody/core/irp_stereotype
+   com/telelogic/rhapsody/core/irp_structure_diagram
    com/telelogic/rhapsody/core/irp_swimlane
    com/telelogic/rhapsody/core/irp_table_layout
    com/telelogic/rhapsody/core/irp_table_view

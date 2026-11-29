@@ -50,9 +50,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_deployment_diagram import IRPDeploymentDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_destruction_event import IRPDestructionEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import (
-        IRPStructureDiagram,
-    )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_enumeration_literal import IRPEnumerationLiteral
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception import IRPEventReception
@@ -114,6 +111,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart_diagram import IRPStatechartDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState, IRPStateVertex
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_stereotype import IRPStereotype
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_structure_diagram import IRPStructureDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_swimlane import IRPSwimlane
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout import IRPTableLayout
@@ -239,7 +237,7 @@ _EXPORT_MODULES = {
     "IRPStatechart": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart",
     "IRPStatechartDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart_diagram",
     "IRPStereotype": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_stereotype",
-    "IRPStructureDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPStructureDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_structure_diagram",
     "IRPSwimlane": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_swimlane",
     "IRPSysMLPort": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port",
     "IRPTableLayout": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout",

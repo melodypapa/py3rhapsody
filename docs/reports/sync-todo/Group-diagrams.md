@@ -1,6 +1,6 @@
 # Sync todo — `diagrams`
 
-**12 classes** · ✅ 0 archived · ⚠️ 11 complete with deviation · ⬜ 1 open
+**12 classes** · ✅ 0 archived · ⚠️ 12 complete with deviation · ⬜ 0 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -36,7 +36,7 @@ Merged from `Group-diagrams-1.md`, `Group-diagrams-2.md`; the per-row content is
 | 9 | `irp_deployment_diagram_api_report` | IRPDeploymentDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 10 | `irp_component_diagram_api_report` | IRPComponentDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 11 | `irp_panel_diagram_api_report` | IRPPanelDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
-| 12 | `irp_structure_diagram_api_report` | IRPStructureDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 0 | 1/8 (②) | ⬜ open |
+| 12 | `irp_structure_diagram_api_report` | IRPStructureDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 
 ## Row details
 
@@ -217,17 +217,17 @@ Merged from `Group-diagrams-1.md`, `Group-diagrams-2.md`; the per-row content is
 </details>
 
 <details>
-<summary><code>irp_structure_diagram_api_report</code> · IRPStructureDiagram · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_structure_diagram_api_report</code> · IRPStructureDiagram · 8/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 7 src / 0 test refs, 0 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
-- [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- **Status (2026-11-30):** API sync complete; `verify_sync.py IRPStructureDiagram --strict-getters` green; macOS run, so §5 live execution is collection-only. Not a live-green claim.
+- **Note:** last class split out of `irp_diagram_types.py`; that aggregate module is deleted after this run, with no shim left behind. The interface owns 0 members.
+- [x] ① §1 — no owned members; inherited surface only.
+- [x] ② §2 — canonical `irp_structure_diagram.py`; `irp_diagram_types.py` deleted and every import updated; tests added at the mirrored paths.
+- [x] ③ §3 — JavaDoc/pywin32/wrapper reconciled; validator 0 actionable deviations.
+- [x] ④ §4 — fake-COM unit tests written first; 2 passed, 5 statements / 0 branches missed, 100.00%.
+- [x] ⑤ §5 — integration coverage on the mirrored path; macOS = collection-only (896 tests collected). Live Windows run pending.
+- [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_structure_diagram.md` (SWR_ELEM_00395).
+- [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_structure_diagram.rst` documents the inherited-only surface; toctree entry added.
+- [x] ⑧ §8 — validator 0 actionable; `verify_sync.py --strict-getters` green; skill harness 90 passed; full unit suite 2697 passed; ruff/black/mypy clean.
 
 </details>
