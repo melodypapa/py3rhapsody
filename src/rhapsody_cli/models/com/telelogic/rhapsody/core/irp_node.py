@@ -70,16 +70,16 @@ class IRPNode(IRPUnit):
 
         return cast(IRPComponentInstance, self.wrap(self.call_com(lambda: self._com.addComponentInstance(name))))
 
-    def delete_component_instance(self, instance: IRPComponentInstance) -> None:
+    def delete_component_instance(self, name: str) -> None:
         """Deletes a component instance from the node.
 
         Args:
-            instance: The component instance to delete.
+            name: The name of the component instance to delete.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPNode::deleteComponentInstance(IRPComponentInstance instance)
+            com.telelogic.rhapsody.core.IRPNode::deleteComponentInstance(java.lang.String name)
         """
-        self.call_com(lambda: self._com.deleteComponentInstance(instance._com))
+        self.call_com(lambda: self._com.deleteComponentInstance(name))
 
     def find_component_instance(self, name: str) -> IRPComponentInstance | None:
         """Finds a component instance by name.

@@ -804,7 +804,7 @@ def apply_pywin32_authority(rows: Rows, interface_name: str, authority: Authorit
         authoritative_names = java_names or _pywin32_cell_names(row[2])
         intentionally_documented = "MISSING_PYTHON_WRAPPER" in statuses and bool(authoritative_names) and authoritative_names.issubset(intentionally_unsupported)
         resolution_documented = intentionally_documented or bool(java_names and java_names.issubset(unavailable)) or _has_documented_partial_unavailability(row)
-        wrapper_names = {label.split("()", maxsplit=1)[0] for label in row[0].split("; ") if label != "—"}
+        wrapper_names = {_python_wrapper_name(label) for label in row[0].split("; ") if label != "—"}
         alias_documented = bool(wrapper_names) and all(name in aliases for name in wrapper_names) and _alias_targets_java(aliases, wrapper_names, java_names)
         java_stub_documentable = _java_api_not_implemented(row)
         remaining: List[str] = []

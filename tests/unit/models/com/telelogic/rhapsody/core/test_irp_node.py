@@ -1,6 +1,6 @@
 """Fake-COM unit tests for the IRPNode wrapper."""
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPComponentInstance, IRPNode, IRPUnit
+from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPNode, IRPUnit
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
@@ -41,9 +41,8 @@ def test_add_component_instance() -> None:
 
 def test_delete_component_instance() -> None:
     fake = make_fake_element("Node")
-    instance = make_fake_element("ComponentInstance", properties={"name": "Inst1"})
-    IRPNode(fake).delete_component_instance(IRPComponentInstance(instance))
-    fake.deleteComponentInstance.assert_called_once_with(instance)
+    IRPNode(fake).delete_component_instance("Inst1")
+    fake.deleteComponentInstance.assert_called_once_with("Inst1")
 
 
 def test_find_component_instance_found() -> None:

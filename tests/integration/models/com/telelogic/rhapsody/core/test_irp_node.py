@@ -52,3 +52,13 @@ class TestIRPNodeIntegration:
             assert found == created
         finally:
             pkg.delete_from_project()
+
+    def test_delete_component_instance(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("DeletePkg"))
+        try:
+            _, node = self._node(pkg)
+            created = node.add_component_instance(self._unique("Instance"))
+            node.delete_component_instance(created.name)
+            assert node.find_component_instance(created.name) is None
+        finally:
+            pkg.delete_from_project()
