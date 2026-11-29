@@ -131,7 +131,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import AddToModelMode, IRPUnit
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case import IRPUseCase
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_usecase import IRPExtensionPoint
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values import IRPValueSpecification
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification import IRPValueSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables import IRPTag, IRPVariable
 _EXPORT_MODULES = {
     "IRPASCIIFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files",
@@ -259,7 +259,7 @@ _EXPORT_MODULES = {
     "IRPUnit": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit",
     "IRPUseCase": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case",
     "IRPUseCaseDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
-    "IRPValueSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values",
+    "IRPValueSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification",
     "IRPVariable": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables",
     "IRPowListListener": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPowPaneMgr": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",

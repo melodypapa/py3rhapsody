@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values import IRPValueSpecification
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification import IRPValueSpecification
 
 
 class IRPInstanceValue(IRPValueSpecification):
