@@ -4,8 +4,8 @@
 - Java package: `com.telelogic.rhapsody.core`
 - Target wrapper: `IRPStatechart` (`src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_statechart.py`)
 - Members: Python `32`, Java `32`, pywin32 `30`
-- Deviation items: `2` (actionable `0`, expected binding differences `2`, wrapper backlog `0`)
-- Status legend: `MATCH` verified binding · `UNAVAILABLE_DOCUMENTED` pywin32 lacks the member (NotImplementedError stub) · `ALIAS_DOCUMENTED` documented alias · actionable rows are named by code in `Comparison details`
+- Deviation items: `4` (actionable `0`, expected binding differences `4`, wrapper backlog `0`)
+- Status legend: `MATCH` verified binding · `UNAVAILABLE_DOCUMENTED` pywin32 lacks the member (NotImplementedError stub) · `JAVA_API_NOT_IMPLEMENTED` Java API reports 'Not implemented' (NotImplementedError stub) · `ALIAS_DOCUMENTED` documented alias · actionable rows are named by code in `Comparison details`
 
 ## Comparison details
 
@@ -18,6 +18,8 @@
 | --- | --- | --- | --- | --- |
 | add_new_accept_event_action() (no static COM member) | addNewAcceptEventAction (method) | — | UNAVAILABLE_DOCUMENTED | Documented decision: intentionally unsupported; no change. |
 | add_new_accept_time_event() (no static COM member) | addNewAcceptTimeEvent (method) | — | UNAVAILABLE_DOCUMENTED | Documented decision: intentionally unsupported; no change. |
+| override_inheritance() (no static COM member) | overrideInheritance (method) | overrideInheritance (method) | JAVA_API_NOT_IMPLEMENTED | Java API reports 'Not implemented'; NotImplementedError stub. |
+| unoverride_inheritance() (no static COM member) | unoverrideInheritance (method) | unoverrideInheritance (method) | JAVA_API_NOT_IMPLEMENTED | Java API reports 'Not implemented'; NotImplementedError stub. |
 
 ## Wrapper Backlog
 
@@ -26,7 +28,7 @@
 | — | — | — | — | — |
 
 <details>
-<summary>Correct items (30) — bindings verified against pywin32</summary>
+<summary>Correct items (28) — bindings verified against pywin32</summary>
 
 
 ## Correct Items
@@ -57,12 +59,10 @@
 | is_overridden (property) -> isOverridden | getIsOverridden (method) | isOverridden (property) | MATCH | — |
 | its_class (property) -> itsClass | getItsClass (method) | itsClass (property) | MATCH | — |
 | open_diagram_view() -> OpenDiagramView | openDiagramView (method) | OpenDiagramView (method) | MATCH | — |
-| override_inheritance() (no static COM member) | overrideInheritance (method) | overrideInheritance (method) | MATCH | — |
 | populate_diagram() -> populateDiagram | populateDiagram (method) | populateDiagram (method) | MATCH | — |
 | root_state (property) -> rootState | getRootState (method) | rootState (property) | MATCH | — |
 | set_as_main_behavior() -> setAsMainBehavior | setAsMainBehavior (method) | setAsMainBehavior (method) | MATCH | — |
 | set_show_diagram_frame() -> setShowDiagramFrame | setShowDiagramFrame (method) | setShowDiagramFrame (method) | MATCH | — |
-| unoverride_inheritance() (no static COM member) | unoverrideInheritance (method) | unoverrideInheritance (method) | MATCH | — |
 
 </details>
 

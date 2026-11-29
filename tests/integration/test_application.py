@@ -3,6 +3,7 @@
 import pytest
 
 from rhapsody_cli import RhapsodyApplication
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 
 
 @pytest.mark.integration
@@ -18,8 +19,8 @@ class TestRhapsodyApplicationIntegration:
         projects = rhapsody_app.projects
         assert projects is not None
 
-    def test_active_project(self, rhapsody_app: RhapsodyApplication) -> None:
-        assert rhapsody_app.active_project() is not None
+    def test_active_project(self, rhapsody_app: RhapsodyApplication, test_project: IRPProject) -> None:
+        assert rhapsody_app.active_project() == test_project
 
     def test_get_is_hidden_ui(self, rhapsody_app: RhapsodyApplication) -> None:
         assert isinstance(rhapsody_app.is_hidden_ui, bool)

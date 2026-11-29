@@ -28,6 +28,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core import (
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import IRPUnit
@@ -243,8 +244,9 @@ class TestIRPApplicationIntegration:
             # Graphical-element refresh must remain enabled for visual tests.
             rhapsody_app.allow_ge_refresh(1)
 
-    def test_allow_rmm_remote_oslc_links_load(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
-        assert rhapsody_app.allow_rmm_remote_oslc_links_load(0) is None  # type: ignore[func-returns-value]
+    def test_allow_rmm_remote_oslc_links_load_is_documented_unavailable(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.allow_rmm_remote_oslc_links_load(0)
 
     def test_get_application_connection_string(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
         result = rhapsody_app.get_application_connection_string()
@@ -288,13 +290,41 @@ class TestIRPApplicationIntegration:
     def test_set_configuration(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
         assert rhapsody_app.set_configuration("0") is None  # type: ignore[func-returns-value]
 
-    def test_create_progress_bar(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
-        result = rhapsody_app.create_progress_bar("0")
-        assert result is not None
+    def test_create_progress_bar_is_documented_unavailable(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.create_progress_bar("Code generation")
 
-    def test_get_diagram_of_selected_element(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
-        result = rhapsody_app.get_diagram_of_selected_element()
-        assert result is not None
+    def test_get_diagram_of_selected_element_returns_diagram_for_selected_graph_item(self, rhapsody_app: IRPApplication, test_project: IRPProject) -> None:
+        package = test_project.add_package(f"SelectedDiagramPkg_{uuid.uuid4().hex}")
+        original_hidden_ui = rhapsody_app.is_hidden_ui
+        try:
+            rhapsody_app.set_hidden_ui(False)
+            classifier = package.add_class(f"SelectedDiagramClass_{uuid.uuid4().hex}")
+            statechart = classifier.add_statechart()
+            assert statechart is not None
+            statechart.create_graphics()
+            diagram = statechart.get_statechart_diagram()
+            diagram.name = f"SelectedDiagram_{uuid.uuid4().hex}"
+            root = statechart.root_state
+            assert root is not None
+            state = root.add_state(f"SelectedState_{uuid.uuid4().hex}")
+            graph_element = statechart.add_new_node_for_element(state, 20, 20, 80, 50)
+            diagram.open_diagram()
+            previous_selection = rhapsody_app.get_selected_graph_elements()
+            selection = rhapsody_app.create_new_collection()
+            selection.add_graphical_item(graph_element)
+            try:
+                rhapsody_app.select_graph_elements(selection)
+                assert rhapsody_app.get_selected_graph_elements().count == 1
+                selected_diagram = rhapsody_app.get_diagram_of_selected_element()
+                assert isinstance(selected_diagram, IRPDiagram)
+                assert selected_diagram.name == diagram.name
+            finally:
+                rhapsody_app.select_graph_elements(previous_selection)
+                diagram.close_diagram()
+        finally:
+            package.delete_from_project()
+            rhapsody_app.set_hidden_ui(original_hidden_ui)
 
     def test_error_message(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
         result = rhapsody_app.error_message()
@@ -315,16 +345,75 @@ class TestIRPApplicationIntegration:
     def test_force_output2_console(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
         assert rhapsody_app.force_output2_console(0) is None  # type: ignore[func-returns-value]
 
-    def test_get_helper_status(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
-        result = rhapsody_app.get_helper_status("0")
-        assert isinstance(result, int)
+    def test_get_helper_status_is_documented_unavailable(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.get_helper_status("ExampleHelper")
 
-    def test_set_helper_status(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
-        original_status = rhapsody_app.get_helper_status("0")
-        try:
-            assert rhapsody_app.set_helper_status("0", 0) is None  # type: ignore[func-returns-value]
-        finally:
-            rhapsody_app.set_helper_status("0", original_status)
+    def test_set_helper_status_is_documented_unavailable(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.set_helper_status("ExampleHelper", 0)
+
+    def test_apply_window_layout_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.apply_window_layout("Default")
+
+    def test_create_embedded_web_view_window_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.create_embedded_web_view_window("help.html", "dialog", "main")
+
+    def test_delete_window_layout_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.delete_window_layout("Default")
+
+    def test_export_window_layout_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.export_window_layout("Default", "C:/Temp/Default.rhp", 0)
+
+    def test_import_window_layout_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.import_window_layout("C:/Temp/Default.rhp", 0)
+
+    def test_is_valid_web_view_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.is_valid_web_view(0)
+
+    def test_get_progress_bar_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.get_progress_bar("Code generation")
+
+    def test_remove_progress_bar_is_documented_unavailable(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
+        progress = live_fixtures["class"]
+        assert isinstance(progress, IRPModelElement)
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.remove_progress_bar(progress)
+
+    def test_rename_window_layout_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.rename_window_layout("OldLayout", "NewLayout")
+
+    def test_reset_window_layout_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.reset_window_layout()
+
+    def test_save_check_model_result_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.save_check_model_result("C:/Temp/check-results.csv", 1, 0)
+
+    def test_save_window_layout_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.save_window_layout("Default", 0)
+
+    def test_get_web_view_url_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.get_web_view_url(0)
+
+    def test_set_web_view_url_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.set_web_view_url(0, "https://example.invalid")
+
+    def test_get_window_layout_list_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(NotImplementedError):
+            rhapsody_app.get_window_layout_list()
 
     def test_get_list_of_factory_properties(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
         result = rhapsody_app.get_list_of_factory_properties()

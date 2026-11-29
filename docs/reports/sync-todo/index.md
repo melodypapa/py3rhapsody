@@ -13,8 +13,8 @@ Execution ledger for the 19 committed interface reports under `docs/reports/<jav
 | Rows complete with deviation | 6 |
 | Rows open | 120 |
 | Step checks ticked | 345 / 1168 |
-| NotImplementedError evidence rows | 30 |
-| P0 blocker rows | 56 (19 interfaces) |
+| NotImplementedError evidence rows | 62 |
+| P0 blocker rows | 60 (23 interfaces) |
 | `verify_sync.py` sweep | 19 / 19 interfaces pass |
 ## Contents
 
@@ -37,8 +37,7 @@ were mapped to their legacy category by class name. All 146 tracked rows are pre
 | --- | --- | --- | --- |
 | [Group-activity.md](Group-activity.md) | `activity` | 12 | ⚠️ 4 complete with deviation · ✅ 8 archived |
 | [Group-application-1.md](Group-application-1.md) | `application` | 1 | ✅ all archived |
-| [Group-classifiers-1.md](Group-classifiers-1.md) | `classifiers` | 10 | ⬜ 9 open · ✅ 1 archived |
-| [Group-classifiers-2.md](Group-classifiers-2.md) | `classifiers` | 6 | ✅ all archived |
+| [Group-classifiers.md](Group-classifiers.md) | `classifiers` | 16 | ⬜ 9 open · ✅ 7 archived |
 | [Group-common.md](Group-common.md) | `common` | 7 | ⬜ 2 open · ⚠️ 1 complete with deviation · ✅ 4 archived |
 | [Group-containment-1.md](Group-containment-1.md) | `containment` | 10 | ⬜ 9 open · ✅ 1 archived |
 | [Group-containment-2.md](Group-containment-2.md) | `containment` | 1 | ✅ all archived |
@@ -233,6 +232,25 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | Interface | Python member | COM member | Basis | Evidence | Approved |
 | --- | --- | --- | --- | --- | --- |
 | IRPActor | `add_event_reception_with_event` | `addEventReceptionWithEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `allow_rmm_remote_oslc_links_load` | `allowRmmRemoteOslcLinksLoad` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `apply_window_layout` | `applyWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `create_embedded_web_view_window` | `createEmbeddedWebViewWindow` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `create_progress_bar` | `createProgressBar` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `delete_window_layout` | `deleteWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `export_window_layout` | `exportWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `get_helper_status` | `getHelperStatus` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `set_helper_status` | `setHelperStatus` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `import_window_layout` | `importWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `is_valid_web_view` | `isValidWebView` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `get_progress_bar` | `getProgressBar` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `remove_progress_bar` | `removeProgressBar` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `rename_window_layout` | `renameWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `reset_window_layout` | `resetWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `save_check_model_result` | `saveCheckModelResult` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `save_window_layout` | `saveWindowLayout` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `get_web_view_url` | `getWebViewURL` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `set_web_view_url` | `setWebViewURL` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPApplication | `get_window_layout_list` | `getWindowLayoutList` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPActor | `update_contained_diagrams_on_server` | `updateContainedDiagramsOnServer` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPComponent | `get_path` | `getPath` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPComponent | `set_path` | `setPath` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
@@ -263,17 +281,8 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | IRPProject | `set_resolve_on_demand` | `setResolveOnDemand` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPStatechart | `add_new_accept_event_action` | `addNewAcceptEventAction` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPStatechart | `add_new_accept_time_event` | `addNewAcceptTimeEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
-<<<<<<< HEAD
-| IRPStatechart | `override_inheritance` | `overrideInheritance` | runtime-stub | Catalog exposes `overrideInheritance`; live Rhapsody 10.03 returns `E_NOTIMPL` (`-2147467263`) even with a verified inherited base chart; user approved conversion to a no-dispatch stub on 2026-11-29. | 2026-11-29 |
-| IRPStatechart | `unoverride_inheritance` | `unoverrideInheritance` | runtime-stub | Catalog exposes `unoverrideInheritance`; live Rhapsody 10.03 returns `E_NOTIMPL` (`-2147467263`) even with a verified inherited base chart; user approved conversion to a no-dispatch stub on 2026-11-29. | 2026-11-29 |
-| IRPInstanceSpecification | `classifier`, `instance_slots`, `populate_slots` | User-approved live skips (2026-11-29): no documented pywin32 API creates an instance specification — `IRPPackage.addInstanceSpecification` is itself a `NotImplementedError` stub (late-bound `hasattr` false), `changeTo("InstanceSpecification")` faults with `0x8004001A`, and `addGlobalObject` yields meta class `Object` without these members. The two `not-exposed` stubs are still asserted at the integration layer without COM dispatch. | — |
-| IRPInstanceSlot | `slot_property`, `values`, `add_element_value`, `add_string_value` | User-approved live skips (2026-11-29): no documented pywin32 API creates an instance slot — `IRPInstanceSpecification.addInstanceSlot` is itself a stub, and live probes found `slotProperty`/`values`/`addElementValue`/`addStringValue` absent on both Object and Attribute COM elements. | — |
-| IRPStatechart | `add_new_edge_by_type` | User-approved live skip (2026-11-29): `AddNewEdgeByType` returns COM error `-2147221498` for all four JavaDoc metaTypes (`anchor`, `compRealization`, `Containment Arrow`, `communication path`) with authentic graph nodes and valid coordinates on Rhapsody 10.03. The exact catalog binding is retained; no stub or exception assertion was substituted. Tracked in issue #202. | — |
-| IRPStatechart | `open_diagram_view` | User-approved live skip (2026-11-29): `OpenDiagramView` returns COM error `-2147221504` with the UI hidden and visible; JavaDoc scopes it to Rhapsody-Eclipse integration. Binding through `get_statechart_diagram()` found no `openDiagramView` member on the statechart diagram COM object (its `openDiagram()` works). The exact catalog binding is retained; tracked in issue #202. | — |
-=======
-| IRPStatechart | `override_inheritance` | `overrideInheritance` | runtime-stub | Catalog exposes `overrideInheritance`; live Rhapsody 10.03 returns `E_NOTIMPL` (`-2147467263`) even with a verified inherited base chart; user approved conversion to a no-dispatch stub on 2026-11-29. | 2026-11-29 |
-| IRPStatechart | `unoverride_inheritance` | `unoverrideInheritance` | runtime-stub | Catalog exposes `unoverrideInheritance`; live Rhapsody 10.03 returns `E_NOTIMPL` (`-2147467263`) even with a verified inherited base chart; user approved conversion to a no-dispatch stub on 2026-11-29. | 2026-11-29 |
->>>>>>> origin/main
+| IRPStatechart | `override_inheritance` | `overrideInheritance` | java-api-not-implemented | Java API probe (JPype bridge) reports `RhapsodyRuntimeException: Not implemented` for `overrideInheritance` on Rhapsody 10.03; recorded in `java_api_not_implemented`, report status `JAVA_API_NOT_IMPLEMENTED`, asserted in unit and integration layers. | — |
+| IRPStatechart | `unoverride_inheritance` | `unoverrideInheritance` | java-api-not-implemented | Java API probe (JPype bridge) reports `RhapsodyRuntimeException: Not implemented` for `unoverrideInheritance` on Rhapsody 10.03; recorded in `java_api_not_implemented`, report status `JAVA_API_NOT_IMPLEMENTED`, asserted in unit and integration layers. | — |
 | IRPUnit | `get_unit_path` | `getUnitPath` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPUseCase | `add_event_reception_with_event` | `addEventReceptionWithEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPUseCase | `set_is_behavior_overriden` | `isBehaviorOverriden` | runtime-stub | `setIsBehaviorOverriden` is absent from the catalog; the `isBehaviorOverriden` property is readable, but writes do not work for use cases (the IRPActor/IRPClass setters do); observed live; user approved on 2026-11-25. | 2026-11-25 |
@@ -317,8 +326,6 @@ open until the live behavior is resolved.
 | IRPUnit | `copy_to_another_project`, `move_to_another_project_leave_a_reference`, `reference_to_another_project`, `set_unit_path` | Requires a second saved project/unit file and mutates the shared project. |
 | IRPUseCase | `entry_points` | No documented add API in the COM surface; only an empty-state result is observable. |
 | IRPStereotype | `icon` | No documented API attaches or edits a stereotype icon; the getter returns the image path declared by the stereotype definition file, so no populated live fixture exists. |
-| IRPStatechart | `add_new_edge_by_type` | User-approved live skip (2026-11-29): `AddNewEdgeByType` returns COM error `-2147221498` for all four JavaDoc metaTypes (`anchor`, `compRealization`, `Containment Arrow`, `communication path`) with authentic graph nodes and valid coordinates on Rhapsody 10.03. The exact catalog binding is retained; no stub or exception assertion was substituted. Tracked in issue #202. |
-| IRPStatechart | `open_diagram_view` | User-approved live skip (2026-11-29): `OpenDiagramView` returns COM error `-2147221504` with the UI hidden and visible; JavaDoc scopes it to Rhapsody-Eclipse integration. Binding through `get_statechart_diagram()` found no `openDiagramView` member on the statechart diagram COM object (its `openDiagram()` works). The exact catalog binding is retained; tracked in issue #202. |
 | IRPProject | `get_code_generated_files` | Requires a real code-generation run; no safe fixture in the shared project. |
 | IRPProject | `get_remote_resource_packages`, `is_actively_managed` | Require a remote resource/management server. |
 | IRPProject | `active_component`, `active_configuration`, `set_active_component`, `set_active_configuration` | The wrapper now follows pywin32's string setter signatures. This Rhapsody build still faults on getter/setter calls (HRESULT `0x80040005`/`0x80040006`) even with valid names; no successful live value or safe round-trip is available. |

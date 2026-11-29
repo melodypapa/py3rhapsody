@@ -26,6 +26,16 @@ class TestIRPFlowIntegration:
         assert isinstance(flow, IRPFlow)
         return flow
 
+    def test_conveyed(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("ConveyedPkg"))
+        try:
+            flow = self._flow(pkg)
+            element = pkg.add_class(self._unique("ConveyedClass"))
+            flow.add_conveyed(element)
+            assert any(conveyed.name == element.name for conveyed in list(flow.conveyed))
+        finally:
+            pkg.delete_from_project()
+
     def test_direction(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("DirectionPkg"))
         try:
@@ -43,7 +53,35 @@ class TestIRPFlowIntegration:
             flow.end1 = end
             result = flow.end1
             assert result is not None
-            assert result == end
+            assert result.binary_id == end.binary_id
+        finally:
+            pkg.delete_from_project()
+
+    def test_end1_port(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("End1PortPkg"))
+        try:
+            flow = self._flow(pkg)
+            owner = pkg.add_class(self._unique("End1PortCls"))
+            instance = pkg.add_global_object(self._unique("End1Instance"), owner.name, pkg.name)
+            port = owner.add_new_aggr("Port", self._unique("End1Port"))
+            assert isinstance(instance, IRPInstance)
+            assert isinstance(port, IRPPort)
+            flow.set_end1_via_port(instance, port)
+            assert flow.end1_port.name == port.name
+        finally:
+            pkg.delete_from_project()
+
+    def test_end1_sys_ml_port(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("End1SysMLPkg"))
+        try:
+            flow = self._flow(pkg)
+            owner = pkg.add_class(self._unique("End1SysMLCls"))
+            instance = pkg.add_global_object(self._unique("End1SysMLInstance"), owner.name, pkg.name)
+            port = owner.add_new_aggr("SysMLPort", self._unique("End1SysMLPort"))
+            assert isinstance(instance, IRPInstance)
+            assert isinstance(port, IRPSysMLPort)
+            flow.set_end1_via_sys_ml_port(instance, port)
+            assert flow.end1_sys_ml_port.name == port.name
         finally:
             pkg.delete_from_project()
 
@@ -55,17 +93,35 @@ class TestIRPFlowIntegration:
             flow.end2 = end
             result = flow.end2
             assert result is not None
-            assert result == end
+            assert result.binary_id == end.binary_id
         finally:
             pkg.delete_from_project()
 
-    def test_add_conveyed(self, test_project: IRPProject) -> None:
-        pkg = test_project.add_package(self._unique("AddConveyedPkg"))
+    def test_end2_port(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("End2PortPkg"))
         try:
             flow = self._flow(pkg)
-            element = pkg.add_class(self._unique("AddConveyedClass"))
-            flow.add_conveyed(element)
-            assert element in list(flow.conveyed)
+            owner = pkg.add_class(self._unique("End2PortCls"))
+            instance = pkg.add_global_object(self._unique("End2Instance"), owner.name, pkg.name)
+            port = owner.add_new_aggr("Port", self._unique("End2Port"))
+            assert isinstance(instance, IRPInstance)
+            assert isinstance(port, IRPPort)
+            flow.set_end2_via_port(instance, port)
+            assert flow.end2_port.name == port.name
+        finally:
+            pkg.delete_from_project()
+
+    def test_end2_sys_ml_port(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("End2SysMLPkg"))
+        try:
+            flow = self._flow(pkg)
+            owner = pkg.add_class(self._unique("End2SysMLCls"))
+            instance = pkg.add_global_object(self._unique("End2SysMLInstance"), owner.name, pkg.name)
+            port = owner.add_new_aggr("SysMLPort", self._unique("End2SysMLPort"))
+            assert isinstance(instance, IRPInstance)
+            assert isinstance(port, IRPSysMLPort)
+            flow.set_end2_via_sys_ml_port(instance, port)
+            assert flow.end2_sys_ml_port.name == port.name
         finally:
             pkg.delete_from_project()
 
@@ -76,62 +132,6 @@ class TestIRPFlowIntegration:
             element = pkg.add_class(self._unique("RemoveConveyedClass"))
             flow.add_conveyed(element)
             flow.remove_conveyed(element)
-            assert element not in list(flow.conveyed)
-        finally:
-            pkg.delete_from_project()
-
-    @pytest.mark.skip(reason="User-approved live blocker: setEnd1ViaPort returns -2147221494 with a class-owned port and class-created instance; see #202.")
-    def test_set_end1_via_port(self, test_project: IRPProject) -> None:
-        pkg = test_project.add_package(self._unique("SetEnd1PortPkg"))
-        try:
-            flow = self._flow(pkg)
-            owner = pkg.add_class(self._unique("SetEnd1PortCls"))
-            instance = owner.add_new_aggr("Object", self._unique("SetEnd1Instance"))
-            assert isinstance(instance, IRPInstance)
-            port = IRPPort(owner.add_new_aggr("Port", self._unique("SetEnd1Port"))._com)
-            flow.set_end1_via_port(instance, port)
-            assert flow.end1_port.name == port.name
-        finally:
-            pkg.delete_from_project()
-
-    @pytest.mark.skip(reason="User-approved live blocker: setEnd1ViaSysMLPort returns -2147221494 with a class-owned SysML port and class-created instance; see #202.")
-    def test_set_end1_via_sys_ml_port(self, test_project: IRPProject) -> None:
-        pkg = test_project.add_package(self._unique("SetEnd1SysMLPkg"))
-        try:
-            flow = self._flow(pkg)
-            owner = pkg.add_class(self._unique("SetEnd1SysMLCls"))
-            instance = owner.add_new_aggr("Object", self._unique("SetEnd1SysMLInstance"))
-            assert isinstance(instance, IRPInstance)
-            port = IRPSysMLPort(owner.add_new_aggr("SysMLPort", self._unique("SetEnd1SysMLPort"))._com)
-            flow.set_end1_via_sys_ml_port(instance, port)
-            assert flow.end1_sys_ml_port.name == port.name
-        finally:
-            pkg.delete_from_project()
-
-    @pytest.mark.skip(reason="User-approved live blocker: setEnd2ViaPort returns -2147221494 with a class-owned port and class-created instance; see #202.")
-    def test_set_end2_via_port(self, test_project: IRPProject) -> None:
-        pkg = test_project.add_package(self._unique("SetEnd2PortPkg"))
-        try:
-            flow = self._flow(pkg)
-            owner = pkg.add_class(self._unique("SetEnd2PortCls"))
-            instance = owner.add_new_aggr("Object", self._unique("SetEnd2Instance"))
-            assert isinstance(instance, IRPInstance)
-            port = IRPPort(owner.add_new_aggr("Port", self._unique("SetEnd2Port"))._com)
-            flow.set_end2_via_port(instance, port)
-            assert flow.end2_port.name == port.name
-        finally:
-            pkg.delete_from_project()
-
-    @pytest.mark.skip(reason="User-approved live blocker: setEnd2ViaSysMLPort returns -2147221494 with a class-owned SysML port and class-created instance; see #202.")
-    def test_set_end2_via_sys_ml_port(self, test_project: IRPProject) -> None:
-        pkg = test_project.add_package(self._unique("SetEnd2SysMLPkg"))
-        try:
-            flow = self._flow(pkg)
-            owner = pkg.add_class(self._unique("SetEnd2SysMLCls"))
-            instance = owner.add_new_aggr("Object", self._unique("SetEnd2SysMLInstance"))
-            assert isinstance(instance, IRPInstance)
-            port = IRPSysMLPort(owner.add_new_aggr("SysMLPort", self._unique("SetEnd2SysMLPort"))._com)
-            flow.set_end2_via_sys_ml_port(instance, port)
-            assert flow.end2_sys_ml_port.name == port.name
+            assert all(conveyed.name != element.name for conveyed in list(flow.conveyed))
         finally:
             pkg.delete_from_project()

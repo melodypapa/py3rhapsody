@@ -307,9 +307,9 @@ def test_get_statechart_diagram_wraps_diagram() -> None:
     assert result._com is diagram
 
 
-def test_override_inheritance_is_user_approved_runtime_stub() -> None:
+def test_override_inheritance_is_java_api_not_implemented_stub() -> None:
     fake = make_fake_element("Statechart")
-    with pytest.raises(NotImplementedError, match="overrideInheritance is in the pywin32 catalog"):
+    with pytest.raises(NotImplementedError, match="Java API reports 'Not implemented'"):
         IRPStatechart(fake).override_inheritance()
     fake.overrideInheritance.assert_not_called()
 
@@ -336,9 +336,9 @@ def test_set_show_diagram_frame_calls_com() -> None:
     fake.setShowDiagramFrame.assert_called_once_with(1)
 
 
-def test_unoverride_inheritance_is_user_approved_runtime_stub() -> None:
+def test_unoverride_inheritance_is_java_api_not_implemented_stub() -> None:
     fake = make_fake_element("Statechart")
-    with pytest.raises(NotImplementedError, match="unoverrideInheritance is in the pywin32 catalog"):
+    with pytest.raises(NotImplementedError, match="unoverrideInheritance: Java API reports 'Not implemented'"):
         IRPStatechart(fake).unoverride_inheritance()
     fake.unoverrideInheritance.assert_not_called()
 

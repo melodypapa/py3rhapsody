@@ -240,9 +240,7 @@
       "addUnitsToModel": "method",
       "allowBrowserRefresh": "method",
       "allowGERefresh": "method",
-      "allowRmmRemoteOslcLinksLoad": "method",
       "applyNewTermsProfile": "method",
-      "applyWindowLayout": "method",
       "arcCheckOut": "method",
       "bringWindowToTop": "method",
       "build": "method",
@@ -262,17 +260,14 @@
       "connectToTarget": "method",
       "createAndInsertProject": "method",
       "createDomainFromProfile": "method",
-      "createEmbeddedWebViewWindow": "method",
       "createNewCollection": "method",
       "createNewProject": "method",
-      "createProgressBar": "method",
       "dMRefreshRecursive": "method",
       "dMSyncAndRefresh": "method",
       "dbgCheckComIn": "method",
       "dbgCheckComOut": "method",
       "deferredAddToModel": "method",
       "deleteProjectFromList": "method",
-      "deleteWindowLayout": "method",
       "disconnectFromTarget": "method",
       "downloadToTarget": "method",
       "endUndoTransaction": "method",
@@ -281,7 +276,6 @@
       "executeCommandLine": "method",
       "executeTransformationSequence": "method",
       "expandStringKeywords": "method",
-      "exportWindowLayout": "method",
       "fixpack": "method",
       "forceOutput2Console": "method",
       "forceRoundtrip": "method",
@@ -305,7 +299,6 @@
       "getExternalCheckerRegistry": "method",
       "getExternalIDERegistry": "method",
       "getExternalRoundtripInvoker": "method",
-      "getHelperStatus": "method",
       "getIniFileParameterValue": "method",
       "getListOfFactoryProperties": "method",
       "getListOfSelectedElements": "method",
@@ -314,7 +307,6 @@
       "getModelElementFromSource": "method",
       "getOWPaneMgr": "method",
       "getOutputWindowText": "method",
-      "getProgressBar": "method",
       "getRhapsodyHandleErrorFunction": "method",
       "getRhapsodyHandleErrorFunctionLong": "method",
       "getSearchManager": "method",
@@ -326,8 +318,6 @@
       "getTheIntegratorInterface": "method",
       "getTheJavaPluginsInterface": "method",
       "getTheRoundtripInterface": "method",
-      "getWebViewURL": "method",
-      "getWindowLayoutList": "method",
       "highLightElement": "method",
       "highlightByHandle": "method",
       "importClasses": "method",
@@ -335,7 +325,6 @@
       "importSyncSimulinkBlock": "method",
       "importSyncSimulinkBlock2": "method",
       "importTlb": "method",
-      "importWindowLayout": "method",
       "insertProject": "method",
       "insertProjectFromDesignManager": "method",
       "interfaceName": "property",
@@ -345,7 +334,6 @@
       "isLoadOnDemand": "property",
       "isRhapsodyCL": "method",
       "isRhapsodyFileType": "method",
-      "isValidWebView": "method",
       "loginToDesignManagerWithAlias": "method",
       "loginToDesignManagerWithCertificate": "method",
       "loginToDesignManagerWithUsername": "method",
@@ -374,18 +362,13 @@
       "regenerateEntireProject": "method",
       "regenerateWithDependencies": "method",
       "registerCOMClient": "method",
-      "removeProgressBar": "method",
-      "renameWindowLayout": "method",
       "report": "method",
-      "resetWindowLayout": "method",
       "roundtrip": "method",
       "roundtripElements": "method",
       "runApplication": "method",
       "runHelper": "method",
       "runHelperWithParameters": "method",
       "saveAll": "method",
-      "saveCheckModelResult": "method",
-      "saveWindowLayout": "method",
       "selectGraphElements": "method",
       "selectModelElements": "method",
       "setApplicationStatus": "method",
@@ -393,11 +376,9 @@
       "setConfiguration": "method",
       "setDMBoolProperty": "method",
       "setDMProperty": "method",
-      "setHelperStatus": "method",
       "setHiddenUI": "method",
       "setLog": "method",
       "setUpdateRecentFileList": "method",
-      "setWebViewURL": "method",
       "startUndoTransaction": "method",
       "syncBuild": "method",
       "terminateApplication": "method",
@@ -5115,6 +5096,27 @@
       "addEventReceptionWithEvent",
       "updateContainedDiagramsOnServer"
     ],
+    "IRPApplication": [
+      "allowRmmRemoteOslcLinksLoad",
+      "applyWindowLayout",
+      "createEmbeddedWebViewWindow",
+      "createProgressBar",
+      "deleteWindowLayout",
+      "exportWindowLayout",
+      "getHelperStatus",
+      "getProgressBar",
+      "getWebViewURL",
+      "getWindowLayoutList",
+      "importWindowLayout",
+      "isValidWebView",
+      "removeProgressBar",
+      "renameWindowLayout",
+      "resetWindowLayout",
+      "saveCheckModelResult",
+      "saveWindowLayout",
+      "setHelperStatus",
+      "setWebViewURL"
+    ],
     "IRPClass": [
       "addEventReceptionWithEvent",
       "getRmmUrl",
@@ -6657,6 +6659,7 @@
           "pCommandInitialization",
           "pCommandResult"
         ],
+        "required": 0,
         "types": []
       },
       "GetPlugInWindow": {
@@ -6671,6 +6674,7 @@
           "nWindowID",
           "nCreateNew"
         ],
+        "required": 0,
         "types": [
           "int",
           "int",
@@ -6685,6 +6689,7 @@
           "pViewInitialization",
           "pExtra"
         ],
+        "required": 0,
         "types": []
       },
       "OpenDiagramView": {
@@ -6695,6 +6700,7 @@
         "names": [
           "diagram"
         ],
+        "required": 0,
         "types": [
           "com"
         ]
@@ -6707,6 +6713,7 @@
         "names": [
           "feature"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -6719,6 +6726,7 @@
         "names": [
           "feature"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -6727,6 +6735,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "addProfileToModel": {
@@ -6737,6 +6746,7 @@
         "names": [
           "profileName"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -6745,6 +6755,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "addToModel": {
@@ -6757,6 +6768,7 @@
           "filename",
           "withDescendant"
         ],
+        "required": 0,
         "types": [
           "str",
           "int"
@@ -6770,6 +6782,7 @@
         "names": [
           "filename"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -6788,6 +6801,7 @@
           "addSubUnits",
           "addDependents"
         ],
+        "required": 0,
         "types": [
           "str",
           "int",
@@ -6803,6 +6817,7 @@
         "names": [
           "purl"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -6821,6 +6836,7 @@
           "addSubUnits",
           "addDependents"
         ],
+        "required": 0,
         "types": [
           "com",
           "int",
@@ -6836,6 +6852,7 @@
         "names": [
           "shouldRefresh"
         ],
+        "required": 0,
         "types": [
           "int"
         ]
@@ -6848,18 +6865,7 @@
         "names": [
           "shouldRefresh"
         ],
-        "types": [
-          "int"
-        ]
-      },
-      "allowRmmRemoteOslcLinksLoad": {
-        "codes": [
-          3
-        ],
-        "count": 1,
-        "names": [
-          "shouldLoad"
-        ],
+        "required": 0,
         "types": [
           "int"
         ]
@@ -6872,18 +6878,7 @@
         "names": [
           "profileName"
         ],
-        "types": [
-          "str"
-        ]
-      },
-      "applyWindowLayout": {
-        "codes": [
-          8
-        ],
-        "count": 1,
-        "names": [
-          "layoutName"
-        ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -6902,6 +6897,7 @@
           "isLocked",
           "isRecursive"
         ],
+        "required": 0,
         "types": [
           "str",
           "str",
@@ -6913,36 +6909,42 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "build": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "buildEntireProject": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "buildWithDependencies": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "canRedo": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "canUndo": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "checkIn": {
@@ -6961,6 +6963,7 @@
           "isRecursive",
           "description"
         ],
+        "required": 0,
         "types": [
           "str",
           "str",
@@ -6973,6 +6976,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "checkOut": {
@@ -6989,6 +6993,7 @@
           "isLocked",
           "isRecursive"
         ],
+        "required": 0,
         "types": [
           "str",
           "str",
@@ -7000,6 +7005,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "clearOutputWindow": {
@@ -7010,6 +7016,7 @@
         "names": [
           "title"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7022,6 +7029,7 @@
         "names": [
           "withSave"
         ],
+        "required": 0,
         "types": [
           "int"
         ]
@@ -7036,6 +7044,7 @@
           "leftDiagram",
           "rightDiagram"
         ],
+        "required": 0,
         "types": [
           "com",
           "com"
@@ -7049,6 +7058,7 @@
         "names": [
           "archivePath"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7065,6 +7075,7 @@
           "projectAreaName",
           "streamName"
         ],
+        "required": 0,
         "types": [
           "str",
           "str",
@@ -7079,6 +7090,7 @@
         "names": [
           "targetName"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7093,6 +7105,7 @@
           "projectLocation",
           "projectName"
         ],
+        "required": 0,
         "types": [
           "str",
           "str"
@@ -7108,26 +7121,9 @@
           "profileArg",
           "serverURL"
         ],
+        "required": 0,
         "types": [
           "com",
-          "str"
-        ]
-      },
-      "createEmbeddedWebViewWindow": {
-        "codes": [
-          8,
-          8,
-          8
-        ],
-        "count": 3,
-        "names": [
-          "htmlFile",
-          "windowKind",
-          "windowLocation"
-        ],
-        "types": [
-          "str",
-          "str",
           "str"
         ]
       },
@@ -7135,6 +7131,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "createNewProject": {
@@ -7147,20 +7144,9 @@
           "projectLocation",
           "projectName"
         ],
+        "required": 0,
         "types": [
           "str",
-          "str"
-        ]
-      },
-      "createProgressBar": {
-        "codes": [
-          8
-        ],
-        "count": 1,
-        "names": [
-          "name"
-        ],
-        "types": [
           "str"
         ]
       },
@@ -7172,6 +7158,7 @@
         "names": [
           "pUnit"
         ],
+        "required": 0,
         "types": [
           "com"
         ]
@@ -7188,6 +7175,7 @@
           "sync",
           "refresh"
         ],
+        "required": 0,
         "types": [
           "com",
           "int",
@@ -7202,6 +7190,7 @@
         "names": [
           "i"
         ],
+        "required": 0,
         "types": [
           "int"
         ]
@@ -7210,6 +7199,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "deferredAddToModel": {
@@ -7226,6 +7216,7 @@
           "origPrjId",
           "eraseDir"
         ],
+        "required": 0,
         "types": [
           "str",
           "int",
@@ -7241,18 +7232,7 @@
         "names": [
           "projectName"
         ],
-        "types": [
-          "str"
-        ]
-      },
-      "deleteWindowLayout": {
-        "codes": [
-          8
-        ],
-        "count": 1,
-        "names": [
-          "layoutName"
-        ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7261,6 +7241,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "downloadToTarget": {
@@ -7271,6 +7252,7 @@
         "names": [
           "filename"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7279,6 +7261,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "enterAnimationCommand": {
@@ -7289,6 +7272,7 @@
         "names": [
           "command"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7297,6 +7281,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "executeCommandLine": {
@@ -7307,6 +7292,7 @@
         "names": [
           "commandLine"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7321,6 +7307,7 @@
           "transformationSequence",
           "showTransformedModelPackage"
         ],
+        "required": 0,
         "types": [
           "str",
           "int"
@@ -7334,32 +7321,16 @@
         "names": [
           "theString"
         ],
+        "required": 0,
         "types": [
           "str"
-        ]
-      },
-      "exportWindowLayout": {
-        "codes": [
-          8,
-          8,
-          3
-        ],
-        "count": 3,
-        "names": [
-          "layoutName",
-          "pathToExport",
-          "overwriteIfExists"
-        ],
-        "types": [
-          "str",
-          "str",
-          "int"
         ]
       },
       "fixpack": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "forceOutput2Console": {
@@ -7370,6 +7341,7 @@
         "names": [
           "val"
         ],
+        "required": 0,
         "types": [
           "int"
         ]
@@ -7378,6 +7350,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "forceRoundtripElements": {
@@ -7388,6 +7361,7 @@
         "names": [
           "elements"
         ],
+        "required": 0,
         "types": [
           "com"
         ]
@@ -7396,6 +7370,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "generateElements": {
@@ -7406,6 +7381,7 @@
         "names": [
           "elements"
         ],
+        "required": 0,
         "types": [
           "com"
         ]
@@ -7414,24 +7390,28 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "generateMainAndMakeFiles": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "generateWithDependencies": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getApplicationConnectionString": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getApplicationName": {
@@ -7441,18 +7421,21 @@
           "applicationName",
           "productRCPName"
         ],
+        "required": 0,
         "types": []
       },
       "getApplicationStatus": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getCodeGenSimplifiersRegistry": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getDMBoolProperty": {
@@ -7463,6 +7446,7 @@
         "names": [
           "pKey"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7471,6 +7455,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getDMProperty": {
@@ -7481,6 +7466,7 @@
         "names": [
           "pKey"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7493,6 +7479,7 @@
         "names": [
           "clientName"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7501,6 +7488,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getErrorMessage": {
@@ -7509,18 +7497,21 @@
         "names": [
           "_MIDL__IRPApplication0000_"
         ],
+        "required": 0,
         "types": []
       },
       "getExecutableFolder": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getExternalCheckerRegistry": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getExternalIDERegistry": {
@@ -7531,6 +7522,7 @@
         "names": [
           "clientID"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7539,19 +7531,8 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
-      },
-      "getHelperStatus": {
-        "codes": [
-          8
-        ],
-        "count": 1,
-        "names": [
-          "helperName"
-        ],
-        "types": [
-          "str"
-        ]
       },
       "getIniFileParameterValue": {
         "codes": [
@@ -7563,6 +7544,7 @@
           "sectionName",
           "paramName"
         ],
+        "required": 0,
         "types": [
           "str",
           "str"
@@ -7572,24 +7554,28 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getListOfSelectedElements": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getListOfSiteProperties": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getLocaleName": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getModelElementFromSource": {
@@ -7604,6 +7590,7 @@
           "isSourceDataIsfileName",
           "lineNumber"
         ],
+        "required": 0,
         "types": [
           "str",
           "int",
@@ -7618,6 +7605,7 @@
         "names": [
           "clientID"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7626,102 +7614,84 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
-      },
-      "getProgressBar": {
-        "codes": [
-          8
-        ],
-        "count": 1,
-        "names": [
-          "sID"
-        ],
-        "types": [
-          "str"
-        ]
       },
       "getRhapsodyHandleErrorFunction": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getRhapsodyHandleErrorFunctionLong": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getSearchManager": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getSelectedElement": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getSelectedGraphElements": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getSelection": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getTheCodeGeneratorInterface": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getTheExternalCodeGeneratorInvoker": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getTheIntegratorInterface": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getTheJavaPluginsInterface": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "getTheRoundtripInterface": {
         "codes": [],
         "count": 0,
         "names": [],
-        "types": []
-      },
-      "getWebViewURL": {
-        "codes": [
-          20
-        ],
-        "count": 1,
-        "names": [
-          "nHandle"
-        ],
-        "types": [
-          "object"
-        ]
-      },
-      "getWindowLayoutList": {
-        "codes": [],
-        "count": 0,
-        "names": [],
+        "required": 0,
         "types": []
       },
       "highLightElement": {
@@ -7732,6 +7702,7 @@
         "names": [
           "val"
         ],
+        "required": 0,
         "types": [
           "com"
         ]
@@ -7744,6 +7715,7 @@
         "names": [
           "strHandle"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7752,6 +7724,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "importDesignManagerModel": {
@@ -7772,6 +7745,7 @@
           "saveasDirectory",
           "includeLinks"
         ],
+        "required": 0,
         "types": [
           "str",
           "str",
@@ -7795,6 +7769,7 @@
           "simSrcFiles",
           "sampleTime"
         ],
+        "required": 0,
         "types": [
           "com",
           "str",
@@ -7818,6 +7793,7 @@
           "simSrcFiles",
           "sampleTime"
         ],
+        "required": 0,
         "types": [
           "com",
           "str",
@@ -7834,23 +7810,9 @@
         "names": [
           "pPath"
         ],
+        "required": 0,
         "types": [
           "str"
-        ]
-      },
-      "importWindowLayout": {
-        "codes": [
-          8,
-          3
-        ],
-        "count": 2,
-        "names": [
-          "layoutFile",
-          "overwriteIfExists"
-        ],
-        "types": [
-          "str",
-          "int"
         ]
       },
       "insertProject": {
@@ -7861,6 +7823,7 @@
         "names": [
           "filename"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7883,6 +7846,7 @@
           "streamName",
           "modelName"
         ],
+        "required": 0,
         "types": [
           "str",
           "str",
@@ -7900,6 +7864,7 @@
         "names": [
           "methodName"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -7908,12 +7873,14 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "isRhapsodyCL": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "isRhapsodyFileType": {
@@ -7924,20 +7891,9 @@
         "names": [
           "extension"
         ],
+        "required": 0,
         "types": [
           "str"
-        ]
-      },
-      "isValidWebView": {
-        "codes": [
-          20
-        ],
-        "count": 1,
-        "names": [
-          "nHandle"
-        ],
-        "types": [
-          "object"
         ]
       },
       "loginToDesignManagerWithAlias": {
@@ -7950,6 +7906,7 @@
           "serverURL",
           "alias"
         ],
+        "required": 0,
         "types": [
           "str",
           "str"
@@ -7967,6 +7924,7 @@
           "certificateLocation",
           "password"
         ],
+        "required": 0,
         "types": [
           "str",
           "str",
@@ -7985,6 +7943,7 @@
           "userName",
           "password"
         ],
+        "required": 0,
         "types": [
           "str",
           "str",
@@ -7995,6 +7954,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "mergeElements": {
@@ -8007,6 +7967,7 @@
           "left",
           "right"
         ],
+        "required": 0,
         "types": [
           "com",
           "com"
@@ -8030,6 +7991,7 @@
           "streamName",
           "modelName"
         ],
+        "required": 0,
         "types": [
           "str",
           "str",
@@ -8049,6 +8011,7 @@
           "filename",
           "contentChanged"
         ],
+        "required": 0,
         "types": [
           "str",
           "int"
@@ -8058,6 +8021,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "openFileList": {
@@ -8068,6 +8032,7 @@
         "names": [
           "filename"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -8080,6 +8045,7 @@
         "names": [
           "filename"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -8102,6 +8068,7 @@
           "streamName",
           "modelName"
         ],
+        "required": 0,
         "types": [
           "str",
           "str",
@@ -8125,6 +8092,7 @@
           "streamName",
           "modelName"
         ],
+        "required": 0,
         "types": [
           "str",
           "str",
@@ -8140,6 +8108,7 @@
         "names": [
           "purl"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -8152,6 +8121,7 @@
         "names": [
           "filename"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -8164,6 +8134,7 @@
         "names": [
           "filename"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -8172,30 +8143,35 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "rebuild": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "rebuildEntireProject": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "rebuildWithDependencies": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "redo": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "refactorSelectedOperation": {
@@ -8206,6 +8182,7 @@
         "names": [
           "newName"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -8214,12 +8191,14 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "regenerate": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "regenerateElements": {
@@ -8230,6 +8209,7 @@
         "names": [
           "elements"
         ],
+        "required": 0,
         "types": [
           "com"
         ]
@@ -8238,12 +8218,14 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "regenerateWithDependencies": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "registerCOMClient": {
@@ -8258,37 +8240,11 @@
           "clientFilename",
           "magicNumber"
         ],
+        "required": 0,
         "types": [
           "int",
           "str",
           "int"
-        ]
-      },
-      "removeProgressBar": {
-        "codes": [
-          9
-        ],
-        "count": 1,
-        "names": [
-          "progress"
-        ],
-        "types": [
-          "com"
-        ]
-      },
-      "renameWindowLayout": {
-        "codes": [
-          8,
-          8
-        ],
-        "count": 2,
-        "names": [
-          "oldLayoutName",
-          "newLayoutName"
-        ],
-        "types": [
-          "str",
-          "str"
         ]
       },
       "report": {
@@ -8301,21 +8257,17 @@
           "format",
           "outputFileName"
         ],
+        "required": 0,
         "types": [
           "str",
           "str"
         ]
       },
-      "resetWindowLayout": {
-        "codes": [],
-        "count": 0,
-        "names": [],
-        "types": []
-      },
       "roundtrip": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "roundtripElements": {
@@ -8326,6 +8278,7 @@
         "names": [
           "elements"
         ],
+        "required": 0,
         "types": [
           "com"
         ]
@@ -8334,6 +8287,7 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "runHelper": {
@@ -8344,6 +8298,7 @@
         "names": [
           "helperName"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -8358,6 +8313,7 @@
           "helperName",
           "params"
         ],
+        "required": 0,
         "types": [
           "str",
           "str"
@@ -8367,40 +8323,8 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
-      },
-      "saveCheckModelResult": {
-        "codes": [
-          8,
-          3,
-          3
-        ],
-        "count": 3,
-        "names": [
-          "csvFileName",
-          "isHeader",
-          "severityType"
-        ],
-        "types": [
-          "str",
-          "int",
-          "int"
-        ]
-      },
-      "saveWindowLayout": {
-        "codes": [
-          8,
-          3
-        ],
-        "count": 2,
-        "names": [
-          "layoutName",
-          "overwriteIfExists"
-        ],
-        "types": [
-          "str",
-          "int"
-        ]
       },
       "selectGraphElements": {
         "codes": [
@@ -8410,6 +8334,7 @@
         "names": [
           "graphElements"
         ],
+        "required": 0,
         "types": [
           "com"
         ]
@@ -8422,6 +8347,7 @@
         "names": [
           "modelElements"
         ],
+        "required": 0,
         "types": [
           "com"
         ]
@@ -8434,6 +8360,7 @@
         "names": [
           "nStatus"
         ],
+        "required": 0,
         "types": [
           "int"
         ]
@@ -8446,6 +8373,7 @@
         "names": [
           "component"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -8458,6 +8386,7 @@
         "names": [
           "configuration"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -8472,6 +8401,7 @@
           "pKey",
           "val"
         ],
+        "required": 0,
         "types": [
           "str",
           "int"
@@ -8487,24 +8417,10 @@
           "pKey",
           "val"
         ],
+        "required": 0,
         "types": [
           "str",
           "str"
-        ]
-      },
-      "setHelperStatus": {
-        "codes": [
-          8,
-          3
-        ],
-        "count": 2,
-        "names": [
-          "helperName",
-          "bEnable"
-        ],
-        "types": [
-          "str",
-          "int"
         ]
       },
       "setHiddenUI": {
@@ -8515,6 +8431,7 @@
         "names": [
           "pVal"
         ],
+        "required": 0,
         "types": [
           "bool"
         ]
@@ -8527,6 +8444,7 @@
         "names": [
           "logFile"
         ],
+        "required": 0,
         "types": [
           "str"
         ]
@@ -8539,53 +8457,44 @@
         "names": [
           "shouldUpdate"
         ],
+        "required": 0,
         "types": [
           "int"
-        ]
-      },
-      "setWebViewURL": {
-        "codes": [
-          20,
-          8
-        ],
-        "count": 2,
-        "names": [
-          "nHandle",
-          "sUrl"
-        ],
-        "types": [
-          "object",
-          "str"
         ]
       },
       "startUndoTransaction": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "syncBuild": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "terminateApplication": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "undo": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "unloadFromTarget": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "unregisterCOMClient": {
@@ -8600,6 +8509,7 @@
           "clientFilename",
           "magicNumber"
         ],
+        "required": 0,
         "types": [
           "int",
           "str",
@@ -8610,18 +8520,21 @@
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "version": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "versionNumberLong": {
         "codes": [],
         "count": 0,
         "names": [],
+        "required": 0,
         "types": []
       },
       "writeToOutputWindow": {
@@ -8634,6 +8547,7 @@
           "title",
           "outputStr"
         ],
+        "required": 0,
         "types": [
           "str",
           "str"

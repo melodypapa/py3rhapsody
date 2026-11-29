@@ -16,10 +16,10 @@ class IRPSwimlane(IRPModelElement):
     """
 
     # IRPSwimlane method parity checklist:
-    # [x] contents                      [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] represents                    [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] swimlanes                     [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] add_swimlane                  [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] contents                      [x] impl  [x] docstring  [x] unit test  [ ] integration test (live getter remains empty after setItsSwimlane)
+    # [x] represents                    [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] swimlanes                     [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] add_swimlane                  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [inherited] irp_model_element methods (covered by irp_model_element checklist)
 
     @property
