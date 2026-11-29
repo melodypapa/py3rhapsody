@@ -176,6 +176,25 @@ class TestIRPStatechartIntegration:
         finally:
             package.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "User-approved 2026-11-29: OpenDiagramView returns COM -2147221504 with hidden "
+            "and visible GUI; JavaDoc scopes it to Rhapsody-Eclipse integration and the "
+            "statechart diagram COM object has no openDiagramView member. "
+            "See P0 blocker ledger and issue #202."
+        )
+    )
+    def test_open_diagram_view_is_user_approved_skip(self, test_project: IRPProject) -> None:
+        """Intended live coverage for the ActiveX diagram view controller. Kept skipped,
+        not passing: this Rhapsody build rejects the call outside Eclipse integration.
+        """
+        package, _, statechart = self._create_statechart(test_project, "DiagramView")
+        try:
+            controller = statechart.open_diagram_view()
+            assert controller is not None
+        finally:
+            package.delete_from_project()
+
     def test_close_diagram(self, test_project: IRPProject) -> None:
         package, _, statechart = self._create_statechart(test_project, "CloseDiagram")
         try:
