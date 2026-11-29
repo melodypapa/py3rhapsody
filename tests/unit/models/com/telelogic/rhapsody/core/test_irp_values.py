@@ -2,7 +2,6 @@
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPInstanceSlot,
-    IRPInstanceSpecification,
     IRPInstanceValue,
     IRPValueSpecification,
 )
@@ -65,67 +64,6 @@ class TestRPInstanceSlot:
         slot = IRPInstanceSlot(fake)
         slot.set_slot_property(IRPModelElement(prop))
         fake.setSlotProperty.assert_called_once_with(prop)
-
-
-class TestRPInstanceSpecification:
-    def test_is_model_element(self) -> None:
-        fake = make_fake_element("InstanceSpecification", properties={"name": "IS1"})
-        spec = IRPInstanceSpecification(fake)
-        assert isinstance(spec, IRPModelElement)
-        assert spec.name == "IS1"
-
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("InstanceSpecification", properties={"name": "IS1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPInstanceSpecification)
-
-    def test_add_instance_slot_delegates_and_wraps(self) -> None:
-        fake = make_fake_element("InstanceSpecification")
-        prop = make_fake_element("Attribute", properties={"name": "attr1"})
-        slot = make_fake_element("InstanceSlot", properties={"name": "s1"})
-        fake.addInstanceSlot.return_value = slot
-        spec = IRPInstanceSpecification(fake)
-        wrapped = spec.add_instance_slot("s1", IRPModelElement(prop))
-        assert wrapped.name == "s1"
-        fake.addInstanceSlot.assert_called_once_with("s1", prop)
-
-    def test_get_classifier_wraps_result(self) -> None:
-        fake = make_fake_element("InstanceSpecification")
-        clf = make_fake_element("Class", properties={"name": "C1"})
-        fake.getClassifier.return_value = clf
-        spec = IRPInstanceSpecification(fake)
-        wrapped = spec.get_classifier()
-        assert wrapped.name == "C1"
-
-    def test_get_instance_slots_returns_collection(self) -> None:
-        fake = make_fake_element("InstanceSpecification")
-        s = make_fake_element("InstanceSlot", properties={"name": "s1"})
-        fake.getInstanceSlots.return_value = make_fake_collection([s])
-        spec = IRPInstanceSpecification(fake)
-        result = spec.get_instance_slots()
-        assert isinstance(result, IRPCollection)
-
-    def test_is_root_instance_specification_returns_int(self) -> None:
-        fake = make_fake_element("InstanceSpecification", isRootInstanceSpecification=True)
-        spec = IRPInstanceSpecification(fake)
-        assert spec.is_root_instance_specification() == 1
-
-    def test_populate_slots_delegates(self) -> None:
-        fake = make_fake_element("InstanceSpecification")
-        fake.populateSlots.return_value = None
-        spec = IRPInstanceSpecification(fake)
-        spec.populate_slots()
-        fake.populateSlots.assert_called_once_with()
-
-    def test_set_classifier_delegates(self) -> None:
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
-
-        fake = make_fake_element("InstanceSpecification")
-        clf = make_fake_element("Class", properties={"name": "C1"})
-        fake.setClassifier.return_value = None
-        spec = IRPInstanceSpecification(fake)
-        spec.set_classifier(IRPClassifier(clf))
-        fake.setClassifier.assert_called_once_with(clf)
 
 
 class TestRPInstanceValue:

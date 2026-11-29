@@ -6,7 +6,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCo
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_literal_specification import IRPLiteralSpecification
 
 
@@ -99,110 +98,6 @@ class IRPInstanceSlot(IRPModelElement):
         self.call_com(lambda: self._com.setSlotProperty(slot_property._com))
 
 
-class IRPInstanceSpecification(IRPModelElement):
-    """Wraps ``IRPInstanceSpecification``."""
-
-    # IRPInstanceSpecification method parity checklist:
-    # [x] add_instance_slot              [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_classifier                [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_instance_slots             [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] is_root_instance_specification  [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] populate_slots                [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] set_classifier                [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # No deprecated IRPInstanceSpecification methods.
-
-    def add_instance_slot(self, name: str, slot_property: "IRPModelElement") -> "IRPInstanceSlot":
-        """Adds a new instance slot for the specified property of the classifier.
-
-        Args:
-            name: The name to use for the new instance slot.
-            slot_property: The property of the classifier that a slot should be
-                created for.
-
-        Returns:
-            The instance slot that was created.
-
-        Raises:
-            RhapsodyRuntimeException: If the slot cannot be created.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPInstanceSpecification::addInstanceSlot(java.lang.String name, com.telelogic.rhapsody.core.IRPModelElement slotProperty)
-        """
-        return cast("IRPInstanceSlot", self.wrap(self.call_com(lambda: self._com.addInstanceSlot(name, slot_property._com))))
-
-    def get_classifier(self) -> "IRPClassifier":
-        """Returns the classifier of this instance specification.
-
-        Returns:
-            The classifier of this instance specification.
-
-        Raises:
-            RhapsodyRuntimeException: If the property cannot be retrieved.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPInstanceSpecification::getClassifier()
-        """
-        return cast("IRPClassifier", self.wrap(self.call_com(lambda: self._com.getClassifier())))
-
-    def get_instance_slots(self) -> "IRPCollection":
-        """Returns the instance slots of this instance specification.
-
-        Returns:
-            A ``IRPCollection`` of the instance slots of this instance specification.
-
-        Raises:
-            RhapsodyRuntimeException: If the property cannot be retrieved.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPInstanceSpecification::getInstanceSlots()
-        """
-        return IRPCollection(self.call_com(lambda: self._com.getInstanceSlots()))
-
-    def is_root_instance_specification(self) -> int:
-        """Checks whether the instance specification is a root instance specification.
-
-        A root instance specification is any instance specification that is not a
-        nested instance specification.
-
-        Returns:
-            1 if the instance specification is a root instance specification,
-            0 otherwise.
-
-        Raises:
-            RhapsodyRuntimeException: If the property cannot be retrieved.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPInstanceSpecification::isRootInstanceSpecification()
-        """
-        return int(self.call_com(lambda: self._com.isRootInstanceSpecification()))
-
-    def populate_slots(self) -> None:
-        """Populates the slots of this instance specification.
-
-        Raises:
-            RhapsodyRuntimeException: If the slots cannot be populated.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPInstanceSpecification::populateSlots()
-        """
-        self.call_com(lambda: self._com.populateSlots())
-
-    def set_classifier(self, classifier: "IRPClassifier") -> None:
-        """Sets the classifier of this instance specification.
-
-        Args:
-            classifier: The classifier to set.
-
-        Raises:
-            RhapsodyRuntimeException: If the property cannot be set.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPInstanceSpecification::setClassifier(com.telelogic.rhapsody.core.IRPClassifier classifier)
-        """
-        self.call_com(lambda: self._com.setClassifier(classifier._com))
-
-
 class IRPValueSpecification(IRPModelElement):
     """Wraps ``IRPValueSpecification``: represents the UML concept of "value specification".
 
@@ -251,6 +146,5 @@ class IRPInstanceValue(IRPValueSpecification):
 
 
 IRPModelElement.register_wrapper("InstanceSlot", IRPInstanceSlot)
-IRPModelElement.register_wrapper("InstanceSpecification", IRPInstanceSpecification)
 IRPModelElement.register_wrapper("ValueSpecification", IRPValueSpecification)
 IRPModelElement.register_wrapper("InstanceValue", IRPInstanceValue)
