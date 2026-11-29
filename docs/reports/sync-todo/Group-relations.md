@@ -2,6 +2,8 @@
 
 **8 classes** · ✅ 2 archived · ⚠️ 6 complete with deviation · ⬜ 0 open
 
+**Deviation audit (2026-11-29):** every `⚠️ complete with deviation` row in this group is driven by user-approved skips or blocked getters (issue #202), not by confirmed `NotImplementedError` stubs. The Java API probe found no `RhapsodyRuntimeException: Not implemented` member in this group: `setExtensionPoint` reports "Can't modify generalization. This is not a use case inheritance.", `setDescriptionAndHyperlinks` reports "The parameter is incorrect.", and `changeTo("AssociationRole")` fails with "Can't modify". None of these are stub-eligible under the new rule.
+
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
 ## Step legend
