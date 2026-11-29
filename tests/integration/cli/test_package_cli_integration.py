@@ -49,7 +49,7 @@ class TestPackageCLIIntegration:
 
         try:
             # Step 1: Create a package at project root
-            self._run_command(["create", json.dumps(pkg_data)])
+            self._run_command(["package", "create", json.dumps(pkg_data)])
 
             # Step 2: Verify package exists via model API
             pkg_names = [p.name for p in self.project.packages]
@@ -57,7 +57,7 @@ class TestPackageCLIIntegration:
         finally:
             # Step 3: Delete the package
             try:
-                self._run_command(["delete", "--path", pkg_name])
+                self._run_command(["package", "delete", "--path", pkg_name])
             except Exception as e:
                 print(f"Warning: Could not delete package {pkg_name}: {e}")
 
@@ -72,7 +72,7 @@ class TestPackageCLIIntegration:
 
         try:
             # Step 1: Create a package at project root
-            self._run_command(["create", json.dumps(pkg_data)])
+            self._run_command(["package", "create", json.dumps(pkg_data)])
 
             # Step 1b: Verify package exists via model API
             pkg_names = [p.name for p in self.project.packages]
@@ -81,7 +81,7 @@ class TestPackageCLIIntegration:
             # Step 2: Try to create the same package again
             # Should raise CliExecutionError with user-friendly message
             with pytest.raises(CliExecutionError, match="already exists") as exc_info:
-                self._run_command(["create", json.dumps(pkg_data)])
+                self._run_command(["package", "create", json.dumps(pkg_data)])
             error_msg = str(exc_info.value)
             # Verify it's NOT the raw COM exception
             assert "-2147" not in error_msg, f"Error message should not contain raw COM error codes, got: {error_msg}"
@@ -94,7 +94,7 @@ class TestPackageCLIIntegration:
         finally:
             # Step 3: Clean up
             try:
-                self._run_command(["delete", "--path", pkg_name])
+                self._run_command(["package", "delete", "--path", pkg_name])
             except Exception as e:
                 print(f"Warning: Could not delete package {pkg_name}: {e}")
 
@@ -107,10 +107,10 @@ class TestPackageCLIIntegration:
 
         try:
             # Step 1: Create parent package at project root
-            self._run_command(["create", json.dumps(parent_pkg_data)])
+            self._run_command(["package", "create", json.dumps(parent_pkg_data)])
 
             # Step 2: Create nested package under parent
-            self._run_command(["create", json.dumps(child_pkg_data), "--path", parent_pkg_name])
+            self._run_command(["package", "create", json.dumps(child_pkg_data), "--path", parent_pkg_name])
 
             # Step 3: Verify nested package exists via model API
             pkgs = self.project.packages
@@ -121,12 +121,12 @@ class TestPackageCLIIntegration:
         finally:
             # Step 4: Clean up (delete child first, then parent)
             try:
-                self._run_command(["delete", "--path", f"{parent_pkg_name}/{child_pkg_name}"])
+                self._run_command(["package", "delete", "--path", f"{parent_pkg_name}/{child_pkg_name}"])
             except Exception as e:
                 print(f"Warning: Could not delete nested package: {e}")
 
             try:
-                self._run_command(["delete", "--path", parent_pkg_name])
+                self._run_command(["package", "delete", "--path", parent_pkg_name])
             except Exception as e:
                 print(f"Warning: Could not delete parent package {parent_pkg_name}: {e}")
 
@@ -142,10 +142,10 @@ class TestPackageCLIIntegration:
 
         try:
             # Step 1: Create parent package at project root
-            self._run_command(["create", json.dumps(parent_pkg_data)])
+            self._run_command(["package", "create", json.dumps(parent_pkg_data)])
 
             # Step 2: Create first nested package
-            self._run_command(["create", json.dumps(child_pkg_data), "--path", parent_pkg_name])
+            self._run_command(["package", "create", json.dumps(child_pkg_data), "--path", parent_pkg_name])
 
             # Step 2b: Verify child exists via model API
             pkgs = self.project.packages
@@ -156,7 +156,7 @@ class TestPackageCLIIntegration:
 
             # Step 3: Try to create duplicate nested package
             with pytest.raises(CliExecutionError, match="already exists") as exc_info:
-                self._run_command(["create", json.dumps(child_pkg_data), "--path", parent_pkg_name])
+                self._run_command(["package", "create", json.dumps(child_pkg_data), "--path", parent_pkg_name])
             error_msg = str(exc_info.value)
             # Verify it's NOT the raw COM exception
             assert "-2147" not in error_msg, f"Error message should not contain raw COM error codes, got: {error_msg}"
@@ -168,11 +168,11 @@ class TestPackageCLIIntegration:
         finally:
             # Step 4: Clean up
             try:
-                self._run_command(["delete", "--path", f"{parent_pkg_name}/{child_pkg_name}"])
+                self._run_command(["package", "delete", "--path", f"{parent_pkg_name}/{child_pkg_name}"])
             except Exception as e:
                 print(f"Warning: Could not delete nested package: {e}")
 
             try:
-                self._run_command(["delete", "--path", parent_pkg_name])
+                self._run_command(["package", "delete", "--path", parent_pkg_name])
             except Exception as e:
                 print(f"Warning: Could not delete parent package {parent_pkg_name}: {e}")
