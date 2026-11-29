@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_values import IRPValueSpecification
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification import IRPValueSpecification
 
 
 def _cast_context_specification_dispatch(com_obj: object) -> object:
