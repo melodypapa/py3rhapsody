@@ -1,5 +1,11 @@
 """Fake-COM unit tests for the IRPCollaboration wrapper."""
 
+import sys
+from types import ModuleType
+from unittest.mock import Mock
+
+import pytest
+
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action_block import IRPActionBlock
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
@@ -19,6 +25,30 @@ from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
 def _role(name: str = "Role1") -> IRPClassifierRole:
     return IRPClassifierRole(make_fake_element("ClassifierRole", properties={"name": name}))
+
+
+def test_init_casts_generic_pywin_dispatch_to_collaboration_interface(monkeypatch: pytest.MonkeyPatch) -> None:
+    class RawDispatch:
+        pass
+
+    class CollaborationDispatch:
+        def __init__(self) -> None:
+            self.messagePoints = make_fake_collection([])
+
+    raw = RawDispatch()
+    typed = CollaborationDispatch()
+    cast_to = Mock(return_value=typed)
+    client_module = ModuleType("win32com.client")
+    client_module.__dict__.update({"CastTo": cast_to, "DispatchBaseClass": RawDispatch})
+    parent_module = ModuleType("win32com")
+    parent_module.__dict__["client"] = client_module
+    monkeypatch.setitem(sys.modules, "win32com", parent_module)
+    monkeypatch.setitem(sys.modules, "win32com.client", client_module)
+
+    collab = IRPCollaboration(raw)
+
+    cast_to.assert_called_once_with(raw, "IRPCollaboration")
+    assert isinstance(collab.message_points, IRPCollection)
 
 
 def _message(name: str = "Message1") -> IRPMessage:

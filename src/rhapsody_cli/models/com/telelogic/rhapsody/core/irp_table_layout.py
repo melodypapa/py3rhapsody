@@ -20,6 +20,11 @@ class IRPTableLayout(IRPUnit):
     catalog's lowercase spellings that carry the COM signature metadata.
     """
 
+    #: Live COM paths return table layouts typed at a foreign/generic
+    #: interface; the base constructor casts such dispatches to the interface
+    #: below before storing them.
+    _PYWIN_INTERFACE = "IRPTableLayout"
+
     # IRPTableLayout method parity checklist:
     # [x] add_column                    [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] add_column_ex                 [x] impl  [x] docstring  [x] unit test  [ ] integration test

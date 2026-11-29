@@ -20,6 +20,11 @@ class IRPMatrixLayout(IRPUnit):
     members while keeping the JavaDoc-derived snake_case Python surface.
     """
 
+    #: Live COM paths return matrix layouts typed at a foreign/generic
+    #: interface; the base constructor casts such dispatches to the interface
+    #: below before storing them.
+    _PYWIN_INTERFACE = "IRPMatrixLayout"
+
     # IRPMatrixLayout method parity checklist:
     # [x] get_cell_element_types          [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] get_from_element_types          [x] impl  [x] docstring  [x] unit test  [ ] integration test

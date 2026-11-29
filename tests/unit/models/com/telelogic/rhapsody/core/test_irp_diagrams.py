@@ -294,3 +294,19 @@ def test_diagram_get_pictures_with_image_map_wraps_pywin_return_and_passes_two_a
     fake.getPicturesWithImageMap.assert_called_once_with("output.emf", diagram_map._com)
     assert isinstance(result, IRPCollection)
     assert result._com is file_names
+
+
+def test_diagram_get_pictures_with_image_map_copies_out_maps_into_diagram_map() -> None:
+    """Live COM fills a new out-collection instead of the caller's; the wrapper bridges that."""
+    fake = make_fake_element("ObjectModelDiagram")
+    file_names = make_fake_collection([])
+    out_maps = make_fake_collection([make_fake_element("ImageMap", properties={"name": "map1"}), make_fake_element("ImageMap", properties={"name": "map2"})])
+    fake.getPicturesWithImageMap.return_value = (file_names, out_maps)
+    diagram = IRPDiagram(fake)
+    caller_map_com = make_fake_collection([])
+    diagram_map = IRPCollection(caller_map_com)
+
+    result = diagram.get_pictures_with_image_map("output.emf", diagram_map)
+
+    assert result._com is file_names
+    assert caller_map_com.addItem.call_count == 2

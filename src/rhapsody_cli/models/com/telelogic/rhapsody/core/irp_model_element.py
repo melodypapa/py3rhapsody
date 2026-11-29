@@ -159,7 +159,18 @@ class IRPModelElement(ComHelper):
     # [deprecated] lock_on_design_manager    - skipped (Design Manager removed in Rhapsody 8.4)
     # [deprecated] unlock_on_design_manager  - skipped (Design Manager removed in Rhapsody 8.4)
 
+    #: Name of the pywin32-generated COM interface this wrapper wraps (e.g.
+    #: ``"IRPMatrixView"``). Subclasses whose instances may arrive typed at a
+    #: foreign/generic interface (``addNewAggr`` returns the created view as
+    #: an ``IRPModelElement``-typed dispatch, collection items carry the
+    #: default interface type info, ...) declare this constant; the base
+    #: constructor then casts the incoming dispatch to that interface before
+    #: storing it. Empty (the default) leaves the incoming dispatch untouched.
+    _PYWIN_INTERFACE: str = ""
+
     def __init__(self, com_obj: Any) -> None:
+        if self._PYWIN_INTERFACE:
+            com_obj = self.cast_to_interface(com_obj, self._PYWIN_INTERFACE)
         self._com = com_obj
 
     @property

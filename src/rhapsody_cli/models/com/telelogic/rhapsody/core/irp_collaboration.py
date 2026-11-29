@@ -25,6 +25,11 @@ if TYPE_CHECKING:
 class IRPCollaboration(IRPUnit):
     """Wraps ``IRPCollaboration``: a collaboration that extends ``IRPUnit``."""
 
+    #: ``IRPDiagram.getLogicalCollaboration`` returns the collaboration typed
+    #: at the diagram's own interface on live COM; the base constructor casts
+    #: such dispatches to the interface below before storing them.
+    _PYWIN_INTERFACE = "IRPCollaboration"
+
     # IRPCollaboration method parity checklist:
     # [x] add_action_block  [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] add_cancelled_timeout  [x] impl  [x] docstring  [x] unit test  [ ] integration test

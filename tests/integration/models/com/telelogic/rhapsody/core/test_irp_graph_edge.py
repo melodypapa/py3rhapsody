@@ -8,6 +8,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPClass
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow import IRPFlow
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 
@@ -37,7 +38,12 @@ class TestIRPGraphEdgeIntegration:
         try:
             edge, (source, _target) = self._association_edge(pkg)
 
-            assert edge.source == source
+            source_end = edge.source
+
+            # JavaDoc: getSource() returns the IRPGraphElement (the source
+            # node), whose model object is the source classifier.
+            assert isinstance(source_end, IRPGraphElement)
+            assert source_end.model_object == source
         finally:
             pkg.delete_from_project()
 
@@ -46,16 +52,22 @@ class TestIRPGraphEdgeIntegration:
         try:
             edge, (_source, target) = self._association_edge(pkg)
 
-            assert edge.target == target
+            target_end = edge.target
+
+            assert isinstance(target_end, IRPGraphElement)
+            assert target_end.model_object == target
         finally:
             pkg.delete_from_project()
 
-    def test_get_containing_arrow_returns_the_edge(self, test_project: IRPProject) -> None:
+    def test_get_containing_arrow_of_top_level_edge_is_none(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("EdgeArrowPkg"))
         try:
             edge, _ = self._association_edge(pkg)
 
-            assert edge.get_containing_arrow() == edge
+            # A top-level arrow is not contained by any other graph edge; only
+            # embedded flow edges report their containing arrow (live COM:
+            # getContainingArrow returns None here).
+            assert edge.get_containing_arrow() is None
         finally:
             pkg.delete_from_project()
 
@@ -66,7 +78,11 @@ class TestIRPGraphEdgeIntegration:
 
             embedded = edge.embed_new_flow()
 
-            assert embedded == edge
+            # JavaDoc: embedNewFlow() returns a NEW IRPGraphEdge for the
+            # embedded flow, contained by the arrow it was embedded into.
+            assert isinstance(embedded, IRPGraphEdge)
+            assert embedded != edge
+            assert embedded.get_containing_arrow() == edge
             assert isinstance(embedded.model_object, IRPFlow)
         finally:
             pkg.delete_from_project()
@@ -79,7 +95,9 @@ class TestIRPGraphEdgeIntegration:
 
             embedded = edge.embed_flow(flow)
 
-            assert embedded == edge
+            assert isinstance(embedded, IRPGraphEdge)
+            assert embedded != edge
+            assert embedded.get_containing_arrow() == edge
             assert embedded.model_object == flow
         finally:
             pkg.delete_from_project()

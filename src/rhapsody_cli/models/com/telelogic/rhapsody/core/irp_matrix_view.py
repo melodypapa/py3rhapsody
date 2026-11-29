@@ -23,6 +23,11 @@ class IRPMatrixView(IRPUnit):
     before any COM dispatch.
     """
 
+    #: Live COM paths (``addNewAggr``) return matrix views typed at the generic
+    #: ``IRPModelElement`` interface; the base constructor casts such dispatches
+    #: to the interface below before storing them.
+    _PYWIN_INTERFACE = "IRPMatrixView"
+
     # IRPMatrixView method parity checklist:
     # [x] get_cell_elements              JavaDoc-only      NotImplementedError stub (documented_unavailable)  [x] unit test  [ ] integration test
     # [x] get_cell_string                JavaDoc-only      NotImplementedError stub (documented_unavailable)  [x] unit test  [ ] integration test
