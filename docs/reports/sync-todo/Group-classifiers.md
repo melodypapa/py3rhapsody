@@ -1,6 +1,6 @@
 # Sync todo — `classifiers`
 
-**16 classes** · ✅ 11 archived · ⚠️ 1 complete with deviation · ⬜ 4 open
+**16 classes** · ✅ 11 archived · ⚠️ 2 complete with deviation · ⬜ 3 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -26,7 +26,7 @@ Merged from `Group-classifiers-1.md`, `Group-classifiers-2.md`; the per-row cont
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `irp_statechart_api_report` | IRPStatechart | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_statechart.py` | — | — | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
-| 2 | `irp_stereotype_api_report` | IRPStereotype | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_stereotype.py` | — | — | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
+| 2 | `irp_stereotype_api_report` | IRPStereotype | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_stereotype.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 3 | `irp_actor_api_report` | IRPActor | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_actor.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 4 | `irp_exception_api_report` | IRPException | — | — | 0 | 0/8 | ⬜ open |
 | 5 | `irp_extension_point_api_report` | IRPExtensionPoint | — | — | 0 | 0/8 | ⬜ open |
@@ -63,18 +63,19 @@ Merged from `Group-classifiers-1.md`, `Group-classifiers-2.md`; the per-row cont
 </details>
 
 <details>
-<summary><code>irp_stereotype_api_report</code> · IRPStereotype · 6/8 steps · ⬜ open</summary>
+<summary><code>irp_stereotype_api_report</code> · IRPStereotype · 8/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-26):** verify_sync passes; 2/8 steps still open.
+- **Status (2026-11-29):** all non-skipped live tests and gates pass; `icon` remains a recorded P0 blocker (no documented setter or icon-file API), so the class is complete with deviation, not archived.
 - **Note:** wrapper and unit test were already in the canonical package; report-declared package verified against JavaDoc. The typelib reports 6 Java-owned members, 5 COM members (2 methods + 3 properties), with `isNewTerm` readable and writable.
 - [x] ① §1 — published a six-member checklist and getter matrix; inherited IRPClassifier/IRPUnit/IRPModelElement members kept separate.
 - [x] ② §2 — canonical wrapper and unit test confirmed; no compatibility shim. Added the missing mirrored integration test package file and per-class docs.
 - [x] ③ §3 — generated `IRPStereotype_api_report.md` and appended only the live typelib catalog/signature entry, preserving other interfaces. Converted `icon`, `is_new_term` (read/write), and `of_meta_class` to properties; report has 0 actionable deviations. `setIsNewTerm` maps to the writable `isNewTerm` property setter.
 - [x] ④ §4 — three property-shape tests failed first; implementation then passed focused unit (7 passed) and full unit (2198 passed). Coverage: `PYTHONPATH=src python -m pytest tests/unit/models/com/telelogic/rhapsody/core/test_irp_stereotype.py --cov=rhapsody_cli.models.com.telelogic.rhapsody.core.irp_stereotype --cov-report=term-missing -q -o addopts=` → 21 statements, 4 branches, 0 missing/partial, 100.00%.
-- [ ] ⑤ §5 — 5 live tests pass (add/remove metaclass, `is_new_term` round-trip, populated `of_meta_class`, and new stereotype icon empty-state). Open populated getter blocker: a newly created stereotype has no icon, `icon` is typelib read-only, JavaDoc defines no setter, and no documented API attaches an icon file; the empty-state case is additional only. Recorded as `SWR_ELEM_00038`.
+- [x] ⑤ §5 — 5 live tests pass (add/remove metaclass, `is_new_term` round-trip, populated `of_meta_class`, and new stereotype icon empty-state). Windows live run 2026-11-29 on a freshly launched Rhapsody 10.03 (`--rhapsody-hidden-ui`): `PYTHONPATH=src python -m pytest tests/integration/models/com/telelogic/rhapsody/core/test_irp_stereotype.py --rhapsody-hidden-ui -q -o addopts=` → **5 passed** in 28.18s, 0 failed / 0 skipped / 0 xfail. Re-confirmed the open populated getter blocker: JavaDoc `IRPStereotype` declares only `getIcon()` (no setter), and the pywin32 catalog exposes only the read-only `icon` property plus `getIconFileName`/`getOverlayIconFileName` getters — no documented API attaches an icon file. The empty-state test is additional only; the P0 row and `SWR_ELEM_00038` stay open. No fake fixture or exception assertion was substituted.
 - [x] ⑥ §6 — created `docs/requirements/com/telelogic/rhapsody/core/irp_stereotype.md` with `SWR_ELEM_00037` and blocked getter requirement `SWR_ELEM_00038`; no Stereotype entry existed in the legacy monolith to move.
 - [x] ⑦ §7 — added `docs/api/com/telelogic/rhapsody/core/irp_stereotype.rst` documenting all 5 Python public members and linked it in the package toctree; `verify_sync.py IRPStereotype` passes.
 - [x] ⑧ §8 — report regenerated with `python scripts/validate_model_api.py IRPStereotype --source authority --path docs/reports` (0 actionable); getter matrix/diff regenerated by script. `verify_sync.py IRPStereotype --strict-getters` green (`icon` MISSING is a recorded P0 blocker); skill harness 90 passed; full unit suite 2199 passed; focused coverage 21 statements / 4 branches, 100.00%; integration collection 5 tests; ruff/black/mypy clean. Row stays open only for the §5 icon blocker.
+- [x] ⑧ §8 (re-run 2026-11-29, branch `feature/classifiers-api-sync`, Windows) — `validate_interface.py IRPStereotype --source authority`: no actionable deviations; `verify_sync.py IRPStereotype --strict-getters` green (`icon` MISSING recorded in the P0 table). Focused unit 7 passed → 21 statements, 4 branches, 0 missing/partial, 100.00%; skill harness 90 passed; full unit suite 2422 passed; live integration 5 passed / 0 failed / 0 skipped. No wrapper, unit, integration, requirement, RST, or report changes were needed. Row marked `⚠️ complete with deviation` on the sole `icon` blocker; the P0 row and `SWR_ELEM_00038` stay open.
 - [x] ⑧ §8 (re-run 2026-11-29, current main `7e91f71`, macOS) — validator 0 actionable; `verify_sync.py IRPStereotype --strict-getters` green (`icon` MISSING stays a recorded P0 blocker); focused unit 7 passed, coverage 21 statements / 4 branches, 100.00%; skill harness 90 passed; full unit suite 2370 passed; integration collection 5 tests (macOS: collection-only). At-a-glance row reconciled to 7/8; §5 icon blocker unchanged.
 - Getter fixture matrix: `is_new_term`—package stereotype, writable property set to 1 then 0, assert both values, `test_is_new_term`, delete package; `of_meta_class`—package stereotype plus documented `add_meta_class("Class")`, assert `Class` in returned comma-separated metaclasses, `test_of_meta_class`, delete package; `icon`—new package stereotype returns empty, `test_icon_empty_for_stereotype_without_custom_icon`, delete package; positive icon attachment remains blocked under `SWR_ELEM_00038`.
 
