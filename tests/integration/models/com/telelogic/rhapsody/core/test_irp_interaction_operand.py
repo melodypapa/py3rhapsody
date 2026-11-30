@@ -29,6 +29,13 @@ class TestIRPInteractionOperandIntegration:
         assert isinstance(operand, IRPInteractionOperand)
         return operand
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: a fresh interaction operator has zero operands and "
+            "no documented COM or Java API creates one programmatically (COM + Java probes "
+            "agree). Exact catalog bindings retained; issue #202."
+        )
+    )
     def test_contained_messages(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("OperandMessagesPkg"))
         try:
@@ -38,6 +45,13 @@ class TestIRPInteractionOperandIntegration:
         finally:
             pkg.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: a fresh interaction operator has zero operands and "
+            "no documented COM or Java API creates one programmatically (COM + Java probes "
+            "agree). Exact catalog bindings retained; issue #202."
+        )
+    )
     def test_interaction_constraint(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("OperandConstraintPkg"))
         try:

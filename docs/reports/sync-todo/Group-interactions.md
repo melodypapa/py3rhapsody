@@ -36,7 +36,7 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 | 7 | `irp_trigger_api_report` | IRPTrigger | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
 | 8 | `irp_execution_occurrence_api_report` | IRPExecutionOccurrence | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 1 | 1 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 9 | `irp_guard_api_report` | IRPGuard | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 2 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 10 | `irp_interaction_operand_api_report` | IRPInteractionOperand | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 10 | `irp_interaction_operand_api_report` | IRPInteractionOperand | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 11 | `irp_destruction_event_api_report` | IRPDestructionEvent | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 0 | 0 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
 
 ## Live run evidence (2026-11-30)
@@ -190,15 +190,15 @@ Shared infra fixes with [Group-graphics.md](Group-graphics.md) (gen_py cache pur
 </details>
 
 <details>
-<summary><code>irp_interaction_operand_api_report</code> · IRPInteractionOperand · 7/8 steps · ⚠️ live-blocked</summary>
+<summary><code>irp_interaction_operand_api_report</code> · IRPInteractionOperand · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_interaction_operand.py`; API report 0 deviations; unit coverage 100% (5 tests); integration mirrored (2 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live Windows run 2 approved skips / 0 passed (`--rhapsody-hidden-ui`); `verify_sync.py IRPInteractionOperand --strict-getters` green. Both cases are user-approved, evidence-backed skips because no operand fixture can be created. Not live-green.
 - **Note:** extends `IRPCollaboration`; `containedMessages` is read-only, `interactionConstraint` is writable.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 2 integration tests; live Windows run 2 approved skips / 0 passed on 2026-11-30. Both cases are skipped with evidence in `index.md` (issue #202); exact catalog bindings retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
