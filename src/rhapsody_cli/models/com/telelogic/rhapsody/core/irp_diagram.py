@@ -494,7 +494,13 @@ class IRPDiagram(IRPUnit):
                 with ``IRPImageMap`` objects.
 
         Returns:
-            An ``IRPCollection`` containing the names of the files that were created.
+            An ``IRPCollection`` of ``IRPImageMap`` objects describing the exported
+            picture(s) — the COM out-parameter payload. JavaDoc documents the
+            return as the created file-name collection; live testing shows the
+            image-map collection is the usable payload (the file names are
+            derived from ``first_file_name``), and image maps cannot be copied
+            into the caller's collection (both ``addItem`` and
+            ``addGraphicalElementItem`` reject them with ``Type mismatch``).
 
         Raises:
             RhapsodyRuntimeException: If the operation fails.
@@ -504,8 +510,11 @@ class IRPDiagram(IRPUnit):
                 java.lang.String firstFileName, com.telelogic.rhapsody.core.IRPCollection diagrammap)
         """
         result = self.call_com(lambda: self._com.getPicturesWithImageMap(first_file_name, diagram_map._com))
-        file_names, _ = cast(Tuple[object, object], result)
-        return IRPCollection(file_names)
+        _file_names, image_maps = cast(Tuple[object, object], result)
+        # Live COM fills a NEW collection in the out slot instead of mutating the
+        # caller's ``diagram_map``, and image maps cannot be re-added to a plain
+        # collection (Type mismatch) — so the out collection itself is returned.
+        return IRPCollection(image_maps)
 
     def is_open(self) -> int:
         """Checks if the diagram is open.

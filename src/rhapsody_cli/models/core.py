@@ -58,7 +58,7 @@ class ComHelper:
     @classmethod
     def _wrap_if_element(cls, value: Any) -> Any:
         """Wrap ``value`` if it looks like a Rhapsody model element."""
-        if hasattr(value, "getMetaClass") or hasattr(value, "metaClass"):
+        if hasattr(value, "getMetaClass") or hasattr(value, "metaClass") or hasattr(value, "interfaceName"):
             return cls.wrap(value)
         return value
 
@@ -76,11 +76,59 @@ class ComHelper:
         """
         if com_obj is None:
             return None  # Truthfully return None instead of wrapping it
-        meta_class = str(cls.get_com_property(com_obj, "metaClass"))
+        return cls._wrapper_class_for(com_obj)(com_obj)
+
+    @classmethod
+    def _wrapper_class_for(cls, com_obj: object) -> type[IRPModelElement]:
+        """Resolve the wrapper class for one raw COM object.
+
+        Primary registry key is the ``metaClass`` property. Two live-object
+        families need the ``interfaceName`` fallback (one authoritative
+        pywin32 property read, never a name-probing chain):
+
+        - graphics-layer objects (``IRPGraphNode``/``IRPGraphEdge``/...) do not
+          implement the ``IRPModelElement`` dispatch at all, so ``metaClass``
+          is an unknown name for them;
+        - connector elements report type-specific meta classes
+          (``Condition``, ``JunctionConnector``, ...) that are not registry
+          keys, while their ``interfaceName`` maps by dropping the ``IRP``
+          prefix (``IRPConnector`` -> ``Connector``).
+        """
         from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
-        wrapper_cls = cls._WRAPPER_REGISTRY.get(meta_class, IRPModelElement)
-        return wrapper_cls(com_obj)
+        try:
+            meta_class = str(cls.get_com_property(com_obj, "metaClass"))
+        except (AttributeError, RhapsodyRuntimeException):
+            meta_class = ""
+        if meta_class in cls._WRAPPER_REGISTRY:
+            return cls._WRAPPER_REGISTRY[meta_class]
+        try:
+            interface_name = str(cls.get_com_property(com_obj, "interfaceName"))
+        except (AttributeError, RhapsodyRuntimeException):
+            return IRPModelElement
+        key = interface_name[3:] if interface_name.startswith("IRP") else interface_name
+        return cls._WRAPPER_REGISTRY.get(key, IRPModelElement)
+
+    @classmethod
+    def cast_to_interface(cls, com_obj: object, interface_name: str) -> object:
+        """Cast one typed pywin dispatch to the named COM interface.
+
+        Some COM calls return dispatches whose type info is a generic/foreign
+        interface (e.g. ``addNewAggr`` returns an ``IRPModelElement``-typed
+        dispatch for the created ``IRPMatrixView``), so the specific wrapper
+        members are missing from the generated surface. Casting re-wraps the
+        same object at its real interface. Returns ``com_obj`` unchanged when
+        pywin32 is unavailable (unit tests on any OS) or the object is not a
+        generated dispatch (fakes and dynamic proxies resolve members at call
+        time already).
+        """
+        try:
+            from win32com.client import CastTo, DispatchBaseClass
+        except ImportError:
+            return com_obj
+        if isinstance(com_obj, DispatchBaseClass):
+            return CastTo(com_obj, interface_name)
+        return com_obj
 
     @classmethod
     def _get_method_or_property(cls, com_obj: object, method_name: str, prop_name: str) -> Any:

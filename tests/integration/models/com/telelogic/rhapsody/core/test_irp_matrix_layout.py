@@ -15,9 +15,11 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProje
 class TestIRPMatrixLayoutIntegration:
     """Integration tests for IRPMatrixLayout with real Rhapsody COM API.
 
-    No documented COM member creates a matrix layout directly, so the fixture
-    creates a matrix view through the generic ``addNewAggr`` aggregator and
-    reaches its layout through ``IRPMatrixView.getItsMatrixLayout``.
+    A fresh ``addNewAggr("MatrixView")`` view has no layout attached (live COM
+    faults ``GetItsMatrixLayout`` with ``Unspecified error`` until one is set),
+    so the fixture creates a matrix layout through ``addNewAggr("MatrixLayout")``
+    and attaches it with ``setItsMatrixLayout`` before reading it back
+    (live-verified 2026-11-30 through the Java API bridge).
     """
 
     @staticmethod
@@ -28,6 +30,9 @@ class TestIRPMatrixLayoutIntegration:
         package = project.add_package(self._unique(f"{prefix}Pkg"))
         view = package.add_new_aggr("MatrixView", self._unique(f"{prefix}View"))
         assert isinstance(view, IRPMatrixView)
+        created = package.add_new_aggr("MatrixLayout", self._unique(f"{prefix}Layout"))
+        assert isinstance(created, IRPMatrixLayout)
+        view.set_its_matrix_layout(created)
         layout = view.get_its_matrix_layout()
         assert isinstance(layout, IRPMatrixLayout)
         return package, layout

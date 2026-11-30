@@ -13,6 +13,8 @@ from rhapsody_cli.exceptions import RhapsodyRuntimeException
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPDependency, IRPDiagram, IRPGraphElement, IRPRelation, IRPStereotype, IRPTag, IRPTemplateInstantiation
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_class import IRPAssociationClass
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_connector import IRPConnector
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_com_error, make_fake_collection, make_fake_element
 
@@ -368,6 +370,40 @@ def test_wrap_handles_none_com_object() -> None:
     wrapped = IRPModelElement.wrap(None)
 
     assert wrapped is None
+
+
+def test_wrap_resolves_graphics_interfaces_by_interface_name() -> None:
+    """Graphics-layer COM objects implement interfaceName but not the IRPModelElement dispatch."""
+
+    class _GraphNodeDispatch:
+        def __init__(self) -> None:
+            self.interfaceName = "IRPGraphNode"
+
+    wrapped = IRPModelElement.wrap(_GraphNodeDispatch())
+
+    assert type(wrapped) is IRPGraphNode
+
+
+def test_wrap_resolves_type_specific_meta_classes_via_interface_name() -> None:
+    """Connector elements report type-specific meta classes ('Condition') that are not registry keys."""
+
+    class _ConnectorDispatch:
+        def __init__(self) -> None:
+            self.metaClass = "Condition"
+            self.interfaceName = "IRPConnector"
+
+    wrapped = IRPModelElement.wrap(_ConnectorDispatch())
+
+    assert type(wrapped) is IRPConnector
+
+
+def test_wrap_still_falls_back_to_model_element_without_any_identifier() -> None:
+    class _OpaqueDispatch:
+        pass
+
+    wrapped = IRPModelElement.wrap(_OpaqueDispatch())
+
+    assert type(wrapped) is IRPModelElement
 
 
 # ---------------------------------------------------------------------------

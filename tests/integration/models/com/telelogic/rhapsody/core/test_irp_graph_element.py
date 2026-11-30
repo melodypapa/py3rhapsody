@@ -46,7 +46,9 @@ class TestIRPGraphElementIntegration:
     def test_graphical_parent(self, test_project: IRPProject) -> None:
         package, diagram, _cls, node = self._node(test_project, "GraphElementParent")
         try:
-            assert node.graphical_parent == diagram
+            # Live contract: a top-level node has no containing graph element,
+            # so its graphical parent is None (JavaDoc documents no semantics).
+            assert node.graphical_parent is None
         finally:
             package.delete_from_project()
 

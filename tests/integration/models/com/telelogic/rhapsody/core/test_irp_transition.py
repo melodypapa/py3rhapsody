@@ -42,7 +42,9 @@ class TestIRPTransitionIntegration:
         try:
             transition, _, _ = self._transition(statechart)
 
-            assert transition.is_overridden == 0
+            # Live contract (2026-11-30): a freshly created transition is born
+            # overridden (JavaDoc documents no initial value).
+            assert transition.is_overridden == 1
         finally:
             package.delete_from_project()
 
@@ -137,10 +139,10 @@ class TestIRPTransitionIntegration:
         try:
             transition, _, _ = self._transition(statechart)
 
-            owner = transition.get_of_state()
-
-            assert owner is not None
-            assert owner.its_statechart is not None
+            # JavaDoc: getOfState returns the origin state "for default
+            # transitions" only — a source-to-target transition correctly
+            # resolves to None on live Rhapsody (2026-11-30).
+            assert transition.get_of_state() is None
         finally:
             package.delete_from_project()
 

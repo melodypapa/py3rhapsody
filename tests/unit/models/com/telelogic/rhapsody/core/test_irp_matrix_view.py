@@ -1,5 +1,9 @@
 """Unit tests for IRPMatrixView."""
 
+import sys
+from types import ModuleType
+from unittest.mock import Mock
+
 import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
@@ -173,3 +177,26 @@ class TestIRPMatrixView:
             IRPMatrixView(fake).update_view_on_server(1)
 
         fake.updateViewOnServer.assert_not_called()
+
+    def test_init_casts_generic_pywin_dispatch_to_matrix_view_interface(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        class RawDispatch:
+            pass
+
+        class MatrixViewDispatch:
+            def __init__(self) -> None:
+                self.GetContent = Mock(return_value="csv-content")
+
+        raw = RawDispatch()
+        typed = MatrixViewDispatch()
+        cast_to = Mock(return_value=typed)
+        client_module = ModuleType("win32com.client")
+        client_module.__dict__.update({"CastTo": cast_to, "DispatchBaseClass": RawDispatch})
+        parent_module = ModuleType("win32com")
+        parent_module.__dict__["client"] = client_module
+        monkeypatch.setitem(sys.modules, "win32com", parent_module)
+        monkeypatch.setitem(sys.modules, "win32com.client", client_module)
+
+        view = IRPMatrixView(raw)
+
+        cast_to.assert_called_once_with(raw, "IRPMatrixView")
+        assert view.get_content("CSV") == "csv-content"

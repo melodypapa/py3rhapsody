@@ -20,6 +20,11 @@ class IRPMatrixLayout(IRPUnit):
     members while keeping the JavaDoc-derived snake_case Python surface.
     """
 
+    #: Live COM paths return matrix layouts typed at a foreign/generic
+    #: interface; the base constructor casts such dispatches to the interface
+    #: below before storing them.
+    _PYWIN_INTERFACE = "IRPMatrixLayout"
+
     # IRPMatrixLayout method parity checklist:
     # [x] get_cell_element_types          [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] get_from_element_types          [x] impl  [x] docstring  [x] unit test  [ ] integration test
@@ -186,7 +191,7 @@ class IRPMatrixLayout(IRPUnit):
         Reference:
             com.telelogic.rhapsody.core.IRPMatrixLayout::setFromElementTypesQueryToUse(com.telelogic.rhapsody.core.IRPTableLayout query)
         """
-        self.call_com(lambda: self._com.setFromElementTypesQueryToUse(query._com if query is not None else None))
+        self.call_com(lambda: self._com.SetFromElementTypesQueryToUse(query._com if query is not None else None))
 
     def set_from_element_types_use_query_or_elements_list(self, query_or_elements_list: int) -> None:
         """Specifies whether a query or collection of element types should be used to determine the "from" element types.
@@ -233,7 +238,7 @@ class IRPMatrixLayout(IRPUnit):
         Reference:
             com.telelogic.rhapsody.core.IRPMatrixLayout::setToElementTypesQueryToUse(com.telelogic.rhapsody.core.IRPTableLayout query)
         """
-        self.call_com(lambda: self._com.setToElementTypesQueryToUse(query._com if query is not None else None))
+        self.call_com(lambda: self._com.SetToElementTypesQueryToUse(query._com if query is not None else None))
 
     def set_to_element_types_use_query_or_elements_list(self, query_or_elements_list: int) -> None:
         """Specifies whether a query or collection of element types should be used to determine the "to" element types.

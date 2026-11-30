@@ -40,12 +40,17 @@ class TestIRPEventReceptionIntegration:
         finally:
             pkg.delete_from_project()
 
-    def test_get_event_when_unset(self, test_project: IRPProject) -> None:
+    def test_get_event_returns_the_reception_event(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("ReceptionUnsetPkg"))
         try:
             reception = self._reception(pkg)
 
-            assert reception.get_event() is None
+            # Live contract (2026-11-30): a reception always carries an event,
+            # auto-created and named after the reception itself.
+            event = reception.get_event()
+
+            assert event is not None
+            assert event.name == reception.name
         finally:
             pkg.delete_from_project()
 

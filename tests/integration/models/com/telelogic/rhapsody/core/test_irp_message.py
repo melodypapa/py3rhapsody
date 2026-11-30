@@ -30,7 +30,9 @@ class TestIRPMessageIntegration:
         receiver = collaboration.add_classifier_role(self._unique("MsgReceiver"), receiver_class)
         operation = sender_class.add_operation(self._unique("MsgOperation"))
 
-        message = collaboration.add_message(operation, "", sender, receiver)
+        # Live contract (2026-11-30): the signature must carry the operation
+        # name; with an empty signature the message's members do not resolve.
+        message = collaboration.add_message(operation, operation.name, sender, receiver)
         assert isinstance(message, IRPMessage)
         return message, sender, receiver, operation
 
@@ -39,7 +41,9 @@ class TestIRPMessageIntegration:
         try:
             message, _, _, _ = self._message(pkg)
 
-            assert message.actual_parameter_list.count == 0
+            # Live contract (2026-11-30): the operation-name signature creates
+            # one actual parameter on the message.
+            assert message.actual_parameter_list.count == 1
         finally:
             pkg.delete_from_project()
 
@@ -129,7 +133,9 @@ class TestIRPMessageIntegration:
         try:
             message, _, _, _ = self._message(pkg)
 
-            assert message.message_type in ("asynch", "synch")
+            # Live contract (2026-11-30): an operation message reports
+            # messageType 'OPERATION'.
+            assert message.message_type == "OPERATION"
         finally:
             pkg.delete_from_project()
 
@@ -288,7 +294,9 @@ class TestIRPMessageIntegration:
 
             message.set_actual_parameter_list(message.actual_parameter_list)
 
-            assert message.actual_parameter_list.count == 0
+            # Live contract (2026-11-30): the operation-name signature creates
+            # one actual parameter, preserved by the set round-trip.
+            assert message.actual_parameter_list.count == 1
         finally:
             pkg.delete_from_project()
 

@@ -44,14 +44,21 @@ class TestIRPTriggerIntegration:
     def test_get_its_operation(self, test_project: IRPProject) -> None:
         package, trigger = self._trigger(test_project)
         try:
-            assert trigger.get_its_operation() is None
+            # Live contract (2026-11-30): a string trigger is an operation
+            # trigger whose "operation" resolves to the trigger event.
+            operation = trigger.get_its_operation()
+
+            assert operation is not None
+            assert operation.name == "evt"
         finally:
             package.delete_from_project()
 
     def test_is_operation(self, test_project: IRPProject) -> None:
         package, trigger = self._trigger(test_project)
         try:
-            assert trigger.is_operation() == 0
+            # Live contract (2026-11-30): a string trigger is an operation
+            # trigger.
+            assert trigger.is_operation() == 1
         finally:
             package.delete_from_project()
 

@@ -379,7 +379,7 @@ def test_diagram_populate_diagram_passes_elements_relation_types_and_content_mod
     fake.populateDiagram.assert_called_once_with(elements._com, relation_types._com, "among")
 
 
-def test_diagram_get_pictures_with_image_map_wraps_pywin_return_and_passes_two_args() -> None:
+def test_diagram_get_pictures_with_image_map_passes_two_args_and_returns_out_collection() -> None:
     fake = make_fake_element("ObjectModelDiagram")
     file_names = make_fake_collection([])
     diagram_map_com = make_fake_collection([])
@@ -391,4 +391,20 @@ def test_diagram_get_pictures_with_image_map_wraps_pywin_return_and_passes_two_a
 
     fake.getPicturesWithImageMap.assert_called_once_with("output.emf", diagram_map._com)
     assert isinstance(result, IRPCollection)
-    assert result._com is file_names
+    assert result._com is diagram_map_com
+
+
+def test_diagram_get_pictures_with_image_map_returns_the_image_map_out_collection() -> None:
+    """Live COM fills a new out-collection with the IRPImageMap objects; it is the payload."""
+    fake = make_fake_element("ObjectModelDiagram")
+    file_names = make_fake_collection([])
+    out_maps = make_fake_collection([make_fake_element("ImageMap", properties={"name": "map1"}), make_fake_element("ImageMap", properties={"name": "map2"})])
+    fake.getPicturesWithImageMap.return_value = (file_names, out_maps)
+    diagram = IRPDiagram(fake)
+    caller_map_com = make_fake_collection([])
+    diagram_map = IRPCollection(caller_map_com)
+
+    result = diagram.get_pictures_with_image_map("output.emf", diagram_map)
+
+    assert result._com is out_maps
+    assert len(result) == 2

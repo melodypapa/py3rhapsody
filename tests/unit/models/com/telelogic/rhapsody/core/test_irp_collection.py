@@ -6,6 +6,7 @@ import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
@@ -25,6 +26,20 @@ def test_get_item_wraps_model_elements() -> None:
 
     assert isinstance(wrapped, IRPModelElement)
     assert wrapped.name == "C1"
+
+
+def test_get_item_wraps_graphics_items_exposing_only_interface_name() -> None:
+    """Graphics-layer items (no metaClass on their surface) still resolve to their wrapper."""
+
+    class _GraphNodeDispatch:
+        def __init__(self) -> None:
+            self.interfaceName = "IRPGraphNode"
+
+    collection = IRPCollection(make_fake_collection([_GraphNodeDispatch()]))
+
+    wrapped = collection.get_item(1)
+
+    assert type(wrapped) is IRPGraphNode
 
 
 def test_iteration_and_indexing_are_one_based() -> None:

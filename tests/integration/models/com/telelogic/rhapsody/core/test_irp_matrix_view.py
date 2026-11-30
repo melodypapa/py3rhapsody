@@ -29,6 +29,11 @@ class TestIRPMatrixViewIntegration:
         package = project.add_package(self._unique(f"{prefix}Pkg"))
         view = package.add_new_aggr("MatrixView", self._unique(f"{prefix}View"))
         assert isinstance(view, IRPMatrixView)
+        # Live COM: the scope accessors fault on a fresh view until a layout is
+        # attached; create and set one (2026-11-30 Java-bridge finding).
+        created = package.add_new_aggr("MatrixLayout", self._unique(f"{prefix}Layout"))
+        assert isinstance(created, IRPMatrixLayout)
+        view.set_its_matrix_layout(created)
         return package, view
 
     def test_include_descendants_from_scope(self, test_project: IRPProject) -> None:
@@ -90,9 +95,17 @@ class TestIRPMatrixViewIntegration:
         finally:
             package.delete_from_project()
 
+    def _matrix_layout(self, package: IRPPackage, prefix: str) -> IRPMatrixLayout:
+        """Live COM: a fresh view has no layout until one is created and attached."""
+        created = package.add_new_aggr("MatrixLayout", self._unique(f"{prefix}Layout"))
+        assert isinstance(created, IRPMatrixLayout)
+        return created
+
     def test_get_its_matrix_layout(self, test_project: IRPProject) -> None:
         package, view = self._matrix_view(test_project, "MatrixViewLayout")
         try:
+            view.set_its_matrix_layout(self._matrix_layout(package, "MatrixViewLayout"))
+
             assert isinstance(view.get_its_matrix_layout(), IRPMatrixLayout)
         finally:
             package.delete_from_project()
@@ -100,11 +113,15 @@ class TestIRPMatrixViewIntegration:
     def test_set_its_matrix_layout(self, test_project: IRPProject) -> None:
         package, view = self._matrix_view(test_project, "MatrixViewSetLayout")
         try:
-            layout = view.get_its_matrix_layout()
+            first = self._matrix_layout(package, "MatrixViewSetLayout1")
+            view.set_its_matrix_layout(first)
 
-            view.set_its_matrix_layout(layout)
+            assert view.get_its_matrix_layout() == first
 
-            assert view.get_its_matrix_layout() == layout
+            second = self._matrix_layout(package, "MatrixViewSetLayout2")
+            view.set_its_matrix_layout(second)
+
+            assert view.get_its_matrix_layout() == second
         finally:
             package.delete_from_project()
 
