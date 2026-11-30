@@ -360,7 +360,7 @@ class TestIRPModelElementStereotypesTagsIntegration:
             # result is only typed as IRPModelElement).
             applied = cls.get_tag(tag_name)
             assert applied is not None
-            assert applied.get_value() == "retrievable tag value"
+            assert applied.value == "retrievable tag value"
         finally:
             pkg.delete_from_project()
 
