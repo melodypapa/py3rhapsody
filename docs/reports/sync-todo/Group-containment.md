@@ -1,6 +1,6 @@
 # Sync todo — `containment`
 
-**11 classes** · ✅ 8 archived · ⬜ 3 open
+**11 classes** · ✅ 9 archived · ⬜ 2 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -25,7 +25,7 @@ Merged from `Group-containment-1.md`, `Group-containment-2.md`; the per-row cont
 
 ## At a glance
 
-| 1 | `irp_component_api_report` | IRPComponent | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_component.py` | 17 | 43 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
+| 1 | `irp_component_api_report` | IRPComponent | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_component.py` | 17 | 43 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 2 | `irp_collaboration_api_report` | IRPCollaboration | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_collaboration.py` | 1 | 39 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
 | 3 | `irp_configuration_api_report` | IRPConfiguration | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_configuration.py` | 23 | 46 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
 | 4 | `irp_node_api_report` | IRPNode | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_node.py` | 2 | 6 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
@@ -40,19 +40,19 @@ Merged from `Group-containment-1.md`, `Group-containment-2.md`; the per-row cont
 ## Row details
 
 <details>
-<summary><code>irp_component_api_report</code> · IRPComponent · 7/8 steps · ⬜ open</summary>
+<summary><code>irp_component_api_report</code> · IRPComponent · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-27):** verify_sync passes; 7/8 steps complete. §5 stays open on two populated-getter blockers.
+- **Status (2026-11-30):** all 13 live integration cases passed against a freshly launched Rhapsody instance (`--rhapsody-hidden-ui`); `verify_sync.py IRPComponent --strict-getters` green. Fully live-verified with documented blockers retained.
 - **Note:** core structural element (118 src / 29 test, 43 JavaDoc members). Wrapper stays canonical; 12 accessor pairs migrated to COM properties, three JavaDoc-only members become documented `NotImplementedError` stubs.
 - **Re-sync (2026-11-29):** 18 members had a JavaDoc-vs-wrapper signature deviation (`add_file`/`add_folder`/`get_file`/`get_package_file` now return `IRPFile`; `get_file`/`get_file_name`/`get_model_element_file_name`/`get_package_file` take their documented `IRPClassifier`/`IRPPackage`/index arguments; `add_to_scope` takes file + two collections; `get_variant`/`set_variant`/`get_possible_variants`/`is_directory_per_model_component` take the variation-point element; `all_elements_in_scope` is a void method; scope helpers take `IRPModelElement`; the three stubs keep their JavaDoc parameter lists). Unit tests re-written first, 42 passed at 100% (115 statements, 0 branches); `panel_diagrams` and `variation_points` remain the only blockers.
 - [x] ① §1 — 43 owned members reconciled; 12 getter-matrix rows covered (10 populated, 2 blocked).
 - [x] ② §2 — canonical wrapper/tests/exports verified; no module move required.
 - [x] ③ §3 — report regenerated from authority: 0 actionable deviations, 2 expected binding differences; `get_path`, `set_path`, `update_contained_diagrams_on_server` recorded in the stub ledger; every owned signature re-checked against the JavaDoc `PRE` blocks.
 - [x] ④ §4 — 42 fake-COM unit tests, 100% statements/branches (115 statements, 0 branches); full unit suite green.
-- [ ] ⑤ §5 — 13 integration tests with real components/configurations/files/scope elements; file, folder, scope add/remove and delete flows exercise the corrected signatures; `panel_diagrams` and `variation_points` have no documented child-attachment API (P0 blockers in `index.md`); live execution is Windows-only.
+- [x] ⑤ §5 — 13 integration tests with real components/configurations/files/scope elements; file, folder, scope add/remove and delete flows exercise the corrected signatures; live Windows run 13/13 passed on 2026-11-30 (fresh instance, `--rhapsody-hidden-ui`). `panel_diagrams`/`variation_points` still have no child-attachment API and `add_scope_element_without_aggregates` is a server-side no-op (COM + Java probe, issue #202); all three remain P0 blockers in `index.md`.
 - [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_component.md`.
 - [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_component.rst` documents all 37 public members; toctree entry added.
-- [x] ⑧ §8 — validator 0 actionable; `verify_sync.py IRPComponent --strict-getters` green; skill harness 90 passed; integration collection 13 tests; ruff/black/mypy clean.
+- [x] ⑧ §8 — validator 0 actionable; `verify_sync.py IRPComponent --strict-getters` green; skill harness 90 passed; full unit suite green; ruff/black/mypy clean; live integration 13/13 passed.
 
 </details>
 

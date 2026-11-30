@@ -39,8 +39,7 @@ were mapped to their legacy category by class name. All 146 tracked rows are pre
 | [Group-application-1.md](Group-application-1.md) | `application` | 1 | ✅ all archived |
 | [Group-classifiers.md](Group-classifiers.md) | `classifiers` | 16 | ⬜ 9 open · ✅ 7 archived |
 | [Group-common.md](Group-common.md) | `common` | 7 | ⬜ 2 open · ⚠️ 1 complete with deviation · ✅ 4 archived |
-| [Group-containment-1.md](Group-containment-1.md) | `containment` | 10 | ⬜ 9 open · ✅ 1 archived |
-| [Group-containment-2.md](Group-containment-2.md) | `containment` | 1 | ✅ all archived |
+| [Group-containment.md](Group-containment.md) | `containment` | 11 | ✅ 9 archived · ⬜ 2 open |
 | [Group-core-1.md](Group-core-1.md) | `core` | 7 | ✅ all archived |
 | [Group-diagrams.md](Group-diagrams.md) | `diagrams` | 12 | ✅ all archived |
 | [Group-graphics-1.md](Group-graphics-1.md) | `graphics` | 10 | ⬜ 10 open |
@@ -372,6 +371,7 @@ open until the live behavior is resolved.
 | IRPGraphNode | `panel_widget_instance_path` | No documented API creates a panel-widget graph node, so the instance path cannot be populated; only the empty path on a regular class node is observable. |
 | IRPPin | `is_parameter`, `pin_direction`, `pin_type` | No documented API creates a `Pin`: the documented `IRPFlowchart.addActivityParameter` factory returns `None` (same root cause as the existing IRPFlowchart blocker), so no live pin exists to read or write; the exact catalog property bindings are retained. |
 | IRPComponent | `variation_points` | No documented API creates a variation point on a component; only the empty collection is observable. |
+| IRPComponent | `add_scope_element_without_aggregates` | 2026-11-30 live probe: the catalog call returns void but does not change `getScopeElements()` (COM 0 -> 0, Java API 0 -> 0), while `addScopeElement` populates it. Server-side no-op, not a binding defect; exact catalog binding retained and tracked in issue #202. |
 | IRPCollaboration | `activation_condition` | No documented API populates this read-only property on a fresh collaboration; only the documented empty/default state is observable. |
 | IRPCollaboration | `activation_mode` | No documented API populates this read-only property on a fresh collaboration; only the documented empty/default state is observable. |
 | IRPCollaboration | `associations` | No documented API populates this read-only property on a fresh collaboration; only the documented empty/default state is observable. |
