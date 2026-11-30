@@ -1,6 +1,6 @@
 # Sync todo — `support`
 
-**27 classes** · ✅ 0 archived · ⬜ 27 open
+**27 classes** · ✅ 1 archived · ⬜ 26 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -25,7 +25,7 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `irp_search_query_api_report` | IRPSearchQuery | `rhapsody_cli/models/support/model_codegen.py` | 31 | 68 | 1/8 (②) | ⬜ open |
+| 1 | `irp_search_query_api_report` | IRPSearchQuery | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_search_query.py` | 31 | 56 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 2 | `irp_file_api_report` | IRPFile | `rhapsody_cli/models/support/model_files.py` | 6 | 15 | 1/8 (②) | ⬜ open |
 | 3 | `irp_internal_oem_plugin_api_report` | IRPInternalOEMPlugin | `rhapsody_cli/models/support/model_ide.py` | 0 | 14 | 1/8 (②) | ⬜ open |
 | 4 | `irp_selection_api_report` | IRPSelection | `rhapsody_cli/models/support/model_ide.py` | 0 | 8 | 1/8 (②) | ⬜ open |
@@ -56,18 +56,18 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 ## Row details
 
 <details>
-<summary><code>irp_search_query_api_report</code> · IRPSearchQuery · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_search_query_api_report</code> · IRPSearchQuery · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 87 src / 73 test refs, 68 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
-- [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- **Status (2026-11-30):** full sync complete; API report 0 actionable deviations; `verify_sync.py IRPSearchQuery --strict-getters` green; live Windows run 15/15 passed (`--rhapsody-hidden-ui`).
+- **Note:** split out of `irp_codegen.py` into the canonical `irp_search_query.py`; 44 legacy bindings migrated to capital COM spellings / property shapes, 33 legacy-helper sites removed. `search_scope_object` is a P0 blocker (no value type accepted by COM/Java). Unit coverage 100% (171 stmts, 84 branches); full unit suite 2701 passed.
+- [x] ① §1 — 56 public members inventoried; getter matrix seeded and populated.
+- [x] ② §2 — canonical module, mirrored unit/integration tests, `__init__` exports and lazy mapping repointed; `irp_codegen.py` re-exports from the new module.
+- [x] ③ §3 — report regenerated from authority: 0 actionable deviations; capital spellings bound where catalog lists dual variants (live surface exposes only capitals).
+- [x] ④ §4 — 69 fake-COM unit tests, 100% statements/branches; full unit suite green.
+- [x] ⑤ §5 — 15 integration tests with a real search manager and query; live Windows run 15/15 passed.
+- [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_search_query.md` (SWR_ELEM_00396).
+- [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_search_query.rst` (56 autodoc directives) + toctree entry.
+- [x] ⑧ §8 — validator 0 actionable; `verify_sync.py --strict-getters` green; full unit suite 2701 passed; ruff/black/mypy clean.
 
 </details>
 

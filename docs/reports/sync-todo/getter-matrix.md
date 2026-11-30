@@ -855,3 +855,23 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `body` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_annotation.py::test_body` | identity/value | OK |
 | `specification` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_annotation.py::test_specification` | identity/value | OK |
 | `specification_rtf` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_annotation.py::test_specification_rtf` | identity/value | OK |
+
+## IRPSearchQuery
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `filter_sub_queries_operator` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_filter_sub_queries_operator` | identity/value | OK |
+| `filter_tag_local_only` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_filter_tag_local_only` | identity/value | OK |
+| `filter_units_only` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_filter_units_only` | identity/value | OK |
+| `filter_unresolved_kind` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_filter_unresolved_kind` | identity/value | OK |
+| `include_descendants` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_include_descendants` | identity/value | OK |
+| `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_interface_name` | identity/value | OK |
+| `match_case` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_match_case` | identity/value | OK |
+| `match_specified_criteria` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_match_specified_criteria` | identity/value | OK |
+| `match_whole_word` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_match_whole_word` | identity/value | OK |
+| `search_find_as_option` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_search_find_as_option` | identity/value | OK |
+| `search_scope_object` | — | none | MISSING |
+| `search_text` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_search_text` | identity/value | OK |
+| `view_include_model_elements` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_view_include_model_elements` | identity/value | OK |
+| `views_to_search` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_views_to_search` | identity/value | OK |
+

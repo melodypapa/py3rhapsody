@@ -47,9 +47,7 @@ were mapped to their legacy category by class name. All 146 tracked rows are pre
 | [Group-relations.md](Group-relations.md) | `relations` | 8 | ⬜ 6 open · ⚠️ 1 complete with deviation · ✅ 1 archived |
 | [Group-requirements.md](Group-requirements.md) | `requirements` | 2 | ⚠️ 1 complete with deviation · ✅ 1 archived |
 | [Group-statemachine.md](Group-statemachine.md) | `statemachine` | 2 | ⚠️ 2 complete with deviation |
-| [Group-support-1.md](Group-support-1.md) | `support` | 10 | ⬜ 10 open |
-| [Group-support-2.md](Group-support-2.md) | `support` | 10 | ⬜ 10 open |
-| [Group-support-3.md](Group-support-3.md) | `support` | 7 | ⬜ 7 open |
+| [Group-support.md](Group-support.md) | `support` | 27 | ✅ 1 archived · ⬜ 26 open |
 | [Group-templates-1.md](Group-templates-1.md) | `templates` | 3 | ⬜ 3 open |
 | [Group-values-1.md](Group-values-1.md) | `values` | 5 | ⬜ 5 open |
 | [Group-variables-1.md](Group-variables-1.md) | `variables` | 8 | ⬜ 6 open · ✅ 2 archived |
@@ -353,6 +351,7 @@ open until the live behavior is resolved.
 | IRPMessage | `condition`, `duration_constraint`, `duration_observation`, `formal_type`, `invariant`, `time_constraint`, `time_observation`, `timer_value`, `set_formal_interface_item` | User-approved live skips (2026-11-30): `condition` set returns without error but the getter stays `''`; the other eight fault with COM `E_FAIL` on a fresh message. All reproduced through COM and the Java API, and in a GUI-attached session. Exact catalog bindings retained; tracked in issue #202. |
 | IRPTransition | `override_inheritance`, `unoverride_inheritance`, `reset_label_inheritance` | User-approved live skips (2026-11-30): all three inheritance methods fault with COM `E_UNEXPECTED` on a real transition; COM and Java API probes agree and a GUI-attached session reproduces. Exact catalog bindings retained; tracked in issue #202. |
 | IRPInteractionOperand | `contained_messages`, `interaction_constraint` | User-approved live skips (2026-11-30): a fresh interaction operator has zero operands and no documented COM or Java API creates one programmatically (COM + Java probes agree), so no operand fixture exists for these two cases. Exact catalog bindings retained; tracked in issue #202. |
+| IRPSearchQuery | `search_scope_object` | 2026-11-30 live probe: the deprecated scope-object property rejects an `IRPModelElement` with `TypeError` and both int/str with COM `Type mismatch`; no value type is accepted. The exact catalog property binding is retained; no populated live fixture exists, so the getter matrix row stays MISSING. |
 | IRPInstance | `add_relation_to_the_whole`, `instantiated_by` | Previously user-approved live skips, re-probed 2026-11-29: `addRelationToTheWhole(name)` returns `None` even for a part object linked through a Composition association to a whole object (the part's incoming link is verified). Setting `instantiatedBy` to a same-class `void()` constructor succeeds without exception but getter readback remains `None`. Both remain unresolved and tracked in issue #202. |
 | IRPRelation | `object_as_object_type` | No documented fixture creates a relation whose end is an object type: `IRPClassifier.addRelationTo` requires `IRPClassifier` endpoints, and a live class-to-class association returns `None` from `ObjectAsObjectType`. The exact catalog property binding is retained; the populated getter remains unresolved. |
 | IRPSendAction | `invoked_operation` | User-approved live skip (2026-03-19, re-verified via Java API 2026-11-29): with a real `EventState` send action, event, object target, and class-owned operation, the Java `setInvokedOperation` call succeeds but `getInvokedOperation` still returns `None`. The exact property binding is retained; tracked in issue #202. |

@@ -33,9 +33,9 @@ if TYPE_CHECKING:
         IRPRhapsodyServer,
         IRPRoundTrip,
         IRPSearchManager,
-        IRPSearchQuery,
         IRPSearchResult,
     )
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_query import IRPSearchQuery
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration_diagram import IRPCollaborationDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
@@ -228,7 +228,7 @@ _EXPORT_MODULES = {
     "IRPRhapsodyServer": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPRoundTrip": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPSearchManager": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
-    "IRPSearchQuery": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
+    "IRPSearchQuery": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_query",
     "IRPSearchResult": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPSelection": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPSendAction": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_send_action",

@@ -115,6 +115,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_project
    com/telelogic/rhapsody/core/irp_relation
    com/telelogic/rhapsody/core/irp_requirement
+   com/telelogic/rhapsody/core/irp_search_query
    com/telelogic/rhapsody/core/irp_sequence_diagram
    com/telelogic/rhapsody/core/irp_state
    com/telelogic/rhapsody/core/irp_state_vertex
