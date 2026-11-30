@@ -7,13 +7,13 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
     IRPExternalIDERegistry,
     IRPInternalOEMPlugin,
     IRPowListListener,
-    IRPowPaneMgr,
     IRPowTextListener,
     IRPProgressBar,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_plug_in_window import IRPPlugInWindow
+from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_pane_mgr import IRPowPaneMgr
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
 
@@ -189,36 +189,6 @@ class TestRPowListListener:
         obj = IRPowListListener(fake)
         obj.set_obj_id("file.txt")
         fake.setObjID.assert_called_once_with("file.txt")
-
-
-class TestRPowPaneMgr:
-    def test_add_tab_notify_delegates_to_com(self) -> None:
-        fake = make_fake_element("owPaneMgr")
-        obj = IRPowPaneMgr(fake)
-        obj.add_tab_notify(1, 1, "x", "x")
-        fake.addTabNotify.assert_called_once_with(1, 1, "x", "x")
-
-    def test_close_tab_notify_delegates_to_com(self) -> None:
-        fake = make_fake_element("owPaneMgr")
-        obj = IRPowPaneMgr(fake)
-        obj.close_tab_notify("x")
-        fake.closeTabNotify.assert_called_once_with("x")
-
-    def test_get_o_w_list_listener_delegates_to_com(self) -> None:
-        fake = make_fake_element("owPaneMgr")
-        inner = make_fake_element("X", properties={"name": "y"})
-        fake.getOWListListener.return_value = inner
-        obj = IRPowPaneMgr(fake)
-        result = obj.get_ow_list_listener("x")
-        assert isinstance(result, IRPowListListener)
-
-    def test_get_o_w_text_listener_delegates_to_com(self) -> None:
-        fake = make_fake_element("owPaneMgr")
-        inner = make_fake_element("X", properties={"name": "y"})
-        fake.getOWTextListener.return_value = inner
-        obj = IRPowPaneMgr(fake)
-        result = obj.get_ow_text_listener("x")
-        assert isinstance(result, IRPowTextListener)
 
 
 class TestRPowTextListener:

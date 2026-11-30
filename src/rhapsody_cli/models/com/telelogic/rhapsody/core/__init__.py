@@ -74,12 +74,12 @@ if TYPE_CHECKING:
         IRPInternalOEMPlugin,
         IRPJavaPlugins,
         IRPowListListener,
-        IRPowPaneMgr,
         IRPowTextListener,
         IRPProgressBar,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_plug_in_window import IRPPlugInWindow
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_pane_mgr import IRPowPaneMgr
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_image_map import IRPImageMap
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot import IRPInstanceSlot
@@ -258,7 +258,7 @@ _EXPORT_MODULES = {
     "IRPValueSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification",
     "IRPVariable": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables",
     "IRPowListListener": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
-    "IRPowPaneMgr": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
+    "IRPowPaneMgr": "rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_pane_mgr",
     "IRPowTextListener": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
 }
 

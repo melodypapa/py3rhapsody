@@ -25,7 +25,6 @@ if TYPE_CHECKING:
         IRPExternalCheckRegistry,
         IRPExternalIDERegistry,
         IRPExternalRoundtripInvoker,
-        IRPowPaneMgr,
         IRPSearchManager,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
