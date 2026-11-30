@@ -2,7 +2,7 @@
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_attribute import IRPAttribute
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables import IRPVariable
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variable import IRPVariable
 from tests.unit.models.fakes import make_fake_element
 
 

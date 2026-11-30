@@ -164,3 +164,4 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_use_case
    com/telelogic/rhapsody/core/irp_use_case_diagram
    com/telelogic/rhapsody/core/irp_value_specification
+   com/telelogic/rhapsody/core/irp_variable

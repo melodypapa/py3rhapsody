@@ -1062,3 +1062,12 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `multiplicity` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_tag.py::test_multiplicity` | identity/value | OK |
 | `tag_meta_class` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_tag.py::test_tag_meta_class` | identity/value | OK |
 | `value` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_tag.py::test_value` | identity/value | OK |
+
+## IRPVariable
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `declaration` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_variable.py::test_declaration` | identity/value | OK |
+| `default_value` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_variable.py::test_default_value` | identity/value | OK |
+| `type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_variable.py::test_type` | identity/value | OK |
+| `value_specifications` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_variable.py::test_value_specifications` | identity/value | OK |

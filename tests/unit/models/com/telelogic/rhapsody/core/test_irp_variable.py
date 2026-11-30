@@ -2,10 +2,11 @@
 
 from typing import cast
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPUnit, IRPVariable
+from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPUnit
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variable import IRPVariable
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
 
@@ -42,76 +43,54 @@ def test_variable_add_string_default_value_wraps_result() -> None:
     assert result.name == "42"
 
 
-def test_variable_get_declaration_delegates_to_com() -> None:
-    fake = make_fake_element("Variable", getDeclaration="int*")
-    variable = IRPVariable(fake)
-
-    assert variable.get_declaration() == "int*"
+def test_variable_declaration_reads_com_property() -> None:
+    fake = make_fake_element("Variable", properties={"declaration": "int*"})
+    assert IRPVariable(fake).declaration == "int*"
 
 
-def test_variable_get_default_value_delegates_to_com() -> None:
-    fake = make_fake_element("Variable", getDefaultValue="0")
-    variable = IRPVariable(fake)
-
-    assert variable.get_default_value() == "0"
-
-
-def test_variable_get_type_wraps_result() -> None:
+def test_variable_declaration_writes_com_property() -> None:
     fake = make_fake_element("Variable")
-    type_com = make_fake_element("Class", properties={"name": "int"})
-    fake.getType.return_value = type_com
-    variable = IRPVariable(fake)
+    IRPVariable(fake).declaration = "int*"
+    assert fake.declaration == "int*"
 
-    result = variable.get_type()
+
+def test_variable_default_value_reads_com_property() -> None:
+    fake = make_fake_element("Variable", properties={"defaultValue": "0"})
+    assert IRPVariable(fake).default_value == "0"
+
+
+def test_variable_default_value_writes_com_property() -> None:
+    fake = make_fake_element("Variable")
+    IRPVariable(fake).default_value = "42"
+    assert fake.defaultValue == "42"
+
+
+def test_variable_type_wraps_com_property() -> None:
+    type_com = make_fake_element("Class", properties={"name": "int"})
+    fake = make_fake_element("Variable", properties={"type": type_com})
+    result = IRPVariable(fake).type
+    assert isinstance(result, IRPClassifier)
     assert result.name == "int"
 
 
-def test_variable_get_value_specifications_returns_collection() -> None:
-    inner = make_fake_element("Class", properties={"name": "Spec"})
-    fake = make_fake_element("Variable")
-    fake.getValueSpecifications.return_value = make_fake_collection([inner])
-    variable = IRPVariable(fake)
-
-    result = variable.get_value_specifications()
-
-    assert isinstance(result, IRPCollection)
-    assert len(result) == 1
-
-
-def test_variable_set_declaration_delegates_to_com() -> None:
-    fake = make_fake_element("Variable")
-    variable = IRPVariable(fake)
-
-    variable.set_declaration("int*")
-
-    fake.setDeclaration.assert_called_once_with("int*")
-
-
-def test_variable_set_default_value_delegates_to_com() -> None:
-    fake = make_fake_element("Variable")
-    variable = IRPVariable(fake)
-
-    variable.set_default_value("42")
-
-    fake.setDefaultValue.assert_called_once_with("42")
-
-
-def test_variable_set_type_delegates_to_com() -> None:
+def test_variable_type_writes_com_property() -> None:
     fake = make_fake_element("Variable")
     type_fake = make_fake_element("Class", properties={"name": "int"})
-    variable = IRPVariable(fake)
+    IRPVariable(fake).type = IRPClassifier(type_fake)
+    assert fake.type is type_fake
 
-    variable.set_type(IRPClassifier(type_fake))
 
-    fake.setType.assert_called_once_with(type_fake)
+def test_variable_value_specifications_wraps_com_property() -> None:
+    inner = make_fake_element("Class", properties={"name": "Spec"})
+    fake = make_fake_element("Variable", properties={"valueSpecifications": make_fake_collection([inner])})
+    result = IRPVariable(fake).value_specifications
+    assert isinstance(result, IRPCollection)
+    assert [item.name for item in result] == ["Spec"]
 
 
 def test_variable_set_type_declaration_delegates_to_com() -> None:
     fake = make_fake_element("Variable")
-    variable = IRPVariable(fake)
-
-    variable.set_type_declaration("int*")
-
+    IRPVariable(fake).set_type_declaration("int*")
     fake.setTypeDeclaration.assert_called_once_with("int*")
 
 
