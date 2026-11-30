@@ -1,8 +1,8 @@
 # Sync todo — `interactions`
 
-**11 classes** · ✅ 8 archived · ⚠️ 3 live-blocked · ⬜ 0 open
+**11 classes** · ✅ 8 archived · ⚠️ 3 complete with deviation · ⬜ 0 open
 
-**Live run (2026-11-30, Windows, `--rhapsody-hidden-ui`):** whole-group run executed after sync-critical infra fixes (unit suite 2668 passed; ruff/black clean): **50 passed / 14 failed**. See "Live run evidence" below.
+**Live run (2026-11-30, Windows, `--rhapsody-hidden-ui`):** whole-group run after sync-critical infra fixes (unit suite 2668 passed; ruff/black clean): **50 passed / 14 approved skips / 0 failed**. The 14 remaining server-side cases are user-approved, evidence-backed skips recorded in `index.md` / issue #202; skipped cases are not live-green. See "Live run evidence" below.
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -30,14 +30,14 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 | 1 | `irp_message_api_report` | IRPMessage | `elements/interactions/model_interactions.py` | 32 | 36 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 2 | `irp_event_api_report` | IRPEvent | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 4 | 4 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 3 | `irp_transition_api_report` | IRPTransition | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 13 | 23 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
-| 4 | `irp_event_reception_api_report` | IRPEventReception | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 2 | 2 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
-| 5 | `irp_interaction_operator_api_report` | IRPInteractionOperator | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 4 | `irp_event_reception_api_report` | IRPEventReception | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 2 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 5 | `irp_interaction_operator_api_report` | IRPInteractionOperator | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 6 | `irp_interaction_occurrence_api_report` | IRPInteractionOccurrence | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 7 | `irp_trigger_api_report` | IRPTrigger | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 7 | `irp_trigger_api_report` | IRPTrigger | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 5 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 8 | `irp_execution_occurrence_api_report` | IRPExecutionOccurrence | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 1 | 1 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 9 | `irp_guard_api_report` | IRPGuard | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 2 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 10 | `irp_interaction_operand_api_report` | IRPInteractionOperand | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
-| 11 | `irp_destruction_event_api_report` | IRPDestructionEvent | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 0 | 0 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 11 | `irp_destruction_event_api_report` | IRPDestructionEvent | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 
 ## Live run evidence (2026-11-30)
 
@@ -174,9 +174,9 @@ Shared infra fixes with [Group-graphics.md](Group-graphics.md) (gen_py cache pur
 </details>
 
 <details>
-<summary><code>irp_guard_api_report</code> · IRPGuard · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_guard_api_report</code> · IRPGuard · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_guard.py`; API report 0 deviations; unit coverage 100% (4 tests); integration mirrored (1 test) pending Windows live run on macOS. `IRPTransition` now links through the canonical guard module.
+- **Status (2026-11-30):** live run 1/1 passed (`--rhapsody-hidden-ui`). `IRPTransition` links through the canonical guard module.
 - **Note:** `body` is a read/write COM property.
 - [x] ① §1
 - [x] ② §2
