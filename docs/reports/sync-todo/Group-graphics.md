@@ -35,7 +35,7 @@ Merged from `Group-graphics-1.md`, `Group-graphics-2.md`; the per-row content is
 | 6 | `irp_connector_api_report` | IRPConnector | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 16 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 7 | `irp_graph_node_api_report` | IRPGraphNode | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 8 | `irp_matrix_layout_api_report` | IRPMatrixLayout | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 14 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 9 | `irp_graph_edge_api_report` | IRPGraphEdge | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 9 | `irp_graph_edge_api_report` | IRPGraphEdge | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 10 | `irp_image_map_api_report` | IRPImageMap | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 5 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 11 | `irp_pin_api_report` | IRPPin | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 4 | 6 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 12 | `irp_graphical_property_api_report` | IRPGraphicalProperty | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 2 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
@@ -192,15 +192,15 @@ Still open (25): table-layout column implementation members (8) and matrix-view 
 </details>
 
 <details>
-<summary><code>irp_graph_edge_api_report</code> · IRPGraphEdge · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_graph_edge_api_report</code> · IRPGraphEdge · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_graph_edge.py`; API report 0 deviations; unit coverage 100% (7 tests); integration mirrored (4 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live Windows run 4 passed / 1 approved skip (`--rhapsody-hidden-ui`); `verify_sync.py IRPGraphEdge --strict-getters` green. The `embed_flow` case is a user-approved, evidence-backed skip. Not live-green.
 - **Note:** `source` / `target` follow the COM property shape; `getSource` / `getTarget` are no longer called. Integration asserts source/target identity plus `get_containing_arrow` / flow embedding.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 5 integration tests; live Windows run 4 passed / 1 approved skip on 2026-11-30. The `embed_flow` case is skipped with evidence in `index.md` (issue #202); exact catalog binding retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
