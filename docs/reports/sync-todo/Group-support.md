@@ -38,7 +38,7 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 | 11 | `irp_external_check_registry_api_report` | IRPExternalCheckRegistry | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_external_check_registry.py` | 0 | 3 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 12 | `irp_code_gen_simplifiers_registry_api_report` | IRPCodeGenSimplifiersRegistry | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_code_gen_simplifiers_registry.py` | 0 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 13 | `irp_search_result_api_report` | IRPSearchResult | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_search_result.py` | 3 | 5 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
-| 14 | `irp_progress_bar_api_report` | IRPProgressBar | `rhapsody_cli/models/support/model_ide.py` | 0 | 2 | 1/8 (②) | ⬜ open |
+| 14 | `irp_progress_bar_api_report` | IRPProgressBar | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_progress_bar.py` | 0 | 3 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 15 | `ir_pow_text_listener_api_report` | IRPowTextListener | `rhapsody_cli/models/support/model_ide.py` | 1 | 2 | 1/8 (②) | ⬜ open |
 | 16 | `ir_pow_list_listener_api_report` | IRPowListListener | `rhapsody_cli/models/support/model_ide.py` | 1 | 2 | 1/8 (②) | ⬜ open |
 | 17 | `irp_rhapsody_server_api_report` | IRPRhapsodyServer | `rhapsody_cli/models/support/model_codegen.py` | 0 | 4 | 1/8 (②) | ⬜ open |
@@ -264,18 +264,18 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 </details>
 
 <details>
-<summary><code>irp_progress_bar_api_report</code> · IRPProgressBar · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_progress_bar_api_report</code> · IRPProgressBar · 7/8 steps · ⬜ open</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 11 src / 4 test refs, 2 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-30):** API sync complete (0 actionable deviations, 3 unit tests at 100% coverage, verify_sync green) but §5 stays open: no live fixture exists. P0 blocker recorded in `index.md`.
+- **Note:** split out of `irp_ide.py` into canonical `irp_progress_bar.py`; `interface_name` property added and `tick` documented as an alias for JavaDoc `getTick`. 11 JavaDoc-only properties are expected differences.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ③ §3
+- [x] ④ §4
+- [ ] ⑤ §5 — `IRPProject.getNewProgressBar()` faults with COM `E_FAIL`; no live cases.
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 

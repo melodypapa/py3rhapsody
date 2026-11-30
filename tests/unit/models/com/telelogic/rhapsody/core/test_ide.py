@@ -7,7 +7,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
     IRPInternalOEMPlugin,
     IRPowListListener,
     IRPowTextListener,
-    IRPProgressBar,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
@@ -141,20 +140,6 @@ class TestRPInternalOEMPlugin:
         result = obj.rhp_saving_project()
         fake.rhpSavingProject.assert_called_once_with()
         assert result == 1
-
-
-class TestRPProgressBar:
-    def test_reset_delegates_to_com(self) -> None:
-        fake = make_fake_element("ProgressBar")
-        obj = IRPProgressBar(fake)
-        obj.reset()
-        fake.reset.assert_called_once_with()
-
-    def test_tick_delegates_to_com(self) -> None:
-        fake = make_fake_element("ProgressBar")
-        obj = IRPProgressBar(fake)
-        obj.tick(1)
-        fake.tick.assert_called_once_with(1)
 
 
 class TestRPowListListener:

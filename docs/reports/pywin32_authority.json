@@ -4938,6 +4938,9 @@
       "icon": "getIcon",
       "is_new_term": "getIsNewTerm",
       "of_meta_class": "getOfMetaClass"
+    },
+    "IRPProgressBar": {
+      "tick": "getTick"
     }
   },
   "documented_intentionally_unsupported": {

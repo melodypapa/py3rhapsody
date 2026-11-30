@@ -115,6 +115,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_operation
    com/telelogic/rhapsody/core/ir_pow_pane_mgr
    com/telelogic/rhapsody/core/irp_package
+   com/telelogic/rhapsody/core/irp_progress_bar
    com/telelogic/rhapsody/core/irp_panel_diagram
    com/telelogic/rhapsody/core/irp_pin
    com/telelogic/rhapsody/core/irp_plug_in_window

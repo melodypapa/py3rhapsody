@@ -950,3 +950,8 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `matched_object` | — | none | MISSING |
 | `name` | — | none | MISSING |
 
+## IRPProgressBar
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
