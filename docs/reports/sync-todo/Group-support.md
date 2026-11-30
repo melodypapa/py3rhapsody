@@ -90,8 +90,8 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 <details>
 <summary><code>irp_internal_oem_plugin_api_report</code> · IRPInternalOEMPlugin · 1/8 steps · ⬜ open</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 18 src / 16 test refs, 14 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
+- **Status (2026-11-30):** left open by user decision — no COM or Java API obtains a plugin instance, so §5 has no live fixture. P0 blocker recorded in `index.md`.
+- **Note:** usage 18 src / 16 test refs, 14 owned methods. 13 bindings use lowercase COM spellings absent from the catalog and would need migration once a live fixture exists.
 - [ ] ① §1
 - [x] ② §2
 - [ ] ③ §3
