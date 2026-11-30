@@ -43,7 +43,7 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 | 16 | `ir_pow_list_listener_api_report` | IRPowListListener | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/ir_pow_list_listener.py` | 1 | 3 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 17 | `irp_rhapsody_server_api_report` | IRPRhapsodyServer | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_rhapsody_server.py` | 0 | 5 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 18 | `irp_base_external_code_generator_tool_api_report` | IRPBaseExternalCodeGeneratorTool | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_base_external_code_generator_tool.py` | 0 | 3 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
-| 19 | `irp_controlled_file_api_report` | IRPControlledFile | `rhapsody_cli/models/support/model_files.py` | 2 | 3 | 1/8 (②) | ⬜ open |
+| 19 | `irp_controlled_file_api_report` | IRPControlledFile | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_controlled_file.py` | 2 | 3 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 20 | `irp_external_roundtrip_invoker_api_report` | IRPExternalRoundtripInvoker | `rhapsody_cli/models/support/model_codegen.py` | 0 | 0 | 1/8 (②) | ⬜ open |
 | 21 | `irpascii_file_api_report` | IRPASCIIFile | `rhapsody_cli/models/support/model_files.py` | 0 | 3 | 1/8 (②) | ⬜ open |
 | 22 | `irp_code_generator_api_report` | IRPCodeGenerator | `rhapsody_cli/models/support/model_codegen.py` | 0 | 2 | 1/8 (②) | ⬜ open |
@@ -344,18 +344,18 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 </details>
 
 <details>
-<summary><code>irp_controlled_file_api_report</code> · IRPControlledFile · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_controlled_file_api_report</code> · IRPControlledFile · 7/8 steps · ⬜ open</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 7 src / 5 test refs, 3 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-30):** API sync complete (0 actionable deviations, 3 unit tests at 100% coverage, verify_sync green) but §5 stays open: no live fixture exists. P0 blocker recorded in `index.md`.
+- **Note:** split out of `irp_files.py` into canonical `irp_controlled_file.py`; full-path accessor migrated to COM property shape, legacy helper removed.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ③ §3
+- [x] ④ §4
+- [ ] ⑤ §5 — no COM/Java accessor obtains a controlled file; no live cases.
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
