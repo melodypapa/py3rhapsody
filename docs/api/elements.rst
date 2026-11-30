@@ -50,7 +50,9 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_accept_time_event
    com/telelogic/rhapsody/core/irp_action
    com/telelogic/rhapsody/core/irp_action_block
+   com/telelogic/rhapsody/core/irp_activity_diagram
    com/telelogic/rhapsody/core/irp_actor
+   com/telelogic/rhapsody/core/irp_annotation
    com/telelogic/rhapsody/core/irp_application
    com/telelogic/rhapsody/core/irp_argument
    com/telelogic/rhapsody/core/irp_association_class
@@ -61,17 +63,20 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_classifier
    com/telelogic/rhapsody/core/irp_classifier_role
    com/telelogic/rhapsody/core/irp_collaboration
+   com/telelogic/rhapsody/core/irp_collaboration_diagram
    com/telelogic/rhapsody/core/irp_collection
    com/telelogic/rhapsody/core/irp_comment
    com/telelogic/rhapsody/core/irp_condition_mark
    com/telelogic/rhapsody/core/irp_connector
    com/telelogic/rhapsody/core/irp_component
+   com/telelogic/rhapsody/core/irp_component_diagram
    com/telelogic/rhapsody/core/irp_component_instance
    com/telelogic/rhapsody/core/irp_configuration
    com/telelogic/rhapsody/core/irp_constraint
    com/telelogic/rhapsody/core/irp_dependency
+   com/telelogic/rhapsody/core/irp_deployment_diagram
    com/telelogic/rhapsody/core/irp_destruction_event
-   com/telelogic/rhapsody/core/irp_enumeration_literal
+   com/telelogic/rhapsody/core/irp_diagram
    com/telelogic/rhapsody/core/irp_event
    com/telelogic/rhapsody/core/irp_event_reception
    com/telelogic/rhapsody/core/irp_execution_occurrence
@@ -100,23 +105,32 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_model_element
    com/telelogic/rhapsody/core/irp_module
    com/telelogic/rhapsody/core/irp_node
+   com/telelogic/rhapsody/core/irp_object_model_diagram
    com/telelogic/rhapsody/core/irp_operation
    com/telelogic/rhapsody/core/irp_package
+   com/telelogic/rhapsody/core/irp_panel_diagram
    com/telelogic/rhapsody/core/irp_pin
    com/telelogic/rhapsody/core/irp_port
    com/telelogic/rhapsody/core/irp_profile
    com/telelogic/rhapsody/core/irp_project
    com/telelogic/rhapsody/core/irp_relation
    com/telelogic/rhapsody/core/irp_requirement
+   com/telelogic/rhapsody/core/irp_sequence_diagram
+   com/telelogic/rhapsody/core/irp_state
+   com/telelogic/rhapsody/core/irp_state_vertex
    com/telelogic/rhapsody/core/irp_statechart
+   com/telelogic/rhapsody/core/irp_statechart_diagram
    com/telelogic/rhapsody/core/irp_stereotype
+   com/telelogic/rhapsody/core/irp_structure_diagram
    com/telelogic/rhapsody/core/irp_swimlane
    com/telelogic/rhapsody/core/irp_table_layout
    com/telelogic/rhapsody/core/irp_table_view
+   com/telelogic/rhapsody/core/irp_timing_diagram
    com/telelogic/rhapsody/core/irp_transition
    com/telelogic/rhapsody/core/irp_trigger
    com/telelogic/rhapsody/core/irp_sysml_port
    com/telelogic/rhapsody/core/irp_type
    com/telelogic/rhapsody/core/irp_unit
    com/telelogic/rhapsody/core/irp_use_case
+   com/telelogic/rhapsody/core/irp_use_case_diagram
    com/telelogic/rhapsody/core/irp_value_specification

@@ -7,13 +7,13 @@ Execution ledger for the 19 committed interface reports under `docs/reports/<jav
 | Metric | Value |
 | --- | --- |
 | Interfaces with a committed API report | 19 |
-| Group files | 23 |
+| Group files | 22 |
 | Rows tracked | 146 |
 | Rows archived | 20 (18 unique + 2 preserved duplicate remediation rows) |
-| Rows complete with deviation | 6 |
-| Rows open | 120 |
-| Step checks ticked | 345 / 1168 |
-| NotImplementedError evidence rows | 62 |
+| Rows complete with deviation | 20 |
+| Rows open | 106 |
+| Step checks ticked | 443 / 1168 |
+| NotImplementedError evidence rows | 63 |
 | P0 blocker rows | 62 (25 interfaces) |
 | `verify_sync.py` sweep | 19 / 19 interfaces pass |
 ## Contents
@@ -42,15 +42,14 @@ were mapped to their legacy category by class name. All 146 tracked rows are pre
 | [Group-containment-1.md](Group-containment-1.md) | `containment` | 10 | ⬜ 9 open · ✅ 1 archived |
 | [Group-containment-2.md](Group-containment-2.md) | `containment` | 1 | ✅ all archived |
 | [Group-core-1.md](Group-core-1.md) | `core` | 7 | ✅ all archived |
-| [Group-diagrams-1.md](Group-diagrams-1.md) | `diagrams` | 10 | ⬜ 10 open |
-| [Group-diagrams-2.md](Group-diagrams-2.md) | `diagrams` | 2 | ⬜ 2 open |
+| [Group-diagrams.md](Group-diagrams.md) | `diagrams` | 12 | ⚠️ 12 complete with deviation |
 | [Group-graphics-1.md](Group-graphics-1.md) | `graphics` | 10 | ⬜ 10 open |
 | [Group-graphics-2.md](Group-graphics-2.md) | `graphics` | 4 | ⬜ 4 open |
 | [Group-interactions-1.md](Group-interactions-1.md) | `interactions` | 10 | ⬜ 10 open |
 | [Group-interactions-2.md](Group-interactions-2.md) | `interactions` | 1 | ⬜ 1 open |
 | [Group-relations.md](Group-relations.md) | `relations` | 8 | ⬜ 6 open · ⚠️ 1 complete with deviation · ✅ 1 archived |
-| [Group-requirements.md](Group-requirements.md) | `requirements` | 2 | ⬜ 1 open · ✅ 1 archived |
-| [Group-statemachine-1.md](Group-statemachine-1.md) | `statemachine` | 2 | ⬜ 2 open |
+| [Group-requirements.md](Group-requirements.md) | `requirements` | 2 | ⚠️ 1 complete with deviation · ✅ 1 archived |
+| [Group-statemachine.md](Group-statemachine.md) | `statemachine` | 2 | ⚠️ 2 complete with deviation |
 | [Group-support-1.md](Group-support-1.md) | `support` | 10 | ⬜ 10 open |
 | [Group-support-2.md](Group-support-2.md) | `support` | 10 | ⬜ 10 open |
 | [Group-support-3.md](Group-support-3.md) | `support` | 7 | ⬜ 7 open |
@@ -213,6 +212,14 @@ by `test_add_port_and_get_ports`) and must be pointed at the real test by hand.
 - Added four `not-exposed` stub evidence rows (`IRPActor.addEventReceptionWithEvent`, `updateContainedDiagramsOnServer`; `IRPStatechart.addNewAcceptEventAction`, `addNewAcceptTimeEvent`) after confirming each member is absent from the catalog, listed in `documented_unavailable`, and asserted in both mirrored test layers.
 - Recorded `IRPStereotype.icon` as a P0 blocker: no documented API attaches or edits a stereotype icon.
 - Result: all 19 interfaces pass the default sweep, and `IRPActor`, `IRPStatechart`, `IRPStereotype` also pass `--strict-getters`.
+
+### 2026-11-30 — Statemachine and requirements batch
+
+- Synced `IRPStateVertex` and `IRPState` out of `irp_statemachine.py` into canonical `irp_state_vertex.py` and `irp_state.py` (legacy aggregate deleted), and `IRPAnnotation` out of `irp_requirements.py` into `irp_annotation.py`.
+- All three rows are `⚠️ complete with deviation`: API sync complete and all getter rows `OK`, but the macOS run makes §5 collection-only (940 and 947 tests across the runs) rather than live-green.
+- `IRPState` keeps the deprecated but catalog-exposed `createNestedStatechart` binding and records `createSubStatechart` as a `not-exposed` stub (catalog absent, listed in `documented_unavailable`).
+- Result: `verify_sync.py --strict-getters` passes for all three interfaces; unit suite 2688 passed; skill harness 90 passed; ruff/black/mypy clean.
+
 ## NotImplementedError stubs
 
 Added 2026-11-25. `verify_sync.py` reads this table for every interface wrapper and fails Step 8 unless every
@@ -261,6 +268,15 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | IRPClass | `add_event_reception_with_event` | `addEventReceptionWithEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPClass | `update_contained_diagrams_on_server` | `updateContainedDiagramsOnServer` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPCollection | `to_list` | `toList` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPActivityDiagram | `decompose_swimlane` | `decomposeSwimlane` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `create_diagram_view` | `createDiagramView` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `get_custom_views` | `getCustomViews` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `get_diagram_view_of` | `getDiagramViewOf` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `get_diagram_views` | `getDiagramViews` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `is_diagram_view` | `isDiagramView` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `rearrange_ports` | `rearrangePorts` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `set_custom_views` | `setCustomViews` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPDiagram | `update_view_on_server` | `updateViewOnServer` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPModelElement | `constraints_by_him` | `constraintsByHim` | runtime-stub | Java API documents it as internal-only; the user's explicit decision on 2026-11-24 keeps the stub before COM dispatch. | 2026-11-24 |
 | IRPModelElement | `hyper_links` | `hyperLinks` | runtime-stub | Live retrieval could not be established through the documented APIs; the user's explicit decision on 2026-11-24 keeps the stub before COM dispatch. | 2026-11-24 |
 | IRPModelElement | `get_rmm_url` | `getRmmUrl` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
@@ -279,6 +295,7 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | IRPProject | `is_resolve_on_demand` | `isResolveOnDemand` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPProject | `set_global_configuration` | `setGlobalConfiguration` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPProject | `set_resolve_on_demand` | `setResolveOnDemand` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPState | `create_sub_statechart` | `createSubStatechart` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPStatechart | `add_new_accept_event_action` | `addNewAcceptEventAction` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPStatechart | `add_new_accept_time_event` | `addNewAcceptTimeEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPStatechart | `override_inheritance` | `overrideInheritance` | java-api-not-implemented | Java API probe (JPype bridge) reports `RhapsodyRuntimeException: Not implemented` for `overrideInheritance` on Rhapsody 10.03; recorded in `java_api_not_implemented`, report status `JAVA_API_NOT_IMPLEMENTED`, asserted in unit and integration layers. | — |

@@ -199,7 +199,7 @@ class IRPUseCase(IRPClassifier):
         Reference:
             com.telelogic.rhapsody.core.IRPUseCase::getDescribingDiagram(java.lang.String name)
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
 
         return cast(IRPDiagram, self.wrap(self.call_com(lambda: self._com.getDescribingDiagram(name))))
 

@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component import IRPComponent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_configuration import IRPConfiguration
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import IRPProgressBar
 
 

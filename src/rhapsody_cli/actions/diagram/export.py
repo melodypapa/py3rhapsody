@@ -12,7 +12,7 @@ from typing import Dict, List
 from rhapsody_cli.actions.abstract_action import ElementManagementAction, SessionAwareAction
 from rhapsody_cli.actions.support import confirm_or_dry_run
 from rhapsody_cli.exceptions import CliExecutionError
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
 
 
 class DiagramExportAction(SessionAwareAction, ElementManagementAction):

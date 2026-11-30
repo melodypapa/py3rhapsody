@@ -12,13 +12,13 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_event_action import IRPAcceptEventAction
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_time_event import IRPAcceptTimeEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPStatechartDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import IRPAXViewCtrl
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart_diagram import IRPStatechartDiagram
 
 
 class IRPStatechart(IRPClass):
@@ -499,7 +499,7 @@ class IRPStatechart(IRPClass):
         Reference:
             com.telelogic.rhapsody.core.IRPStatechart::getRootState()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
 
         return cast(Optional[IRPState], self.wrap(self.get_com_property(self._com, "rootState")))
 
@@ -512,7 +512,7 @@ class IRPStatechart(IRPClass):
         Reference:
             com.telelogic.rhapsody.core.IRPStatechart::getStatechartDiagram()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPStatechartDiagram
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart_diagram import IRPStatechartDiagram
 
         return cast(IRPStatechartDiagram, self.wrap(self.call_com(lambda: self._com.getStatechartDiagram())))
 

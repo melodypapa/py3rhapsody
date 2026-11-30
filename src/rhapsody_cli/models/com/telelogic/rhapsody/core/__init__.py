@@ -10,7 +10,9 @@ from typing import TYPE_CHECKING, cast
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_event_action import IRPAcceptEventAction
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action_block import IRPActionBlock
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_activity_diagram import IRPActivityDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_actor import IRPActor
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_annotation import IRPAnnotation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPApplication
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_argument import IRPArgument
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_class import IRPAssociationClass
@@ -35,30 +37,20 @@ if TYPE_CHECKING:
         IRPSearchResult,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration_diagram import IRPCollaborationDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_comment import IRPComment
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component import IRPComponent
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component_diagram import IRPComponentDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component_instance import IRPComponentInstance
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_condition_mark import IRPConditionMark
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_configuration import IRPConfiguration
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_connector import IRPConnector
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_constraint import IRPConstraint
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency import IRPDependency
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_deployment_diagram import IRPDeploymentDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_destruction_event import IRPDestructionEvent
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import (
-        IRPActivityDiagram,
-        IRPCollaborationDiagram,
-        IRPComponentDiagram,
-        IRPDeploymentDiagram,
-        IRPObjectModelDiagram,
-        IRPPanelDiagram,
-        IRPSequenceDiagram,
-        IRPStatechartDiagram,
-        IRPStructureDiagram,
-        IRPTimingDiagram,
-        IRPUseCaseDiagram,
-    )
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_enumeration_literal import IRPEnumerationLiteral
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception import IRPEventReception
@@ -104,28 +96,35 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_module import IRPModule
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_node import IRPNode
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_object_model_diagram import IRPObjectModelDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_panel_diagram import IRPPanelDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_pin import IRPPin
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port import IRPPort
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_profile import IRPProfile
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirement import IRPRequirement
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirements import IRPAnnotation
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram import IRPSequenceDiagram
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state_vertex import IRPStateVertex
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState, IRPStateVertex
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart_diagram import IRPStatechartDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_stereotype import IRPStereotype
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_structure_diagram import IRPStructureDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_swimlane import IRPSwimlane
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout import IRPTableLayout
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_view import IRPTableView
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates import IRPTemplateInstantiation, IRPTemplateInstantiationParameter, IRPTemplateParameter
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_timing_diagram import IRPTimingDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_transition import IRPTransition
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_trigger import IRPTrigger
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type import IRPType
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import AddToModelMode, IRPUnit
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case import IRPUseCase
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case_diagram import IRPUseCaseDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_usecase import IRPExtensionPoint
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification import IRPValueSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables import IRPTag, IRPVariable
@@ -137,9 +136,9 @@ _EXPORT_MODULES = {
     "IRPAcceptTimeEvent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_time_event",
     "IRPAction": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action",
     "IRPActionBlock": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action_block",
-    "IRPActivityDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPActivityDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_activity_diagram",
     "IRPActor": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_actor",
-    "IRPAnnotation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirements",
+    "IRPAnnotation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_annotation",
     "IRPApplication": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application",
     "IRPArgument": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_argument",
     "IRPAssociationClass": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_class",
@@ -153,11 +152,11 @@ _EXPORT_MODULES = {
     "IRPCodeGenSimplifiersRegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPCodeGenerator": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPCollaboration": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration",
-    "IRPCollaborationDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPCollaborationDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration_diagram",
     "IRPCollection": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection",
     "IRPComment": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_comment",
     "IRPComponent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component",
-    "IRPComponentDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPComponentDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component_diagram",
     "IRPComponentInstance": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component_instance",
     "IRPConditionMark": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_condition_mark",
     "IRPConfiguration": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_configuration",
@@ -166,10 +165,10 @@ _EXPORT_MODULES = {
     "IRPContextSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_context_specification",
     "IRPControlledFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files",
     "IRPDependency": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency",
-    "IRPDeploymentDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPDeploymentDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_deployment_diagram",
     "IRPDestructionEvent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_destruction_event",
     "IRPDiagSynthAPI": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
-    "IRPDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams",
+    "IRPDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram",
     "IRPEnumerationLiteral": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_enumeration_literal",
     "IRPEvent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event",
     "IRPEventReception": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception",
@@ -213,11 +212,11 @@ _EXPORT_MODULES = {
     "IRPModelElement": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element",
     "IRPModule": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_module",
     "IRPNode": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_node",
-    "IRPObjectModelDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPObjectModelDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_object_model_diagram",
     "IRPObjectNode": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_object_node",
     "IRPOperation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation",
     "IRPPackage": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package",
-    "IRPPanelDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPPanelDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_panel_diagram",
     "IRPPin": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_pin",
     "IRPPlugInWindow": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPPort": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port",
@@ -233,13 +232,13 @@ _EXPORT_MODULES = {
     "IRPSearchResult": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPSelection": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPSendAction": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_send_action",
-    "IRPSequenceDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
-    "IRPState": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine",
-    "IRPStateVertex": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine",
+    "IRPSequenceDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram",
+    "IRPState": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state",
+    "IRPStateVertex": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state_vertex",
     "IRPStatechart": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart",
-    "IRPStatechartDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPStatechartDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart_diagram",
     "IRPStereotype": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_stereotype",
-    "IRPStructureDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPStructureDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_structure_diagram",
     "IRPSwimlane": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_swimlane",
     "IRPSysMLPort": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port",
     "IRPTableLayout": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout",
@@ -248,13 +247,13 @@ _EXPORT_MODULES = {
     "IRPTemplateInstantiation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates",
     "IRPTemplateInstantiationParameter": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates",
     "IRPTemplateParameter": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates",
-    "IRPTimingDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPTimingDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_timing_diagram",
     "IRPTransition": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_transition",
     "IRPTrigger": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_trigger",
     "IRPType": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type",
     "IRPUnit": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit",
     "IRPUseCase": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case",
-    "IRPUseCaseDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types",
+    "IRPUseCaseDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case_diagram",
     "IRPValueSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification",
     "IRPVariable": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables",
     "IRPowListListener": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",

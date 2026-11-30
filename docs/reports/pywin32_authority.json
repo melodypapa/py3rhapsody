@@ -5095,6 +5095,9 @@
     ]
   },
   "documented_unavailable": {
+    "IRPActivityDiagram": [
+      "decomposeSwimlane"
+    ],
     "IRPActor": [
       "addEventReceptionWithEvent",
       "updateContainedDiagramsOnServer"
@@ -5144,6 +5147,16 @@
       "isNeedToMigrate",
       "setLinkType"
     ],
+    "IRPDiagram": [
+      "createDiagramView",
+      "getCustomViews",
+      "getDiagramViewOf",
+      "getDiagramViews",
+      "isDiagramView",
+      "rearrangePorts",
+      "setCustomViews",
+      "updateViewOnServer"
+    ],
     "IRPInstance": [
       "getAllNestedElements",
       "updateContainedDiagramsOnServer"
@@ -5183,6 +5196,9 @@
       "migrateDesignManagerLinks",
       "setGlobalConfiguration",
       "setResolveOnDemand"
+    ],
+    "IRPState": [
+      "createSubStatechart"
     ],
     "IRPStatechart": [
       "addNewAcceptEventAction",

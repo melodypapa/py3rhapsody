@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPTag
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_class import IRPAssociationClass
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency import IRPDependency
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
@@ -1003,7 +1003,7 @@ class IRPModelElement(ComHelper):
         Reference:
             com.telelogic.rhapsody.core.IRPModelElement::getMainDiagram()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
 
         return cast(IRPDiagram, ComHelper.wrap(ComHelper.get_com_property(self._com, "mainDiagram")))
 

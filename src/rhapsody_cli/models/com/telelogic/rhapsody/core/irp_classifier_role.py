@@ -9,8 +9,8 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPSequenceDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram import IRPSequenceDiagram
 
 
 class IRPClassifierRole(IRPModelElement):
@@ -91,7 +91,7 @@ class IRPClassifierRole(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPClassifierRole::getReferencedSequenceDiagram()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPSequenceDiagram
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram import IRPSequenceDiagram
 
         return cast(IRPSequenceDiagram, self.wrap(self.get_com_property(self._com, "referencedSequenceDiagram")))
 

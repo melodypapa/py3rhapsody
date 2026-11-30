@@ -1,104 +1,87 @@
-"""Tests for rhapsody_cli.models.com.telelogic.rhapsody.core.IRPAnnotation."""
+"""Fake-COM tests for the JavaDoc-owned IRPAnnotation API."""
 
-from typing import cast
-
-from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPUnit
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_annotation import IRPAnnotation
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirements import IRPAnnotation
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import IRPUnit
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
 
-def test_annotation_is_a_unit() -> None:
+def test_annotation_is_a_registered_unit() -> None:
     fake = make_fake_element("Annotation", properties={"name": "Note1"})
     annotation = IRPAnnotation(fake)
 
     assert isinstance(annotation, IRPUnit)
     assert annotation.name == "Note1"
+    assert isinstance(IRPModelElement.wrap(fake), IRPAnnotation)
 
 
-def test_annotation_add_anchor_delegates_to_com() -> None:
+def test_add_anchor_unwraps_target() -> None:
     fake = make_fake_element("Annotation")
-    target = make_fake_element("Class", properties={"name": "Widget"})
-    annotation = IRPAnnotation(fake)
+    target = make_fake_element("Class")
 
-    annotation.add_anchor(cast(IRPModelElement, IRPModelElement.wrap(target)))
+    IRPAnnotation(fake).add_anchor(IRPModelElement(target))
 
     fake.addAnchor.assert_called_once_with(target)
 
 
-def test_annotation_get_anchored_by_me_returns_collection() -> None:
-    inner = make_fake_element("Class", properties={"name": "Widget"})
-    fake = make_fake_element("Annotation")
-    fake.getAnchoredByMe.return_value = make_fake_collection([inner])
-    annotation = IRPAnnotation(fake)
+def test_anchored_by_me_property_wraps_collection() -> None:
+    anchored = make_fake_collection([make_fake_element("Class")])
+    fake = make_fake_element("Annotation", properties={"anchoredByMe": anchored})
 
-    result = annotation.get_anchored_by_me()
+    result = IRPAnnotation(fake).anchored_by_me
 
     assert isinstance(result, IRPCollection)
-    assert len(result) == 1
+    assert result._com is anchored
 
 
-def test_annotation_get_body_delegates_to_com() -> None:
-    fake = make_fake_element("Annotation", getBody="Some note text")
+def test_body_property_reads_and_writes() -> None:
+    fake = make_fake_element("Annotation", properties={"body": "Some note text"})
     annotation = IRPAnnotation(fake)
 
-    assert annotation.get_body() == "Some note text"
+    assert annotation.body == "Some note text"
+
+    annotation.body = "New note text"
+
+    assert fake.body == "New note text"
 
 
-def test_annotation_get_specification_delegates_to_com() -> None:
-    fake = make_fake_element("Annotation", getSpecification="Some spec text")
+def test_specification_property_reads_and_writes() -> None:
+    fake = make_fake_element("Annotation", properties={"specification": "Some spec text"})
     annotation = IRPAnnotation(fake)
 
-    assert annotation.get_specification() == "Some spec text"
+    assert annotation.specification == "Some spec text"
+
+    annotation.specification = "New spec text"
+
+    assert fake.specification == "New spec text"
 
 
-def test_annotation_get_specification_rtf_delegates_to_com() -> None:
-    fake = make_fake_element("Annotation", getSpecificationRTF="{\\rtf1}")
+def test_specification_rtf_property_reads_and_writes() -> None:
+    fake = make_fake_element("Annotation", properties={"specificationRTF": "{\\rtf1}"})
     annotation = IRPAnnotation(fake)
 
-    assert annotation.get_specification_rtf() == "{\\rtf1}"
+    assert annotation.specification_rtf == "{\\rtf1}"
+
+    annotation.specification_rtf = "{\\rtf1 new}"
+
+    assert fake.specificationRTF == "{\\rtf1 new}"
 
 
-def test_annotation_is_specification_rtf_delegates_to_com() -> None:
-    fake = make_fake_element("Annotation", isSpecificationRTF=1)
-    annotation = IRPAnnotation(fake)
-
-    assert annotation.is_specification_rtf() is True
-
-
-def test_annotation_remove_anchor_delegates_to_com() -> None:
+def test_is_specification_rtf_uses_catalog_method() -> None:
     fake = make_fake_element("Annotation")
-    target = make_fake_element("Class", properties={"name": "Widget"})
-    annotation = IRPAnnotation(fake)
+    fake.isSpecificationRTF.return_value = 1
 
-    annotation.remove_anchor(cast(IRPModelElement, IRPModelElement.wrap(target)))
+    result = IRPAnnotation(fake).is_specification_rtf()
+
+    fake.isSpecificationRTF.assert_called_once_with()
+    assert result is True
+
+
+def test_remove_anchor_unwraps_target() -> None:
+    fake = make_fake_element("Annotation")
+    target = make_fake_element("Class")
+
+    IRPAnnotation(fake).remove_anchor(IRPModelElement(target))
 
     fake.removeAnchor.assert_called_once_with(target)
-
-
-def test_annotation_set_body_delegates_to_com() -> None:
-    fake = make_fake_element("Annotation")
-    annotation = IRPAnnotation(fake)
-
-    annotation.set_body("New note text")
-
-    fake.setBody.assert_called_once_with("New note text")
-
-
-def test_annotation_set_specification_delegates_to_com() -> None:
-    fake = make_fake_element("Annotation")
-    annotation = IRPAnnotation(fake)
-
-    annotation.set_specification("New spec text")
-
-    fake.setSpecification.assert_called_once_with("New spec text")
-
-
-def test_annotation_set_specification_rtf_delegates_to_com() -> None:
-    fake = make_fake_element("Annotation")
-    annotation = IRPAnnotation(fake)
-
-    annotation.set_specification_rtf("{\\rtf1 new}")
-
-    fake.setSpecificationRTF.assert_called_once_with("{\\rtf1 new}")
