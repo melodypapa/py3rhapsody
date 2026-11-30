@@ -74,6 +74,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_component_diagram
    com/telelogic/rhapsody/core/irp_component_instance
    com/telelogic/rhapsody/core/irp_code_gen_simplifiers_registry
+   com/telelogic/rhapsody/core/irp_code_generator
    com/telelogic/rhapsody/core/irp_configuration
    com/telelogic/rhapsody/core/irp_controlled_file
    com/telelogic/rhapsody/core/irp_constraint
