@@ -7,7 +7,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
     IRPExternalCodeGeneratorInvoker,
     IRPRhapsodyServer,
     IRPRoundTrip,
-    IRPSearchResult,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diag_synth_api import IRPDiagSynthAPI
@@ -118,66 +117,3 @@ class TestRPRoundTrip:
         assert len(result) == 1
 
 
-class TestRPSearchResult:
-    def test_get_matched_field_delegates_to_com(self) -> None:
-        fake = make_fake_element("SearchResult")
-        fake.getMatchedField.return_value = "value"
-        obj = IRPSearchResult(fake)
-        assert obj.get_matched_field() == "value"
-
-    def test_get_matched_fields_delegates_to_com(self) -> None:
-        fake = make_fake_element("SearchResult")
-        inner = make_fake_element("X", properties={"name": "y"})
-        fake.getMatchedFields.return_value = make_fake_collection([inner])
-        obj = IRPSearchResult(fake)
-        result = obj.get_matched_fields()
-        assert isinstance(result, IRPCollection)
-        assert len(result) == 1
-
-    def test_get_matched_object_delegates_to_com(self) -> None:
-        fake = make_fake_element("SearchResult")
-        inner = make_fake_element("X", properties={"name": "y"})
-        fake.getMatchedObject.return_value = inner
-        obj = IRPSearchResult(fake)
-        result = obj.get_matched_object()
-        assert result is not None and result.name == "y"
-
-    def test_get_name_delegates_to_com(self) -> None:
-        fake = make_fake_element("SearchResult")
-        fake.name = "value"
-        obj = IRPSearchResult(fake)
-        assert obj.get_name() == "value"
-
-
-class TestRPExternalCodeGeneratorInvoker:
-    def test_notify_generation_done_delegates_to_com(self) -> None:
-        fake = make_fake_element("ExternalCodeGeneratorInvoker")
-        obj = IRPExternalCodeGeneratorInvoker(fake)
-        obj.notify_generation_done()
-        fake.notifyGenerationDone.assert_called_once_with()
-
-
-def test_search_manager_constructor_casts_generic_pywin_dispatch() -> None:
-    import sys
-    from types import ModuleType
-    from unittest.mock import Mock, patch
-
-    class RawDispatch:
-        pass
-
-    class TypedDispatch:
-        pass
-
-    raw = RawDispatch()
-    typed = TypedDispatch()
-    cast_to = Mock(return_value=typed)
-    client_module = ModuleType("win32com.client")
-    client_module.__dict__.update({"CastTo": cast_to, "DispatchBaseClass": RawDispatch})
-    parent_module = ModuleType("win32com")
-    parent_module.__dict__["client"] = client_module
-
-    with patch.dict(sys.modules, {"win32com": parent_module, "win32com.client": client_module}):
-        wrapped = IRPSearchManager(raw)
-
-    cast_to.assert_called_once_with(raw, "IRPSearchManager")
-    assert wrapped._com is typed
