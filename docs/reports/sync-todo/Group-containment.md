@@ -1,6 +1,6 @@
 # Sync todo — `containment`
 
-**11 classes** · ✅ 9 archived · ⬜ 2 open
+**11 classes** · ✅ 10 archived · ⬜ 1 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -26,7 +26,7 @@ Merged from `Group-containment-1.md`, `Group-containment-2.md`; the per-row cont
 ## At a glance
 
 | 1 | `irp_component_api_report` | IRPComponent | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_component.py` | 17 | 43 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 2 | `irp_collaboration_api_report` | IRPCollaboration | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_collaboration.py` | 1 | 39 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
+| 2 | `irp_collaboration_api_report` | IRPCollaboration | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_collaboration.py` | 1 | 39 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 3 | `irp_configuration_api_report` | IRPConfiguration | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_configuration.py` | 23 | 46 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
 | 4 | `irp_node_api_report` | IRPNode | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_node.py` | 2 | 6 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 5 | `irp_component_instance_api_report` | IRPComponentInstance | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_component_instance.py` | 0 | 3 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
@@ -57,19 +57,19 @@ Merged from `Group-containment-1.md`, `Group-containment-2.md`; the per-row cont
 </details>
 
 <details>
-<summary><code>irp_collaboration_api_report</code> · IRPCollaboration · 7/8 steps · ⬜ open</summary>
+<summary><code>irp_collaboration_api_report</code> · IRPCollaboration · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-27):** verify_sync passes; 7/8 steps complete. §5 stays open on read-only getter blockers.
+- **Status (2026-11-30):** all 22 live integration cases passed against a freshly launched Rhapsody instance (`--rhapsody-hidden-ui`); `verify_sync.py IRPCollaboration --strict-getters` green. Fully live-verified with documented blockers retained.
 - **Note:** common containment wrapper (77 src / 11 test, 39 owned members). Ten JavaDoc getters map to pywin32 properties; the rest stay method-shaped.
 - **Re-sync (2026-11-29):** 26 members were bound with name-only signatures that contradicted the JavaDoc. The `add*` methods now take the documented `IRPClassifierRole`/`IRPInterfaceItem`/`IRPSysMLPort`/`IRPMessage` arguments with the documented `IRPMessage`/`IRPActionBlock`/`IRPClassifierRole`/`IRPInteractionOccurrence`/`IRPInteractionOperator` results (`addInteractionOccurrence`/`addInteractionOperator`/`addSystemBorder` are zero-argument); `getActivation*`/`getPredecessor`/`getSuccessor`/`getConcurrentGroup`/`getActivator` take their `IRPMessage`. Unit tests re-written first: 43 passed, 100% (132 statements, 6 branches). `interaction_occurrences` and `interaction_operators` now use the documented factories as populated fixtures; 22 integration tests (macOS collection-only).
 - [x] ① §1 — 39 owned members reconciled; 10 getter-matrix rows (3 populated, 7 blocked).
 - [x] ② §2 — canonical wrapper/tests/exports verified; no module move required.
 - [x] ③ §3 — report regenerated from authority: 0 actionable deviations; every owned signature re-checked against the JavaDoc `PRE` blocks.
 - [x] ④ §4 — 43 fake-COM unit tests, 100% statements/branches (132 statements, 6 branches); full unit suite green.
-- [ ] ⑤ §5 — 22 integration tests with a real collaboration; `messages`, `interaction_occurrences`, `interaction_operators` populated through documented factories; seven read-only getters remain blocked (P0 in `index.md`); live execution is Windows-only.
+- [x] ⑤ §5 — 22 integration tests with a real collaboration; `messages`, `interaction_occurrences`, `interaction_operators` populated through documented factories; live Windows run 22/22 passed on 2026-11-30 (fresh instance, `--rhapsody-hidden-ui`). `add_ctor`/`add_dtor` now use the JavaDoc-mandated real constructor/destructor from `IRPClass.add_constructor()`/`add_destructor()`; seven read-only getters remain P0 blockers in `index.md`.
 - [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_collaboration.md`.
 - [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_collaboration.rst` documents all 39 public members; toctree entry added.
-- [x] ⑧ §8 — validator 0 actionable; `verify_sync.py IRPCollaboration --strict-getters` green; ruff/black/mypy clean.
+- [x] ⑧ §8 — validator 0 actionable; `verify_sync.py IRPCollaboration --strict-getters` green; skill harness 90 passed; full unit suite green; ruff/black/mypy clean; live integration 22/22 passed.
 
 </details>
 

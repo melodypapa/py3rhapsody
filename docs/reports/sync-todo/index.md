@@ -39,7 +39,7 @@ were mapped to their legacy category by class name. All 146 tracked rows are pre
 | [Group-application-1.md](Group-application-1.md) | `application` | 1 | ✅ all archived |
 | [Group-classifiers.md](Group-classifiers.md) | `classifiers` | 16 | ⬜ 9 open · ✅ 7 archived |
 | [Group-common.md](Group-common.md) | `common` | 7 | ⬜ 2 open · ⚠️ 1 complete with deviation · ✅ 4 archived |
-| [Group-containment.md](Group-containment.md) | `containment` | 11 | ✅ 9 archived · ⬜ 2 open |
+| [Group-containment.md](Group-containment.md) | `containment` | 11 | ✅ 10 archived · ⬜ 1 open |
 | [Group-core-1.md](Group-core-1.md) | `core` | 7 | ✅ all archived |
 | [Group-diagrams.md](Group-diagrams.md) | `diagrams` | 12 | ✅ all archived |
 | [Group-graphics-1.md](Group-graphics-1.md) | `graphics` | 10 | ⬜ 10 open |
