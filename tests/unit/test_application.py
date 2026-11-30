@@ -83,7 +83,8 @@ def test_connect_launch_hides_gui_when_specified(mock_attach: MagicMock, mock_la
 @patch.object(RhapsodyApplication, "_launch")
 @patch.object(RhapsodyApplication, "_attach")
 def test_connect_marks_attached_instance(mock_attach: MagicMock, mock_launch: MagicMock) -> None:
-    attached = MagicMock(name="AttachedApp")
+    # A real instance (COM object mocked): exercises the connected_via_attach property.
+    attached = RhapsodyApplication(MagicMock(name="com_obj"))
     mock_attach.return_value = attached
 
     app = RhapsodyApplication.connect()
