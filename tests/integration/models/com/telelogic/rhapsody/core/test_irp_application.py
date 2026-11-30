@@ -20,7 +20,6 @@ from typing import Iterator
 import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
-    IRPCodeGenSimplifiersRegistry,
     IRPExternalRoundtripInvoker,
     IRPSearchManager,
 )

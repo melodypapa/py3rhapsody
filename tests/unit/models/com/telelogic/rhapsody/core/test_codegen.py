@@ -4,7 +4,6 @@ from rhapsody_cli.application import RhapsodyApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
     IRPBaseExternalCodeGeneratorTool,
     IRPCodeGenerator,
-    IRPCodeGenSimplifiersRegistry,
     IRPExternalCodeGeneratorInvoker,
     IRPRhapsodyServer,
     IRPRoundTrip,
@@ -148,14 +147,6 @@ class TestRPSearchResult:
         fake.name = "value"
         obj = IRPSearchResult(fake)
         assert obj.get_name() == "value"
-
-
-class TestRPCodeGenSimplifiersRegistry:
-    def test_notify_simplification_done_delegates_to_com(self) -> None:
-        fake = make_fake_element("CodeGenSimplifiersRegistry")
-        obj = IRPCodeGenSimplifiersRegistry(fake)
-        obj.notify_simplification_done()
-        fake.notifySimplificationDone.assert_called_once_with()
 
 
 class TestRPExternalCodeGeneratorInvoker:

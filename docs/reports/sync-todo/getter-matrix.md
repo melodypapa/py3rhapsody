@@ -933,3 +933,9 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
 | `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_external_check_registry.py::test_interface_name` | identity/value | OK |
+
+## IRPCodeGenSimplifiersRegistry
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_code_gen_simplifiers_registry.py::test_interface_name` | identity/value | OK |

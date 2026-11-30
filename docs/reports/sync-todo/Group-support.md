@@ -36,7 +36,7 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 | 9 | `irp_external_ide_registry_api_report` | IRPExternalIDERegistry | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_external_ide_registry.py` | 0 | 4 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 10 | `irp_file_fragment_api_report` | IRPFileFragment | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_file_fragment.py` | 4 | 4 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 11 | `irp_external_check_registry_api_report` | IRPExternalCheckRegistry | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_external_check_registry.py` | 0 | 3 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 12 | `irp_code_gen_simplifiers_registry_api_report` | IRPCodeGenSimplifiersRegistry | `rhapsody_cli/models/support/model_codegen.py` | 0 | 1 | 1/8 (②) | ⬜ open |
+| 12 | `irp_code_gen_simplifiers_registry_api_report` | IRPCodeGenSimplifiersRegistry | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_code_gen_simplifiers_registry.py` | 0 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 13 | `irp_search_result_api_report` | IRPSearchResult | `rhapsody_cli/models/support/model_codegen.py` | 3 | 4 | 1/8 (②) | ⬜ open |
 | 14 | `irp_progress_bar_api_report` | IRPProgressBar | `rhapsody_cli/models/support/model_ide.py` | 0 | 2 | 1/8 (②) | ⬜ open |
 | 15 | `ir_pow_text_listener_api_report` | IRPowTextListener | `rhapsody_cli/models/support/model_ide.py` | 1 | 2 | 1/8 (②) | ⬜ open |
@@ -232,18 +232,18 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 </details>
 
 <details>
-<summary><code>irp_code_gen_simplifiers_registry_api_report</code> · IRPCodeGenSimplifiersRegistry · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_code_gen_simplifiers_registry_api_report</code> · IRPCodeGenSimplifiersRegistry · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 12 src / 5 test refs, 1 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
-- [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- **Status (2026-11-30):** full sync complete; API report 0 actionable deviations; `verify_sync.py IRPCodeGenSimplifiersRegistry --strict-getters` green; live Windows run 2/2 passed (`--rhapsody-hidden-ui`).
+- **Note:** split out of `irp_codegen.py` into canonical `irp_code_gen_simplifiers_registry.py`; `interface_name` property added. Unit coverage 100% (8 stmts, 2 branches).
+- [x] ① §1 — 2 public members inventoried; getter matrix seeded and populated.
+- [x] ② §2 — canonical module, mirrored unit/integration tests, exports repointed.
+- [x] ③ §3 — report regenerated from authority: 0 actionable deviations.
+- [x] ④ §4 — 2 fake-COM unit tests, 100% statements/branches; full unit suite green.
+- [x] ⑤ §5 — 2 integration tests using `IRPApplication.get_code_gen_simplifiers_registry()`; live Windows run 2/2 passed.
+- [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_code_gen_simplifiers_registry.md` (SWR_ELEM_00406).
+- [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_code_gen_simplifiers_registry.rst` (2 autodoc directives) + toctree entry.
+- [x] ⑧ §8 — validator 0 actionable; `verify_sync.py --strict-getters` green; full unit suite 2712 passed; ruff/black/mypy clean.
 
 </details>
 

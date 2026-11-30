@@ -24,7 +24,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
         IRPBaseExternalCodeGeneratorTool,
         IRPCodeGenerator,
-        IRPCodeGenSimplifiersRegistry,
         IRPExternalCodeGeneratorInvoker,
         IRPExternalRoundtripInvoker,
         IRPIntegrator,
@@ -81,6 +80,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_pane_mgr import IRPowPaneMgr
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_ide_registry import IRPExternalIDERegistry
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_check_registry import IRPExternalCheckRegistry
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_code_gen_simplifiers_registry import IRPCodeGenSimplifiersRegistry
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_image_map import IRPImageMap
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot import IRPInstanceSlot
@@ -151,7 +151,7 @@ _EXPORT_MODULES = {
     "IRPClass": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_class",
     "IRPClassifier": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier",
     "IRPClassifierRole": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role",
-    "IRPCodeGenSimplifiersRegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
+    "IRPCodeGenSimplifiersRegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_code_gen_simplifiers_registry",
     "IRPCodeGenerator": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPCollaboration": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration",
     "IRPCollaborationDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration_diagram",
