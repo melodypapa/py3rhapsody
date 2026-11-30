@@ -961,3 +961,9 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
 | `interface_name` | — | none | MISSING |
+
+## IRPowListListener
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |

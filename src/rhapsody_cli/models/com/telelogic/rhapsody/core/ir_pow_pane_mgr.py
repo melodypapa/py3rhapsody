@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import IRPowListListener
+from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_list_listener import IRPowListListener
 from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_text_listener import IRPowTextListener
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 

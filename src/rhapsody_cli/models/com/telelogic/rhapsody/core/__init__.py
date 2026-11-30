@@ -70,7 +70,6 @@ if TYPE_CHECKING:
         IRPAXViewCtrl,
         IRPInternalOEMPlugin,
         IRPJavaPlugins,
-        IRPowListListener,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_plug_in_window import IRPPlugInWindow
@@ -258,7 +257,7 @@ _EXPORT_MODULES = {
     "IRPUseCaseDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case_diagram",
     "IRPValueSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification",
     "IRPVariable": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables",
-    "IRPowListListener": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
+    "IRPowListListener": "rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_list_listener",
     "IRPowPaneMgr": "rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_pane_mgr",
     "IRPowTextListener": "rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_text_listener",
 }

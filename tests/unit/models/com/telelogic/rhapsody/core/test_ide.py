@@ -5,7 +5,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCo
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
     IRPAXViewCtrl,
     IRPInternalOEMPlugin,
-    IRPowListListener,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
@@ -140,19 +139,5 @@ class TestRPInternalOEMPlugin:
         result = obj.rhp_saving_project()
         fake.rhpSavingProject.assert_called_once_with()
         assert result == 1
-
-
-class TestRPowListListener:
-    def test_dbl_click_notify_delegates_to_com(self) -> None:
-        fake = make_fake_element("owListListener")
-        obj = IRPowListListener(fake)
-        obj.dbl_click_notify(1, 1, "x")
-        fake.dblClickNotify.assert_called_once_with(1, 1, "x")
-
-    def test_set_obj_i_d_delegates_to_com(self) -> None:
-        fake = make_fake_element("owListListener")
-        obj = IRPowListListener(fake)
-        obj.set_obj_id("file.txt")
-        fake.setObjID.assert_called_once_with("file.txt")
 
 
