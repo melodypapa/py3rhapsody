@@ -14,7 +14,7 @@ Execution ledger for the 19 committed interface reports under `docs/reports/<jav
 | Rows open | 106 |
 | Step checks ticked | 443 / 1168 |
 | NotImplementedError evidence rows | 63 |
-| P0 blocker rows | 62 (25 interfaces) |
+| P0 blocker rows | 61 (25 interfaces) |
 | `verify_sync.py` sweep | 19 / 19 interfaces pass |
 ## Contents
 
@@ -333,7 +333,6 @@ open until the live behavior is resolved.
 
 | Interface | Member(s) | Blocker |
 | --- | --- | --- |
-| IRPProject | `save_as`, `save_as_prev_version` | Writes/switches the session-shared project file; cannot be exercised safely in the shared live project. |
 | IRPProject | `find_element_by_file_name`, `locate_in_ide`, `apply_roundtrip_diff_merge`, `get_roundtrip_shadow_model`, `clean_unresolved_elements` | Binding now matches COM, but no safe live fixture (known file name, UI focus, shadow model, or destructive cleanup). |
 | IRPProject | `close_csv_file`, `reload_csv_file`, `find_elements_with_oslc_link`, `add_spell_checker_result`, `get_requirements_by_id`, `get_new_progress_bar` | Binding now matches COM; still needs a CSV/OSLC/requirement/progress fixture or a meaningful assertion for a void result. |
 | IRPProject | `import_package_from_rose`, `import_project_from_rose` | External Rose fixture required; JavaDoc marks both unsupported since Rhapsody 8.1.4. |

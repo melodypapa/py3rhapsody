@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from rhapsody_cli import RhapsodyApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
@@ -18,6 +19,27 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProje
 @pytest.mark.integration
 class TestIRPProjectIntegration:
     """Integration tests for IRPProject with real Rhapsody COM API."""
+
+    def test_save_as_and_prev_version_on_scratch_project(self, rhapsody_app: RhapsodyApplication, tmp_path: Path) -> None:
+        """saveAs/saveAsPrevVersion write copies without touching the shared project."""
+        rhapsody_app.save_all()
+        original = rhapsody_app.active_project()
+        original_path = original.get_full_path_name() if original is not None else None
+        scratch = tmp_path / f"SaveAsScratch_{uuid.uuid4().hex[:8]}"
+        scratch.mkdir()
+        project = rhapsody_app.create_new_project(str(scratch), "SaveAsScratch")
+        assert project is not None
+        try:
+            target = scratch / "SavedAs.rpyx"
+            assert project.save_as(str(target)) is None  # type: ignore[func-returns-value]
+            assert target.exists()
+            prev = scratch / "PrevVersion.rpyx"
+            assert project.save_as_prev_version(str(prev), "7.6.1") is None  # type: ignore[func-returns-value]
+            assert prev.exists()
+        finally:
+            rhapsody_app.save_all()
+            if original_path is not None:
+                rhapsody_app.open_project(original_path)
 
     @staticmethod
     def _unique(prefix: str = "Test") -> str:

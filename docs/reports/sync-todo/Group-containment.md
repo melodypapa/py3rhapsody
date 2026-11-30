@@ -196,7 +196,7 @@ Merged from `Group-containment-1.md`, `Group-containment-2.md`; the per-row cont
 - [x] ② §2
 - [x] ③ §3 — baseline `validate_interface.py IRPPackage --source authority`; reconcile every owned member; one pywin32 member per call; catalog-absent sites = blockers
 - [x] ④ §4
-- [x] ⑤ §5 — add/update integration coverage for owned behavior (mirrored test path); Windows = live run, macOS = collection-only noted
+- [x] ⑤ §5 — integration coverage for owned behavior; `save_as`/`save_as_prev_version` now live-verified on a throwaway scratch project (2026-11-30), restoring the shared project afterwards; P0 row resolved.
 - [x] ⑥ §6
 - [x] ⑦ §7 — class RST page `docs/api/com/telelogic/rhapsody/core/<snake_case>.rst` (anchor `.. _rhapsody-java-interface-IRPPackage:` + deviation list-table)
 - [x] ⑧ §8 — `validate_interface.py` + `verify_sync.py` + skill self-tests + full unit suite + ruff/black/mypy (Windows: live integration); render the sync-report checklist
@@ -212,7 +212,7 @@ Merged from `Group-containment-1.md`, `Group-containment-2.md`; the per-row cont
 - [x] ② §2
 - [x] ③ §3 — baseline `validate_interface.py IRPProject --source authority`; reconcile every owned member; one pywin32 member per call; catalog-absent sites = blockers
 - [x] ④ §4
-- [x] ⑤ §5 — add/update integration coverage for owned behavior (mirrored test path); Windows = live run, macOS = collection-only noted
+- [x] ⑤ §5 — integration coverage for owned behavior; `save_as`/`save_as_prev_version` now live-verified on a throwaway scratch project (2026-11-30), restoring the shared project afterwards; P0 row resolved.
 - [x] ⑥ §6
 - [x] ⑦ §7 — class RST page `docs/api/com/telelogic/rhapsody/core/<snake_case>.rst` (anchor `.. _rhapsody-java-interface-IRPProject:` + deviation list-table)
 - [x] ⑧ §8 — `validate_interface.py` + `verify_sync.py` + skill self-tests + full unit suite + ruff/black/mypy (Windows: live integration); render the sync-report checklist
