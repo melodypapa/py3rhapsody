@@ -4,7 +4,8 @@
 - Java package: `com.telelogic.rhapsody.core`
 - Target wrapper: `IRPModelElement` (`src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_model_element.py`)
 - Members: Python `104`, Java `118`, pywin32 `104`
-- Deviation items: `5` (actionable `2`, expected binding differences `1`, wrapper backlog `2`)
+- Deviation items: `4` (actionable `2`, expected binding differences `0`, wrapper backlog `2`)
+- Resolved stubs (not counted as deviations): `1` (JavaDoc member implemented as a NotImplementedError stub; `UNAVAILABLE_DOCUMENTED` or `JAVA_API_NOT_IMPLEMENTED`)
 - Status legend: `MATCH` verified binding · `UNAVAILABLE_DOCUMENTED` pywin32 lacks the member (NotImplementedError stub) · `JAVA_API_NOT_IMPLEMENTED` Java API reports 'Not implemented' (NotImplementedError stub) · `ALIAS_DOCUMENTED` documented alias · actionable rows are named by code in `Comparison details`
 
 ## Comparison details
@@ -15,6 +16,12 @@
 | hyper_links (property) (no static COM member) | getHyperLinks (method) | hyperLinks (property) | PYTHON_METHOD_NAME_MISMATCH; COM_MEMBER_NOT_EXPOSED; ACCESSOR_ALIAS_MISMATCH; METHOD_PROPERTY_MISMATCH | Use the hyperLinks property or a getter/setter fallback instead of calling getHyperLinks directly. |
 
 ## Expected Binding Differences
+
+| Python model wrapper | Java API | pywin32 | Status | Recommended change |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
+
+## Resolved Stubs (not deviations)
 
 | Python model wrapper | Java API | pywin32 | Status | Recommended change |
 | --- | --- | --- | --- | --- |

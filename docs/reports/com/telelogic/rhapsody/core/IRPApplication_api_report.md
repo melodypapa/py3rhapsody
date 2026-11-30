@@ -5,6 +5,7 @@
 - Target wrapper: `IRPApplication` (`src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_application.py`)
 - Members: Python `192`, Java `176`, pywin32 `173`
 - Deviation items: `17` (actionable `0`, expected binding differences `17`, wrapper backlog `0`)
+- Resolved stubs (not counted as deviations): `0` (JavaDoc member implemented as a NotImplementedError stub; `UNAVAILABLE_DOCUMENTED` or `JAVA_API_NOT_IMPLEMENTED`)
 - Status legend: `MATCH` verified binding · `UNAVAILABLE_DOCUMENTED` pywin32 lacks the member (NotImplementedError stub) · `JAVA_API_NOT_IMPLEMENTED` Java API reports 'Not implemented' (NotImplementedError stub) · `ALIAS_DOCUMENTED` documented alias · actionable rows are named by code in `Comparison details`
 
 ## Comparison details
@@ -33,6 +34,12 @@
 | save_window_layout() (no static COM member) | — | — | PYTHON_ONLY_MEMBER | Keep this as a local facade helper or map it to a documented API member. |
 | get_web_view_url() (no static COM member); set_web_view_url() (no static COM member) | — | — | PYTHON_ONLY_MEMBER | Keep this as a local facade helper or map it to a documented API member. |
 | get_window_layout_list() (no static COM member) | — | — | PYTHON_ONLY_MEMBER | Keep this as a local facade helper or map it to a documented API member. |
+
+## Resolved Stubs (not deviations)
+
+| Python model wrapper | Java API | pywin32 | Status | Recommended change |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
 
 ## Wrapper Backlog
 

@@ -4,7 +4,8 @@
 - Java package: `com.telelogic.rhapsody.core`
 - Target wrapper: `IRPStatechart` (`src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_statechart.py`)
 - Members: Python `32`, Java `32`, pywin32 `30`
-- Deviation items: `5` (actionable `1`, expected binding differences `4`, wrapper backlog `0`)
+- Deviation items: `1` (actionable `1`, expected binding differences `0`, wrapper backlog `0`)
+- Resolved stubs (not counted as deviations): `4` (JavaDoc member implemented as a NotImplementedError stub; `UNAVAILABLE_DOCUMENTED` or `JAVA_API_NOT_IMPLEMENTED`)
 - Status legend: `MATCH` verified binding · `UNAVAILABLE_DOCUMENTED` pywin32 lacks the member (NotImplementedError stub) · `JAVA_API_NOT_IMPLEMENTED` Java API reports 'Not implemented' (NotImplementedError stub) · `ALIAS_DOCUMENTED` documented alias · actionable rows are named by code in `Comparison details`
 
 ## Comparison details
@@ -14,6 +15,12 @@
 | open_diagram_view() (no static COM member) | openDiagramView (method) | OpenDiagramView (method) | COM_MEMBER_NOT_EXPOSED; ACCESSOR_ALIAS_MISMATCH | Change the COM call to a member exposed by the registered pywin32 interface. |
 
 ## Expected Binding Differences
+
+| Python model wrapper | Java API | pywin32 | Status | Recommended change |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
+
+## Resolved Stubs (not deviations)
 
 | Python model wrapper | Java API | pywin32 | Status | Recommended change |
 | --- | --- | --- | --- | --- |
