@@ -48,7 +48,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_enumeration_literal import IRPEnumerationLiteral
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception import IRPEventReception
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_exception import IRPException
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence import IRPExecutionOccurrence
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_check_registry import IRPExternalCheckRegistry
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_code_generator_invoker import IRPExternalCodeGeneratorInvoker
@@ -126,7 +125,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import AddToModelMode, IRPUnit
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case import IRPUseCase
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case_diagram import IRPUseCaseDiagram
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_usecase import IRPExtensionPoint
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification import IRPValueSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variable import IRPVariable
 _EXPORT_MODULES = {
@@ -173,9 +171,7 @@ _EXPORT_MODULES = {
     "IRPEnumerationLiteral": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_enumeration_literal",
     "IRPEvent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event",
     "IRPEventReception": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception",
-    "IRPException": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_exception",
     "IRPExecutionOccurrence": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence",
-    "IRPExtensionPoint": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_usecase",
     "IRPExternalCheckRegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_check_registry",
     "IRPExternalCodeGeneratorInvoker": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_code_generator_invoker",
     "IRPExternalIDERegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_ide_registry",
@@ -306,9 +302,7 @@ __all__ = [
     "IRPEnumerationLiteral",
     "IRPEvent",
     "IRPEventReception",
-    "IRPException",
     "IRPExecutionOccurrence",
-    "IRPExtensionPoint",
     "IRPExternalCheckRegistry",
     "IRPExternalCodeGeneratorInvoker",
     "IRPExternalIDERegistry",

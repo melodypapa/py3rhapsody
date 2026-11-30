@@ -72,7 +72,7 @@ class TestIRPGeneralizationIntegration:
             package.delete_from_project()
 
     def test_extension_point_is_empty_string_on_a_fresh_generalization(self, test_project: IRPProject) -> None:
-        """JavaDoc declares IRPExtensionPoint but COM exposes a string; the exact
+        """JavaDoc and COM both model the extension point as a string; the exact
         catalog property is retained and its setter is a recorded live blocker.
         """
         package, _base, _derived, generalization = self._generalization(test_project, "ExtPoint")
