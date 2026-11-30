@@ -40,15 +40,15 @@ class ModelSearchAction(RootCommandAction, SessionAwareAction, ElementManagement
         app = self._connect_app()
         manager = app.get_search_manager()
         query = manager.create_search_query()
-        query.set_search_text(args.text)
+        query.search_text = args.text
         if getattr(args, "scope", None):
             root = self._get_active_root()
             scope_element = self._resolve_container_or_element(root, args.scope, resolve_element=True, operation="resolve search scope")
-            query.set_search_scope_object(scope_element)
+            query.search_scope_object = scope_element
         if getattr(args, "element_type", None):
             query.add_filter_element_type(args.element_type)
         if getattr(args, "ignore_case", False):
-            query.set_match_case(0)
+            query.match_case = 0
         results = manager.search(query)
 
         rows: List[List[str]] = []

@@ -14,6 +14,10 @@ class IRPAnnotation(IRPUnit):
     elements.
     """
 
+    # addNewAggr returns an IRPModelElement-typed dispatch; the base constructor
+    # casts it to this interface so annotation-owned members are available.
+    _PYWIN_INTERFACE = "IRPAnnotation"
+
     def add_anchor(self, target: IRPModelElement) -> None:
         """Adds an anchor from the annotation to the specified model element.
 

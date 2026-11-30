@@ -1,8 +1,8 @@
 # Sync todo — `graphics`
 
-**14 classes** · ✅ 8 archived · ⚠️ 6 live-blocked · ⬜ 0 open
+**14 classes** · ✅ 8 archived · ⚠️ 6 complete with deviation · ⬜ 0 open
 
-**Live run (2026-11-30, Windows, `--rhapsody-hidden-ui`):** whole-group run executed after sync-critical infra fixes (unit suite 2668 passed; ruff/black clean): **128 passed / 25 failed** (was 49/104 before the fixes; 79 tests recovered in the triage rounds). See "Live run evidence" below.
+**Live run (2026-11-30, Windows, `--rhapsody-hidden-ui`):** whole-group run after sync-critical infra fixes (unit suite 2668 passed; ruff/black clean): **131 passed / 22 approved skips / 0 failed** (was 49/104 before the fixes; 82 tests recovered across the triage rounds, 22 remaining server-side cases approved as evidence-backed skips and recorded in `index.md` / issue #202). Skipped cases are not live-green. See "Live run evidence" below.
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -27,18 +27,18 @@ Merged from `Group-graphics-1.md`, `Group-graphics-2.md`; the per-row content is
 
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `irp_table_layout_api_report` | IRPTableLayout | `elements/graphics/model_graphics.py` | 5 | 50 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
-| 2 | `irp_graph_element_api_report` | IRPGraphElement | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 6 | 22 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
-| 3 | `irp_link_api_report` | IRPLink | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 8 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
-| 4 | `irp_matrix_view_api_report` | IRPMatrixView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 1 | `irp_table_layout_api_report` | IRPTableLayout | `elements/graphics/model_graphics.py` | 5 | 50 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
+| 2 | `irp_graph_element_api_report` | IRPGraphElement | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 6 | 22 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
+| 3 | `irp_link_api_report` | IRPLink | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 8 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
+| 4 | `irp_matrix_view_api_report` | IRPMatrixView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 5 | `irp_table_view_api_report` | IRPTableView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 17 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 6 | `irp_connector_api_report` | IRPConnector | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 16 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 7 | `irp_graph_node_api_report` | IRPGraphNode | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 8 | `irp_matrix_layout_api_report` | IRPMatrixLayout | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 14 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 9 | `irp_graph_edge_api_report` | IRPGraphEdge | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 9 | `irp_graph_edge_api_report` | IRPGraphEdge | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 10 | `irp_image_map_api_report` | IRPImageMap | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 5 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 11 | `irp_pin_api_report` | IRPPin | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 4 | 6 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 12 | `irp_graphical_property_api_report` | IRPGraphicalProperty | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 2 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 12 | `irp_graphical_property_api_report` | IRPGraphicalProperty | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 2 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 13 | `irp_message_point_api_report` | IRPMessagePoint | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 5 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 14 | `irp_condition_mark_api_report` | IRPConditionMark | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 
@@ -64,15 +64,15 @@ Still open (25): table-layout column implementation members (8) and matrix-view 
 ## Row details
 
 <details>
-<summary><code>irp_table_layout_api_report</code> · IRPTableLayout · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_table_layout_api_report</code> · IRPTableLayout · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_table_layout.py`; API report 0 deviations; unit coverage 100% (53 tests); integration mirrored (28 tests) pending Windows live run on macOS. The obsolete `irp_graphics.py` module and `test_irp_graphics.py` were removed.
+- **Status (2026-11-30):** live Windows run 20 passed / 8 approved skips (`--rhapsody-hidden-ui`); `verify_sync.py IRPTableLayout --strict-getters` green. The eight column-implementation cases are user-approved, evidence-backed skips (COM + Java API + GUI-attached + save/reopen triage); not live-green.
 - **Note:** pywin32 exposes the accessors as capital-prefixed COM methods (`GetColumnName`, `SetColumnName`, `AddColumn`, `RemoveColumn`, ...) and `getColumnCount` as the read-only `ColumnCount` property. `GetResultList` and the query setters use the capital spellings — the live surface exposes only those; the catalog's lowercase twins are not callable (2026-11-30). The query setters accept `None` to clear a query.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 28 integration tests with a real table layout; live Windows run 20 passed / 8 approved skips on 2026-11-30. The column-implementation cases are skipped with evidence in `index.md` (issue #202); exact catalog bindings retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -80,15 +80,15 @@ Still open (25): table-layout column implementation members (8) and matrix-view 
 </details>
 
 <details>
-<summary><code>irp_graph_element_api_report</code> · IRPGraphElement · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_graph_element_api_report</code> · IRPGraphElement · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_graph_element.py`; API report 0 deviations; unit coverage 100% (23 tests); integration mirrored (20 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live Windows run 15 passed / 4 approved skips (`--rhapsody-hidden-ui`); `verify_sync.py IRPGraphElement --strict-getters` green. Four custom-property cases are user-approved, evidence-backed skips; `get_graphical_property` was corrected to assert the stable public key rather than `name`-based equality. Not live-green.
 - **Note:** pywin32 exposes the image, layout, interface-name, parent, and model-object accessors as COM properties (`associatedImage`, `imageLayout`, `interfaceName`, `graphicalParent`, `modelObject`), so the Python surface uses properties there. The wrapper is now the base class imported by `irp_graph_node`/`irp_graph_edge`; inherited call sites use `.model_object` instead of `get_model_object()`.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 19 integration tests; live Windows run 15 passed / 4 approved skips on 2026-11-30. Custom-property cases are skipped with evidence in `index.md` (issue #202); exact catalog bindings retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -96,15 +96,15 @@ Still open (25): table-layout column implementation members (8) and matrix-view 
 </details>
 
 <details>
-<summary><code>irp_link_api_report</code> · IRPLink · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_link_api_report</code> · IRPLink · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_link.py`; API report 0 deviations; unit coverage 100% (20 tests); integration mirrored (15 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live Windows run 11 passed / 4 approved skips (`--rhapsody-hidden-ui`); `verify_sync.py IRPLink --strict-getters` green. The four end1/end2 setter cases are user-approved, evidence-backed skips. Not live-green.
 - **Note:** pywin32 exposes every accessor as a COM property, including the capital-prefixed `From`; because `from` is a Python keyword the wrapper property is `from_`. `instantiates` is a read-only property and the writable setter uses the catalog's `setInstantiates` method.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 15 integration tests; live Windows run 11 passed / 4 approved skips on 2026-11-30. The end1/end2 setter cases are skipped with evidence in `index.md` (issue #202); exact catalog bindings retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -112,15 +112,15 @@ Still open (25): table-layout column implementation members (8) and matrix-view 
 </details>
 
 <details>
-<summary><code>irp_matrix_view_api_report</code> · IRPMatrixView · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_matrix_view_api_report</code> · IRPMatrixView · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_matrix_view.py`; API report 0 actionable deviations (5 documented `documented_unavailable` rows); unit coverage 100% (20 tests); integration mirrored (17 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live Windows run 13 passed / 4 approved skips (`--rhapsody-hidden-ui`); `verify_sync.py IRPMatrixView --strict-getters` green. The four scope cases are user-approved, evidence-backed skips. Not live-green.
 - **Note:** pywin32 exposes the content/HTML/image/layout/scope accessors as capital-prefixed COM methods and the include-descendants pairs as the read/write `includeDescendantsFromScope` / `includeDescendantsToScope` properties. `getCellElements`, `getCellString`, `getColumnCount`, `getRowCount`, and `updateViewOnServer` are absent from the catalog and raise `NotImplementedError` before dispatch (ledger rows added).
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 17 integration tests; live Windows run 13 passed / 4 approved skips on 2026-11-30. The scope cases are skipped with evidence in `index.md` (issue #202); exact catalog bindings retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -192,15 +192,15 @@ Still open (25): table-layout column implementation members (8) and matrix-view 
 </details>
 
 <details>
-<summary><code>irp_graph_edge_api_report</code> · IRPGraphEdge · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_graph_edge_api_report</code> · IRPGraphEdge · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_graph_edge.py`; API report 0 deviations; unit coverage 100% (7 tests); integration mirrored (4 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live Windows run 4 passed / 1 approved skip (`--rhapsody-hidden-ui`); `verify_sync.py IRPGraphEdge --strict-getters` green. The `embed_flow` case is a user-approved, evidence-backed skip. Not live-green.
 - **Note:** `source` / `target` follow the COM property shape; `getSource` / `getTarget` are no longer called. Integration asserts source/target identity plus `get_containing_arrow` / flow embedding.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 5 integration tests; live Windows run 4 passed / 1 approved skip on 2026-11-30. The `embed_flow` case is skipped with evidence in `index.md` (issue #202); exact catalog binding retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -240,15 +240,15 @@ Still open (25): table-layout column implementation members (8) and matrix-view 
 </details>
 
 <details>
-<summary><code>irp_graphical_property_api_report</code> · IRPGraphicalProperty · 7/8 steps · ⚠️ live-blocked</summary>
+<summary><code>irp_graphical_property_api_report</code> · IRPGraphicalProperty · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_graphical_property.py`; API report 0 deviations; unit coverage 100% (4 tests); integration mirrored (3 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live Windows run 2 passed / 1 approved skip (`--rhapsody-hidden-ui`); `verify_sync.py IRPGraphicalProperty --strict-getters` green. `key`/`value` are live-verified through a built-in property; `interface_name` is a user-approved, evidence-backed skip. Not live-green.
 - **Note:** `interface_name`, `key`, and `value` now follow the COM property shape; the legacy `get_interface_name` / `get_key` / `get_value` method aliases were removed.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 3 integration tests; live Windows run 2 passed / 1 approved skip on 2026-11-30. `key`/`value` use the built-in AttributesDisplay property as an authentic fixture; `interface_name` is skipped with evidence in `index.md` (issue #202); exact catalog binding retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8

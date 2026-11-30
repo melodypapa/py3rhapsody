@@ -85,3 +85,9 @@ def test_remove_anchor_unwraps_target() -> None:
     IRPAnnotation(fake).remove_anchor(IRPModelElement(target))
 
     fake.removeAnchor.assert_called_once_with(target)
+
+
+def test_annotation_declares_pywin_interface_for_generic_dispatch() -> None:
+    # addNewAggr returns an IRPModelElement-typed dispatch; the base constructor
+    # must cast it to IRPAnnotation so the annotation-owned members are callable.
+    assert IRPAnnotation._PYWIN_INTERFACE == "IRPAnnotation"

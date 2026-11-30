@@ -14,7 +14,7 @@ Execution ledger for the 19 committed interface reports under `docs/reports/<jav
 | Rows open | 106 |
 | Step checks ticked | 443 / 1168 |
 | NotImplementedError evidence rows | 63 |
-| P0 blocker rows | 62 (25 interfaces) |
+| P0 blocker rows | 61 (25 interfaces) |
 | `verify_sync.py` sweep | 19 / 19 interfaces pass |
 ## Contents
 
@@ -39,20 +39,15 @@ were mapped to their legacy category by class name. All 146 tracked rows are pre
 | [Group-application-1.md](Group-application-1.md) | `application` | 1 | ✅ all archived |
 | [Group-classifiers.md](Group-classifiers.md) | `classifiers` | 16 | ⬜ 9 open · ✅ 7 archived |
 | [Group-common.md](Group-common.md) | `common` | 7 | ⬜ 2 open · ⚠️ 1 complete with deviation · ✅ 4 archived |
-| [Group-containment-1.md](Group-containment-1.md) | `containment` | 10 | ⬜ 9 open · ✅ 1 archived |
-| [Group-containment-2.md](Group-containment-2.md) | `containment` | 1 | ✅ all archived |
+| [Group-containment.md](Group-containment.md) | `containment` | 11 | ✅ all archived |
 | [Group-core-1.md](Group-core-1.md) | `core` | 7 | ✅ all archived |
-| [Group-diagrams.md](Group-diagrams.md) | `diagrams` | 12 | ⚠️ 12 complete with deviation |
-| [Group-graphics-1.md](Group-graphics-1.md) | `graphics` | 10 | ⬜ 10 open |
-| [Group-graphics-2.md](Group-graphics-2.md) | `graphics` | 4 | ⬜ 4 open |
-| [Group-interactions-1.md](Group-interactions-1.md) | `interactions` | 10 | ⬜ 10 open |
-| [Group-interactions-2.md](Group-interactions-2.md) | `interactions` | 1 | ⬜ 1 open |
+| [Group-diagrams.md](Group-diagrams.md) | `diagrams` | 12 | ✅ all archived |
+| [Group-graphics.md](Group-graphics.md) | `graphics` | 14 | ✅ 8 archived · ⚠️ 6 complete with deviation |
+| [Group-interactions.md](Group-interactions.md) | `interactions` | 11 | ✅ 8 archived · ⚠️ 3 complete with deviation |
 | [Group-relations.md](Group-relations.md) | `relations` | 8 | ⬜ 6 open · ⚠️ 1 complete with deviation · ✅ 1 archived |
 | [Group-requirements.md](Group-requirements.md) | `requirements` | 2 | ⚠️ 1 complete with deviation · ✅ 1 archived |
 | [Group-statemachine.md](Group-statemachine.md) | `statemachine` | 2 | ⚠️ 2 complete with deviation |
-| [Group-support-1.md](Group-support-1.md) | `support` | 10 | ⬜ 10 open |
-| [Group-support-2.md](Group-support-2.md) | `support` | 10 | ⬜ 10 open |
-| [Group-support-3.md](Group-support-3.md) | `support` | 7 | ⬜ 7 open |
+| [Group-support.md](Group-support.md) | `support` | 27 | ✅ 8 archived · ⬜ 19 open (API synced, §5 blocked) |
 | [Group-templates-1.md](Group-templates-1.md) | `templates` | 3 | ⬜ 3 open |
 | [Group-values-1.md](Group-values-1.md) | `values` | 5 | ⬜ 5 open |
 | [Group-variables-1.md](Group-variables-1.md) | `variables` | 8 | ⬜ 6 open · ✅ 2 archived |
@@ -338,7 +333,6 @@ open until the live behavior is resolved.
 
 | Interface | Member(s) | Blocker |
 | --- | --- | --- |
-| IRPProject | `save_as`, `save_as_prev_version` | Writes/switches the session-shared project file; cannot be exercised safely in the shared live project. |
 | IRPProject | `find_element_by_file_name`, `locate_in_ide`, `apply_roundtrip_diff_merge`, `get_roundtrip_shadow_model`, `clean_unresolved_elements` | Binding now matches COM, but no safe live fixture (known file name, UI focus, shadow model, or destructive cleanup). |
 | IRPProject | `close_csv_file`, `reload_csv_file`, `find_elements_with_oslc_link`, `add_spell_checker_result`, `get_requirements_by_id`, `get_new_progress_bar` | Binding now matches COM; still needs a CSV/OSLC/requirement/progress fixture or a meaningful assertion for a void result. |
 | IRPProject | `import_package_from_rose`, `import_project_from_rose` | External Rose fixture required; JavaDoc marks both unsupported since Rhapsody 8.1.4. |
@@ -347,6 +341,37 @@ open until the live behavior is resolved.
 | IRPFlow | `end1_port`, `end1_sys_ml_port`, `end2_port`, `end2_sys_ml_port`; `set_end1_via_port`, `set_end1_via_sys_ml_port`, `set_end2_via_port`, `set_end2_via_sys_ml_port` | User-approved integration skips (2026-03-19, re-verified via Java API 2026-11-29): COM reports `-2147221494`; the Java API gives the precise cause — `RhapsodyRuntimeException: The specified port and object are incompatible.` Setting a port contract to a class is rejected (`Contract must be an interface`), and adding a provided interface still leaves the object/port pair incompatible. Getters remain `None`; tracked in issue #202. |
 | IRPFlowchart | `add_activity_parameter` | User-approved live skip (2026-03-19, re-verified via Java API 2026-11-29): `addActivityParameter(name)` returns `None` also through the Java API, and the flowchart diagram's element count stays at 0 after two calls — no pin is created despite an operation argument, `setItsOwner`, and an open diagram. Tracked in issue #202. |
 | IRPStatechart | `add_new_edge_by_type` | User-approved live skip (2026-11-29): `AddNewEdgeByType` returns COM `-2147221498` for a real-node `anchor` test; probes found the same for all four JavaDoc metaTypes. Binding matches the catalog; tracked in issue #202. `open_diagram_view` is not a live blocker: JavaDoc scopes it to internal Rhapsody-Eclipse use and the standalone wrapper raises `NotImplementedError` before COM dispatch. |
+| IRPTableLayout | `column_implementation_cell_type`, `column_implementation_allow_new`, `column_implementation_allow_select`, `column_implementation_display_property`, `column_implementation_getter_code`, `column_implementation_setter_code`, `column_implementation_imports`, `column_implementation_picker_code` | User-approved live skips (2026-11-30): `SetColumnImplementationCellType` faults with COM `E_FAIL` for the JavaDoc-documented value `"Model element"`; COM and Java API probes agree, GUI-attached session and save/reopen reproduce. All eight implementation members share this precondition. Exact catalog bindings retained; tracked in issue #202. |
+| IRPGraphElement | `add_property`, `get_property_value`, `remove_property`, `set_property_value` | User-approved live skips (2026-11-30): `addProperty`/`setPropertyValue` reject every property type with COM `Invalid class string` (COM and Java API probes agree), so no custom property can be created for read/write/remove round-trips. Exact catalog bindings retained; tracked in issue #202. |
+| IRPLink | `end1_name`, `end1_multiplicity`, `end2_name`, `end2_multiplicity` | User-approved live skips (2026-11-30): all four setter properties fault with COM `E_FAIL` on authentic link fixtures; the Java API probe reproduces. Exact catalog bindings retained; tracked in issue #202. |
+| IRPMatrixView | `get_from_scope`, `set_from_scope`, `get_to_scope`, `set_to_scope` | User-approved live skips (2026-11-30): all four scope members fault with COM `E_FAIL` even after a `MatrixLayout` is created and attached; COM and Java API probes agree and a GUI-attached session reproduces. Exact catalog bindings retained; tracked in issue #202. |
+| IRPGraphEdge | `embed_flow` | User-approved live skip (2026-11-30): `embedFlow` faults with COM `E_FAIL` for a pre-built `IRPFlow` while `embedNewFlow` works; the Java API probe reproduces. Exact catalog binding retained; tracked in issue #202. |
+| IRPGraphicalProperty | `interface_name` | User-approved live skip (2026-11-30): the live `IRPGraphicalProperty` dispatch exposes no `interfaceName` attribute (COM `AttributeError`), and `addProperty` rejects every property type (COM + Java probes agree), so no custom property supplies this member. `key` and `value` are live-verified through a built-in property. Exact catalog binding retained; tracked in issue #202. |
+| IRPMessage | `condition`, `duration_constraint`, `duration_observation`, `formal_type`, `invariant`, `time_constraint`, `time_observation`, `timer_value`, `set_formal_interface_item` | User-approved live skips (2026-11-30): `condition` set returns without error but the getter stays `''`; the other eight fault with COM `E_FAIL` on a fresh message. All reproduced through COM and the Java API, and in a GUI-attached session. Exact catalog bindings retained; tracked in issue #202. |
+| IRPTransition | `override_inheritance`, `unoverride_inheritance`, `reset_label_inheritance` | User-approved live skips (2026-11-30): all three inheritance methods fault with COM `E_UNEXPECTED` on a real transition; COM and Java API probes agree and a GUI-attached session reproduces. Exact catalog bindings retained; tracked in issue #202. |
+| IRPInteractionOperand | `contained_messages`, `interaction_constraint` | User-approved live skips (2026-11-30): a fresh interaction operator has zero operands and no documented COM or Java API creates one programmatically (COM + Java probes agree), so no operand fixture exists for these two cases. Exact catalog bindings retained; tracked in issue #202. |
+| IRPSearchQuery | `search_scope_object` | 2026-11-30 live probe: the deprecated scope-object property rejects an `IRPModelElement` with `TypeError` and both int/str with COM `Type mismatch`; no value type is accepted. The exact catalog property binding is retained; no populated live fixture exists, so the getter matrix row stays MISSING. |
+| IRPFile | `files` | 2026-11-30 live probe: a fresh component file exposes an empty `files` collection and no documented API nests a file inside another file (`IRPComponent.addFile` attaches files to a component, not to `IRPFile`). The exact catalog property binding is retained; the getter matrix row stays MISSING. |
+| IRPInternalOEMPlugin | all 14 methods | 2026-11-30: no COM or Java API obtains an `IRPInternalOEMPlugin` instance (no accessor on `IRPApplication`, no factory), so no live fixture exists for any of its methods. Class left open pending a plugin fixture; no integration coverage claimed. |
+| IRPDiagSynthAPI | `interface_name`, `add_instance`, `add_synth_sd_to_model2`, `create_sd2`, `receive_message`, `remove_synth_sd_to_model2`, `s_d_add_condition_mark`, `send_message` | 2026-11-30: `IRPApplication.getDiagSynthAPI(clientName)` is documented "for internal use" and faults with COM `E_FAIL` for every probed client name (empty, Rhapsody, DiagSynth, IntegrationClient, MSCTranslator). No live fixture exists; no integration coverage claimed. |
+| IRPPlugInWindow | `set_docking`, `set_pos_string` | 2026-11-30 live: both setters execute without error but the getters keep their server-managed values (`-1` and `DM-1;X..;Y..;W..;H..;`). Exact catalog bindings retained; live tests assert the observed contracts. |
+| IRPowPaneMgr | `interface_name`, `add_tab_notify`, `close_tab_notify`, `get_ow_list_listener`, `get_ow_text_listener` | 2026-11-30: `IRPApplication.getOWPaneMgr(clientID)` is documented "For internal use only" and faults with COM `E_FAIL` for every probed client ID. No live fixture exists; no integration coverage claimed. |
+| IRPowTextListener | `interface_name`, `dbl_click_notify`, `set_obj_id` | 2026-11-30: the only accessor is `IRPowPaneMgr.getOWTextListener()`, and `IRPApplication.getOWPaneMgr()` faults for every probed client ID. No live fixture exists; no integration coverage claimed. |
+| IRPowListListener | `interface_name`, `dbl_click_notify`, `set_obj_id` | 2026-11-30: the only accessor is `IRPowPaneMgr.getOWListListener()`, and `IRPApplication.getOWPaneMgr()` faults for every probed client ID. No live fixture exists; no integration coverage claimed. |
+| IRPExternalIDERegistry | `interface_name`, `progress_task_asynch_callback`, `progress_task_asynch_eliminate`, `send_ide_text_message` | 2026-11-30: `IRPApplication.getExternalIDERegistry(clientID)` returns a wrapper with a null COM object for every probed client ID. No live fixture exists; no integration coverage claimed. |
+| IRPSearchResult | `interface_name`, `matched_field`, `matched_fields`, `matched_object`, `name` | 2026-11-30: no reliable live fixture — `IRPSearchManager.search()` returns no results for freshly created elements on this build, so the getter contract cannot be exercised against a real result. Exact catalog bindings retained; no integration coverage claimed. |
+| IRPRhapsodyServer | `interface_name`, `get_application`, `get_hidden_application`, `get_uninitialized_application`, `initialize_application` | 2026-11-30: no COM or Java API obtains an `IRPRhapsodyServer` instance. No live fixture exists; no integration coverage claimed. |
+| IRPBaseExternalCodeGeneratorTool | all 3 methods | 2026-11-30: abstract base only reachable through external code-generator tools not registered on this build. No live fixture exists; no integration coverage claimed. |
+| IRPControlledFile | `full_path_file_name`, `open`, `set_target` | 2026-11-30: no COM or Java API obtains a controlled-file instance. No live fixture exists; no integration coverage claimed. |
+| IRPExternalRoundtripInvoker | `interface_name` | 2026-11-30: no COM or Java API obtains an invoker instance. No live fixture exists; no integration coverage claimed. |
+| IRPASCIIFile | `interface_name`, `close`, `open`, `write` | 2026-11-30: no COM or Java API obtains an ASCII-file instance. No live fixture exists; no integration coverage claimed. |
+| IRPCodeGenerator | `interface_name`, `get_code_annotations`, `get_generated_file_names` | 2026-11-30: no COM or Java API obtains a code-generator instance. No live fixture exists; no integration coverage claimed. |
+| IRPAXViewCtrl | `interface_name`, `do_command`, `execute_command` | 2026-11-30: no COM or Java API obtains an AX view controller. No live fixture exists; no integration coverage claimed. |
+| IRPRoundTrip | `interface_name`, `roundtrip_file` | 2026-11-30: no COM or Java API obtains a round-trip instance. No live fixture exists; no integration coverage claimed. |
+| IRPExternalCodeGeneratorInvoker | `interface_name`, `notify_generation_done` | 2026-11-30: abstract invoker is not registered on this build. No live fixture exists; no integration coverage claimed. |
+| IRPJavaPlugins | `interface_name` | 2026-11-30: no COM or Java API obtains a Java-plugins instance. No live fixture exists; no integration coverage claimed. |
+| IRPIntegrator | `interface_name` | 2026-11-30: no COM or Java API obtains an integrator instance. No live fixture exists; no integration coverage claimed. |
+| IRPProgressBar | `interface_name`, `reset`, `tick` | 2026-11-30: `IRPProject.getNewProgressBar()` faults with COM `E_FAIL` on this build, so no live progress bar can be created. No integration coverage claimed. |
 | IRPInstance | `add_relation_to_the_whole`, `instantiated_by` | Previously user-approved live skips, re-probed 2026-11-29: `addRelationToTheWhole(name)` returns `None` even for a part object linked through a Composition association to a whole object (the part's incoming link is verified). Setting `instantiatedBy` to a same-class `void()` constructor succeeds without exception but getter readback remains `None`. Both remain unresolved and tracked in issue #202. |
 | IRPRelation | `object_as_object_type` | No documented fixture creates a relation whose end is an object type: `IRPClassifier.addRelationTo` requires `IRPClassifier` endpoints, and a live class-to-class association returns `None` from `ObjectAsObjectType`. The exact catalog property binding is retained; the populated getter remains unresolved. |
 | IRPSendAction | `invoked_operation` | User-approved live skip (2026-03-19, re-verified via Java API 2026-11-29): with a real `EventState` send action, event, object target, and class-owned operation, the Java `setInvokedOperation` call succeeds but `getInvokedOperation` still returns `None`. The exact property binding is retained; tracked in issue #202. |
@@ -372,6 +397,7 @@ open until the live behavior is resolved.
 | IRPGraphNode | `panel_widget_instance_path` | No documented API creates a panel-widget graph node, so the instance path cannot be populated; only the empty path on a regular class node is observable. |
 | IRPPin | `is_parameter`, `pin_direction`, `pin_type` | No documented API creates a `Pin`: the documented `IRPFlowchart.addActivityParameter` factory returns `None` (same root cause as the existing IRPFlowchart blocker), so no live pin exists to read or write; the exact catalog property bindings are retained. |
 | IRPComponent | `variation_points` | No documented API creates a variation point on a component; only the empty collection is observable. |
+| IRPComponent | `add_scope_element_without_aggregates` | 2026-11-30 live probe: the catalog call returns void but does not change `getScopeElements()` (COM 0 -> 0, Java API 0 -> 0), while `addScopeElement` populates it. Server-side no-op, not a binding defect; exact catalog binding retained and tracked in issue #202. |
 | IRPCollaboration | `activation_condition` | No documented API populates this read-only property on a fresh collaboration; only the documented empty/default state is observable. |
 | IRPCollaboration | `activation_mode` | No documented API populates this read-only property on a fresh collaboration; only the documented empty/default state is observable. |
 | IRPCollaboration | `associations` | No documented API populates this read-only property on a fresh collaboration; only the documented empty/default state is observable. |
@@ -392,6 +418,7 @@ open until the live behavior is resolved.
 | IRPConfiguration | `standard_headers` | No documented API populates this read-only configuration property on a fresh configuration; only the documented empty/default state is observable. |
 | IRPConfiguration | `statechart_implementation` | No documented API populates this read-only configuration property on a fresh configuration; only the documented empty/default state is observable. |
 | IRPConfiguration | `time_model` | No documented API populates this read-only configuration property on a fresh configuration; only the documented empty/default state is observable. |
+| IRPConfiguration | `add_to_instrumentation_scope` | 2026-11-30 live probe: the catalog call returns void but does not change `getInstrumentationScope()` (COM 0 -> 0, Java API 0 -> 0), while `addPackageToInstrumentationScope` populates it. Server-side no-op, not a binding defect; exact catalog binding retained and tracked in issue #202. |
 | IRPProject | `nodes` | `nodes` is inherited from `IRPPackage`; the project root rejects both `addNode(name)` and `addNewAggr("Node", name)`, and a nested-package node is not returned by `project.nodes`. No populated project-root fixture is available. |
 | IRPUseCase | `is_behavior_overriden` | Runtime stub (user approved 2026-11-25): setter faults live; see the NotImplementedError evidence ledger. |
 | IRPConstraint | `constraints_by_me` | JavaDoc exposes only getConstraintsByMe; the COM property is read-only and no documented API attaches an affected element, so only the empty collection is observable. |

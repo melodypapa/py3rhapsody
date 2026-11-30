@@ -242,10 +242,14 @@ class TestIRPCollaborationIntegration:
             _, collaboration = self._collaboration(pkg)
             sender_class = pkg.add_class(self._unique("SenderClass"))
             sender = collaboration.add_classifier_role(self._unique("Sender"), sender_class)
-            operation = sender_class.add_operation(self._unique("CtorOperation"))
-            ctor = collaboration.add_ctor(operation, "", sender, sender)
+            # JavaDoc scopes addCtor/addDtor to a real constructor/destructor of
+            # the classifier role; a plain operation makes Rhapsody reject both
+            # calls with E_FAIL.
+            ctor_operation = sender_class.add_constructor("")
+            dtor_operation = sender_class.add_destructor()
+            ctor = collaboration.add_ctor(ctor_operation, "", sender, sender)
             assert ctor in list(collaboration.messages)
-            dtor = collaboration.add_dtor(operation, "", sender, sender)
+            dtor = collaboration.add_dtor(dtor_operation, "", sender, sender)
             assert dtor in list(collaboration.messages)
         finally:
             pkg.delete_from_project()

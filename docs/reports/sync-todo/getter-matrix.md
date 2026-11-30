@@ -855,3 +855,180 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `body` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_annotation.py::test_body` | identity/value | OK |
 | `specification` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_annotation.py::test_specification` | identity/value | OK |
 | `specification_rtf` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_annotation.py::test_specification_rtf` | identity/value | OK |
+
+## IRPSearchQuery
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `filter_sub_queries_operator` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_filter_sub_queries_operator` | identity/value | OK |
+| `filter_tag_local_only` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_filter_tag_local_only` | identity/value | OK |
+| `filter_units_only` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_filter_units_only` | identity/value | OK |
+| `filter_unresolved_kind` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_filter_unresolved_kind` | identity/value | OK |
+| `include_descendants` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_include_descendants` | identity/value | OK |
+| `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_interface_name` | identity/value | OK |
+| `match_case` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_match_case` | identity/value | OK |
+| `match_specified_criteria` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_match_specified_criteria` | identity/value | OK |
+| `match_whole_word` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_match_whole_word` | identity/value | OK |
+| `search_find_as_option` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_search_find_as_option` | identity/value | OK |
+| `search_scope_object` | — | none | MISSING |
+| `search_text` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_search_text` | identity/value | OK |
+| `view_include_model_elements` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_view_include_model_elements` | identity/value | OK |
+| `views_to_search` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_views_to_search` | identity/value | OK |
+
+## IRPFile
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `elements` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_file.py::test_elements` | identity/value | OK |
+| `file_fragments` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_file.py::test_file_fragments` | identity/value | OK |
+| `file_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_file.py::test_file_type` | identity/value | OK |
+| `files` | — | none | MISSING |
+
+## IRPSelection
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_selection.py::test_interface_name` | identity/value | OK |
+
+## IRPDiagSynthAPI
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPPlugInWindow
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_plug_in_window.py::test_interface_name` | identity/value | OK |
+
+## IRPSearchManager
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_manager.py::test_interface_name` | identity/value | OK |
+
+## IRPowPaneMgr
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPExternalIDERegistry
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPFileFragment
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `fragment_element` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_file_fragment.py::test_fragment_element` | identity/value | OK |
+| `fragment_text` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_file_fragment.py::test_fragment_text` | identity/value | OK |
+| `fragment_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_file_fragment.py::test_fragment_type` | identity/value | OK |
+
+## IRPExternalCheckRegistry
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_external_check_registry.py::test_interface_name` | identity/value | OK |
+
+## IRPCodeGenSimplifiersRegistry
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_code_gen_simplifiers_registry.py::test_interface_name` | identity/value | OK |
+
+## IRPSearchResult
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+| `matched_field` | — | none | MISSING |
+| `matched_fields` | — | none | MISSING |
+| `matched_object` | — | none | MISSING |
+| `name` | — | none | MISSING |
+
+## IRPProgressBar
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPowTextListener
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPowListListener
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPRhapsodyServer
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPBaseExternalCodeGeneratorTool
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+
+## IRPControlledFile
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `full_path_file_name` | — | none | MISSING |
+
+## IRPExternalRoundtripInvoker
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPASCIIFile
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPCodeGenerator
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPAXViewCtrl
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPRoundTrip
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPExternalCodeGeneratorInvoker
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPJavaPlugins
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |
+
+## IRPIntegrator
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | — | none | MISSING |

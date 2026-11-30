@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component import IRPComponent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_configuration import IRPConfiguration
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import IRPProgressBar
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_progress_bar import IRPProgressBar
 
 
 class IRPProject(IRPPackage):
@@ -813,7 +813,7 @@ class IRPProject(IRPPackage):
             com.telelogic.rhapsody.core.IRPProject::getNewProgressBar(int amount, java.lang.String name)
             pywin32 IRPProject.getNewProgressBar(amount: int, name: str) -> IRPProgressBar
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import IRPProgressBar
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_progress_bar import IRPProgressBar
 
         return cast(IRPProgressBar, self.wrap(self.call_com(lambda: self._com.getNewProgressBar(amount, name))))
 

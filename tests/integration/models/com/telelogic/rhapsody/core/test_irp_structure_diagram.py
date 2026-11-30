@@ -25,6 +25,9 @@ class TestIRPStructureDiagramIntegration:
         pkg = test_project.add_package(self._unique("StructureDiagramPkg"))
         try:
             created_class = pkg.add_class(self._unique("Class"))
+            # A fresh class owns no structure diagrams; create one so the
+            # getter is exercised with a populated, real relationship.
+            created_class.add_new_aggr("StructureDiagram", self._unique("StructureDiagram"))
 
             diagrams = list(created_class.structure_diagrams)
 
