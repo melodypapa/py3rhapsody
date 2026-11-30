@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 356 |
+| match | 361 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -1251,6 +1251,22 @@ review rather than a failure.
 | --- | --- | --- | --- | --- |
 | `arg_value` | `argValue` | property | property | match |
 | `type` | `type` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPTag
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `base` | `base` | property | property | match |
+| `from_profile` | `fromProfile` | property | property | match |
+| `multiplicity` | `multiplicity` | property | property | match |
+| `tag_meta_class` | `tagMetaClass` | property | property | match |
+| `value` | `value` | property | property | match |
 
 ### Catalog properties with no matching Python property
 

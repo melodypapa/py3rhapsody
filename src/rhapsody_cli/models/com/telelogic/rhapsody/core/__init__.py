@@ -117,6 +117,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout import IRPTableLayout
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_view import IRPTableView
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_tag import IRPTag
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_instantiation import IRPTemplateInstantiation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_instantiation_parameter import IRPTemplateInstantiationParameter
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_parameter import IRPTemplateParameter
@@ -129,7 +130,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case_diagram import IRPUseCaseDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_usecase import IRPExtensionPoint
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification import IRPValueSpecification
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables import IRPTag, IRPVariable
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables import IRPVariable
 _EXPORT_MODULES = {
     "IRPASCIIFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ascii_file",
     "AddToModelMode": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit",
@@ -245,7 +246,7 @@ _EXPORT_MODULES = {
     "IRPSysMLPort": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port",
     "IRPTableLayout": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout",
     "IRPTableView": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_view",
-    "IRPTag": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables",
+    "IRPTag": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_tag",
     "IRPTemplateInstantiation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_instantiation",
     "IRPTemplateInstantiationParameter": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_instantiation_parameter",
     "IRPTemplateParameter": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_parameter",

@@ -11,7 +11,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCo
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_context_specification import IRPContextSpecification
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables import IRPTag
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_tag import IRPTag
 
 
 @pytest.mark.integration
