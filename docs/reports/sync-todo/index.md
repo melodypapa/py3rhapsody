@@ -12,7 +12,7 @@ Execution ledger for the 19 committed interface reports under `docs/reports/<jav
 | Rows archived | 20 (18 unique + 2 preserved duplicate remediation rows) |
 | Rows complete with deviation | 20 |
 | Rows open | 106 |
-| Step checks ticked | 443 / 1168 |
+| Step checks ticked | 449 / 1168 |
 | NotImplementedError evidence rows | 63 |
 | P0 blocker rows | 61 (25 interfaces) |
 | `verify_sync.py` sweep | 19 / 19 interfaces pass |
@@ -214,6 +214,12 @@ by `test_add_port_and_get_ports`) and must be pointed at the real test by hand.
 - All three rows are `⚠️ complete with deviation`: API sync complete and all getter rows `OK`, but the macOS run makes §5 collection-only (940 and 947 tests across the runs) rather than live-green.
 - `IRPState` keeps the deprecated but catalog-exposed `createNestedStatechart` binding and records `createSubStatechart` as a `not-exposed` stub (catalog absent, listed in `documented_unavailable`).
 - Result: `verify_sync.py --strict-getters` passes for all three interfaces; unit suite 2688 passed; skill harness 90 passed; ruff/black/mypy clean.
+
+### 2026-11-30 — Support batch
+
+- Synced `IRPInternalOEMPlugin` out of `irp_ide.py` into canonical `irp_internal_oem_plugin.py`; thirteen lowercase bindings migrated to the catalogued capital COM members, report now 0 actionable, unit coverage 100%.
+- Row stays open at 7/8: no COM/Java accessor obtains a plugin instance, so §5 has no live fixture (P0 blocker unchanged).
+- The other 18 open rows in `Group-support.md` already pass `verify_sync.py`; their only remaining step is §5, blocked on the same no-live-fixture constraints.
 
 ## NotImplementedError stubs
 
