@@ -25,7 +25,6 @@ if TYPE_CHECKING:
         IRPBaseExternalCodeGeneratorTool,
         IRPCodeGenerator,
         IRPCodeGenSimplifiersRegistry,
-        IRPDiagSynthAPI,
         IRPExternalCheckRegistry,
         IRPExternalCodeGeneratorInvoker,
         IRPExternalRoundtripInvoker,
@@ -39,6 +38,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration_diagram import IRPCollaborationDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diag_synth_api import IRPDiagSynthAPI
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_comment import IRPComment
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component import IRPComponent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component_diagram import IRPComponentDiagram
@@ -168,7 +168,7 @@ _EXPORT_MODULES = {
     "IRPDependency": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency",
     "IRPDeploymentDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_deployment_diagram",
     "IRPDestructionEvent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_destruction_event",
-    "IRPDiagSynthAPI": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
+    "IRPDiagSynthAPI": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diag_synth_api",
     "IRPDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram",
     "IRPEnumerationLiteral": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_enumeration_literal",
     "IRPEvent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event",

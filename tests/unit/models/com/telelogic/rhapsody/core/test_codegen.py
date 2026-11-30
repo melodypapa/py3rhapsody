@@ -5,7 +5,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
     IRPBaseExternalCodeGeneratorTool,
     IRPCodeGenerator,
     IRPCodeGenSimplifiersRegistry,
-    IRPDiagSynthAPI,
     IRPExternalCheckRegistry,
     IRPExternalCodeGeneratorInvoker,
     IRPRhapsodyServer,
@@ -14,6 +13,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
     IRPSearchResult,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diag_synth_api import IRPDiagSynthAPI
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_query import IRPSearchQuery
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram import IRPSequenceDiagram
@@ -73,65 +73,6 @@ class TestRPCodeGenerator:
         fake.getGeneratedFileNames.assert_called_once_with(target)
         assert isinstance(result, IRPCollection)
         assert len(result) == 1
-
-
-class TestRPDiagSynthAPI:
-    def test_add_instance_delegates_to_com(self) -> None:
-        fake = make_fake_element("DiagSynthAPI")
-        fake.addInstance.return_value = 1
-        obj = IRPDiagSynthAPI(fake)
-        result = obj.add_instance(1, "x")
-        fake.addInstance.assert_called_once_with(1, "x")
-        assert result == 1
-
-    def test_add_synth_s_d_to_model2_delegates_to_com(self) -> None:
-        fake = make_fake_element("DiagSynthAPI")
-        target = make_fake_element("X")
-        fake.addSynthSDToModel2.return_value = 1
-        obj = IRPDiagSynthAPI(fake)
-        result = obj.add_synth_sd_to_model2(cast(IRPSequenceDiagram, IRPModelElement.wrap(target)), 1, 1)
-        fake.addSynthSDToModel2.assert_called_once_with(target, 1, 1)
-        assert result == 1
-
-    def test_create_s_d2_delegates_to_com(self) -> None:
-        fake = make_fake_element("DiagSynthAPI")
-        target = make_fake_element("X")
-        fake.createSD2.return_value = 1
-        obj = IRPDiagSynthAPI(fake)
-        result = obj.create_sd2(cast("IRPSequenceDiagram", IRPModelElement.wrap(target)), "x")
-        fake.createSD2.assert_called_once_with(target, "x")
-        assert result == 1
-
-    def test_receive_message_delegates_to_com(self) -> None:
-        fake = make_fake_element("DiagSynthAPI")
-        obj = IRPDiagSynthAPI(fake)
-        obj.receive_message(1, 1)
-        fake.receiveMessage.assert_called_once_with(1, 1)
-
-    def test_remove_synth_s_d_to_model2_delegates_to_com(self) -> None:
-        fake = make_fake_element("DiagSynthAPI")
-        target = make_fake_element("X")
-        fake.removeSynthSDToModel2.return_value = 1
-        obj = IRPDiagSynthAPI(fake)
-        result = obj.remove_synth_sd_to_model2(cast(IRPSequenceDiagram, IRPModelElement.wrap(target)))
-        fake.removeSynthSDToModel2.assert_called_once_with(target)
-        assert result == 1
-
-    def test_s_d_add_condition_mark_delegates_to_com(self) -> None:
-        fake = make_fake_element("DiagSynthAPI")
-        fake.sDAddConditionMark.return_value = 1
-        obj = IRPDiagSynthAPI(fake)
-        result = obj.s_d_add_condition_mark(1, "x", "x", "x")
-        fake.sDAddConditionMark.assert_called_once_with(1, "x", "x", "x")
-        assert result == 1
-
-    def test_send_message_delegates_to_com(self) -> None:
-        fake = make_fake_element("DiagSynthAPI")
-        fake.sendMessage.return_value = 1
-        obj = IRPDiagSynthAPI(fake)
-        result = obj.send_message(1, "x", "x", "x", "x", "x")
-        fake.sendMessage.assert_called_once_with(1, "x", "x", "x", "x", "x")
-        assert result == 1
 
 
 class TestRPExternalCheckRegistry:

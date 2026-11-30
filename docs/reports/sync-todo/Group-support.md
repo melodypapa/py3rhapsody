@@ -29,7 +29,7 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 | 2 | `irp_file_api_report` | IRPFile | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_file.py` | 6 | 14 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 3 | `irp_internal_oem_plugin_api_report` | IRPInternalOEMPlugin | `rhapsody_cli/models/support/model_ide.py` | 0 | 14 | 1/8 (②) | ⬜ open |
 | 4 | `irp_selection_api_report` | IRPSelection | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_selection.py` | 0 | 9 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 5 | `irp_diag_synth_api_api_report` | IRPDiagSynthAPI | `rhapsody_cli/models/support/model_codegen.py` | 0 | 7 | 1/8 (②) | ⬜ open |
+| 5 | `irp_diag_synth_api_api_report` | IRPDiagSynthAPI | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_diag_synth_api.py` | 0 | 8 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 6 | `irp_plug_in_window_api_report` | IRPPlugInWindow | `rhapsody_cli/models/support/model_ide.py` | 6 | 8 | 1/8 (②) | ⬜ open |
 | 7 | `irp_search_manager_api_report` | IRPSearchManager | `rhapsody_cli/models/support/model_codegen.py` | 0 | 4 | 1/8 (②) | ⬜ open |
 | 8 | `ir_pow_pane_mgr_api_report` | IRPowPaneMgr | `rhapsody_cli/models/support/model_ide.py` | 0 | 4 | 1/8 (②) | ⬜ open |
@@ -120,18 +120,18 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 </details>
 
 <details>
-<summary><code>irp_diag_synth_api_api_report</code> · IRPDiagSynthAPI · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_diag_synth_api_api_report</code> · IRPDiagSynthAPI · 7/8 steps · ⬜ open</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 18 src / 11 test refs, 7 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-30):** API sync complete (0 actionable deviations, 8 unit tests at 100% coverage, verify_sync green) but §5 stays open: no live fixture exists. P0 blocker recorded in `index.md`.
+- **Note:** split out of `irp_codegen.py` into canonical `irp_diag_synth_api.py`; `sDAddConditionMark`/`sendMessage` migrated to capital COM spellings, `interface_name` property added.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ③ §3
+- [x] ④ §4
+- [ ] ⑤ §5 — `IRPApplication.getDiagSynthAPI(clientName)` faults for every probed client name; no live cases.
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 
