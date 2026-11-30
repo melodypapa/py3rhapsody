@@ -173,6 +173,13 @@ class TestIRPTransitionIntegration:
         finally:
             package.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: overrideInheritance faults with COM E_UNEXPECTED "
+            "on a real transition; COM and Java API probes agree, GUI-attached session "
+            "reproduces. Exact catalog binding retained; issue #202."
+        )
+    )
     def test_override_inheritance(self, test_project: IRPProject) -> None:
         package, statechart = self._statechart(test_project)
         try:
@@ -184,6 +191,13 @@ class TestIRPTransitionIntegration:
         finally:
             package.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: unoverrideInheritance faults with COM E_UNEXPECTED "
+            "on a real transition; COM and Java API probes agree, GUI-attached session "
+            "reproduces. Exact catalog binding retained; issue #202."
+        )
+    )
     def test_unoverride_inheritance(self, test_project: IRPProject) -> None:
         package, statechart = self._statechart(test_project)
         try:
@@ -196,6 +210,13 @@ class TestIRPTransitionIntegration:
         finally:
             package.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: resetLabelInheritance faults with COM E_UNEXPECTED "
+            "on a real transition; COM and Java API probes agree, GUI-attached session "
+            "reproduces. Exact catalog binding retained; issue #202."
+        )
+    )
     def test_reset_label_inheritance(self, test_project: IRPProject) -> None:
         package, statechart = self._statechart(test_project)
         try:
