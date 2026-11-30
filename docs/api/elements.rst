@@ -98,9 +98,11 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_graph_element
    com/telelogic/rhapsody/core/irp_graph_node
    com/telelogic/rhapsody/core/irp_graphical_property
+   com/telelogic/rhapsody/core/irp_java_plugins
    com/telelogic/rhapsody/core/irp_guard
    com/telelogic/rhapsody/core/irp_hyperlink
    com/telelogic/rhapsody/core/irp_image_map
+   com/telelogic/rhapsody/core/irp_integrator
    com/telelogic/rhapsody/core/irp_instance
    com/telelogic/rhapsody/core/irp_instance_specification
    com/telelogic/rhapsody/core/irp_instance_slot

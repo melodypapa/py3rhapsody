@@ -11,11 +11,3 @@ if TYPE_CHECKING:
     pass
 
 
-class IRPIntegrator(IRPModelElement):
-    """Wraps ``IRPIntegrator``."""
-
-    # IRPIntegrator method parity checklist:
-    # [x] get_interface_name             [x] impl (inherited from rp_model_element)
-    # No deprecated IRPIntegrator methods.
-
-

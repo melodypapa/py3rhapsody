@@ -233,11 +233,3 @@ class IRPInternalOEMPlugin(IRPModelElement):
         return int(self.call_com(lambda: self._com.rhpSavingProject()))
 
 
-class IRPJavaPlugins(IRPModelElement):
-    """Wraps ``IRPJavaPlugins``."""
-
-    # IRPJavaPlugins method parity checklist:
-    # [x] get_interface_name             [x] impl (inherited from rp_model_element)  [x] docstring  [x] unit test  [ ] integration test
-    # No deprecated IRPJavaPlugins methods.
-
-
