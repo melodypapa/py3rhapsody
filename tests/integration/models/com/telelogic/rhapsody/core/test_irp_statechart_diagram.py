@@ -73,7 +73,9 @@ class TestIRPStatechartDiagramIntegration:
             source = graphics[0]
             assert isinstance(source, IRPGraphNode)
 
-            created = diagram.add_and_line(source, 10, 10, 30, 40)
+            # Live probe: the And line must cross the state's interior;
+            # coordinates near the diagram origin create no orthogonal states.
+            created = diagram.add_and_line(source, 50, 50, 50, 150)
 
             assert isinstance(created, IRPCollection)
             assert created.count >= 1

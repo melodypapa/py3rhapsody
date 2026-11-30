@@ -22,7 +22,9 @@ class TestIRPAnnotationIntegration:
     def _create_annotation(self, project: IRPProject, prefix: str) -> tuple[IRPPackage, IRPClass, IRPAnnotation]:
         package = project.add_package(self._unique(f"{prefix}Pkg"))
         owner = package.add_class(self._unique(f"{prefix}Class"))
-        annotation = IRPAnnotation(owner.add_new_aggr("Annotation", self._unique(f"{prefix}Note"))._com)
+        # Java API probe: addNewAggr("Annotation") returns a generic RPUnit that
+        # is not an IRPAnnotation; "Comment" is a documented annotation type.
+        annotation = IRPAnnotation(owner.add_new_aggr("Comment", self._unique(f"{prefix}Note"))._com)
         assert isinstance(annotation, IRPAnnotation)
         return package, owner, annotation
 

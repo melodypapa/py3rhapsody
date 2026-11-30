@@ -51,11 +51,13 @@ def test_diagram_get_picture_passes_filename() -> None:
     fake.getPicture.assert_called_once_with("diagram.emf")
 
 
-def test_diagram_get_picture_as_passes_format_and_map_collection() -> None:
+def test_diagram_get_picture_as_passes_format_and_unpacks_out_param_tuple() -> None:
     fake = make_fake_element("ActivityDiagram")
     returned_files = make_fake_collection([])
+    out_maps = make_fake_collection([])
     diagram_map_com = make_fake_collection([])
-    fake.getPictureAs.return_value = returned_files
+    # pywin32 packs the trailing out-parameter into a return tuple: (retval, out).
+    fake.getPictureAs.return_value = (returned_files, out_maps)
     diagram = IRPDiagram(fake)
     diagram_map = IRPCollection(diagram_map_com)
 
@@ -379,7 +381,7 @@ def test_diagram_populate_diagram_passes_elements_relation_types_and_content_mod
     fake.populateDiagram.assert_called_once_with(elements._com, relation_types._com, "among")
 
 
-def test_diagram_get_pictures_with_image_map_passes_two_args_and_returns_out_collection() -> None:
+def test_diagram_get_pictures_with_image_map_passes_two_args_and_returns_file_names() -> None:
     fake = make_fake_element("ObjectModelDiagram")
     file_names = make_fake_collection([])
     diagram_map_com = make_fake_collection([])
@@ -391,20 +393,19 @@ def test_diagram_get_pictures_with_image_map_passes_two_args_and_returns_out_col
 
     fake.getPicturesWithImageMap.assert_called_once_with("output.emf", diagram_map._com)
     assert isinstance(result, IRPCollection)
-    assert result._com is diagram_map_com
+    assert result._com is file_names
 
 
-def test_diagram_get_pictures_with_image_map_returns_the_image_map_out_collection() -> None:
-    """Live COM fills a new out-collection with the IRPImageMap objects; it is the payload."""
+def test_diagram_get_pictures_with_image_map_returns_the_file_name_retval() -> None:
+    """Live COM: retval is the created file-name collection; the out slot stays empty."""
     fake = make_fake_element("ObjectModelDiagram")
-    file_names = make_fake_collection([])
-    out_maps = make_fake_collection([make_fake_element("ImageMap", properties={"name": "map1"}), make_fake_element("ImageMap", properties={"name": "map2"})])
+    file_names = make_fake_collection([make_fake_element("String", properties={"name": "a.emf"})])
+    out_maps = make_fake_collection([])
     fake.getPicturesWithImageMap.return_value = (file_names, out_maps)
     diagram = IRPDiagram(fake)
     caller_map_com = make_fake_collection([])
-    diagram_map = IRPCollection(caller_map_com)
 
-    result = diagram.get_pictures_with_image_map("output.emf", diagram_map)
+    result = diagram.get_pictures_with_image_map("output.emf", IRPCollection(caller_map_com))
 
-    assert result._com is out_maps
-    assert len(result) == 2
+    assert result._com is file_names
+    assert len(result) == 1

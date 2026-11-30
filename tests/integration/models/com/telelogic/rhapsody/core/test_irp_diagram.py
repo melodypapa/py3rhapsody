@@ -297,6 +297,9 @@ class TestIRPDiagramIntegration:
         pkg = test_project.add_package(self._unique("PicturesMapPkg"))
         try:
             diagram = self._diagram(pkg)
+            # Image maps describe exported graphical elements; an empty diagram
+            # yields an empty image-map collection.
+            diagram.add_new_node_by_type("Note", 20, 20, 80, 50)
             output_file = tmp_path / "diagram-map.emf"
             image_map = rhapsody_app.create_new_collection()
 

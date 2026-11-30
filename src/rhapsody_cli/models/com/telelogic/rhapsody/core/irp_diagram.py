@@ -447,7 +447,12 @@ class IRPDiagram(IRPUnit):
                 java.lang.String firstFileName, java.lang.String imageFormat,
                 int getImageMaps, com.telelogic.rhapsody.core.IRPCollection diagrammap)
         """
-        return IRPCollection(self.call_com(lambda: self._com.getPictureAs(first_file_name, image_format, get_image_maps, diagram_map._com)))
+        result = self.call_com(lambda: self._com.getPictureAs(first_file_name, image_format, get_image_maps, diagram_map._com))
+        # pywin32 packs the trailing diagram-map out-parameter into the return
+        # tuple: (file-name collection, image-map collection). The retval is the
+        # created file-name collection documented by JavaDoc.
+        file_names, _image_maps = cast(Tuple[object, object], result)
+        return IRPCollection(file_names)
 
     def get_picture_as_divided_metafiles(self, first_file_name: str) -> IRPCollection:
         """Saves the diagram as one or more EMF metafiles.
@@ -494,13 +499,10 @@ class IRPDiagram(IRPUnit):
                 with ``IRPImageMap`` objects.
 
         Returns:
-            An ``IRPCollection`` of ``IRPImageMap`` objects describing the exported
-            picture(s) — the COM out-parameter payload. JavaDoc documents the
-            return as the created file-name collection; live testing shows the
-            image-map collection is the usable payload (the file names are
-            derived from ``first_file_name``), and image maps cannot be copied
-            into the caller's collection (both ``addItem`` and
-            ``addGraphicalElementItem`` reject them with ``Type mismatch``).
+            An ``IRPCollection`` of the created file names (the COM retval).
+            pywin32 packs the trailing out-parameter into the return tuple as
+            ``(file_names, image_maps)``; on a freshly exported diagram the
+            retval holds the file names and the out slot is empty.
 
         Raises:
             RhapsodyRuntimeException: If the operation fails.
@@ -510,11 +512,12 @@ class IRPDiagram(IRPUnit):
                 java.lang.String firstFileName, com.telelogic.rhapsody.core.IRPCollection diagrammap)
         """
         result = self.call_com(lambda: self._com.getPicturesWithImageMap(first_file_name, diagram_map._com))
-        _file_names, image_maps = cast(Tuple[object, object], result)
-        # Live COM fills a NEW collection in the out slot instead of mutating the
-        # caller's ``diagram_map``, and image maps cannot be re-added to a plain
-        # collection (Type mismatch) — so the out collection itself is returned.
-        return IRPCollection(image_maps)
+        # pywin32 packs the trailing diagram-map out-parameter into the return
+        # tuple: (file-name collection, image-map collection). JavaDoc documents
+        # the retval as the created file names; live COM leaves the out slot
+        # empty on export, so the retval is the usable payload.
+        file_names, _image_maps = cast(Tuple[object, object], result)
+        return IRPCollection(file_names)
 
     def is_open(self) -> int:
         """Checks if the diagram is open.

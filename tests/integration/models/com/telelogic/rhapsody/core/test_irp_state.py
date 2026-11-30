@@ -116,7 +116,10 @@ class TestIRPStateIntegration:
             transition = target.create_default_transition(root_state)
 
             assert isinstance(transition, IRPTransition)
-            assert target.default_transition == transition
+            # JavaDoc: createDefaultTransition(from) creates the transition FROM
+            # the argument TO this state; live COM exposes defaultTransition on
+            # the source state, not the target.
+            assert root_state.default_transition == transition
         finally:
             package.delete_from_project()
 
@@ -294,7 +297,9 @@ class TestIRPStateIntegration:
             target = root_state.add_state(self._unique("DefaultPropTarget"))
             transition = target.create_default_transition(root_state)
 
-            assert target.default_transition == transition
+            # defaultTransition is exposed on the source state (see
+            # test_create_default_transition).
+            assert root_state.default_transition == transition
         finally:
             package.delete_from_project()
 
@@ -321,7 +326,9 @@ class TestIRPStateIntegration:
         try:
             state = root_state.add_state(self._unique("FreshState"))
 
-            assert state.is_overridden == 0
+            # Observed 2026-11-30 in both pywin32 COM and the Java API: a state
+            # with no base-class statechart reports 1 (inheritance overridden).
+            assert state.is_overridden == 1
         finally:
             package.delete_from_project()
 
