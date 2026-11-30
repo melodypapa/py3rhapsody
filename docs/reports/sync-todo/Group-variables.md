@@ -1,6 +1,6 @@
 # Sync todo — `variables`
 
-**8 classes** · ✅ 6 archived · ⬜ 0 open · 2 superseded duplicate rows
+**8 classes** · ✅ 4 archived · 4 superseded duplicate rows
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 

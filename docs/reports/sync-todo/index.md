@@ -1,21 +1,23 @@
 # Sync todo index — `docs/reports` interface sync (pywin32-direct bindings)
 
-Execution ledger for the 19 committed interface reports under `docs/reports/<java.package.path>/` (`*_api_report.md`; the authority catalog lives at `docs/reports/pywin32_authority.json`) and their wrappers. One row = one report = one rhapsody-sync run, enumerating the steps of [`.agents/skills/rhapsody-sync/SKILL.md`](../../.agents/skills/rhapsody-sync/SKILL.md) (§1–§8).
+Execution ledger for the 127 committed interface reports under `docs/reports/<java.package.path>/` (`*_api_report.md`; the authority catalog lives at `docs/reports/pywin32_authority.json`) and their wrappers. One row = one report = one rhapsody-sync run, enumerating the steps of [`.agents/skills/rhapsody-sync/SKILL.md`](../../.agents/skills/rhapsody-sync/SKILL.md) (§1–§8).
 
 ## At a glance
 
 | Metric | Value |
 | --- | --- |
-| Interfaces with a committed API report | 19 |
-| Group files | 22 |
+| Interfaces with a committed API report | 127 |
+| Group files | 16 |
 | Rows tracked | 144 |
-| Rows archived | 20 (18 unique + 2 preserved duplicate remediation rows) |
-| Rows complete with deviation | 20 |
-| Rows open | 104 |
-| Step checks ticked | 449 / 1168 |
-| NotImplementedError evidence rows | 63 |
-| P0 blocker rows | 61 (25 interfaces) |
-| `verify_sync.py` sweep | 19 / 19 interfaces pass |
+| Rows archived | 91 |
+| Rows complete with deviation | 24 |
+| Rows open | 20 |
+| Rows blocked | 2 |
+| Rows superseded/evidence-only (retained for audit) | 7 |
+| Step checks ticked | 1075 / 1152 |
+| NotImplementedError evidence rows | 85 |
+| P0 blocker rows | 91 (58 interfaces) |
+| `verify_sync.py` sweep | 127 / 127 interfaces pass (2026-11-30) |
 ## Contents
 
 1. [Layout and group files](#layout-and-group-files)
@@ -29,44 +31,43 @@ Execution ledger for the 19 committed interface reports under `docs/reports/<jav
 
 Group files are organized **by category**, where the category is the legacy module subpackage in
 each row's path (`elements/<subpackage>/`, `models/support/`, `models/core.py`, `application.py`).
-Each group file holds **at most 10 classes**; a category larger than 10 is split into `-1`, `-2`, …
-files. Classes whose rows point at canonical post-sync paths (or carry only a remediation label)
-were mapped to their legacy category by class name. All 146 tracked rows are preserved.
+The former `-1`, `-2`, `-3` splits have been merged, so each category has a single file. Classes
+whose rows point at canonical post-sync paths (or carry only a remediation label) were mapped to
+their legacy category by class name. All 144 tracked rows are preserved.
 
 | Group file | Category | Classes | Status |
 | --- | --- | --- | --- |
-| [Group-activity.md](Group-activity.md) | `activity` | 12 | ⚠️ 4 complete with deviation · ✅ 8 archived |
-| [Group-application-1.md](Group-application-1.md) | `application` | 1 | ✅ all archived |
-| [Group-classifiers.md](Group-classifiers.md) | `classifiers` | 16 | ⬜ 9 open · ✅ 7 archived |
-| [Group-common.md](Group-common.md) | `common` | 7 | ⬜ 2 open · ⚠️ 1 complete with deviation · ✅ 4 archived |
-| [Group-containment.md](Group-containment.md) | `containment` | 11 | ✅ all archived |
-| [Group-core-1.md](Group-core-1.md) | `core` | 7 | ✅ all archived |
+| [Group-activity.md](Group-activity.md) | `activity` | 12 | ✅ 9 archived · ⚠️ 1 complete with deviation · ⚠️ 2 blocked |
+| [Group-application.md](Group-application.md) | `application` | 1 | ✅ all archived |
+| [Group-classifiers.md](Group-classifiers.md) | `classifiers` | 14 | ✅ 11 archived · ⚠️ 3 complete with deviation |
+| [Group-common.md](Group-common.md) | `common` | 7 | ✅ 5 archived · ⚠️ 1 complete with deviation · ⬜ 1 open |
+| [Group-containment.md](Group-containment.md) | `containment` | 11 | ✅ 8 archived · ✅ 1 evidenced · ✅ 2 superseded |
+| [Group-core.md](Group-core.md) | `core` | 7 | ✅ all archived |
 | [Group-diagrams.md](Group-diagrams.md) | `diagrams` | 12 | ✅ all archived |
 | [Group-graphics.md](Group-graphics.md) | `graphics` | 14 | ✅ 8 archived · ⚠️ 6 complete with deviation |
 | [Group-interactions.md](Group-interactions.md) | `interactions` | 11 | ✅ 8 archived · ⚠️ 3 complete with deviation |
-| [Group-relations.md](Group-relations.md) | `relations` | 8 | ⬜ 6 open · ⚠️ 1 complete with deviation · ✅ 1 archived |
-| [Group-requirements.md](Group-requirements.md) | `requirements` | 2 | ⚠️ 1 complete with deviation · ✅ 1 archived |
+| [Group-relations.md](Group-relations.md) | `relations` | 8 | ✅ 2 archived · ⚠️ 6 complete with deviation |
+| [Group-requirements.md](Group-requirements.md) | `requirements` | 2 | ✅ 1 archived · ⚠️ 1 complete with deviation |
 | [Group-statemachine.md](Group-statemachine.md) | `statemachine` | 2 | ⚠️ 2 complete with deviation |
-| [Group-support.md](Group-support.md) | `support` | 27 | ✅ 8 archived · ⬜ 19 open (API synced, §5 blocked) |
-| [Group-templates-1.md](Group-templates-1.md) | `templates` | 3 | ⬜ 3 open |
-| [Group-values-1.md](Group-values-1.md) | `values` | 5 | ⬜ 5 open |
-| [Group-variables-1.md](Group-variables-1.md) | `variables` | 8 | ⬜ 6 open · ✅ 2 archived |
+| [Group-support.md](Group-support.md) | `support` | 27 | ✅ 8 archived · ⬜ 19 open (API synced; §5 blocked) |
+| [Group-templates.md](Group-templates.md) | `templates` | 3 | ✅ 2 archived · ⚠️ 1 complete with deviation |
+| [Group-values.md](Group-values.md) | `values` | 5 | ✅ all archived |
+| [Group-variables.md](Group-variables.md) | `variables` | 8 | ✅ 4 archived · 4 superseded duplicate rows |
 
 ### Progress
 
-- Progress: **18 unique rows archived / 146** (20 including the two preserved duplicate remediation rows).
-- As of 2026-11-25 the `application` row in [Group-application-1.md](Group-application-1.md) and all seven `core` rows in [Group-core-1.md](Group-core-1.md) are archived.
-- The queued unsynced classes sit in the remaining files, ordered by importance within each category.
-- Commits `6cbebc3` (sync), `1778607` (test-rule compliance), `5175b93` (COM hardening), `2a6334c`…`3479937` (Windows closeout: real-COM outcome enforcement, report regeneration) and the review-fix commit carry the batch.
+- Progress (2026-11-30): **91 archived / 144 rows**, 24 complete with deviation, 20 open, 2 blocked, and 7 superseded/evidence-only rows retained for audit.
+- All 20 open rows are blocked on §5 live execution: 19 `support` rows have no obtainable live fixture, and 1 `common` row awaits a live case; the 2 `activity` rows carry recorded `⚠️ blocker` status.
+- Every one of the 127 committed interface reports passes `verify_sync.py` (sweep 2026-11-30); no API-level work remains queued.
+- The statemachine, requirements, classifiers, support, templates, variables, diagrams, graphics, interactions, and relations batches landed through the merged feature branches recorded in the history below.
 ## Resume rule
 
-1. The `IRPApplication` Step 8 row and the `core` remediation rows are complete.
-2. Next take the remaining current-rule remediation rows in their category files (`containment`, `classifiers`, `relations`, `common`, `variables`).
-3. Then take the queued rows in the category files once their Windows-side Step 1/3 report regeneration unblocks them.
-4. Execute one rhapsody-sync run for that interface following SKILL.md §1–§8 exactly as enumerated in the row's steps.
-5. Tick a step when its evidence lands — never batch-tick at the end.
-6. Mark the row archived in place only after its commit exists and no step is open.
-7. Do not re-derive scope or decisions already recorded in the row's Notes.
+1. API-level sync is complete for every committed interface report; only §5 live execution remains open.
+2. The 20 open rows are the 19 `support` rows (no live fixture) plus one `common` row; the 2 `activity` blocker rows need the recorded live fixture before they can be re-run.
+3. Re-run `validate_interface.py <interface> --source authority` and `verify_sync.py <interface> --strict-getters` before changing any row.
+4. Execute SKILL.md §1–§8 for a row only when new evidence lands, and tick a step in the same response as that evidence.
+5. Mark the row archived only after its commit exists, all eight steps are ticked, and the live run passed.
+6. Do not re-derive scope or decisions already recorded in the row's Notes.
 ## Standing decisions
 
 - **Binding rule (SKILL §3):** every wrapper member calls exactly one pywin32-exposed COM
@@ -302,6 +303,7 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | IRPState | `create_sub_statechart` | `createSubStatechart` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPStatechart | `add_new_accept_event_action` | `addNewAcceptEventAction` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPStatechart | `add_new_accept_time_event` | `addNewAcceptTimeEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPStatechart | `open_diagram_view` | `OpenDiagramView` | runtime-stub | The pywin32 catalog exposes `OpenDiagramView`, but the documented call is scoped to the Rhapsody-Eclipse host and is ineffective in standalone automation; the wrapper raises before COM dispatch (group row decision recorded 2026-11-29). | 2026-11-29 |
 | IRPStatechart | `override_inheritance` | `overrideInheritance` | java-api-not-implemented | Java API probe (JPype bridge) reports `RhapsodyRuntimeException: Not implemented` for `overrideInheritance` on Rhapsody 10.03; recorded in `java_api_not_implemented`, report status `JAVA_API_NOT_IMPLEMENTED`, asserted in unit and integration layers. | — |
 | IRPStatechart | `unoverride_inheritance` | `unoverrideInheritance` | java-api-not-implemented | Java API probe (JPype bridge) reports `RhapsodyRuntimeException: Not implemented` for `unoverrideInheritance` on Rhapsody 10.03; recorded in `java_api_not_implemented`, report status `JAVA_API_NOT_IMPLEMENTED`, asserted in unit and integration layers. | — |
 | IRPTableView | `get_cell_elements` | `getCellElements` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
