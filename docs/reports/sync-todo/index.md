@@ -39,7 +39,7 @@ were mapped to their legacy category by class name. All 146 tracked rows are pre
 | [Group-application-1.md](Group-application-1.md) | `application` | 1 | ✅ all archived |
 | [Group-classifiers.md](Group-classifiers.md) | `classifiers` | 16 | ⬜ 9 open · ✅ 7 archived |
 | [Group-common.md](Group-common.md) | `common` | 7 | ⬜ 2 open · ⚠️ 1 complete with deviation · ✅ 4 archived |
-| [Group-containment.md](Group-containment.md) | `containment` | 11 | ✅ 10 archived · ⬜ 1 open |
+| [Group-containment.md](Group-containment.md) | `containment` | 11 | ✅ all archived |
 | [Group-core-1.md](Group-core-1.md) | `core` | 7 | ✅ all archived |
 | [Group-diagrams.md](Group-diagrams.md) | `diagrams` | 12 | ✅ all archived |
 | [Group-graphics-1.md](Group-graphics-1.md) | `graphics` | 10 | ⬜ 10 open |
@@ -392,6 +392,7 @@ open until the live behavior is resolved.
 | IRPConfiguration | `standard_headers` | No documented API populates this read-only configuration property on a fresh configuration; only the documented empty/default state is observable. |
 | IRPConfiguration | `statechart_implementation` | No documented API populates this read-only configuration property on a fresh configuration; only the documented empty/default state is observable. |
 | IRPConfiguration | `time_model` | No documented API populates this read-only configuration property on a fresh configuration; only the documented empty/default state is observable. |
+| IRPConfiguration | `add_to_instrumentation_scope` | 2026-11-30 live probe: the catalog call returns void but does not change `getInstrumentationScope()` (COM 0 -> 0, Java API 0 -> 0), while `addPackageToInstrumentationScope` populates it. Server-side no-op, not a binding defect; exact catalog binding retained and tracked in issue #202. |
 | IRPProject | `nodes` | `nodes` is inherited from `IRPPackage`; the project root rejects both `addNode(name)` and `addNewAggr("Node", name)`, and a nested-package node is not returned by `project.nodes`. No populated project-root fixture is available. |
 | IRPUseCase | `is_behavior_overriden` | Runtime stub (user approved 2026-11-25): setter faults live; see the NotImplementedError evidence ledger. |
 | IRPConstraint | `constraints_by_me` | JavaDoc exposes only getConstraintsByMe; the COM property is read-only and no documented API attaches an affected element, so only the empty collection is observable. |
