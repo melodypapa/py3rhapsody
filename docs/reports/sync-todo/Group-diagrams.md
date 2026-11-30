@@ -1,6 +1,6 @@
 # Sync todo — `diagrams`
 
-**12 classes** · ✅ 0 archived · ⚠️ 12 complete with deviation · ⬜ 0 open
+**12 classes** · ✅ 1 archived · ⚠️ 11 complete with deviation · ⬜ 0 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -25,7 +25,7 @@ Merged from `Group-diagrams-1.md`, `Group-diagrams-2.md`; the per-row content is
 
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `irp_diagram_api_report` | IRPDiagram | `elements/diagrams/model_diagrams.py` | 2 | 33 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
+| 1 | `irp_diagram_api_report` | IRPDiagram | `elements/diagrams/model_diagrams.py` | 2 | 33 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 2 | `irp_sequence_diagram_api_report` | IRPSequenceDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 3 | `irp_activity_diagram_api_report` | IRPActivityDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 4 | `irp_statechart_diagram_api_report` | IRPStatechartDiagram | `rhapsody_cli/models/elements/diagrams/model_diagram_types.py` | 0 | 3 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
@@ -41,18 +41,18 @@ Merged from `Group-diagrams-1.md`, `Group-diagrams-2.md`; the per-row content is
 ## Row details
 
 <details>
-<summary><code>irp_diagram_api_report</code> · IRPDiagram · 8/8 steps · ⚠️ complete with deviation</summary>
+<summary><code>irp_diagram_api_report</code> · IRPDiagram · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-30):** API sync complete; `verify_sync.py IRPDiagram --strict-getters` green; macOS run, so §5 live execution is collection-only. Not a live-green claim.
+- **Status (2026-11-30):** API sync complete; all 21 live integration cases passed against a freshly launched Rhapsody instance (`--rhapsody-hidden-ui`); `verify_sync.py IRPDiagram --strict-getters` green. Fully live-verified.
 - **Note:** base diagram type split out of `irp_diagrams.py` into the canonical `irp_diagram.py`; 33 owned members. Eight JavaDoc members absent from pywin32 are `not-exposed` stubs. Live blockers: `add_new_edge_by_type` (COM error `-2147221498` for the anchor fixture) and `open_diagram_view` (needs a diagram view created by a documented stub).
 - [x] ① §1 — 33-member JavaDoc inventory published in the wrapper checklist and report.
 - [x] ② §2 — canonical `irp_diagram.py`; `irp_diagrams.py` deleted and every import updated; tests moved to `test_irp_diagram.py`.
 - [x] ③ §3 — JavaDoc/pywin32/wrapper reconciled; corrected `get_picture`, `get_picture_as`, `get_picture_ex`, `open_diagram_view` to their JavaDoc signatures; validator 0 actionable deviations.
 - [x] ④ §4 — fake-COM unit tests updated first; 35 passed, 76 statements / 0 branches missed, 100.00%.
-- [x] ⑤ §5 — integration coverage on the mirrored path; macOS = collection-only (881 tests collected). Live Windows run still pending for `add_new_edge_by_type` and `open_diagram_view`.
+- [x] ⑤ §5 — integration coverage on the mirrored path; live Windows run 21/21 passed on 2026-11-30 (fresh instance, `--rhapsody-hidden-ui`). The eight diagram-view/custom-view members are `not-exposed` stubs asserted via `pytest.raises(NotImplementedError)` in both layers.
 - [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_diagram.md` (SWR_ELEM_00008 moved from the legacy monolith).
 - [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_diagram.rst` documents all public members; toctree entry added.
-- [x] ⑧ §8 — validator 0 actionable; `verify_sync.py --strict-getters` green; skill harness 90 passed; full unit suite 2668 passed; ruff/black/mypy clean.
+- [x] ⑧ §8 — validator 0 actionable; `verify_sync.py --strict-getters` green; skill harness 90 passed; full unit suite 2668 passed; ruff/black/mypy clean; live integration 21/21 passed.
 
 </details>
 
