@@ -1045,3 +1045,10 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | --- | --- | --- | --- |
 | `parameter_kind` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_template_parameter.py::test_parameter_kind` | identity/value | OK |
 | `representative` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_template_parameter.py::test_representative` | identity/value | OK |
+
+## IRPTemplateInstantiationParameter
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `arg_value` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_template_instantiation_parameter.py::test_arg_value` | identity/value | OK |
+| `type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_template_instantiation_parameter.py::test_type` | identity/value | OK |

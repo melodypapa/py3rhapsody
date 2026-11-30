@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 354 |
+| match | 356 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -1238,6 +1238,19 @@ review rather than a failure.
 | --- | --- | --- | --- | --- |
 | `parameter_kind` | `parameterKind` | property | property | match |
 | `representative` | `representative` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPTemplateInstantiationParameter
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `arg_value` | `argValue` | property | property | match |
+| `type` | `type` | property | property | match |
 
 ### Catalog properties with no matching Python property
 
