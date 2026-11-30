@@ -84,6 +84,6 @@ class TestIRPTagIntegration:
             multiplicities.set_size(1)
             multiplicities.set_string(1, "1")
             tag.set_tag_context_value(elements, multiplicities)
-            assert tag.get_value_specifications().count == 1
+            assert tag.value_specifications.count == 1
         finally:
             package.delete_from_project()

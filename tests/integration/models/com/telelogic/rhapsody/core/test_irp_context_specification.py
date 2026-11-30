@@ -35,7 +35,7 @@ class TestIRPContextSpecificationIntegration:
         multiplicities.set_size(1)
         multiplicities.set_string(1, "1")
         applied_tag = owner.set_tag_context_value(tag, elements, multiplicities)
-        value_specifications = applied_tag.get_value_specifications()
+        value_specifications = applied_tag.value_specifications
         assert value_specifications.count == 1
         return cast(IRPContextSpecification, value_specifications.get_item(1)), target
 

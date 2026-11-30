@@ -82,8 +82,11 @@ class IRPTag(IRPVariable):
         """
         self.set_com_property(self._com, "multiplicity", multiplicity)
 
-    def set_tag_context_value(self, elements: IRPCollection, multiplicities: IRPCollection) -> None:
+    def set_tag_context_value(self, elements: IRPCollection, multiplicities: IRPCollection) -> None:  # type: ignore[override]
         """Sets the tag value to a specific instance of another model element.
+
+        This is the two-collection ``IRPTag`` form; ``IRPModelElement`` declares
+        a separate three-argument form that takes the tag as its first argument.
 
         Args:
             elements: Model elements forming the full path to the target element.
