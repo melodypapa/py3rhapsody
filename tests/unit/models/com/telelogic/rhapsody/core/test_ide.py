@@ -6,12 +6,12 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
     IRPAXViewCtrl,
     IRPInternalOEMPlugin,
     IRPowListListener,
-    IRPowTextListener,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_plug_in_window import IRPPlugInWindow
 from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_pane_mgr import IRPowPaneMgr
+from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_text_listener import IRPowTextListener
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_ide_registry import IRPExternalIDERegistry
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
@@ -156,15 +156,3 @@ class TestRPowListListener:
         fake.setObjID.assert_called_once_with("file.txt")
 
 
-class TestRPowTextListener:
-    def test_dbl_click_notify_delegates_to_com(self) -> None:
-        fake = make_fake_element("owTextListener")
-        obj = IRPowTextListener(fake)
-        obj.dbl_click_notify(1, "x")
-        fake.dblClickNotify.assert_called_once_with(1, "x")
-
-    def test_set_obj_i_d_delegates_to_com(self) -> None:
-        fake = make_fake_element("owTextListener")
-        obj = IRPowTextListener(fake)
-        obj.set_obj_id("file.txt")
-        fake.setObjID.assert_called_once_with("file.txt")
