@@ -23,7 +23,6 @@ if TYPE_CHECKING:
         IRPDiagram,
         IRPDiagSynthAPI,
         IRPExternalCheckRegistry,
-        IRPExternalIDERegistry,
         IRPExternalRoundtripInvoker,
         IRPSearchManager,
     )

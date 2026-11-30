@@ -4,7 +4,6 @@ from rhapsody_cli.application import RhapsodyApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
     IRPAXViewCtrl,
-    IRPExternalIDERegistry,
     IRPInternalOEMPlugin,
     IRPowListListener,
     IRPowTextListener,
@@ -14,6 +13,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_plug_in_window import IRPPlugInWindow
 from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_pane_mgr import IRPowPaneMgr
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_ide_registry import IRPExternalIDERegistry
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
 
@@ -30,26 +30,6 @@ class TestRPAXViewCtrl:
         obj = IRPAXViewCtrl(fake)
         obj.execute_command("x", coll, coll)
         fake.executeCommand.assert_called_once_with("x", coll._com, coll._com)
-
-
-class TestRPExternalIDERegistry:
-    def test_progress_task_asynch_callback_delegates_to_com(self) -> None:
-        fake = make_fake_element("ExternalIDERegistry")
-        obj = IRPExternalIDERegistry(fake)
-        obj.progress_task_asynch_callback(1, 1)
-        fake.progressTaskAsynchCallback.assert_called_once_with(1, 1)
-
-    def test_progress_task_asynch_eliminate_delegates_to_com(self) -> None:
-        fake = make_fake_element("ExternalIDERegistry")
-        obj = IRPExternalIDERegistry(fake)
-        obj.progress_task_asynch_eliminate(1, 1)
-        fake.progressTaskAsynchEliminate.assert_called_once_with(1, 1)
-
-    def test_send_i_d_e_text_message_delegates_to_com(self) -> None:
-        fake = make_fake_element("ExternalIDERegistry")
-        obj = IRPExternalIDERegistry(fake)
-        obj.send_ide_text_message("x")
-        fake.sendIDETextMessage.assert_called_once_with("x")
 
 
 class TestRPInternalOEMPlugin:

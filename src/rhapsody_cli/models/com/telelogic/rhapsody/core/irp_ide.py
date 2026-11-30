@@ -52,61 +52,6 @@ class IRPAXViewCtrl(IRPModelElement):
         self.call_com(lambda: self._com.executeCommand(command_type, p_command_initialization._com, p_command_result._com))
 
 
-class IRPExternalIDERegistry(IRPModelElement):
-    """Wraps ``IRPExternalIDERegistry``."""
-
-    # IRPExternalIDERegistry method parity checklist:
-    # [x] progress_task_asynch_callback   [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] progress_task_asynch_eliminate  [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] send_ide_text_message           [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_interface_name             [x] impl (inherited from rp_model_element)  [x] docstring  [x] unit test  [ ] integration test
-    # No deprecated IRPExternalIDERegistry methods.
-
-    def progress_task_asynch_callback(self, n_group_number: int, n_task_number: int) -> None:
-        """Initiate progress task execution.
-
-        Args:
-            n_group_number: The group number of the task.
-            n_task_number: The task number within the group.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPExternalIDERegistry::progressTaskAsynchCallback(int nGroupNumber, int nTaskNumber)
-        """
-        self.call_com(lambda: self._com.progressTaskAsynchCallback(n_group_number, n_task_number))
-
-    def progress_task_asynch_eliminate(self, n_group_number: int, n_task_number: int) -> None:
-        """Initiate progress task execution.
-
-        Args:
-            n_group_number: The group number of the task.
-            n_task_number: The task number within the group.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPExternalIDERegistry::progressTaskAsynchEliminate(int nGroupNumber, int nTaskNumber)
-        """
-        self.call_com(lambda: self._com.progressTaskAsynchEliminate(n_group_number, n_task_number))
-
-    def send_ide_text_message(self, message: str) -> None:
-        """Send an IDE text message.
-
-        Args:
-            message: The text message to send to the IDE.
-
-        Raises:
-            RhapsodyRuntimeException: If the operation fails.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPExternalIDERegistry::sendIDETextMessage(java.lang.String message)
-        """
-        self.call_com(lambda: self._com.sendIDETextMessage(message))
-
-
 class IRPInternalOEMPlugin(IRPModelElement):
     """Wraps ``IRPInternalOEMPlugin``."""
 
