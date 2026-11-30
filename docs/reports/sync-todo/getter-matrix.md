@@ -884,3 +884,9 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `file_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_file.py::test_file_type` | identity/value | OK |
 | `files` | — | none | MISSING |
 
+## IRPSelection
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_selection.py::test_interface_name` | identity/value | OK |
+

@@ -27,8 +27,8 @@ if TYPE_CHECKING:
         IRPExternalRoundtripInvoker,
         IRPowPaneMgr,
         IRPSearchManager,
-        IRPSelection,
     )
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
 
 
 class IRPApplication(IRPModelElement):

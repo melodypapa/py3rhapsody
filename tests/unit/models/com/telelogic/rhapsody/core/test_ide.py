@@ -11,9 +11,9 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
     IRPowTextListener,
     IRPPlugInWindow,
     IRPProgressBar,
-    IRPSelection,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
 
@@ -225,72 +225,6 @@ class TestRPProgressBar:
         obj = IRPProgressBar(fake)
         obj.tick(1)
         fake.tick.assert_called_once_with(1)
-
-
-class TestRPSelection:
-    def test_can_copy_delegates_to_com(self) -> None:
-        fake = make_fake_element("Selection")
-        fake.canCopy.return_value = 1
-        obj = IRPSelection(fake)
-        result = obj.can_copy()
-        fake.canCopy.assert_called_once_with()
-        assert result == 1
-
-    def test_can_cut_delegates_to_com(self) -> None:
-        fake = make_fake_element("Selection")
-        fake.canCut.return_value = 1
-        obj = IRPSelection(fake)
-        result = obj.can_cut()
-        fake.canCut.assert_called_once_with()
-        assert result == 1
-
-    def test_can_delete_delegates_to_com(self) -> None:
-        fake = make_fake_element("Selection")
-        fake.canDelete.return_value = 1
-        obj = IRPSelection(fake)
-        result = obj.can_delete()
-        fake.canDelete.assert_called_once_with()
-        assert result == 1
-
-    def test_can_paste_delegates_to_com(self) -> None:
-        fake = make_fake_element("Selection")
-        fake.canPaste.return_value = 1
-        obj = IRPSelection(fake)
-        result = obj.can_paste()
-        fake.canPaste.assert_called_once_with()
-        assert result == 1
-
-    def test_copy_selected_delegates_to_com(self) -> None:
-        fake = make_fake_element("Selection")
-        fake.copySelected.return_value = 1
-        obj = IRPSelection(fake)
-        result = obj.copy_selected()
-        fake.copySelected.assert_called_once_with()
-        assert result == 1
-
-    def test_cut_selected_delegates_to_com(self) -> None:
-        fake = make_fake_element("Selection")
-        fake.cutSelected.return_value = 1
-        obj = IRPSelection(fake)
-        result = obj.cut_selected()
-        fake.cutSelected.assert_called_once_with()
-        assert result == 1
-
-    def test_delete_selected_delegates_to_com(self) -> None:
-        fake = make_fake_element("Selection")
-        fake.deleteSelected.return_value = 1
-        obj = IRPSelection(fake)
-        result = obj.delete_selected()
-        fake.deleteSelected.assert_called_once_with()
-        assert result == 1
-
-    def test_paste_selected_delegates_to_com(self) -> None:
-        fake = make_fake_element("Selection")
-        fake.pasteSelected.return_value = 1
-        obj = IRPSelection(fake)
-        result = obj.paste_selected()
-        fake.pasteSelected.assert_called_once_with()
-        assert result == 1
 
 
 class TestRPowListListener:
