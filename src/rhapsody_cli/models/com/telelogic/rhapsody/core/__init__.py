@@ -22,13 +22,13 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
-        IRPBaseExternalCodeGeneratorTool,
         IRPCodeGenerator,
         IRPExternalCodeGeneratorInvoker,
         IRPExternalRoundtripInvoker,
         IRPIntegrator,
         IRPRoundTrip,
     )
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_base_external_code_generator_tool import IRPBaseExternalCodeGeneratorTool
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_query import IRPSearchQuery
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_manager import IRPSearchManager
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
@@ -145,7 +145,7 @@ _EXPORT_MODULES = {
     "IRPAssociationClass": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_class",
     "IRPAssociationRole": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_role",
     "IRPAttribute": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_attribute",
-    "IRPBaseExternalCodeGeneratorTool": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
+    "IRPBaseExternalCodeGeneratorTool": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_base_external_code_generator_tool",
     "IRPCallOperation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_call_operation",
     "IRPClass": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_class",
     "IRPClassifier": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier",

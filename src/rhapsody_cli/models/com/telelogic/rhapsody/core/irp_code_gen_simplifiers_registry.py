@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import IRPBaseExternalCodeGeneratorTool
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_base_external_code_generator_tool import IRPBaseExternalCodeGeneratorTool
 
 
 class IRPCodeGenSimplifiersRegistry(IRPBaseExternalCodeGeneratorTool):

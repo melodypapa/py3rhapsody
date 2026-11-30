@@ -55,6 +55,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_annotation
    com/telelogic/rhapsody/core/irp_application
    com/telelogic/rhapsody/core/irp_argument
+   com/telelogic/rhapsody/core/irp_base_external_code_generator_tool
    com/telelogic/rhapsody/core/irp_association_class
    com/telelogic/rhapsody/core/irp_association_role
    com/telelogic/rhapsody/core/irp_attribute

@@ -2,7 +2,6 @@ from typing import TYPE_CHECKING, cast
 
 from rhapsody_cli.application import RhapsodyApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
-    IRPBaseExternalCodeGeneratorTool,
     IRPCodeGenerator,
     IRPExternalCodeGeneratorInvoker,
     IRPRoundTrip,
@@ -10,6 +9,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diag_synth_api import IRPDiagSynthAPI
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_base_external_code_generator_tool import IRPBaseExternalCodeGeneratorTool
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_query import IRPSearchQuery
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_manager import IRPSearchManager
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram import IRPSequenceDiagram
@@ -23,28 +23,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram import IRPSequenceDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_stereotype import IRPStereotype
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_view import IRPTableView
-
-
-class TestRPBaseExternalCodeGeneratorTool:
-    def test_advance_code_gen_progress_bar_delegates_to_com(self) -> None:
-        fake = make_fake_element("BaseExternalCodeGeneratorTool")
-        obj = IRPBaseExternalCodeGeneratorTool(fake)
-        obj.advance_code_gen_progress_bar()
-        fake.advanceCodeGenProgressBar.assert_called_once_with()
-
-    def test_should_abort_code_generation_delegates_to_com(self) -> None:
-        fake = make_fake_element("BaseExternalCodeGeneratorTool")
-        fake.shouldAbortCodeGeneration.return_value = 1
-        obj = IRPBaseExternalCodeGeneratorTool(fake)
-        result = obj.should_abort_code_generation()
-        fake.shouldAbortCodeGeneration.assert_called_once_with()
-        assert result == 1
-
-    def test_write_code_gen_message_delegates_to_com(self) -> None:
-        fake = make_fake_element("BaseExternalCodeGeneratorTool")
-        obj = IRPBaseExternalCodeGeneratorTool(fake)
-        obj.write_code_gen_message("x")
-        fake.writeCodeGenMessage.assert_called_once_with("x")
 
 
 class TestRPCodeGenerator:
