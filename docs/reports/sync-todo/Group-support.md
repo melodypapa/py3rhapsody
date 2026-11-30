@@ -1,6 +1,6 @@
 # Sync todo — `support`
 
-**27 classes** · ✅ 1 archived · ⬜ 26 open
+**27 classes** · ✅ 2 archived · ⬜ 25 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -26,7 +26,7 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `irp_search_query_api_report` | IRPSearchQuery | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_search_query.py` | 31 | 56 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 2 | `irp_file_api_report` | IRPFile | `rhapsody_cli/models/support/model_files.py` | 6 | 15 | 1/8 (②) | ⬜ open |
+| 2 | `irp_file_api_report` | IRPFile | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_file.py` | 6 | 14 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 3 | `irp_internal_oem_plugin_api_report` | IRPInternalOEMPlugin | `rhapsody_cli/models/support/model_ide.py` | 0 | 14 | 1/8 (②) | ⬜ open |
 | 4 | `irp_selection_api_report` | IRPSelection | `rhapsody_cli/models/support/model_ide.py` | 0 | 8 | 1/8 (②) | ⬜ open |
 | 5 | `irp_diag_synth_api_api_report` | IRPDiagSynthAPI | `rhapsody_cli/models/support/model_codegen.py` | 0 | 7 | 1/8 (②) | ⬜ open |
@@ -72,18 +72,18 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 </details>
 
 <details>
-<summary><code>irp_file_api_report</code> · IRPFile · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_file_api_report</code> · IRPFile · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 29 src / 24 test refs, 15 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
-- [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- **Status (2026-11-30):** full sync complete; API report 0 actionable deviations; `verify_sync.py IRPFile --strict-getters` green; live Windows run 5/5 passed (`--rhapsody-hidden-ui`).
+- **Note:** split out of `irp_files.py` into canonical `irp_file.py`; four getter/setter pairs migrated to COM property shapes, `get_path` bound to `path`. `fileType` writes fault live (binding retained); `files` has no nesting API (P0 blocker). Unit coverage 100% (40 stmts, 20 branches).
+- [x] ① §1 — 14 public members inventoried; getter matrix seeded and populated.
+- [x] ② §2 — canonical module, mirrored unit/integration tests, exports/importers repointed (incl. `IRPComponent.add_file`).
+- [x] ③ §3 — report regenerated from authority: 0 actionable deviations.
+- [x] ④ §4 — 15 fake-COM unit tests, 100% statements/branches; full unit suite green.
+- [x] ⑤ §5 — 5 integration tests with a real component file; live Windows run 5/5 passed.
+- [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_file.md` (SWR_ELEM_00397).
+- [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_file.rst` (14 autodoc directives) + toctree entry.
+- [x] ⑧ §8 — validator 0 actionable; `verify_sync.py --strict-getters` green; full unit suite 2701 passed; ruff/black/mypy clean.
 
 </details>
 

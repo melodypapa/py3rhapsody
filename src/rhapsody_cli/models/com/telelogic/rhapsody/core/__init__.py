@@ -56,7 +56,8 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception import IRPEventReception
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_exception import IRPException
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence import IRPExecutionOccurrence
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files import IRPASCIIFile, IRPControlledFile, IRPFile, IRPFileFragment
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_file import IRPFile
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files import IRPASCIIFile, IRPControlledFile, IRPFileFragment
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow import IRPFlow
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow_item import IRPFlowItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
@@ -179,7 +180,7 @@ _EXPORT_MODULES = {
     "IRPExternalCodeGeneratorInvoker": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPExternalIDERegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPExternalRoundtripInvoker": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
-    "IRPFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files",
+    "IRPFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_file",
     "IRPFileFragment": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files",
     "IRPFlow": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow",
     "IRPFlowItem": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow_item",

@@ -875,3 +875,12 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `view_include_model_elements` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_view_include_model_elements` | identity/value | OK |
 | `views_to_search` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_query.py::test_views_to_search` | identity/value | OK |
 
+## IRPFile
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `elements` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_file.py::test_elements` | identity/value | OK |
+| `file_fragments` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_file.py::test_file_fragments` | identity/value | OK |
+| `file_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_file.py::test_file_type` | identity/value | OK |
+| `files` | — | none | MISSING |
+

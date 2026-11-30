@@ -7,7 +7,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPCl
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component import IRPComponent
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency import IRPDependency
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files import IRPFile
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_file import IRPFile
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
