@@ -104,44 +104,6 @@ class IRPCodeGenerator(IRPModelElement):
         return IRPCollection(self.call_com(lambda: self._com.getGeneratedFileNames(element._com)))
 
 
-class IRPExternalCheckRegistry(IRPModelElement):
-    """Wraps ``IRPExternalCheckRegistry``."""
-
-    # IRPExternalCheckRegistry method parity checklist:
-    # [x] append_failed_elements_comments [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [x] get_interface_name             [x] impl (inherited from rp_model_element)
-    # [x] set_failed_elements_comments    [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # No deprecated IRPExternalCheckRegistry methods.
-
-    def append_failed_elements_comments(self, str_val: str) -> None:
-        """Appends comments for failed elements.
-
-        Args:
-            str_val: The comments string to append.
-
-        Raises:
-            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPExternalCheckRegistry::appendFailedElementsComments(java.lang.String strVal)
-        """
-        self.call_com(lambda: self._com.appendFailedElementsComments(str_val))
-
-    def set_failed_elements_comments(self, str_val: str) -> None:
-        """Sets the comments for failed elements.
-
-        Args:
-            str_val: The comments string to set.
-
-        Raises:
-            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPExternalCheckRegistry::setFailedElementsComments(java.lang.String strVal)
-        """
-        self.call_com(lambda: self._com.setFailedElementsComments(str_val))
-
-
 class IRPExternalRoundtripInvoker(IRPModelElement):
     """Wraps ``IRPExternalRoundtripInvoker``."""
 

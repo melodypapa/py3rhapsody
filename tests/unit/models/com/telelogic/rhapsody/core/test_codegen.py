@@ -5,7 +5,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
     IRPBaseExternalCodeGeneratorTool,
     IRPCodeGenerator,
     IRPCodeGenSimplifiersRegistry,
-    IRPExternalCheckRegistry,
     IRPExternalCodeGeneratorInvoker,
     IRPRhapsodyServer,
     IRPRoundTrip,
@@ -73,20 +72,6 @@ class TestRPCodeGenerator:
         fake.getGeneratedFileNames.assert_called_once_with(target)
         assert isinstance(result, IRPCollection)
         assert len(result) == 1
-
-
-class TestRPExternalCheckRegistry:
-    def test_append_failed_elements_comments_delegates_to_com(self) -> None:
-        fake = make_fake_element("ExternalCheckRegistry")
-        obj = IRPExternalCheckRegistry(fake)
-        obj.append_failed_elements_comments("x")
-        fake.appendFailedElementsComments.assert_called_once_with("x")
-
-    def test_set_failed_elements_comments_delegates_to_com(self) -> None:
-        fake = make_fake_element("ExternalCheckRegistry")
-        obj = IRPExternalCheckRegistry(fake)
-        obj.set_failed_elements_comments("file.txt")
-        fake.setFailedElementsComments.assert_called_once_with("file.txt")
 
 
 class TestRPRhapsodyServer:

@@ -25,7 +25,6 @@ if TYPE_CHECKING:
         IRPBaseExternalCodeGeneratorTool,
         IRPCodeGenerator,
         IRPCodeGenSimplifiersRegistry,
-        IRPExternalCheckRegistry,
         IRPExternalCodeGeneratorInvoker,
         IRPExternalRoundtripInvoker,
         IRPIntegrator,
@@ -81,6 +80,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_plug_in_window import IRPPlugInWindow
     from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_pane_mgr import IRPowPaneMgr
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_ide_registry import IRPExternalIDERegistry
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_check_registry import IRPExternalCheckRegistry
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_image_map import IRPImageMap
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot import IRPInstanceSlot
@@ -177,7 +177,7 @@ _EXPORT_MODULES = {
     "IRPException": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_exception",
     "IRPExecutionOccurrence": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence",
     "IRPExtensionPoint": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_usecase",
-    "IRPExternalCheckRegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
+    "IRPExternalCheckRegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_check_registry",
     "IRPExternalCodeGeneratorInvoker": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPExternalIDERegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_ide_registry",
     "IRPExternalRoundtripInvoker": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",

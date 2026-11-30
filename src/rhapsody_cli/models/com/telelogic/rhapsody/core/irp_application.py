@@ -22,7 +22,6 @@ if TYPE_CHECKING:
         IRPCodeGenSimplifiersRegistry,
         IRPDiagram,
         IRPDiagSynthAPI,
-        IRPExternalCheckRegistry,
         IRPExternalRoundtripInvoker,
         IRPSearchManager,
     )

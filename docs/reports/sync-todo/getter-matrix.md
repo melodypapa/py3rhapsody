@@ -928,3 +928,8 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `fragment_text` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_file_fragment.py::test_fragment_text` | identity/value | OK |
 | `fragment_type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_file_fragment.py::test_fragment_type` | identity/value | OK |
 
+## IRPExternalCheckRegistry
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_external_check_registry.py::test_interface_name` | identity/value | OK |
