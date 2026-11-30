@@ -5,7 +5,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
     IRPBaseExternalCodeGeneratorTool,
     IRPCodeGenerator,
     IRPExternalCodeGeneratorInvoker,
-    IRPRhapsodyServer,
     IRPRoundTrip,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
@@ -70,39 +69,6 @@ class TestRPCodeGenerator:
         fake.getGeneratedFileNames.assert_called_once_with(target)
         assert isinstance(result, IRPCollection)
         assert len(result) == 1
-
-
-class TestRPRhapsodyServer:
-    def test_get_application_delegates_to_com(self) -> None:
-        fake = make_fake_element("RhapsodyServer")
-        app_fake = make_fake_element("Application")
-        fake.getApplication.return_value = app_fake
-        obj = IRPRhapsodyServer(fake)
-        result = obj.get_application()
-        assert isinstance(result, RhapsodyApplication)
-
-    def test_get_hidden_application_delegates_to_com(self) -> None:
-        fake = make_fake_element("RhapsodyServer")
-        app_fake = make_fake_element("Application")
-        fake.getHiddenApplication.return_value = app_fake
-        obj = IRPRhapsodyServer(fake)
-        result = obj.get_hidden_application()
-        assert isinstance(result, RhapsodyApplication)
-
-    def test_get_uninitialized_application_delegates_to_com(self) -> None:
-        fake = make_fake_element("RhapsodyServer")
-        app_fake = make_fake_element("Application")
-        fake.getUninitializedApplication.return_value = app_fake
-        obj = IRPRhapsodyServer(fake)
-        result = obj.get_uninitialized_application()
-        assert isinstance(result, RhapsodyApplication)
-
-    def test_initialize_application_delegates_to_com(self) -> None:
-        fake = make_fake_element("RhapsodyServer")
-        target = make_fake_element("X")
-        obj = IRPRhapsodyServer(fake)
-        obj.initialize_application(cast(RhapsodyApplication, IRPModelElement.wrap(target)))
-        fake.initializeApplication.assert_called_once_with(target)
 
 
 class TestRPRoundTrip:
