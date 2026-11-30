@@ -2,7 +2,7 @@
 
 **14 classes** · ✅ 8 archived · ⚠️ 6 complete with deviation · ⬜ 0 open
 
-**Live run (2026-11-30, Windows, `--rhapsody-hidden-ui`):** whole-group run executed after sync-critical infra fixes (unit suite 2668 passed; ruff/black clean): **128 passed / 25 failed** (was 49/104 before the fixes; 79 tests recovered in the triage rounds). See "Live run evidence" below.
+**Live run (2026-11-30, Windows, `--rhapsody-hidden-ui`):** whole-group run after sync-critical infra fixes (unit suite 2668 passed; ruff/black clean): **131 passed / 22 approved skips / 0 failed** (was 49/104 before the fixes; 82 tests recovered across the triage rounds, 22 remaining server-side cases approved as evidence-backed skips and recorded in `index.md` / issue #202). Skipped cases are not live-green. See "Live run evidence" below.
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
