@@ -2,34 +2,39 @@
 
 ## Summary
 - Java package: `com.telelogic.rhapsody.core`
-- Target wrapper: `IRPTemplateInstantiation` (`src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_templates.py`)
+- Target wrapper: `IRPTemplateInstantiation` (`src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_template_instantiation.py`)
 - Members: Python `1`, Java `1`, pywin32 `1`
-- Deviation items: `1` (actionable `1`, expected binding differences `0`, wrapper backlog `0`)
-- Status legend: `MATCH` verified binding · `UNAVAILABLE_DOCUMENTED` pywin32 lacks the member (NotImplementedError stub) · `ALIAS_DOCUMENTED` documented alias · actionable rows are named by code in `Comparison details`
+- Deviation items: `0` (actionable `0`, expected binding differences `0`, wrapper backlog `0`)
+- Status legend: `MATCH` verified binding · `UNAVAILABLE_DOCUMENTED` pywin32 lacks the member (NotImplementedError stub) · `JAVA_API_NOT_IMPLEMENTED` Java API reports 'Not implemented' (NotImplementedError stub) · `ALIAS_DOCUMENTED` documented alias · actionable rows are named by code in `Comparison details`
 
 ## Comparison details
 
 | Python model wrapper | Java API | pywin32 | Comparison status | Recommended change |
 | --- | --- | --- | --- | --- |
-| get_template_instantiation_parameters() -> templateInstantiationParameters | getTemplateInstantiationParameters (method) | templateInstantiationParameters (property) | ACCESSOR_ALIAS_MISMATCH; METHOD_PROPERTY_MISMATCH | Expose the member with the COM shape: use @property for property-shaped COM members (setter only when writable) and a plain method for method-shaped members. |
+
+## Expected Binding Differences
+
+| Python model wrapper | Java API | pywin32 | Status | Recommended change |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
+
+## Wrapper Backlog
+
+| Python model wrapper | Java API | pywin32 | Status | Recommended change |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
 
 <details>
-<summary>Correct items (0) — bindings verified against pywin32</summary>
+<summary>Correct items (1) — bindings verified against pywin32</summary>
 
 
 ## Correct Items
 
 | Python model wrapper | Java API | pywin32 | Status | Recommended change |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| template_instantiation_parameters (property) -> templateInstantiationParameters | getTemplateInstantiationParameters (method) | templateInstantiationParameters (property) | MATCH | — |
 
 </details>
 
 ## AI Fix Guidance
-
-### ACCESSOR_ALIAS_MISMATCH; METHOD_PROPERTY_MISMATCH (1 finding)
-- **Target:** `IRPTemplateInstantiation` in `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_templates.py`
-- **Affected call(s):** get_template_instantiation_parameters() -> templateInstantiationParameters
-- **Java signature(s):** `IRPTemplateInstantiation.getTemplateInstantiationParameters()`
-- **Recommended change:** Expose the member with the COM shape: use @property for property-shaped COM members (setter only when writable) and a plain method for method-shaped members.
-- **Test action:** Add or update a unit test with a fake COM object that verifies the selected member/property and returned value.
+No deviations require changes.

@@ -1,28 +1,8 @@
 """Tests for rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates classes."""
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core import (
-    IRPTemplateInstantiation,
-    IRPTemplateInstantiationParameter,
-    IRPTemplateParameter,
-)
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
+from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPTemplateInstantiationParameter, IRPTemplateParameter
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
-from tests.unit.models.fakes import make_fake_collection, make_fake_element
-
-
-class TestRPTemplateInstantiation:
-    def test_is_registered(self) -> None:
-        fake = make_fake_element("TemplateInstantiation", properties={"name": "TI1"})
-        wrapped = IRPModelElement.wrap(fake)
-        assert isinstance(wrapped, IRPTemplateInstantiation)
-
-    def test_get_template_instantiation_parameters_returns_collection(self) -> None:
-        fake = make_fake_element("TemplateInstantiation")
-        p = make_fake_element("TemplateInstantiationParameter", properties={"name": "p1"})
-        fake.getTemplateInstantiationParameters.return_value = make_fake_collection([p])
-        ti = IRPTemplateInstantiation(fake)
-        result = ti.get_template_instantiation_parameters()
-        assert isinstance(result, IRPCollection)
+from tests.unit.models.fakes import make_fake_element
 
 
 class TestRPTemplateInstantiationParameter:

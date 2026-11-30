@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_stereotype import IRPStereotype
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates import IRPTemplateInstantiation
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_instantiation import IRPTemplateInstantiation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import IRPUnit
 
 
@@ -1472,7 +1472,7 @@ class IRPModelElement(ComHelper):
         Reference:
             com.telelogic.rhapsody.core.IRPModelElement::getTi()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates import IRPTemplateInstantiation
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_instantiation import IRPTemplateInstantiation
 
         return cast(IRPTemplateInstantiation, ComHelper.wrap(ComHelper.get_com_property(self._com, "ti")))
 

@@ -10,29 +10,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
 
 
-class IRPTemplateInstantiation(IRPModelElement):
-    """Wraps ``IRPTemplateInstantiation``."""
-
-    # IRPTemplateInstantiation method parity checklist:
-    # [x] get_template_instantiation_parameters [x] impl  [x] docstring  [x] unit test  [ ] integration test
-    # [inherited] irp_model_element methods (covered by rp_model_element checklist)
-    # No deprecated IRPTemplateInstantiation methods.
-
-    def get_template_instantiation_parameters(self) -> "IRPCollection":
-        """Returns the template instantiation parameters of this template instantiation.
-
-        Returns:
-            A ``IRPCollection`` of the template instantiation parameters.
-
-        Raises:
-            RhapsodyRuntimeException: If the property cannot be retrieved.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPTemplateInstantiation::getTemplateInstantiationParameters()
-        """
-        return IRPCollection(self._get_method_or_property(self._com, "getTemplateInstantiationParameters", "templateInstantiationParameters"))
-
-
 class IRPTemplateInstantiationParameter(IRPModelElement):
     """Wraps ``IRPTemplateInstantiationParameter``."""
 
@@ -175,6 +152,5 @@ class IRPTemplateParameter(IRPVariable):
         self._set_method_or_property(self._com, "setRepresentative", "representative", representative._com)
 
 
-IRPModelElement.register_wrapper("TemplateInstantiation", IRPTemplateInstantiation)
 IRPModelElement.register_wrapper("TemplateInstantiationParameter", IRPTemplateInstantiationParameter)
 IRPModelElement.register_wrapper("TemplateParameter", IRPTemplateParameter)
