@@ -14,7 +14,7 @@ review rather than a failure.
 
 | Status | Count |
 | --- | --- |
-| match | 351 |
+| match | 356 |
 | catalog-missing | 0 |
 | shape-mismatch | 0 |
 | no-binding | 0 |
@@ -1213,6 +1213,44 @@ review rather than a failure.
 | `body` | `body` | property | property | match |
 | `specification` | `specification` | property | property | match |
 | `specification_rtf` | `specificationRTF` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPTemplateInstantiation
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `template_instantiation_parameters` | `templateInstantiationParameters` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPTemplateParameter
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `parameter_kind` | `parameterKind` | property | property | match |
+| `representative` | `representative` | property | property | match |
+
+### Catalog properties with no matching Python property
+
+| Catalog property | Derived Python name | Status |
+| --- | --- | --- |
+| — | — | — |
+
+## IRPTemplateInstantiationParameter
+
+| Python getter | COM member | Binding shape | Catalog shape | Status |
+| --- | --- | --- | --- | --- |
+| `arg_value` | `argValue` | property | property | match |
+| `type` | `type` | property | property | match |
 
 ### Catalog properties with no matching Python property
 

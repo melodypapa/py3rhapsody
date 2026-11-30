@@ -151,6 +151,9 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_swimlane
    com/telelogic/rhapsody/core/irp_table_layout
    com/telelogic/rhapsody/core/irp_table_view
+   com/telelogic/rhapsody/core/irp_template_instantiation
+   com/telelogic/rhapsody/core/irp_template_instantiation_parameter
+   com/telelogic/rhapsody/core/irp_template_parameter
    com/telelogic/rhapsody/core/irp_timing_diagram
    com/telelogic/rhapsody/core/irp_transition
    com/telelogic/rhapsody/core/irp_trigger

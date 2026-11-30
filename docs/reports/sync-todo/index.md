@@ -423,6 +423,7 @@ open until the live behavior is resolved.
 | IRPUseCase | `is_behavior_overriden` | Runtime stub (user approved 2026-11-25): setter faults live; see the NotImplementedError evidence ledger. |
 | IRPConstraint | `constraints_by_me` | JavaDoc exposes only getConstraintsByMe; the COM property is read-only and no documented API attaches an affected element, so only the empty collection is observable. |
 | IRPClassifierRole | `referenced_sequence_diagram` | JavaDoc exposes the getter/setter pair, but a real sequence diagram cannot be attached to a classifier role in the live project; only the documented empty state (`None`) is observable. The test `test_referenced_sequence_diagram_unset_returns_none` asserts that empty state; the exact COM binding is retained and the populated getter remains unresolved, tracked in issue #202. |
+| IRPTemplateParameter | `parameter_kind` setter | User-approved live skip (2026-11-30): the exact pywin32 `parameterKind` property setter accepts a value but leaves the getter unchanged on this build (probed class/type/value/instance/Class/Type/Value/model); the getter is live-verified via `setClassType()` and the setter is unit-covered. Exact catalog binding retained; tracked in issue #202. |
 ## Evidence notes
 
 **Fresh live evidence (2026-11-25, hidden-UI Rhapsody):** three of the original four WEAK getter

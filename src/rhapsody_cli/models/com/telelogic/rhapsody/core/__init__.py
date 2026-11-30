@@ -117,7 +117,9 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout import IRPTableLayout
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_view import IRPTableView
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates import IRPTemplateInstantiation, IRPTemplateInstantiationParameter, IRPTemplateParameter
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_instantiation import IRPTemplateInstantiation
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_instantiation_parameter import IRPTemplateInstantiationParameter
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_parameter import IRPTemplateParameter
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_timing_diagram import IRPTimingDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_transition import IRPTransition
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_trigger import IRPTrigger
@@ -244,9 +246,9 @@ _EXPORT_MODULES = {
     "IRPTableLayout": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout",
     "IRPTableView": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_view",
     "IRPTag": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables",
-    "IRPTemplateInstantiation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates",
-    "IRPTemplateInstantiationParameter": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates",
-    "IRPTemplateParameter": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_templates",
+    "IRPTemplateInstantiation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_instantiation",
+    "IRPTemplateInstantiationParameter": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_instantiation_parameter",
+    "IRPTemplateParameter": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_template_parameter",
     "IRPTimingDiagram": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_timing_diagram",
     "IRPTransition": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_transition",
     "IRPTrigger": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_trigger",
