@@ -2,7 +2,6 @@
 
 from typing import TYPE_CHECKING
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
@@ -231,5 +230,3 @@ class IRPInternalOEMPlugin(IRPModelElement):
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpSavingProject()
         """
         return int(self.call_com(lambda: self._com.rhpSavingProject()))
-
-

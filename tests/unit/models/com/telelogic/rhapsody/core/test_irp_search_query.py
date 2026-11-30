@@ -14,7 +14,7 @@ class TestIRPSearchQuery:
         fake = make_fake_element("SearchQuery")
         fake.AddDiagramToViewsList.return_value = 3
         arg_view = make_fake_element("X")
-        result = IRPSearchQuery(fake).add_diagram_to_views_list(IRPModelElement.wrap(arg_view))
+        result = IRPSearchQuery(fake).add_diagram_to_views_list(IRPModelElement.wrap(arg_view))  # type: ignore[arg-type]
         fake.AddDiagramToViewsList.assert_called_once_with(arg_view)
         assert result is not None
 
@@ -31,34 +31,34 @@ class TestIRPSearchQuery:
     def test_add_filter_stereotype_binding(self) -> None:
         fake = make_fake_element("SearchQuery")
         arg_stereotype = make_fake_element("X")
-        IRPSearchQuery(fake).add_filter_stereotype(IRPModelElement.wrap(arg_stereotype))
+        IRPSearchQuery(fake).add_filter_stereotype(IRPModelElement.wrap(arg_stereotype))  # type: ignore[arg-type]
         fake.AddFilterStereotype.assert_called_once_with(arg_stereotype)
 
     def test_add_filter_sub_query_binding(self) -> None:
         fake = make_fake_element("SearchQuery")
         arg_sub_query = make_fake_element("X")
-        IRPSearchQuery(fake).add_filter_sub_query(IRPModelElement.wrap(arg_sub_query), 1)
+        IRPSearchQuery(fake).add_filter_sub_query(IRPModelElement.wrap(arg_sub_query), 1)  # type: ignore[arg-type]
         fake.AddFilterSubQuery.assert_called_once_with(arg_sub_query, 1)
 
     def test_add_matrix_to_views_list_binding(self) -> None:
         fake = make_fake_element("SearchQuery")
         fake.AddMatrixToViewsList.return_value = 3
         arg_view = make_fake_element("X")
-        result = IRPSearchQuery(fake).add_matrix_to_views_list(IRPModelElement.wrap(arg_view))
+        result = IRPSearchQuery(fake).add_matrix_to_views_list(IRPModelElement.wrap(arg_view))  # type: ignore[arg-type]
         fake.AddMatrixToViewsList.assert_called_once_with(arg_view)
         assert result is not None
 
     def test_add_search_scope_binding(self) -> None:
         fake = make_fake_element("SearchQuery")
         arg_scope_element = make_fake_element("X")
-        IRPSearchQuery(fake).add_search_scope(IRPModelElement.wrap(arg_scope_element))
+        IRPSearchQuery(fake).add_search_scope(IRPModelElement.wrap(arg_scope_element))  # type: ignore[arg-type]
         fake.AddSearchScope.assert_called_once_with(arg_scope_element)
 
     def test_add_table_to_views_list_binding(self) -> None:
         fake = make_fake_element("SearchQuery")
         fake.AddTableToViewsList.return_value = 3
         arg_view = make_fake_element("X")
-        result = IRPSearchQuery(fake).add_table_to_views_list(IRPModelElement.wrap(arg_view))
+        result = IRPSearchQuery(fake).add_table_to_views_list(IRPModelElement.wrap(arg_view))  # type: ignore[arg-type]
         fake.AddTableToViewsList.assert_called_once_with(arg_view)
         assert result is not None
 
@@ -143,7 +143,7 @@ class TestIRPSearchQuery:
         fake = make_fake_element("SearchQuery")
         fake.GetFilterSubQueryUseWithNotOperator.return_value = 3
         arg_sub_query = make_fake_element("X")
-        result = IRPSearchQuery(fake).get_filter_sub_query_use_with_not_operator(IRPModelElement.wrap(arg_sub_query))
+        result = IRPSearchQuery(fake).get_filter_sub_query_use_with_not_operator(IRPModelElement.wrap(arg_sub_query))  # type: ignore[arg-type]
         fake.GetFilterSubQueryUseWithNotOperator.assert_called_once_with(arg_sub_query)
         assert result is not None
 
@@ -205,7 +205,7 @@ class TestIRPSearchQuery:
     def test_load_from_query_binding(self) -> None:
         fake = make_fake_element("SearchQuery")
         arg_query = make_fake_element("X")
-        IRPSearchQuery(fake).load_from_query(IRPModelElement.wrap(arg_query))
+        IRPSearchQuery(fake).load_from_query(IRPModelElement.wrap(arg_query))  # type: ignore[arg-type]
         fake.LoadFromQuery.assert_called_once_with(arg_query)
 
     def test_remove_filter_element_types_binding(self) -> None:
@@ -237,7 +237,7 @@ class TestIRPSearchQuery:
         fake = make_fake_element("SearchQuery")
         fake.RemoveFilterSubQuery.return_value = 3
         arg_sub_query = make_fake_element("X")
-        result = IRPSearchQuery(fake).remove_filter_sub_query(IRPModelElement.wrap(arg_sub_query))
+        result = IRPSearchQuery(fake).remove_filter_sub_query(IRPModelElement.wrap(arg_sub_query))  # type: ignore[arg-type]
         fake.RemoveFilterSubQuery.assert_called_once_with(arg_sub_query)
         assert result is not None
 
@@ -250,7 +250,7 @@ class TestIRPSearchQuery:
         fake = make_fake_element("SearchQuery")
         fake.RemoveSearchScopeElement.return_value = 3
         arg_scope_element = make_fake_element("X")
-        result = IRPSearchQuery(fake).remove_search_scope_element(IRPModelElement.wrap(arg_scope_element))
+        result = IRPSearchQuery(fake).remove_search_scope_element(IRPModelElement.wrap(arg_scope_element))  # type: ignore[arg-type]
         fake.RemoveSearchScopeElement.assert_called_once_with(arg_scope_element)
         assert result is not None
 
@@ -268,7 +268,7 @@ class TestIRPSearchQuery:
         fake = make_fake_element("SearchQuery")
         fake.SaveAsQuery.return_value = None
         arg_query_owner = make_fake_element("X")
-        result = IRPSearchQuery(fake).save_as_query(IRPModelElement.wrap(arg_query_owner))
+        result = IRPSearchQuery(fake).save_as_query(IRPModelElement.wrap(arg_query_owner))  # type: ignore[arg-type]
         fake.SaveAsQuery.assert_called_once_with(arg_query_owner)
         assert result is not None
 
@@ -340,7 +340,7 @@ class TestIRPSearchQuery:
 
     def test_set_filter_sub_queries_operator_binding(self) -> None:
         fake = make_fake_element("SearchQuery", properties={})
-        IRPSearchQuery(fake).filter_sub_queries_operator = 0
+        IRPSearchQuery(fake).filter_sub_queries_operator = 0  # type: ignore[assignment]
         assert fake.filterSubQueriesOperator == 0
 
     def test_set_filter_tag_local_only_binding(self) -> None:
@@ -355,7 +355,7 @@ class TestIRPSearchQuery:
 
     def test_set_filter_unresolved_kind_binding(self) -> None:
         fake = make_fake_element("SearchQuery", properties={})
-        IRPSearchQuery(fake).filter_unresolved_kind = 0
+        IRPSearchQuery(fake).filter_unresolved_kind = 0  # type: ignore[assignment]
         assert fake.filterUnresolvedKind == 0
 
     def test_set_include_descendants_binding(self) -> None:
@@ -380,17 +380,17 @@ class TestIRPSearchQuery:
 
     def test_set_search_find_as_option_binding(self) -> None:
         fake = make_fake_element("SearchQuery", properties={})
-        IRPSearchQuery(fake).search_find_as_option = 0
+        IRPSearchQuery(fake).search_find_as_option = 0  # type: ignore[assignment]
         assert fake.searchFindAsOption == 0
 
     def test_set_search_scope_object_binding(self) -> None:
         fake = make_fake_element("SearchQuery", properties={})
-        IRPSearchQuery(fake).search_scope_object = 0
+        IRPSearchQuery(fake).search_scope_object = 0  # type: ignore[assignment]
         assert fake.searchScopeObject == 0
 
     def test_set_search_text_binding(self) -> None:
         fake = make_fake_element("SearchQuery", properties={})
-        IRPSearchQuery(fake).search_text = 0
+        IRPSearchQuery(fake).search_text = 0  # type: ignore[assignment]
         assert fake.searchText == 0
 
     def test_set_view_include_model_elements_binding(self) -> None:
@@ -400,5 +400,5 @@ class TestIRPSearchQuery:
 
     def test_set_views_to_search_binding(self) -> None:
         fake = make_fake_element("SearchQuery", properties={})
-        IRPSearchQuery(fake).views_to_search = 0
+        IRPSearchQuery(fake).views_to_search = 0  # type: ignore[assignment]
         assert fake.ViewsToSearch == 0

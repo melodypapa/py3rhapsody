@@ -11,10 +11,10 @@ class TestIRPProgressBar:
 
     def test_reset_binding(self) -> None:
         fake = make_fake_element("ProgressBar")
-        assert IRPProgressBar(fake).reset() is None
+        assert IRPProgressBar(fake).reset() is None  # type: ignore[func-returns-value]
         fake.reset.assert_called_once_with()
 
     def test_tick_binding(self) -> None:
         fake = make_fake_element("ProgressBar")
-        assert IRPProgressBar(fake).tick(5) is None
+        assert IRPProgressBar(fake).tick(5) is None  # type: ignore[func-returns-value]
         fake.tick.assert_called_once_with(5)

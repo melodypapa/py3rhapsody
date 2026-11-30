@@ -47,6 +47,21 @@ class IRPFileFragment(IRPModelElement):
         """
         return str(self.get_com_property(self._com, "fragmentText"))
 
+    @fragment_text.setter
+    def fragment_text(self, fragment_text: str) -> None:
+        """Sets the fragmentText property.
+
+        Args:
+            fragment_text: The text to set for the fragment.
+
+        Raises:
+            RhapsodyRuntimeException: If an error occurs while setting the property.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPFileFragment::setFragmentText(java.lang.String fragmentText)
+        """
+        self.set_com_property(self._com, "fragmentText", fragment_text)
+
     @property
     def fragment_type(self) -> str:
         """Gets the fragmentType property.
@@ -75,18 +90,3 @@ class IRPFileFragment(IRPModelElement):
             com.telelogic.rhapsody.core.IRPFileFragment::moveFragmentInOwner(int up)
         """
         self.call_com(lambda: self._com.moveFragmentInOwner(up))
-
-    @fragment_text.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
-    def fragment_text(self, fragment_text: str) -> None:
-        """Sets the fragmentText property.
-
-        Args:
-            fragment_text: The text to set for the fragment.
-
-        Raises:
-            RhapsodyRuntimeException: If an error occurs while setting the property.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPFileFragment::setFragmentText(java.lang.String fragmentText)
-        """
-        self.set_com_property(self._com, "fragmentText", fragment_text)

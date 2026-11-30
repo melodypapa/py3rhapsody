@@ -100,7 +100,7 @@ class TestIRPConfigurationIntegration:
         package = test_project.add_package(self._unique("ScopePkg"))
         try:
             created_class = package.add_class(self._unique("ScopeClass"))
-            result = configuration.add_to_instrumentation_scope(created_class)
+            result = configuration.add_to_instrumentation_scope(created_class)  # type: ignore[func-returns-value]
             # 2026-11-30 live probe: this catalog call returns void but does not
             # change getInstrumentationScope() (COM 0 -> 0, Java API 0 -> 0),
             # while addPackageToInstrumentationScope populates it. The exact

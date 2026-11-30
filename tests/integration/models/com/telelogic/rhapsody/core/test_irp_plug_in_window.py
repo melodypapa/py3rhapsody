@@ -35,7 +35,7 @@ class TestIRPPlugInWindowIntegration:
     def test_set_title(self, rhapsody_app: RhapsodyApplication) -> None:
         window = self._window(rhapsody_app)
         # Catalog exposes SetTitle only (no getter); verify the call succeeds.
-        result = window.set_title("IntegrationWindow")
+        result = window.set_title("IntegrationWindow")  # type: ignore[func-returns-value]
         assert result is None
 
     def test_window_handle(self, rhapsody_app: RhapsodyApplication) -> None:

@@ -27,7 +27,7 @@ class TestIRPFileFragmentIntegration:
         component, fragment, created_class = self._fragment(test_project)
         try:
             assert fragment.fragment_element is not None
-            assert fragment.fragment_element.name == created_class.name  # type: ignore[union-attr]
+            assert fragment.fragment_element.name == created_class.name  # type: ignore[attr-defined, union-attr, unused-ignore]
         finally:
             component.delete_from_project()
 

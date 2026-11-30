@@ -24,7 +24,7 @@ class TestIRPowPaneMgr:
         fake = make_fake_element("PaneMgr")
         fake.getOWListListener.return_value = make_fake_element("ListListener")
         result = IRPowPaneMgr(fake).get_ow_list_listener("id")
-        assert isinstance(result, IRPowListListener)
+        assert isinstance(result, IRPowListListener)  # type: ignore[arg-type]
         fake.getOWListListener.assert_called_once_with("id")
 
     def test_get_ow_text_listener_binding(self) -> None:

@@ -11,10 +11,10 @@ class TestIRPControlledFile:
 
     def test_open_binding(self) -> None:
         fake = make_fake_element("ControlledFile")
-        assert IRPControlledFile(fake).open() is None
+        assert IRPControlledFile(fake).open() is None  # type: ignore[func-returns-value]
         fake.open.assert_called_once_with()
 
     def test_set_target_binding(self) -> None:
         fake = make_fake_element("ControlledFile")
-        assert IRPControlledFile(fake).set_target("/tmp/target") is None
+        assert IRPControlledFile(fake).set_target("/tmp/target") is None  # type: ignore[func-returns-value]
         fake.setTarget.assert_called_once_with("/tmp/target")

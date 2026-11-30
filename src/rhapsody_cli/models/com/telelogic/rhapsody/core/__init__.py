@@ -8,6 +8,8 @@ from importlib import import_module
 from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_pane_mgr import IRPowPaneMgr
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_text_listener import IRPowTextListener
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_event_action import IRPAcceptEventAction
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action_block import IRPActionBlock
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_activity_diagram import IRPActivityDiagram
@@ -15,26 +17,20 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_annotation import IRPAnnotation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPApplication
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_argument import IRPArgument
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ascii_file import IRPASCIIFile
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_class import IRPAssociationClass
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_association_role import IRPAssociationRole
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_attribute import IRPAttribute
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ax_view_ctrl import IRPAXViewCtrl
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_base_external_code_generator_tool import IRPBaseExternalCodeGeneratorTool
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_class import IRPClass
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_base_external_code_generator_tool import IRPBaseExternalCodeGeneratorTool
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_java_plugins import IRPJavaPlugins
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_integrator import IRPIntegrator
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_round_trip import IRPRoundTrip
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_code_generator_invoker import IRPExternalCodeGeneratorInvoker
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ax_view_ctrl import IRPAXViewCtrl
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_code_gen_simplifiers_registry import IRPCodeGenSimplifiersRegistry
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_code_generator import IRPCodeGenerator
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_roundtrip_invoker import IRPExternalRoundtripInvoker
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_query import IRPSearchQuery
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_manager import IRPSearchManager
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration_diagram import IRPCollaborationDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diag_synth_api import IRPDiagSynthAPI
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_comment import IRPComment
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component import IRPComponent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component_diagram import IRPComponentDiagram
@@ -43,19 +39,23 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_configuration import IRPConfiguration
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_connector import IRPConnector
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_constraint import IRPConstraint
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_controlled_file import IRPControlledFile
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency import IRPDependency
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_deployment_diagram import IRPDeploymentDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_destruction_event import IRPDestructionEvent
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diag_synth_api import IRPDiagSynthAPI
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_enumeration_literal import IRPEnumerationLiteral
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception import IRPEventReception
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_exception import IRPException
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence import IRPExecutionOccurrence
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_check_registry import IRPExternalCheckRegistry
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_code_generator_invoker import IRPExternalCodeGeneratorInvoker
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_ide_registry import IRPExternalIDERegistry
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_roundtrip_invoker import IRPExternalRoundtripInvoker
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_file import IRPFile
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_file_fragment import IRPFileFragment
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_controlled_file import IRPControlledFile
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ascii_file import IRPASCIIFile
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow import IRPFlow
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow_item import IRPFlowItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
@@ -69,24 +69,16 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
         IRPInternalOEMPlugin,
     )
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_plug_in_window import IRPPlugInWindow
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_pane_mgr import IRPowPaneMgr
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_text_listener import IRPowTextListener
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_ide_registry import IRPExternalIDERegistry
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_check_registry import IRPExternalCheckRegistry
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_code_gen_simplifiers_registry import IRPCodeGenSimplifiersRegistry
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_result import IRPSearchResult
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_progress_bar import IRPProgressBar
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_rhapsody_server import IRPRhapsodyServer
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_image_map import IRPImageMap
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot import IRPInstanceSlot
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification import IRPInstanceSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_value import IRPInstanceValue
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_integrator import IRPIntegrator
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_occurrence import IRPInteractionOccurrence
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operand import IRPInteractionOperand
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator import IRPInteractionOperator
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_java_plugins import IRPJavaPlugins
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_literal_specification import IRPLiteralSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_matrix_layout import IRPMatrixLayout
@@ -101,11 +93,19 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_panel_diagram import IRPPanelDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_pin import IRPPin
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_plug_in_window import IRPPlugInWindow
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port import IRPPort
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_profile import IRPProfile
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_progress_bar import IRPProgressBar
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirement import IRPRequirement
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_rhapsody_server import IRPRhapsodyServer
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_round_trip import IRPRoundTrip
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_manager import IRPSearchManager
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_query import IRPSearchQuery
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_result import IRPSearchResult
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram import IRPSequenceDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state_vertex import IRPStateVertex

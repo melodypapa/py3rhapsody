@@ -21,5 +21,5 @@ class TestIRPExternalCheckRegistryIntegration:
 
     def test_failed_elements_comments(self, rhapsody_app: RhapsodyApplication) -> None:
         registry = self._registry(rhapsody_app)
-        assert registry.append_failed_elements_comments("integration note") is None
-        assert registry.set_failed_elements_comments("integration note") is None
+        assert registry.append_failed_elements_comments("integration note") is None  # type: ignore[func-returns-value]
+        assert registry.set_failed_elements_comments("integration note") is None  # type: ignore[func-returns-value]

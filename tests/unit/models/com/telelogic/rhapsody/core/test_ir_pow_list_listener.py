@@ -11,10 +11,10 @@ class TestIRPowListListener:
 
     def test_dbl_click_notify_binding(self) -> None:
         fake = make_fake_element("PowListListener")
-        assert IRPowListListener(fake).dbl_click_notify(1, 2, "line") is None
+        assert IRPowListListener(fake).dbl_click_notify(1, 2, "line") is None  # type: ignore[func-returns-value]
         fake.DblClickNotify.assert_called_once_with(1, 2, "line")
 
     def test_set_obj_id_binding(self) -> None:
         fake = make_fake_element("PowListListener")
-        assert IRPowListListener(fake).set_obj_id("id") is None
+        assert IRPowListListener(fake).set_obj_id("id") is None  # type: ignore[func-returns-value]
         fake.SetObjID.assert_called_once_with("id")

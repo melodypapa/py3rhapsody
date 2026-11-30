@@ -20,4 +20,3 @@ class IRPExternalRoundtripInvoker(IRPModelElement):
             com.telelogic.rhapsody.core.IRPExternalRoundtripInvoker::getInterfaceName()
         """
         return str(self.get_com_property(self._com, "interfaceName"))
-

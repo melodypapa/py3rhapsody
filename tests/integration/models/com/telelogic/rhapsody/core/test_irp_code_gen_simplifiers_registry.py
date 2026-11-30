@@ -17,4 +17,4 @@ class TestIRPCodeGenSimplifiersRegistryIntegration:
 
     def test_notify_simplification_done(self, rhapsody_app: RhapsodyApplication) -> None:
         registry = rhapsody_app.get_code_gen_simplifiers_registry()
-        assert registry.notify_simplification_done() is None
+        assert registry.notify_simplification_done() is None  # type: ignore[func-returns-value]

@@ -155,6 +155,21 @@ class IRPFile(IRPUnit):
         """
         return str(self.get_com_property(self._com, "fileType"))
 
+    @file_type.setter
+    def file_type(self, value: str) -> None:
+        """Sets the fileType property.
+
+        Args:
+            file_type: The file type to set.
+
+        Raises:
+            RhapsodyRuntimeException: If an error occurs while setting the property.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPFile::setFileType(java.lang.String fileType)
+        """
+        self.set_com_property(self._com, "fileType", value)
+
     @property
     def files(self) -> IRPCollection:
         """Gets the files property.
@@ -234,21 +249,6 @@ class IRPFile(IRPUnit):
             com.telelogic.rhapsody.core.IRPFile::isEmpty()
         """
         return int(self.call_com(lambda: self._com.isEmpty()))
-
-    @file_type.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
-    def file_type(self, value: str) -> None:
-        """Sets the fileType property.
-
-        Args:
-            file_type: The file type to set.
-
-        Raises:
-            RhapsodyRuntimeException: If an error occurs while setting the property.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPFile::setFileType(java.lang.String fileType)
-        """
-        self.set_com_property(self._com, "fileType", value)
 
     def set_path(self, path: str) -> None:
         """Sets the path property.

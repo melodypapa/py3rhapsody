@@ -19,12 +19,16 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import IRPUnit
 if TYPE_CHECKING:
     from rhapsody_cli.exceptions import RhapsodyRuntimeException  # noqa: F401
     from rhapsody_cli.models.com.telelogic.rhapsody.core import (
+        IRPCodeGenSimplifiersRegistry,
         IRPDiagram,
         IRPDiagSynthAPI,
+        IRPExternalCheckRegistry,
+        IRPExternalIDERegistry,
         IRPExternalRoundtripInvoker,
+        IRPowPaneMgr,
         IRPSearchManager,
+        IRPSelection,
     )
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
 
 
 class IRPApplication(IRPModelElement):

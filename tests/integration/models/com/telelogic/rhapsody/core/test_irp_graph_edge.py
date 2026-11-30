@@ -89,9 +89,7 @@ class TestIRPGraphEdgeIntegration:
 
     @pytest.mark.skip(
         reason=(
-            "2026-11-30 live blocker: embedFlow faults with COM E_FAIL for a pre-built "
-            "IRPFlow (embedNewFlow works); the Java API probe reproduces. Exact catalog "
-            "binding retained; issue #202."
+            "2026-11-30 live blocker: embedFlow faults with COM E_FAIL for a pre-built " "IRPFlow (embedNewFlow works); the Java API probe reproduces. Exact catalog " "binding retained; issue #202."
         )
     )
     def test_embed_flow_uses_the_given_flow(self, test_project: IRPProject) -> None:

@@ -42,7 +42,7 @@ def test_search_configures_query_and_renders_rows(capsys: pytest.CaptureFixture)
 
     manager = app.get_search_manager.return_value
     query = manager.create_search_query.return_value
-    query.set_search_text.assert_called_once_with("Temp")
+    assert query.search_text == "Temp"
     manager.search.assert_called_once_with(query)
     out = capsys.readouterr().out
     assert "TempSensor" in out and "Class" in out
@@ -87,7 +87,7 @@ def test_search_applies_optional_scope_and_type_filter() -> None:
             action.execute(MagicMock(text="Temp", scope="Sensors", element_type="Class", format="json"))
 
     query = app.get_search_manager.return_value.create_search_query.return_value
-    query.set_search_scope_object.assert_called_once_with(scope_element)
+    assert query.search_scope_object == scope_element
     query.add_filter_element_type.assert_called_once_with("Class")
 
 

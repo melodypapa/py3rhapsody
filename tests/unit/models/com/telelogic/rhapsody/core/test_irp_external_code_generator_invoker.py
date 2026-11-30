@@ -11,5 +11,5 @@ class TestIRPExternalCodeGeneratorInvoker:
 
     def test_notify_generation_done_binding(self) -> None:
         fake = make_fake_element("ExternalCodeGeneratorInvoker")
-        assert IRPExternalCodeGeneratorInvoker(fake).notify_generation_done() is None
+        assert IRPExternalCodeGeneratorInvoker(fake).notify_generation_done() is None  # type: ignore[func-returns-value]
         fake.notifyGenerationDone.assert_called_once_with()

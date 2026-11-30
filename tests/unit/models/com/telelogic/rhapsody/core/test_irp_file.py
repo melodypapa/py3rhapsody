@@ -11,19 +11,19 @@ class TestIRPFile:
     def test_add_element_binding(self) -> None:
         fake = make_fake_element("File")
         arg_element = make_fake_element("X")
-        IRPFile(fake).add_element(IRPModelElement.wrap(arg_element), "x")
+        IRPFile(fake).add_element(IRPModelElement.wrap(arg_element), "x")  # type: ignore[arg-type]
         fake.addElement.assert_called_once_with(arg_element, "x")
 
     def test_add_model_element_binding(self) -> None:
         fake = make_fake_element("File")
         arg_element = make_fake_element("X")
-        IRPFile(fake).add_model_element(IRPModelElement.wrap(arg_element), "x")
+        IRPFile(fake).add_model_element(IRPModelElement.wrap(arg_element), "x")  # type: ignore[arg-type]
         fake.addModelElement.assert_called_once_with(arg_element, "x")
 
     def test_add_package_to_scope_binding(self) -> None:
         fake = make_fake_element("File")
         arg_p = make_fake_element("X")
-        IRPFile(fake).add_package_to_scope(IRPModelElement.wrap(arg_p))
+        IRPFile(fake).add_package_to_scope(IRPModelElement.wrap(arg_p))  # type: ignore[arg-type]
         fake.addPackageToScope.assert_called_once_with(arg_p)
 
     def test_add_text_element_binding(self) -> None:
@@ -34,7 +34,7 @@ class TestIRPFile:
     def test_add_to_scope_binding(self) -> None:
         fake = make_fake_element("File")
         arg_element = make_fake_element("X")
-        IRPFile(fake).add_to_scope(IRPModelElement.wrap(arg_element))
+        IRPFile(fake).add_to_scope(IRPModelElement.wrap(arg_element))  # type: ignore[arg-type]
         fake.addToScope.assert_called_once_with(arg_element)
 
     def test_get_elements_binding(self) -> None:

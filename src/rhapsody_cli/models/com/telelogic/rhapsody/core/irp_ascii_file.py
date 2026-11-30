@@ -62,4 +62,3 @@ class IRPASCIIFile(IRPModelElement):
             com.telelogic.rhapsody.core.IRPASCIIFile::getInterfaceName()
         """
         return str(self.get_com_property(self._com, "interfaceName"))
-

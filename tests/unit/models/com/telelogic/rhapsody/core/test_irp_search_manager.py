@@ -51,7 +51,7 @@ class TestIRPSearchManager:
     def test_cast_helper_casts_dispatch(self) -> None:
         fake_module = ModuleType("win32com.client")
 
-        class DispatchBaseClass:  # type: ignore[no-redef]
+        class DispatchBaseClass:  # type: ignore[no-redef, unused-ignore]
             pass
 
         fake_module.DispatchBaseClass = DispatchBaseClass  # type: ignore[attr-defined]

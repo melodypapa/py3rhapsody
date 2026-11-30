@@ -725,6 +725,21 @@ class IRPSearchQuery(IRPModelElement):
         """
         return str(self.get_com_property(self._com, "filterSubQueriesOperator"))
 
+    @filter_sub_queries_operator.setter
+    def filter_sub_queries_operator(self, value: str) -> None:
+        """Specifies how the various subqueries specified should be combined -
+        as an AND operation or an OR operation.
+
+        Args:
+            filter_sub_queries_operator: Use one of the constants defined in
+                IRPSearchQuery.SubQueriesOperator to indicate how the specified
+                subqueries should be combined.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPSearchQuery::setFilterSubQueriesOperator(java.lang.String filterSubQueriesOperator)
+        """
+        self.set_com_property(self._com, "filterSubQueriesOperator", value)
+
     @property
     def filter_tag_local_only(self) -> int:
         """Checks whether the tag criterion set for a search is limited to only
@@ -742,6 +757,23 @@ class IRPSearchQuery(IRPModelElement):
         """
         return int(self.get_com_property(self._com, "FilterTagLocalOnly"))
 
+    @filter_tag_local_only.setter
+    def filter_tag_local_only(self, value: int) -> None:
+        """Specifies whether the tag criterion for a search should be limited to
+        only local tags.
+
+        Args:
+            filter_tag_local_only: Use 1 to specify that the tag criterion should
+                be limited to only local tags, 0 otherwise.
+
+        Raises:
+            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPSearchQuery::setFilterTagLocalOnly(int filterTagLocalOnly)
+        """
+        self.set_com_property(self._com, "FilterTagLocalOnly", value)
+
     @property
     def filter_units_only(self) -> int:
         """Checks whether the search is limited to model elements that are
@@ -758,6 +790,23 @@ class IRPSearchQuery(IRPModelElement):
         """
         return int(self.get_com_property(self._com, "filterUnitsOnly"))
 
+    @filter_units_only.setter
+    def filter_units_only(self, value: int) -> None:
+        """Specifies whether the search should be limited to model elements that
+        are saved units.
+
+        Args:
+            filter_units_only: Use 1 to specify that the search should be limited
+                to model elements that are saved units, 0 otherwise.
+
+        Raises:
+            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPSearchQuery::setFilterUnitsOnly(int filterUnitsOnly)
+        """
+        self.set_com_property(self._com, "filterUnitsOnly", value)
+
     @property
     def filter_unresolved_kind(self) -> str:
         """Returns the method that was specified for handling unresolved
@@ -771,6 +820,20 @@ class IRPSearchQuery(IRPModelElement):
             com.telelogic.rhapsody.core.IRPSearchQuery::getFilterUnresolvedKind()
         """
         return str(self.get_com_property(self._com, "filterUnresolvedKind"))
+
+    @filter_unresolved_kind.setter
+    def filter_unresolved_kind(self, value: str) -> None:
+        """Specifies how unresolved elements should be handled in the search.
+
+        Args:
+            filter_unresolved_kind: How unresolved elements should be handled in
+                the search. One of the constants from
+                IRPSearchQuery.UnresolvedKind.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPSearchQuery::setFilterUnresolvedKind(java.lang.String filterUnresolvedKind)
+        """
+        self.set_com_property(self._com, "filterUnresolvedKind", value)
 
     @property
     def include_descendants(self) -> int:
@@ -789,6 +852,23 @@ class IRPSearchQuery(IRPModelElement):
         """
         return int(self.get_com_property(self._com, "includeDescendants"))
 
+    @include_descendants.setter
+    def include_descendants(self, value: int) -> None:
+        """Specifies whether the scope for the search should include the
+        descendants of the elements specified for the scope.
+
+        Args:
+            include_descendants: Use 1 if you want the search scope to include
+                the descendants of the specified elements, 0 otherwise.
+
+        Raises:
+            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPSearchQuery::setIncludeDescendants(int includeDescendants)
+        """
+        self.set_com_property(self._com, "includeDescendants", value)
+
     @property
     def match_case(self) -> int:
         """Checks whether an exact match was specified for the query in terms of
@@ -805,6 +885,23 @@ class IRPSearchQuery(IRPModelElement):
             com.telelogic.rhapsody.core.IRPSearchQuery::getMatchCase()
         """
         return int(self.get_com_property(self._com, "matchCase"))
+
+    @match_case.setter
+    def match_case(self, value: int) -> None:
+        """Specifies whether the search should require an exact match in terms
+        of upper and lower case.
+
+        Args:
+            match_case: Use 1 to specify that an exact match is required in
+                terms of upper and lower case, 0 otherwise.
+
+        Raises:
+            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPSearchQuery::setMatchCase(int matchCase)
+        """
+        self.set_com_property(self._com, "matchCase", value)
 
     @property
     def match_specified_criteria(self) -> int:
@@ -824,6 +921,25 @@ class IRPSearchQuery(IRPModelElement):
         """
         return int(self.get_com_property(self._com, "MatchSpecifiedCriteria"))
 
+    @match_specified_criteria.setter
+    def match_specified_criteria(self, value: int) -> None:
+        """Specifies whether the query should return the model elements that
+        match the criteria specified, or the model elements that do not match
+        the criteria specified.
+
+        Args:
+            match_specified_criteria: Use 1 if you want the query to return the
+                model elements that match the criteria specified, use 0
+                otherwise.
+
+        Raises:
+            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPSearchQuery::setMatchSpecifiedCriteria(int matchSpecifiedCriteria)
+        """
+        self.set_com_property(self._com, "MatchSpecifiedCriteria", value)
+
     @property
     def match_whole_word(self) -> int:
         """Checks whether a whole word match was specified for the search.
@@ -838,6 +954,22 @@ class IRPSearchQuery(IRPModelElement):
             com.telelogic.rhapsody.core.IRPSearchQuery::getMatchWholeWord()
         """
         return int(self.get_com_property(self._com, "matchWholeWord"))
+
+    @match_whole_word.setter
+    def match_whole_word(self, value: int) -> None:
+        """Specifies whether the search should require whole word matches.
+
+        Args:
+            match_whole_word: Use 1 to specify that a whole word match is
+                required, 0 otherwise.
+
+        Raises:
+            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPSearchQuery::setMatchWholeWord(int matchWholeWord)
+        """
+        self.set_com_property(self._com, "matchWholeWord", value)
 
     @property
     def search_find_as_option(self) -> str:
@@ -856,6 +988,23 @@ class IRPSearchQuery(IRPModelElement):
         """
         return str(self.get_com_property(self._com, "searchFindAsOption"))
 
+    @search_find_as_option.setter
+    def search_find_as_option(self, value: str) -> None:
+        """Sets the type of search that should be used for the search text -
+        regular text, wildcard, regular expression, or empty string.
+
+        Args:
+            search_find_as_option: Use one of the constants defined in
+                SearchFindAsEnum to indicate the type of search.
+
+        Raises:
+            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPSearchQuery::setSearchFindAsOption(char searchFindAsOption)
+        """
+        self.set_com_property(self._com, "searchFindAsOption", value)
+
     @property
     def search_scope_object(self) -> IRPModelElement | None:
         """Returns the scope specified for the search.
@@ -871,6 +1020,22 @@ class IRPSearchQuery(IRPModelElement):
         """
         return self.wrap(self.get_com_property(self._com, "searchScopeObject"))
 
+    @search_scope_object.setter
+    def search_scope_object(self, value: IRPModelElement) -> None:
+        """Sets the scope for the search.
+
+        Deprecated. Use addSearchScope instead, as Rhapsody now allows
+        specifying a list of elements as the scope.
+
+        Args:
+            search_scope_object: The model element to set as the scope for the
+                search.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPSearchQuery::setSearchScopeObject(com.telelogic.rhapsody.core.IRPModelElement searchScopeObject)
+        """
+        self.set_com_property(self._com, "searchScopeObject", value)
+
     @property
     def search_text(self) -> str:
         """Returns the text that was specified as the text to search for.
@@ -885,6 +1050,21 @@ class IRPSearchQuery(IRPModelElement):
             com.telelogic.rhapsody.core.IRPSearchQuery::getSearchText()
         """
         return str(self.get_com_property(self._com, "searchText"))
+
+    @search_text.setter
+    def search_text(self, value: str) -> None:
+        """Specifies the text that should be searched for.
+
+        Args:
+            search_text: The text that should be searched for.
+
+        Raises:
+            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPSearchQuery::setSearchText(java.lang.String searchText)
+        """
+        self.set_com_property(self._com, "searchText", value)
 
     @property
     def view_include_model_elements(self) -> int:
@@ -904,201 +1084,7 @@ class IRPSearchQuery(IRPModelElement):
         """
         return int(self.get_com_property(self._com, "viewIncludeModelElements"))
 
-    @property
-    def views_to_search(self) -> str:
-        """Returns indication of which views (diagrams, tables, and matrices)
-        are supposed to be searched.
-
-        Returns:
-            str: Indication of which views are supposed to be searched - one of
-            the constants defined in IRPSearchQuery.ViewsToSearch.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSearchQuery::getViewsToSearch()
-        """
-        return str(self.get_com_property(self._com, "ViewsToSearch"))
-
-    @filter_sub_queries_operator.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
-    def filter_sub_queries_operator(self, value: str) -> None:
-        """Specifies how the various subqueries specified should be combined -
-        as an AND operation or an OR operation.
-
-        Args:
-            filter_sub_queries_operator: Use one of the constants defined in
-                IRPSearchQuery.SubQueriesOperator to indicate how the specified
-                subqueries should be combined.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSearchQuery::setFilterSubQueriesOperator(java.lang.String filterSubQueriesOperator)
-        """
-        self.set_com_property(self._com, "filterSubQueriesOperator", value)
-
-    @filter_tag_local_only.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
-    def filter_tag_local_only(self, value: int) -> None:
-        """Specifies whether the tag criterion for a search should be limited to
-        only local tags.
-
-        Args:
-            filter_tag_local_only: Use 1 to specify that the tag criterion should
-                be limited to only local tags, 0 otherwise.
-
-        Raises:
-            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSearchQuery::setFilterTagLocalOnly(int filterTagLocalOnly)
-        """
-        self.set_com_property(self._com, "FilterTagLocalOnly", value)
-
-    @filter_units_only.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
-    def filter_units_only(self, value: int) -> None:
-        """Specifies whether the search should be limited to model elements that
-        are saved units.
-
-        Args:
-            filter_units_only: Use 1 to specify that the search should be limited
-                to model elements that are saved units, 0 otherwise.
-
-        Raises:
-            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSearchQuery::setFilterUnitsOnly(int filterUnitsOnly)
-        """
-        self.set_com_property(self._com, "filterUnitsOnly", value)
-
-    @filter_unresolved_kind.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
-    def filter_unresolved_kind(self, value: str) -> None:
-        """Specifies how unresolved elements should be handled in the search.
-
-        Args:
-            filter_unresolved_kind: How unresolved elements should be handled in
-                the search. One of the constants from
-                IRPSearchQuery.UnresolvedKind.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSearchQuery::setFilterUnresolvedKind(java.lang.String filterUnresolvedKind)
-        """
-        self.set_com_property(self._com, "filterUnresolvedKind", value)
-
-    @include_descendants.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
-    def include_descendants(self, value: int) -> None:
-        """Specifies whether the scope for the search should include the
-        descendants of the elements specified for the scope.
-
-        Args:
-            include_descendants: Use 1 if you want the search scope to include
-                the descendants of the specified elements, 0 otherwise.
-
-        Raises:
-            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSearchQuery::setIncludeDescendants(int includeDescendants)
-        """
-        self.set_com_property(self._com, "includeDescendants", value)
-
-    @match_case.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
-    def match_case(self, value: int) -> None:
-        """Specifies whether the search should require an exact match in terms
-        of upper and lower case.
-
-        Args:
-            match_case: Use 1 to specify that an exact match is required in
-                terms of upper and lower case, 0 otherwise.
-
-        Raises:
-            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSearchQuery::setMatchCase(int matchCase)
-        """
-        self.set_com_property(self._com, "matchCase", value)
-
-    @match_specified_criteria.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
-    def match_specified_criteria(self, value: int) -> None:
-        """Specifies whether the query should return the model elements that
-        match the criteria specified, or the model elements that do not match
-        the criteria specified.
-
-        Args:
-            match_specified_criteria: Use 1 if you want the query to return the
-                model elements that match the criteria specified, use 0
-                otherwise.
-
-        Raises:
-            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSearchQuery::setMatchSpecifiedCriteria(int matchSpecifiedCriteria)
-        """
-        self.set_com_property(self._com, "MatchSpecifiedCriteria", value)
-
-    @match_whole_word.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
-    def match_whole_word(self, value: int) -> None:
-        """Specifies whether the search should require whole word matches.
-
-        Args:
-            match_whole_word: Use 1 to specify that a whole word match is
-                required, 0 otherwise.
-
-        Raises:
-            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSearchQuery::setMatchWholeWord(int matchWholeWord)
-        """
-        self.set_com_property(self._com, "matchWholeWord", value)
-
-    @search_find_as_option.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
-    def search_find_as_option(self, value: str) -> None:
-        """Sets the type of search that should be used for the search text -
-        regular text, wildcard, regular expression, or empty string.
-
-        Args:
-            search_find_as_option: Use one of the constants defined in
-                SearchFindAsEnum to indicate the type of search.
-
-        Raises:
-            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSearchQuery::setSearchFindAsOption(char searchFindAsOption)
-        """
-        self.set_com_property(self._com, "searchFindAsOption", value)
-
-    @search_scope_object.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
-    def search_scope_object(self, value: IRPModelElement) -> None:
-        """Sets the scope for the search.
-
-        Deprecated. Use addSearchScope instead, as Rhapsody now allows
-        specifying a list of elements as the scope.
-
-        Args:
-            search_scope_object: The model element to set as the scope for the
-                search.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSearchQuery::setSearchScopeObject(com.telelogic.rhapsody.core.IRPModelElement searchScopeObject)
-        """
-        self.set_com_property(self._com, "searchScopeObject", value)
-
-    @search_text.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
-    def search_text(self, value: str) -> None:
-        """Specifies the text that should be searched for.
-
-        Args:
-            search_text: The text that should be searched for.
-
-        Raises:
-            RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPSearchQuery::setSearchText(java.lang.String searchText)
-        """
-        self.set_com_property(self._com, "searchText", value)
-
-    @view_include_model_elements.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
+    @view_include_model_elements.setter
     def view_include_model_elements(self, value: int) -> None:
         """Specifies whether the search results should also include model
         elements that were found by the search but are not referenced in any of
@@ -1117,7 +1103,21 @@ class IRPSearchQuery(IRPModelElement):
         """
         self.set_com_property(self._com, "viewIncludeModelElements", value)
 
-    @views_to_search.setter  # type: ignore[no-redef, attr-defined, untyped-decorator]
+    @property
+    def views_to_search(self) -> str:
+        """Returns indication of which views (diagrams, tables, and matrices)
+        are supposed to be searched.
+
+        Returns:
+            str: Indication of which views are supposed to be searched - one of
+            the constants defined in IRPSearchQuery.ViewsToSearch.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPSearchQuery::getViewsToSearch()
+        """
+        return str(self.get_com_property(self._com, "ViewsToSearch"))
+
+    @views_to_search.setter
     def views_to_search(self, value: str) -> None:
         """Specifies which views (tables, matrices, and diagrams) should be
         searched - all, none, all open, or just the views that were specified.

@@ -33,4 +33,3 @@ class IRPExternalCodeGeneratorInvoker(IRPBaseExternalCodeGeneratorTool):
             com.telelogic.rhapsody.core.IRPRoundTrip::getInterfaceName()
         """
         return str(self.get_com_property(self._com, "interfaceName"))
-

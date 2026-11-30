@@ -1,17 +1,11 @@
 from typing import cast
 
 from rhapsody_cli.application import RhapsodyApplication
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
     IRPInternalOEMPlugin,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_plug_in_window import IRPPlugInWindow
-from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_pane_mgr import IRPowPaneMgr
-from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_text_listener import IRPowTextListener
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_ide_registry import IRPExternalIDERegistry
-from tests.unit.models.fakes import make_fake_collection, make_fake_element
+from tests.unit.models.fakes import make_fake_element
 
 
 class TestRPInternalOEMPlugin:
@@ -123,5 +117,3 @@ class TestRPInternalOEMPlugin:
         result = obj.rhp_saving_project()
         fake.rhpSavingProject.assert_called_once_with()
         assert result == 1
-
-
