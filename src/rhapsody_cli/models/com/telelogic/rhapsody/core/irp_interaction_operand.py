@@ -22,6 +22,10 @@ class IRPInteractionOperand(IRPCollaboration):
     # [inherited] irp_model_element methods (covered by irp_model_element checklist)
     # No deprecated IRPInteractionOperand methods.
 
+    # Generic collection dispatches only expose IRPCollaboration members; cast
+    # to the concrete interface so containedMessages/interactionConstraint work.
+    _PYWIN_INTERFACE = "IRPInteractionOperand"
+
     @property
     def contained_messages(self) -> IRPCollection:
         """Returns the messages contained in the interaction operand.

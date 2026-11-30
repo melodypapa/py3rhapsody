@@ -140,7 +140,7 @@ class RhapsodyExporter(RhapsodyModelHelper):
 
     def _export_argument(self, arg: IRPModelElement) -> Dict[str, object]:
         spec: Dict[str, object] = {"name": arg.name, "type": "Argument"}
-        type_classifier = cast(Optional[IRPModelElement], self._safe_get(arg, "get_type"))
+        type_classifier = cast(Optional[IRPModelElement], self._safe_prop(arg, "type"))
         type_name = self.get_classifier_name(type_classifier) if type_classifier is not None else None
         if type_name:
             spec["data_type"] = type_name
@@ -151,7 +151,7 @@ class RhapsodyExporter(RhapsodyModelHelper):
 
     def _export_attribute(self, attr: IRPModelElement) -> Dict[str, object]:
         spec: Dict[str, object] = {"name": attr.name, "type": "Attribute"}
-        type_classifier = cast(Optional[IRPModelElement], self._safe_get(attr, "get_type"))
+        type_classifier = cast(Optional[IRPModelElement], self._safe_prop(attr, "type"))
         type_name = self.get_classifier_name(type_classifier) if type_classifier is not None else None
         if type_name:
             spec["data_type"] = type_name
@@ -168,7 +168,7 @@ class RhapsodyExporter(RhapsodyModelHelper):
 
     def _export_object(self, obj: IRPModelElement) -> Dict[str, object]:
         spec: Dict[str, object] = {"name": obj.name, "type": "Object"}
-        classifier = cast(Optional[IRPModelElement], self._safe_get(obj, "get_classifier"))
+        classifier = cast(Optional[IRPModelElement], self._safe_prop(obj, "of_class"))
         classifier_name = self.get_classifier_name(classifier) if classifier is not None else None
         if classifier_name:
             spec["classifier"] = classifier_name
@@ -248,11 +248,11 @@ class RhapsodyExporter(RhapsodyModelHelper):
 
     def _export_event(self, event: IRPModelElement) -> Dict[str, object]:
         spec: Dict[str, object] = {"name": event.name, "type": "Event"}
-        base = self._safe_get(event, "get_base_event")
+        base = self._safe_prop(event, "base_event")
         base_name = self._classifier_name(base)
         if base_name:
             spec["base_event"] = base_name
-        sup = self._safe_get(event, "get_super_event")
+        sup = self._safe_prop(event, "super_event")
         sup_name = self._classifier_name(sup)
         if sup_name:
             spec["super_event"] = sup_name
@@ -288,7 +288,7 @@ class RhapsodyExporter(RhapsodyModelHelper):
         requirement_id = self._safe_prop(requirement, "requirement_id")
         if requirement_id:
             spec["requirement_id"] = requirement_id
-        body = self._safe_get(requirement, "get_body")
+        body = self._safe_prop(requirement, "body")
         if body:
             spec["body"] = body
         return spec

@@ -150,7 +150,7 @@ class TestExportOperation:
         arg = MagicMock()
         arg.meta_class = "Argument"
         arg.name = "x"
-        arg.get_type.return_value = return_classifier
+        arg.type = return_classifier
         arg.argument_direction = "in"
         arg.stereotypes = []
         arg.all_tags = []
@@ -185,7 +185,7 @@ class TestExportArgument:
         arg = MagicMock()
         arg.meta_class = "Argument"
         arg.name = "name"
-        arg.get_type.return_value = classifier
+        arg.type = classifier
         arg.argument_direction = "in"
         arg.stereotypes = []
         arg.all_tags = []
@@ -209,7 +209,7 @@ class TestExportAttribute:
         attr = MagicMock()
         attr.meta_class = "Attribute"
         attr.name = "count"
-        attr.get_type.return_value = classifier
+        attr.type = classifier
         attr.visibility = "public"
         attr.multiplicity = "1"
         attr.is_static = False
@@ -257,7 +257,7 @@ class TestExportType:
         child = MagicMock()
         child.meta_class = "Attribute"
         child.name = "x"
-        child.get_type.return_value = None
+        child.type = None
         child.visibility = None
         child.multiplicity = None
         child.is_static = None
@@ -290,7 +290,7 @@ class TestExportObject:
         obj = MagicMock()
         obj.meta_class = "Object"
         obj.name = "myObj"
-        obj.get_classifier.return_value = classifier
+        obj.of_class = classifier
         obj.stereotypes = []
         obj.all_tags = []
         exporter = _make_exporter()
@@ -576,8 +576,8 @@ class TestExportEvent:
         event = MagicMock()
         event.meta_class = "Event"
         event.name = "TickEvent"
-        event.get_base_event.return_value = base
-        event.get_super_event.return_value = sup
+        event.base_event = base
+        event.super_event = sup
         event.stereotypes = []
         event.all_tags = []
         exporter = _make_exporter()
@@ -593,8 +593,8 @@ class TestExportEvent:
         event = MagicMock()
         event.meta_class = "Event"
         event.name = "TickEvent"
-        event.get_base_event.return_value = None
-        event.get_super_event.return_value = None
+        event.base_event = None
+        event.super_event = None
         event.stereotypes = []
         event.all_tags = []
         exporter = _make_exporter()
@@ -722,7 +722,7 @@ class TestNewMetaclasses:
         exporter = _make_exporter()
         requirement = self._element("Requirement", "REQ_Login")
         requirement.requirement_id = "REQ-42"
-        requirement.get_body.return_value = "The system shall log in."
+        requirement.body = "The system shall log in."
 
         spec = exporter._export_element(requirement)
 
