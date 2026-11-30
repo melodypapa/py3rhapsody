@@ -38,7 +38,7 @@ Merged from `Group-graphics-1.md`, `Group-graphics-2.md`; the per-row content is
 | 9 | `irp_graph_edge_api_report` | IRPGraphEdge | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 10 | `irp_image_map_api_report` | IRPImageMap | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 5 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 11 | `irp_pin_api_report` | IRPPin | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 4 | 6 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 12 | `irp_graphical_property_api_report` | IRPGraphicalProperty | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 2 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 12 | `irp_graphical_property_api_report` | IRPGraphicalProperty | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 2 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 13 | `irp_message_point_api_report` | IRPMessagePoint | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 5 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 14 | `irp_condition_mark_api_report` | IRPConditionMark | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 
@@ -240,15 +240,15 @@ Still open (25): table-layout column implementation members (8) and matrix-view 
 </details>
 
 <details>
-<summary><code>irp_graphical_property_api_report</code> · IRPGraphicalProperty · 7/8 steps · ⚠️ live-blocked</summary>
+<summary><code>irp_graphical_property_api_report</code> · IRPGraphicalProperty · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_graphical_property.py`; API report 0 deviations; unit coverage 100% (4 tests); integration mirrored (3 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live Windows run 2 passed / 1 approved skip (`--rhapsody-hidden-ui`); `verify_sync.py IRPGraphicalProperty --strict-getters` green. `key`/`value` are live-verified through a built-in property; `interface_name` is a user-approved, evidence-backed skip. Not live-green.
 - **Note:** `interface_name`, `key`, and `value` now follow the COM property shape; the legacy `get_interface_name` / `get_key` / `get_value` method aliases were removed.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 3 integration tests; live Windows run 2 passed / 1 approved skip on 2026-11-30. `key`/`value` use the built-in AttributesDisplay property as an authentic fixture; `interface_name` is skipped with evidence in `index.md` (issue #202); exact catalog binding retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
