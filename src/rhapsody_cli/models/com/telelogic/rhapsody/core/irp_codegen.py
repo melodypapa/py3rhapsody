@@ -56,14 +56,6 @@ class IRPCodeGenerator(IRPModelElement):
         return IRPCollection(self.call_com(lambda: self._com.getGeneratedFileNames(element._com)))
 
 
-class IRPExternalRoundtripInvoker(IRPModelElement):
-    """Wraps ``IRPExternalRoundtripInvoker``."""
-
-    # IRPExternalRoundtripInvoker method parity checklist:
-    # [x] get_interface_name             [x] impl (inherited from rp_model_element)
-    # No deprecated IRPExternalRoundtripInvoker methods.
-
-
 class IRPIntegrator(IRPModelElement):
     """Wraps ``IRPIntegrator``."""
 

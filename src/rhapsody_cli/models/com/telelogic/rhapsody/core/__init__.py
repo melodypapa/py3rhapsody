@@ -24,11 +24,11 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
         IRPCodeGenerator,
         IRPExternalCodeGeneratorInvoker,
-        IRPExternalRoundtripInvoker,
         IRPIntegrator,
         IRPRoundTrip,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_base_external_code_generator_tool import IRPBaseExternalCodeGeneratorTool
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_roundtrip_invoker import IRPExternalRoundtripInvoker
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_query import IRPSearchQuery
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_manager import IRPSearchManager
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
@@ -180,7 +180,7 @@ _EXPORT_MODULES = {
     "IRPExternalCheckRegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_check_registry",
     "IRPExternalCodeGeneratorInvoker": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
     "IRPExternalIDERegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_ide_registry",
-    "IRPExternalRoundtripInvoker": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
+    "IRPExternalRoundtripInvoker": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_roundtrip_invoker",
     "IRPFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_file",
     "IRPFileFragment": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_file_fragment",
     "IRPFlow": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow",
