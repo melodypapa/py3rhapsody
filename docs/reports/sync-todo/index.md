@@ -8,10 +8,10 @@ Execution ledger for the 19 committed interface reports under `docs/reports/<jav
 | --- | --- |
 | Interfaces with a committed API report | 19 |
 | Group files | 22 |
-| Rows tracked | 146 |
+| Rows tracked | 144 |
 | Rows archived | 20 (18 unique + 2 preserved duplicate remediation rows) |
 | Rows complete with deviation | 20 |
-| Rows open | 106 |
+| Rows open | 104 |
 | Step checks ticked | 449 / 1168 |
 | NotImplementedError evidence rows | 63 |
 | P0 blocker rows | 61 (25 interfaces) |
@@ -220,6 +220,9 @@ by `test_add_port_and_get_ports`) and must be pointed at the real test by hand.
 - Synced `IRPInternalOEMPlugin` out of `irp_ide.py` into canonical `irp_internal_oem_plugin.py`; thirteen lowercase bindings migrated to the catalogued capital COM members, report now 0 actionable, unit coverage 100%.
 - Row stays open at 7/8: no COM/Java accessor obtains a plugin instance, so §5 has no live fixture (P0 blocker unchanged).
 - The other 18 open rows in `Group-support.md` already pass `verify_sync.py`; their only remaining step is §5, blocked on the same no-live-fixture constraints.
+
+- Removed Python-only `IRPException` and `IRPExtensionPoint` wrappers (no JavaDoc page, no pywin32 catalog member); dropped their two tracked classifier rows.
+- Audit after cleanup: all 126 canonical `IRP*` wrappers match both a JavaDoc interface and a pywin32 catalog entry.
 
 ## NotImplementedError stubs
 
