@@ -9,11 +9,11 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
     IRPowListListener,
     IRPowPaneMgr,
     IRPowTextListener,
-    IRPPlugInWindow,
     IRPProgressBar,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_selection import IRPSelection
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_plug_in_window import IRPPlugInWindow
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
 
@@ -161,56 +161,6 @@ class TestRPInternalOEMPlugin:
         result = obj.rhp_saving_project()
         fake.rhpSavingProject.assert_called_once_with()
         assert result == 1
-
-
-class TestRPPlugInWindow:
-    def test_destroy_window_delegates_to_com(self) -> None:
-        fake = make_fake_element("PlugInWindow")
-        obj = IRPPlugInWindow(fake)
-        obj.destroy_window()
-        fake.destroyWindow.assert_called_once_with()
-
-    def test_get_docking_delegates_to_com(self) -> None:
-        fake = make_fake_element("PlugInWindow")
-        fake.getDocking.return_value = 1
-        obj = IRPPlugInWindow(fake)
-        assert obj.get_docking() == 1
-
-    def test_get_pos_string_delegates_to_com(self) -> None:
-        fake = make_fake_element("PlugInWindow")
-        fake.getPosString.return_value = "value"
-        obj = IRPPlugInWindow(fake)
-        assert obj.get_pos_string() == "value"
-
-    def test_get_window_handle_delegates_to_com(self) -> None:
-        fake = make_fake_element("PlugInWindow")
-        fake.getWindowHandle.return_value = 1
-        obj = IRPPlugInWindow(fake)
-        assert obj.get_window_handle() == 1
-
-    def test_set_docking_delegates_to_com(self) -> None:
-        fake = make_fake_element("PlugInWindow")
-        obj = IRPPlugInWindow(fake)
-        obj.set_docking(1)
-        fake.setDocking.assert_called_once_with(1)
-
-    def test_set_pos_string_delegates_to_com(self) -> None:
-        fake = make_fake_element("PlugInWindow")
-        obj = IRPPlugInWindow(fake)
-        obj.set_pos_string("file.txt")
-        fake.setPosString.assert_called_once_with("file.txt")
-
-    def test_set_title_delegates_to_com(self) -> None:
-        fake = make_fake_element("PlugInWindow")
-        obj = IRPPlugInWindow(fake)
-        obj.set_title("file.txt")
-        fake.setTitle.assert_called_once_with("file.txt")
-
-    def test_show_window_delegates_to_com(self) -> None:
-        fake = make_fake_element("PlugInWindow")
-        obj = IRPPlugInWindow(fake)
-        obj.show_window(1)
-        fake.showWindow.assert_called_once_with(1)
 
 
 class TestRPProgressBar:

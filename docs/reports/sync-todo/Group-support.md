@@ -1,6 +1,6 @@
 # Sync todo — `support`
 
-**27 classes** · ✅ 3 archived · ⬜ 24 open
+**27 classes** · ✅ 4 archived · ⬜ 23 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -30,7 +30,7 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 | 3 | `irp_internal_oem_plugin_api_report` | IRPInternalOEMPlugin | `rhapsody_cli/models/support/model_ide.py` | 0 | 14 | 1/8 (②) | ⬜ open |
 | 4 | `irp_selection_api_report` | IRPSelection | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_selection.py` | 0 | 9 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 5 | `irp_diag_synth_api_api_report` | IRPDiagSynthAPI | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_diag_synth_api.py` | 0 | 8 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
-| 6 | `irp_plug_in_window_api_report` | IRPPlugInWindow | `rhapsody_cli/models/support/model_ide.py` | 6 | 8 | 1/8 (②) | ⬜ open |
+| 6 | `irp_plug_in_window_api_report` | IRPPlugInWindow | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_plug_in_window.py` | 6 | 9 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 7 | `irp_search_manager_api_report` | IRPSearchManager | `rhapsody_cli/models/support/model_codegen.py` | 0 | 4 | 1/8 (②) | ⬜ open |
 | 8 | `ir_pow_pane_mgr_api_report` | IRPowPaneMgr | `rhapsody_cli/models/support/model_ide.py` | 0 | 4 | 1/8 (②) | ⬜ open |
 | 9 | `irp_external_ide_registry_api_report` | IRPExternalIDERegistry | `rhapsody_cli/models/support/model_ide.py` | 0 | 3 | 1/8 (②) | ⬜ open |
@@ -136,18 +136,18 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 </details>
 
 <details>
-<summary><code>irp_plug_in_window_api_report</code> · IRPPlugInWindow · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_plug_in_window_api_report</code> · IRPPlugInWindow · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 12 src / 10 test refs, 8 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
-- [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- **Status (2026-11-30):** full sync complete; API report 0 actionable deviations; `verify_sync.py IRPPlugInWindow --strict-getters` green; live Windows run 5/5 passed (`--rhapsody-hidden-ui`).
+- **Note:** split out of `irp_ide.py` into canonical `irp_plug_in_window.py`; eight COM calls migrated to capital spellings, six legacy-helper sites removed, `interface_name` property added. `set_docking`/`set_pos_string` execute but do not persist (P0 blockers). Unit coverage 100% (22 stmts, 16 branches).
+- [x] ① §1 — 9 public members inventoried; getter matrix seeded and populated.
+- [x] ② §2 — canonical module, mirrored unit/integration tests, exports repointed.
+- [x] ③ §3 — report regenerated from authority: 0 actionable deviations.
+- [x] ④ §4 — 9 fake-COM unit tests, 100% statements/branches; full unit suite green.
+- [x] ⑤ §5 — 5 integration tests using `IRPApplication.get_plug_in_window()`; live Windows run 5/5 passed.
+- [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_plug_in_window.md` (SWR_ELEM_00400).
+- [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_plug_in_window.rst` (9 autodoc directives) + toctree entry.
+- [x] ⑧ §8 — validator 0 actionable; `verify_sync.py --strict-getters` green; full unit suite 2704 passed; ruff/black/mypy clean.
 
 </details>
 
