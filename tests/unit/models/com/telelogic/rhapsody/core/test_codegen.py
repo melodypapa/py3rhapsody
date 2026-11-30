@@ -1,14 +1,12 @@
 from typing import TYPE_CHECKING, cast
 
 from rhapsody_cli.application import RhapsodyApplication
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
-    IRPExternalCodeGeneratorInvoker,
-    IRPRoundTrip,
-)
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diag_synth_api import IRPDiagSynthAPI
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_base_external_code_generator_tool import IRPBaseExternalCodeGeneratorTool
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_code_generator_invoker import IRPExternalCodeGeneratorInvoker
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_round_trip import IRPRoundTrip
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_code_generator import IRPCodeGenerator
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_query import IRPSearchQuery
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_manager import IRPSearchManager

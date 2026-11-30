@@ -88,6 +88,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_event_reception
    com/telelogic/rhapsody/core/irp_execution_occurrence
    com/telelogic/rhapsody/core/irp_external_check_registry
+   com/telelogic/rhapsody/core/irp_external_code_generator_invoker
    com/telelogic/rhapsody/core/irp_external_ide_registry
    com/telelogic/rhapsody/core/irp_external_roundtrip_invoker
    com/telelogic/rhapsody/core/irp_file
@@ -132,6 +133,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_project
    com/telelogic/rhapsody/core/irp_relation
    com/telelogic/rhapsody/core/irp_requirement
+   com/telelogic/rhapsody/core/irp_round_trip
    com/telelogic/rhapsody/core/irp_rhapsody_server
    com/telelogic/rhapsody/core/irp_search_manager
    com/telelogic/rhapsody/core/irp_search_query

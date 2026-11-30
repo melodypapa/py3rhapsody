@@ -48,7 +48,7 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 | 21 | `irpascii_file_api_report` | IRPASCIIFile | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_ascii_file.py` | 0 | 4 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 22 | `irp_code_generator_api_report` | IRPCodeGenerator | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_code_generator.py` | 0 | 3 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 23 | `irpax_view_ctrl_api_report` | IRPAXViewCtrl | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_ax_view_ctrl.py` | 0 | 3 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
-| 24 | `irp_round_trip_api_report` | IRPRoundTrip | `rhapsody_cli/models/support/model_codegen.py` | 0 | 1 | 1/8 (②) | ⬜ open |
+| 24 | `irp_round_trip_api_report` | IRPRoundTrip | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_round_trip.py` | 0 | 2 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 25 | `irp_external_code_generator_invoker_api_report` | IRPExternalCodeGeneratorInvoker | `rhapsody_cli/models/support/model_codegen.py` | 0 | 1 | 1/8 (②) | ⬜ open |
 | 26 | `irp_java_plugins_api_report` | IRPJavaPlugins | `rhapsody_cli/models/support/model_ide.py` | 0 | 0 | 1/8 (②) | ⬜ open |
 | 27 | `irp_integrator_api_report` | IRPIntegrator | `rhapsody_cli/models/support/model_codegen.py` | 0 | 0 | 1/8 (②) | ⬜ open |
@@ -424,18 +424,18 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 </details>
 
 <details>
-<summary><code>irp_round_trip_api_report</code> · IRPRoundTrip · 1/8 steps · ⬜ open</summary>
+<summary><code>irp_round_trip_api_report</code> · IRPRoundTrip · 7/8 steps · ⬜ open</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 5 src / 3 test refs, 1 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-30):** API sync complete (0 actionable deviations, 2 unit tests at 100% coverage, verify_sync green) but §5 stays open: no live fixture exists. P0 blocker recorded in `index.md`.
+- **Note:** split out of `irp_codegen.py` into canonical `irp_round_trip.py`; `interface_name` property added and invoker subclass split into its own module.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7
-- [ ] ⑧ §8
+- [x] ③ §3
+- [x] ④ §4
+- [ ] ⑤ §5 — no COM/Java accessor obtains a round-trip instance; no live cases.
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 

@@ -22,11 +22,11 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
-        IRPExternalCodeGeneratorInvoker,
         IRPIntegrator,
-        IRPRoundTrip,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_base_external_code_generator_tool import IRPBaseExternalCodeGeneratorTool
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_round_trip import IRPRoundTrip
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_code_generator_invoker import IRPExternalCodeGeneratorInvoker
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ax_view_ctrl import IRPAXViewCtrl
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_code_generator import IRPCodeGenerator
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_roundtrip_invoker import IRPExternalRoundtripInvoker
@@ -178,7 +178,7 @@ _EXPORT_MODULES = {
     "IRPExecutionOccurrence": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_execution_occurrence",
     "IRPExtensionPoint": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_usecase",
     "IRPExternalCheckRegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_check_registry",
-    "IRPExternalCodeGeneratorInvoker": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
+    "IRPExternalCodeGeneratorInvoker": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_code_generator_invoker",
     "IRPExternalIDERegistry": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_ide_registry",
     "IRPExternalRoundtripInvoker": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_roundtrip_invoker",
     "IRPFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_file",
@@ -228,7 +228,7 @@ _EXPORT_MODULES = {
     "IRPRelation": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation",
     "IRPRequirement": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_requirement",
     "IRPRhapsodyServer": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_rhapsody_server",
-    "IRPRoundTrip": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen",
+    "IRPRoundTrip": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_round_trip",
     "IRPSearchManager": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_manager",
     "IRPSearchQuery": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_query",
     "IRPSearchResult": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_result",
