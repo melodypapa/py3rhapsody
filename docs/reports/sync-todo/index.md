@@ -47,7 +47,7 @@ were mapped to their legacy category by class name. All 146 tracked rows are pre
 | [Group-relations.md](Group-relations.md) | `relations` | 8 | ⬜ 6 open · ⚠️ 1 complete with deviation · ✅ 1 archived |
 | [Group-requirements.md](Group-requirements.md) | `requirements` | 2 | ⚠️ 1 complete with deviation · ✅ 1 archived |
 | [Group-statemachine.md](Group-statemachine.md) | `statemachine` | 2 | ⚠️ 2 complete with deviation |
-| [Group-support.md](Group-support.md) | `support` | 27 | ✅ 4 archived · ⬜ 23 open |
+| [Group-support.md](Group-support.md) | `support` | 27 | ✅ 5 archived · ⬜ 22 open |
 | [Group-templates-1.md](Group-templates-1.md) | `templates` | 3 | ⬜ 3 open |
 | [Group-values-1.md](Group-values-1.md) | `values` | 5 | ⬜ 5 open |
 | [Group-variables-1.md](Group-variables-1.md) | `variables` | 8 | ⬜ 6 open · ✅ 2 archived |

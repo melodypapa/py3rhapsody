@@ -901,3 +901,9 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | Java getter / Python member | Integration test | Assertion | Status |
 | --- | --- | --- | --- |
 | `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_plug_in_window.py::test_interface_name` | identity/value | OK |
+
+## IRPSearchManager
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |
+| `interface_name` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_search_manager.py::test_interface_name` | identity/value | OK |

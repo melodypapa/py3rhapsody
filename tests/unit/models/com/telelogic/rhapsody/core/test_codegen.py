@@ -9,13 +9,13 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_codegen import (
     IRPExternalCodeGeneratorInvoker,
     IRPRhapsodyServer,
     IRPRoundTrip,
-    IRPSearchManager,
     IRPSearchResult,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diag_synth_api import IRPDiagSynthAPI
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_query import IRPSearchQuery
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_manager import IRPSearchManager
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sequence_diagram import IRPSequenceDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout import IRPTableLayout
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
@@ -132,42 +132,6 @@ class TestRPRoundTrip:
         fake.roundtripFile.assert_called_once_with("x", 1)
         assert isinstance(result, IRPCollection)
         assert len(result) == 1
-
-
-class TestRPSearchManager:
-    def test_create_search_query_delegates_to_com(self) -> None:
-        fake = make_fake_element("SearchManager")
-        inner = make_fake_element("X", properties={"name": "y"})
-        fake.CreateSearchQuery.return_value = inner
-        obj = IRPSearchManager(fake)
-        result = obj.create_search_query()
-        fake.CreateSearchQuery.assert_called_once_with()
-        assert isinstance(result, IRPSearchQuery)
-
-    def test_search_delegates_to_com(self) -> None:
-        fake = make_fake_element("SearchManager")
-        target = make_fake_element("X")
-        inner = make_fake_element("X", properties={"name": "y"})
-        fake.Search.return_value = make_fake_collection([inner])
-        obj = IRPSearchManager(fake)
-        result = obj.search(cast(IRPSearchQuery, IRPModelElement.wrap(target)))
-        fake.Search.assert_called_once_with(target)
-        assert isinstance(result, IRPCollection)
-        assert len(result) == 1
-
-    def test_search_and_show_results_delegates_to_com(self) -> None:
-        fake = make_fake_element("SearchManager")
-        target = make_fake_element("X")
-        obj = IRPSearchManager(fake)
-        obj.search_and_show_results(cast(IRPSearchQuery, IRPModelElement.wrap(target)))
-        fake.SearchAndShowResults.assert_called_once_with(target)
-
-    def test_search_async_delegates_to_com(self) -> None:
-        fake = make_fake_element("SearchManager")
-        target = make_fake_element("X")
-        obj = IRPSearchManager(fake)
-        obj.search_async(cast(IRPSearchQuery, IRPModelElement.wrap(target)))
-        fake.SearchAsync.assert_called_once_with(target)
 
 
 class TestRPSearchResult:
