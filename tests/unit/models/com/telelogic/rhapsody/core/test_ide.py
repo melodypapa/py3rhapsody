@@ -3,7 +3,6 @@ from typing import cast
 from rhapsody_cli.application import RhapsodyApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
-    IRPAXViewCtrl,
     IRPInternalOEMPlugin,
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
@@ -13,21 +12,6 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_pane_mgr import IRPo
 from rhapsody_cli.models.com.telelogic.rhapsody.core.ir_pow_text_listener import IRPowTextListener
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_ide_registry import IRPExternalIDERegistry
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
-
-
-class TestRPAXViewCtrl:
-    def test_do_command_delegates_to_com(self) -> None:
-        fake = make_fake_element("AXViewCtrl")
-        obj = IRPAXViewCtrl(fake)
-        obj.do_command(1)
-        fake.doCommand.assert_called_once_with(1)
-
-    def test_execute_command_delegates_to_com(self) -> None:
-        fake = make_fake_element("AXViewCtrl")
-        coll = IRPCollection(make_fake_collection([make_fake_element("X")]))
-        obj = IRPAXViewCtrl(fake)
-        obj.execute_command("x", coll, coll)
-        fake.executeCommand.assert_called_once_with("x", coll._com, coll._com)
 
 
 class TestRPInternalOEMPlugin:

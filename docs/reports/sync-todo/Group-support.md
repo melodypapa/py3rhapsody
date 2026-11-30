@@ -47,7 +47,7 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 | 20 | `irp_external_roundtrip_invoker_api_report` | IRPExternalRoundtripInvoker | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_external_roundtrip_invoker.py` | 0 | 1 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 21 | `irpascii_file_api_report` | IRPASCIIFile | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_ascii_file.py` | 0 | 4 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 22 | `irp_code_generator_api_report` | IRPCodeGenerator | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_code_generator.py` | 0 | 3 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
-| 23 | `irpax_view_ctrl_api_report` | IRPAXViewCtrl | `rhapsody_cli/models/support/model_ide.py` | 0 | 2 | 1/8 (②) | ⬜ open |
+| 23 | `irpax_view_ctrl_api_report` | IRPAXViewCtrl | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_ax_view_ctrl.py` | 0 | 3 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 24 | `irp_round_trip_api_report` | IRPRoundTrip | `rhapsody_cli/models/support/model_codegen.py` | 0 | 1 | 1/8 (②) | ⬜ open |
 | 25 | `irp_external_code_generator_invoker_api_report` | IRPExternalCodeGeneratorInvoker | `rhapsody_cli/models/support/model_codegen.py` | 0 | 1 | 1/8 (②) | ⬜ open |
 | 26 | `irp_java_plugins_api_report` | IRPJavaPlugins | `rhapsody_cli/models/support/model_ide.py` | 0 | 0 | 1/8 (②) | ⬜ open |
@@ -408,18 +408,18 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 </details>
 
 <details>
-<summary><code>irpax_view_ctrl_api_report</code> · IRPAXViewCtrl · 1/8 steps · ⬜ open</summary>
+<summary><code>irpax_view_ctrl_api_report</code> · IRPAXViewCtrl · 7/8 steps · ⬜ open</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 6 src / 4 test refs, 2 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-30):** API sync complete (0 actionable deviations, 3 unit tests at 100% coverage, verify_sync green) but §5 stays open: no live fixture exists. P0 blocker recorded in `index.md`.
+- **Note:** split out of `irp_ide.py` into canonical `irp_ax_view_ctrl.py`; two calls migrated to capital COM spellings, `interface_name` property added, dependent imports repointed.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7 — `irpax_view_ctrl.rst` (anchor + deviation list-table) and toctree entry
-- [ ] ⑧ §8
+- [x] ③ §3
+- [x] ④ §4
+- [ ] ⑤ §5 — no COM/Java accessor obtains a view controller; no live cases.
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 

@@ -27,6 +27,7 @@ if TYPE_CHECKING:
         IRPRoundTrip,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_base_external_code_generator_tool import IRPBaseExternalCodeGeneratorTool
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ax_view_ctrl import IRPAXViewCtrl
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_code_generator import IRPCodeGenerator
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_roundtrip_invoker import IRPExternalRoundtripInvoker
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_search_query import IRPSearchQuery
@@ -67,7 +68,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_guard import IRPGuard
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_hyperlink import IRPHyperLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
-        IRPAXViewCtrl,
         IRPInternalOEMPlugin,
         IRPJavaPlugins,
     )
@@ -133,7 +133,7 @@ if TYPE_CHECKING:
 _EXPORT_MODULES = {
     "IRPASCIIFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ascii_file",
     "AddToModelMode": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit",
-    "IRPAXViewCtrl": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
+    "IRPAXViewCtrl": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ax_view_ctrl",
     "IRPAcceptEventAction": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_event_action",
     "IRPAcceptTimeEvent": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_time_event",
     "IRPAction": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action",
