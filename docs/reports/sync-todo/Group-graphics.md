@@ -1,6 +1,6 @@
 # Sync todo — `graphics`
 
-**14 classes** · ✅ 8 archived · ⚠️ 6 live-blocked · ⬜ 0 open
+**14 classes** · ✅ 8 archived · ⚠️ 6 complete with deviation · ⬜ 0 open
 
 **Live run (2026-11-30, Windows, `--rhapsody-hidden-ui`):** whole-group run executed after sync-critical infra fixes (unit suite 2668 passed; ruff/black clean): **128 passed / 25 failed** (was 49/104 before the fixes; 79 tests recovered in the triage rounds). See "Live run evidence" below.
 
@@ -27,7 +27,7 @@ Merged from `Group-graphics-1.md`, `Group-graphics-2.md`; the per-row content is
 
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `irp_table_layout_api_report` | IRPTableLayout | `elements/graphics/model_graphics.py` | 5 | 50 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 1 | `irp_table_layout_api_report` | IRPTableLayout | `elements/graphics/model_graphics.py` | 5 | 50 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 2 | `irp_graph_element_api_report` | IRPGraphElement | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 6 | 22 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
 | 3 | `irp_link_api_report` | IRPLink | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 8 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
 | 4 | `irp_matrix_view_api_report` | IRPMatrixView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
@@ -64,15 +64,15 @@ Still open (25): table-layout column implementation members (8) and matrix-view 
 ## Row details
 
 <details>
-<summary><code>irp_table_layout_api_report</code> · IRPTableLayout · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_table_layout_api_report</code> · IRPTableLayout · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_table_layout.py`; API report 0 deviations; unit coverage 100% (53 tests); integration mirrored (28 tests) pending Windows live run on macOS. The obsolete `irp_graphics.py` module and `test_irp_graphics.py` were removed.
+- **Status (2026-11-30):** live Windows run 20 passed / 8 approved skips (`--rhapsody-hidden-ui`); `verify_sync.py IRPTableLayout --strict-getters` green. The eight column-implementation cases are user-approved, evidence-backed skips (COM + Java API + GUI-attached + save/reopen triage); not live-green.
 - **Note:** pywin32 exposes the accessors as capital-prefixed COM methods (`GetColumnName`, `SetColumnName`, `AddColumn`, `RemoveColumn`, ...) and `getColumnCount` as the read-only `ColumnCount` property. `GetResultList` and the query setters use the capital spellings — the live surface exposes only those; the catalog's lowercase twins are not callable (2026-11-30). The query setters accept `None` to clear a query.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 28 integration tests with a real table layout; live Windows run 20 passed / 8 approved skips on 2026-11-30. The column-implementation cases are skipped with evidence in `index.md` (issue #202); exact catalog bindings retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
