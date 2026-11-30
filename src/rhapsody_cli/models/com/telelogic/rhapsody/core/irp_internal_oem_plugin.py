@@ -1,4 +1,6 @@
-"""Ide model-element wrappers (auto-generated stubs)."""
+"""Wraps ``com.telelogic.rhapsody.core.IRPInternalOEMPlugin``."""
+
+from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
@@ -40,7 +42,7 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::activeProjectAboutToChange()
         """
-        return int(self.call_com(lambda: self._com.activeProjectAboutToChange()))
+        return int(self.call_com(lambda: self._com.ActiveProjectAboutToChange()))
 
     def active_project_has_changed(self) -> int:
         """Notify the plugin that the active project has changed.
@@ -54,7 +56,7 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::activeProjectHasChanged()
         """
-        return int(self.call_com(lambda: self._com.activeProjectHasChanged()))
+        return int(self.call_com(lambda: self._com.ActiveProjectHasChanged()))
 
     def on_menu_item_select(self, menu_item: str) -> str:
         """Select a given menu item.
@@ -71,7 +73,7 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::onMenuItemSelect(java.lang.String menuItem)
         """
-        return str(self.call_com(lambda: self._com.onMenuItemSelect(menu_item)))
+        return str(self.call_com(lambda: self._com.OnMenuItemSelect(menu_item)))
 
     def on_menu_item_select_with_parameters(self, menu_item: str, parameters: str) -> str:
         """For internal use only.
@@ -86,7 +88,7 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::onMenuItemSelectWithParameters(java.lang.String menuItem, java.lang.String parameters)
         """
-        return str(self.call_com(lambda: self._com.onMenuItemSelectWithParameters(menu_item, parameters)))
+        return str(self.call_com(lambda: self._com.OnMenuItemSelectWithParameters(menu_item, parameters)))
 
     def rhap_plugin_animation_stopped(self) -> int:
         """Notify the plugin that animation has stopped.
@@ -100,7 +102,7 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhapPluginAnimationStopped()
         """
-        return int(self.call_com(lambda: self._com.rhapPluginAnimationStopped()))
+        return int(self.call_com(lambda: self._com.RhapPluginAnimationStopped()))
 
     def rhp_plugin_animation_started(self) -> int:
         """Notify the plugin that animation has started.
@@ -114,7 +116,7 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginAnimationStarted()
         """
-        return int(self.call_com(lambda: self._com.rhpPluginAnimationStarted()))
+        return int(self.call_com(lambda: self._com.RhpPluginAnimationStarted()))
 
     def rhp_plugin_cleanup(self) -> int:
         """Perform cleanup of the plugin.
@@ -128,7 +130,7 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginCleanup()
         """
-        return int(self.call_com(lambda: self._com.rhpPluginCleanup()))
+        return int(self.call_com(lambda: self._com.RhpPluginCleanup()))
 
     def rhp_plugin_do_command(self, the_command: str) -> None:
         """Notify the plugin to execute a command.
@@ -142,7 +144,7 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginDoCommand(java.lang.String theCommand)
         """
-        self.call_com(lambda: self._com.rhpPluginDoCommand(the_command))
+        self.call_com(lambda: self._com.RhpPluginDoCommand(the_command))
 
     def rhp_plugin_final_cleanup(self) -> int:
         """Perform final cleanup of the plugin.
@@ -156,7 +158,7 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginFinalCleanup()
         """
-        return int(self.call_com(lambda: self._com.rhpPluginFinalCleanup()))
+        return int(self.call_com(lambda: self._com.RhpPluginFinalCleanup()))
 
     def rhp_plugin_init(self) -> int:
         """Initialize the plugin.
@@ -170,7 +172,7 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginInit()
         """
-        return int(self.call_com(lambda: self._com.rhpPluginInit()))
+        return int(self.call_com(lambda: self._com.RhpPluginInit()))
 
     def rhp_plugin_invoke_item(self) -> int:
         """Invoke an item of the plugin.
@@ -184,7 +186,7 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginInvokeItem()
         """
-        return int(self.call_com(lambda: self._com.rhpPluginInvokeItem()))
+        return int(self.call_com(lambda: self._com.RhpPluginInvokeItem()))
 
     def rhp_plugin_on_ide_build_done(self, build_status: str) -> None:
         """Notify the plugin that an IDE build is done.
@@ -198,9 +200,9 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginOnIDEBuildDone(java.lang.String buildStatus)
         """
-        self.call_com(lambda: self._com.rhpPluginOnIDEBuildDone(build_status))
+        self.call_com(lambda: self._com.RhpPluginOnIDEBuildDone(build_status))
 
-    def rhp_plugin_set_application(self, p_r_p_app: "RhapsodyApplication") -> int:
+    def rhp_plugin_set_application(self, p_r_p_app: RhapsodyApplication) -> int:
         """Set the IRPApplication of the plugin.
 
         Args:
@@ -215,7 +217,7 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginSetApplication(com.telelogic.rhapsody.core.IRPApplication pRPApp)
         """
-        return int(self.call_com(lambda: self._com.rhpPluginSetApplication(p_r_p_app._com)))
+        return int(self.call_com(lambda: self._com.RhpPluginSetApplication(p_r_p_app._com)))
 
     def rhp_saving_project(self) -> int:
         """Notify the plugin that a Rhapsody save is occurring.
@@ -229,4 +231,4 @@ class IRPInternalOEMPlugin(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpSavingProject()
         """
-        return int(self.call_com(lambda: self._com.rhpSavingProject()))
+        return int(self.call_com(lambda: self._com.RhpSavingProject()))

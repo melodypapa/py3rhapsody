@@ -107,6 +107,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_instance_specification
    com/telelogic/rhapsody/core/irp_instance_slot
    com/telelogic/rhapsody/core/irp_instance_value
+   com/telelogic/rhapsody/core/irp_internal_oem_plugin
    com/telelogic/rhapsody/core/irp_interaction_occurrence
    com/telelogic/rhapsody/core/irp_interaction_operand
    com/telelogic/rhapsody/core/irp_interaction_operator

@@ -286,7 +286,10 @@ class IRPStatechart(IRPClass):
         """Rejects the Eclipse-internal view API in standalone COM automation.
 
         ``openDiagramView`` is used internally by the Rhapsody-Eclipse
-        integration and is not supported by the standalone COM wrapper.
+        integration and is not supported by the standalone COM wrapper. The
+        pywin32 catalog exposes ``OpenDiagramView``, but the documented call is
+        ineffective outside the Eclipse host, so the wrapper raises before any
+        COM dispatch.
 
         Raises:
             NotImplementedError: The Rhapsody-Eclipse integration is required.
