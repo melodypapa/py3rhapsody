@@ -29,7 +29,7 @@ Merged from `Group-graphics-1.md`, `Group-graphics-2.md`; the per-row content is
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `irp_table_layout_api_report` | IRPTableLayout | `elements/graphics/model_graphics.py` | 5 | 50 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 2 | `irp_graph_element_api_report` | IRPGraphElement | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 6 | 22 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
-| 3 | `irp_link_api_report` | IRPLink | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 8 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 3 | `irp_link_api_report` | IRPLink | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 8 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 4 | `irp_matrix_view_api_report` | IRPMatrixView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
 | 5 | `irp_table_view_api_report` | IRPTableView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 17 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 6 | `irp_connector_api_report` | IRPConnector | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 16 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
@@ -96,15 +96,15 @@ Still open (25): table-layout column implementation members (8) and matrix-view 
 </details>
 
 <details>
-<summary><code>irp_link_api_report</code> · IRPLink · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_link_api_report</code> · IRPLink · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_link.py`; API report 0 deviations; unit coverage 100% (20 tests); integration mirrored (15 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live Windows run 11 passed / 4 approved skips (`--rhapsody-hidden-ui`); `verify_sync.py IRPLink --strict-getters` green. The four end1/end2 setter cases are user-approved, evidence-backed skips. Not live-green.
 - **Note:** pywin32 exposes every accessor as a COM property, including the capital-prefixed `From`; because `from` is a Python keyword the wrapper property is `from_`. `instantiates` is a read-only property and the writable setter uses the catalog's `setInstantiates` method.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 15 integration tests; live Windows run 11 passed / 4 approved skips on 2026-11-30. The end1/end2 setter cases are skipped with evidence in `index.md` (issue #202); exact catalog bindings retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
