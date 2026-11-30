@@ -61,6 +61,13 @@ class TestIRPMatrixViewIntegration:
         finally:
             package.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: GetFromScope faults with COM E_FAIL even after "
+            "a MatrixLayout is created and attached; COM and Java API probes agree and "
+            "a GUI-attached session reproduces. Exact catalog binding retained; issue #202."
+        )
+    )
     def test_get_from_scope(self, test_project: IRPProject) -> None:
         package, view = self._matrix_view(test_project, "MatrixViewFromScopeCollection")
         try:
@@ -68,6 +75,13 @@ class TestIRPMatrixViewIntegration:
         finally:
             package.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: SetFromScope faults with COM E_FAIL even after "
+            "a MatrixLayout is created and attached; COM and Java API probes agree and "
+            "a GUI-attached session reproduces. Exact catalog binding retained; issue #202."
+        )
+    )
     def test_set_from_scope(self, test_project: IRPProject) -> None:
         package, view = self._matrix_view(test_project, "MatrixViewSetFromScope")
         try:
@@ -125,6 +139,13 @@ class TestIRPMatrixViewIntegration:
         finally:
             package.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: GetToScope faults with COM E_FAIL even after "
+            "a MatrixLayout is created and attached; COM and Java API probes agree and "
+            "a GUI-attached session reproduces. Exact catalog binding retained; issue #202."
+        )
+    )
     def test_get_to_scope(self, test_project: IRPProject) -> None:
         package, view = self._matrix_view(test_project, "MatrixViewToScopeCollection")
         try:
@@ -132,6 +153,13 @@ class TestIRPMatrixViewIntegration:
         finally:
             package.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: SetToScope faults with COM E_FAIL even after "
+            "a MatrixLayout is created and attached; COM and Java API probes agree and "
+            "a GUI-attached session reproduces. Exact catalog binding retained; issue #202."
+        )
+    )
     def test_set_to_scope(self, test_project: IRPProject) -> None:
         package, view = self._matrix_view(test_project, "MatrixViewSetToScope")
         try:

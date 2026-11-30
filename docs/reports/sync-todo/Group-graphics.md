@@ -30,7 +30,7 @@ Merged from `Group-graphics-1.md`, `Group-graphics-2.md`; the per-row content is
 | 1 | `irp_table_layout_api_report` | IRPTableLayout | `elements/graphics/model_graphics.py` | 5 | 50 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 2 | `irp_graph_element_api_report` | IRPGraphElement | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 6 | 22 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 3 | `irp_link_api_report` | IRPLink | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 8 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
-| 4 | `irp_matrix_view_api_report` | IRPMatrixView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 4 | `irp_matrix_view_api_report` | IRPMatrixView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 19 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 5 | `irp_table_view_api_report` | IRPTableView | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 7 | 17 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 6 | `irp_connector_api_report` | IRPConnector | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 16 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 7 | `irp_graph_node_api_report` | IRPGraphNode | `rhapsody_cli/models/elements/graphics/model_graphics.py` | 1 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
@@ -112,15 +112,15 @@ Still open (25): table-layout column implementation members (8) and matrix-view 
 </details>
 
 <details>
-<summary><code>irp_matrix_view_api_report</code> · IRPMatrixView · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_matrix_view_api_report</code> · IRPMatrixView · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_matrix_view.py`; API report 0 actionable deviations (5 documented `documented_unavailable` rows); unit coverage 100% (20 tests); integration mirrored (17 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live Windows run 13 passed / 4 approved skips (`--rhapsody-hidden-ui`); `verify_sync.py IRPMatrixView --strict-getters` green. The four scope cases are user-approved, evidence-backed skips. Not live-green.
 - **Note:** pywin32 exposes the content/HTML/image/layout/scope accessors as capital-prefixed COM methods and the include-descendants pairs as the read/write `includeDescendantsFromScope` / `includeDescendantsToScope` properties. `getCellElements`, `getCellString`, `getColumnCount`, `getRowCount`, and `updateViewOnServer` are absent from the catalog and raise `NotImplementedError` before dispatch (ledger rows added).
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 17 integration tests; live Windows run 13 passed / 4 approved skips on 2026-11-30. The scope cases are skipped with evidence in `index.md` (issue #202); exact catalog bindings retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
