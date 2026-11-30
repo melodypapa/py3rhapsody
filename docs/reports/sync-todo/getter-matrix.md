@@ -1071,3 +1071,8 @@ then replace a `MISSING` or `WEAK` row with the test that really asserts the get
 | `default_value` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_variable.py::test_default_value` | identity/value | OK |
 | `type` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_variable.py::test_type` | identity/value | OK |
 | `value_specifications` | `tests/integration/models/com/telelogic/rhapsody/core/test_irp_variable.py::test_value_specifications` | identity/value | OK |
+
+## IRPInternalOEMPlugin
+
+| Java getter / Python member | Integration test | Assertion | Status |
+| --- | --- | --- | --- |

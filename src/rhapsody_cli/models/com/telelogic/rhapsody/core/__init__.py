@@ -66,9 +66,6 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graphical_property import IRPGraphicalProperty
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_guard import IRPGuard
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_hyperlink import IRPHyperLink
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import (
-        IRPInternalOEMPlugin,
-    )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_image_map import IRPImageMap
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot import IRPInstanceSlot
@@ -78,6 +75,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_occurrence import IRPInteractionOccurrence
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operand import IRPInteractionOperand
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator import IRPInteractionOperator
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_internal_oem_plugin import IRPInternalOEMPlugin
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_java_plugins import IRPJavaPlugins
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_literal_specification import IRPLiteralSpecification
@@ -204,7 +202,7 @@ _EXPORT_MODULES = {
     "IRPInteractionOperand": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operand",
     "IRPInteractionOperator": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator",
     "IRPInterfaceItem": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item",
-    "IRPInternalOEMPlugin": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
+    "IRPInternalOEMPlugin": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_internal_oem_plugin",
     "IRPJavaPlugins": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_java_plugins",
     "IRPLink": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link",
     "IRPLiteralSpecification": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_literal_specification",
