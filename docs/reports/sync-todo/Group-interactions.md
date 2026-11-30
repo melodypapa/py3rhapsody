@@ -27,7 +27,7 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `irp_message_api_report` | IRPMessage | `elements/interactions/model_interactions.py` | 32 | 36 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
+| 1 | `irp_message_api_report` | IRPMessage | `elements/interactions/model_interactions.py` | 32 | 36 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
 | 2 | `irp_event_api_report` | IRPEvent | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 4 | 4 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 3 | `irp_transition_api_report` | IRPTransition | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 13 | 23 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
 | 4 | `irp_event_reception_api_report` | IRPEventReception | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 2 | 2 | 7/8 (①③④⑥⑦⑧; ⑤ live-blocked) | ⚠️ live-blocked |
@@ -46,15 +46,15 @@ Shared infra fixes with [Group-graphics.md](Group-graphics.md) (gen_py cache pur
 ## Row details
 
 <details>
-<summary><code>irp_message_api_report</code> · IRPMessage · 7/8 steps · ⚠️ live-blocked</summary>
+<summary><code>irp_message_api_report</code> · IRPMessage · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-30):** live run 16/25 passed; 9 members are live blockers — `condition` set silently does not persist, `duration/time constraint+observation`, `invariant`, `timerValue`, `formalType`, and `setFormalInterfaceItem` fault with COM errors (COM + Java verified). The operation-name signature creates one actual parameter (`actualParameterList` count 1).
+- **Status (2026-11-30):** live Windows run 17 passed / 9 approved skips (`--rhapsody-hidden-ui`); `verify_sync.py IRPMessage --strict-getters` green. The nine members are user-approved, evidence-backed skips (COM + Java + GUI-attached triage). Not live-green.
 - **Note:** pywin32 exposes the accessors as COM properties, so 20 getters are Python properties with setters. `actualParameterList` and `formalInterfaceItem` are read-only properties with explicit `setActualParameterList`/`setFormalInterfaceItem` COM methods, so their write paths stay methods. `Port` keeps the catalog's capitalised spelling.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 26 integration tests; live Windows run 17 passed / 9 approved skips on 2026-11-30. The nine condition/constraint/observation/type members are skipped with evidence in `index.md` (issue #202); exact catalog bindings retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8

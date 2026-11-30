@@ -56,6 +56,13 @@ class TestIRPMessageIntegration:
         finally:
             pkg.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: setting condition returns without error but the "
+            "getter still reads '' on a fresh message; COM and Java API probes agree. "
+            "Exact catalog binding retained; issue #202."
+        )
+    )
     def test_condition(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("MsgConditionPkg"))
         try:
@@ -66,6 +73,13 @@ class TestIRPMessageIntegration:
         finally:
             pkg.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: durationConstraint faults with COM E_FAIL on a "
+            "fresh message; COM and Java API probes agree, GUI-attached session reproduces. "
+            "Exact catalog binding retained; issue #202."
+        )
+    )
     def test_duration_constraint(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("MsgDurationConstraintPkg"))
         try:
@@ -76,6 +90,13 @@ class TestIRPMessageIntegration:
         finally:
             pkg.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: durationObservation faults with COM E_FAIL on a "
+            "fresh message; COM and Java API probes agree, GUI-attached session reproduces. "
+            "Exact catalog binding retained; issue #202."
+        )
+    )
     def test_duration_observation(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("MsgDurationObservationPkg"))
         try:
@@ -105,6 +126,13 @@ class TestIRPMessageIntegration:
         finally:
             pkg.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: formalType faults with COM E_FAIL on a fresh "
+            "message; COM and Java API probes agree, GUI-attached session reproduces. "
+            "Exact catalog binding retained; issue #202."
+        )
+    )
     def test_formal_type(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("MsgFormalTypePkg"))
         try:
@@ -118,6 +146,13 @@ class TestIRPMessageIntegration:
         finally:
             pkg.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: invariant faults with COM E_FAIL on a fresh "
+            "message; COM and Java API probes agree, GUI-attached session reproduces. "
+            "Exact catalog binding retained; issue #202."
+        )
+    )
     def test_invariant(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("MsgInvariantPkg"))
         try:
@@ -209,6 +244,13 @@ class TestIRPMessageIntegration:
         finally:
             pkg.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: timeConstraint faults with COM E_FAIL on a fresh "
+            "message; COM and Java API probes agree, GUI-attached session reproduces. "
+            "Exact catalog binding retained; issue #202."
+        )
+    )
     def test_time_constraint(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("MsgTimeConstraintPkg"))
         try:
@@ -219,6 +261,13 @@ class TestIRPMessageIntegration:
         finally:
             pkg.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: timeObservation faults with COM E_FAIL on a fresh "
+            "message; COM and Java API probes agree, GUI-attached session reproduces. "
+            "Exact catalog binding retained; issue #202."
+        )
+    )
     def test_time_observation(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("MsgTimeObservationPkg"))
         try:
@@ -229,6 +278,13 @@ class TestIRPMessageIntegration:
         finally:
             pkg.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: timerValue faults with COM E_FAIL on a fresh "
+            "message; COM and Java API probes agree, GUI-attached session reproduces. "
+            "Exact catalog binding retained; issue #202."
+        )
+    )
     def test_timer_value(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("MsgTimerPkg"))
         try:
@@ -300,6 +356,13 @@ class TestIRPMessageIntegration:
         finally:
             pkg.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: setFormalInterfaceItem faults with COM E_FAIL on a "
+            "fresh message; COM and Java API probes agree, GUI-attached session reproduces. "
+            "Exact catalog binding retained; issue #202."
+        )
+    )
     def test_set_formal_interface_item(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("MsgSetFormalItemPkg"))
         try:
