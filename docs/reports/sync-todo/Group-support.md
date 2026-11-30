@@ -45,7 +45,7 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 | 18 | `irp_base_external_code_generator_tool_api_report` | IRPBaseExternalCodeGeneratorTool | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_base_external_code_generator_tool.py` | 0 | 3 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 19 | `irp_controlled_file_api_report` | IRPControlledFile | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_controlled_file.py` | 2 | 3 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 20 | `irp_external_roundtrip_invoker_api_report` | IRPExternalRoundtripInvoker | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_external_roundtrip_invoker.py` | 0 | 1 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
-| 21 | `irpascii_file_api_report` | IRPASCIIFile | `rhapsody_cli/models/support/model_files.py` | 0 | 3 | 1/8 (②) | ⬜ open |
+| 21 | `irpascii_file_api_report` | IRPASCIIFile | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_ascii_file.py` | 0 | 4 | 7/8 (①②③④⑥⑦⑧; ⑤ no live fixture) | ⬜ open |
 | 22 | `irp_code_generator_api_report` | IRPCodeGenerator | `rhapsody_cli/models/support/model_codegen.py` | 0 | 2 | 1/8 (②) | ⬜ open |
 | 23 | `irpax_view_ctrl_api_report` | IRPAXViewCtrl | `rhapsody_cli/models/support/model_ide.py` | 0 | 2 | 1/8 (②) | ⬜ open |
 | 24 | `irp_round_trip_api_report` | IRPRoundTrip | `rhapsody_cli/models/support/model_codegen.py` | 0 | 1 | 1/8 (②) | ⬜ open |
@@ -376,18 +376,18 @@ Merged from `Group-support-1.md`, `Group-support-2.md`, `Group-support-3.md`; th
 </details>
 
 <details>
-<summary><code>irpascii_file_api_report</code> · IRPASCIIFile · 1/8 steps · ⬜ open</summary>
+<summary><code>irpascii_file_api_report</code> · IRPASCIIFile · 7/8 steps · ⬜ open</summary>
 
-- **Status (2026-11-26):** not synced: no committed API report on main; verify_sync fails.
-- **Note:** usage 7 src / 5 test refs, 3 owned methods. Confirm canonical-package applicability for support-layer wrappers during §2; siblings in the same module stay for their own rows.
-- [ ] ① §1
+- **Status (2026-11-30):** API sync complete (0 actionable deviations, 4 unit tests at 100% coverage, verify_sync green) but §5 stays open: no live fixture exists. P0 blocker recorded in `index.md`.
+- **Note:** split out of `irp_files.py` into canonical `irp_ascii_file.py`; `interface_name` property added. Empty aggregate module `irp_files.py` deleted.
+- [x] ① §1
 - [x] ② §2
-- [ ] ③ §3
-- [ ] ④ §4
-- [ ] ⑤ §5
-- [ ] ⑥ §6
-- [ ] ⑦ §7 — `irpascii_file.rst` (anchor + deviation list-table) and toctree entry
-- [ ] ⑧ §8
+- [x] ③ §3
+- [x] ④ §4
+- [ ] ⑤ §5 — no COM/Java accessor obtains an ASCII file; no live cases.
+- [x] ⑥ §6
+- [x] ⑦ §7
+- [x] ⑧ §8
 
 </details>
 

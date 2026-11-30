@@ -1,14 +1,8 @@
-"""Files model-element wrappers (auto-generated stubs)."""
+"""IRPASCIIFile wrapper (canonical Java-interface module)."""
 
-from typing import TYPE_CHECKING, Optional
+from __future__ import annotations
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPUnit
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
-
-if TYPE_CHECKING:
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 
 
 class IRPASCIIFile(IRPModelElement):
@@ -60,4 +54,12 @@ class IRPASCIIFile(IRPModelElement):
         """
         self.call_com(lambda: self._com.write(data))
 
+    @property
+    def interface_name(self) -> str:
+        """Returns the interface name of this ASCII file.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPASCIIFile::getInterfaceName()
+        """
+        return str(self.get_com_property(self._com, "interfaceName"))
 

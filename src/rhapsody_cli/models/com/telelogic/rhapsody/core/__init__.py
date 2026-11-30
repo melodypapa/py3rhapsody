@@ -55,7 +55,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_file import IRPFile
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_file_fragment import IRPFileFragment
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_controlled_file import IRPControlledFile
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files import IRPASCIIFile
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ascii_file import IRPASCIIFile
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow import IRPFlow
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow_item import IRPFlowItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
@@ -131,7 +131,7 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_value_specification import IRPValueSpecification
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_variables import IRPTag, IRPVariable
 _EXPORT_MODULES = {
-    "IRPASCIIFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_files",
+    "IRPASCIIFile": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ascii_file",
     "AddToModelMode": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit",
     "IRPAXViewCtrl": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide",
     "IRPAcceptEventAction": "rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_event_action",

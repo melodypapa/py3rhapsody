@@ -51,6 +51,7 @@ Java Package API Reference
    com/telelogic/rhapsody/core/irp_action
    com/telelogic/rhapsody/core/irp_action_block
    com/telelogic/rhapsody/core/irp_activity_diagram
+   com/telelogic/rhapsody/core/irp_ascii_file
    com/telelogic/rhapsody/core/irp_actor
    com/telelogic/rhapsody/core/irp_annotation
    com/telelogic/rhapsody/core/irp_application
