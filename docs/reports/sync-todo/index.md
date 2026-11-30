@@ -42,7 +42,7 @@ were mapped to their legacy category by class name. All 146 tracked rows are pre
 | [Group-containment-1.md](Group-containment-1.md) | `containment` | 10 | ⬜ 9 open · ✅ 1 archived |
 | [Group-containment-2.md](Group-containment-2.md) | `containment` | 1 | ✅ all archived |
 | [Group-core-1.md](Group-core-1.md) | `core` | 7 | ✅ all archived |
-| [Group-diagrams.md](Group-diagrams.md) | `diagrams` | 12 | ✅ 5 archived · ⚠️ 7 complete with deviation |
+| [Group-diagrams.md](Group-diagrams.md) | `diagrams` | 12 | ✅ 6 archived · ⚠️ 6 complete with deviation |
 | [Group-graphics-1.md](Group-graphics-1.md) | `graphics` | 10 | ⬜ 10 open |
 | [Group-graphics-2.md](Group-graphics-2.md) | `graphics` | 4 | ⬜ 4 open |
 | [Group-interactions-1.md](Group-interactions-1.md) | `interactions` | 10 | ⬜ 10 open |
