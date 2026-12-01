@@ -35,6 +35,29 @@ class TestIRPStateIntegration:
         assert root_state is not None
         return package, classifier, statechart, root_state
 
+    def _create_inherited_root_state(self, project: IRPProject, prefix: str) -> Tuple[IRPPackage, IRPState, IRPState]:
+        """Build a derived root state that genuinely inherits from a base statechart.
+
+        Inheritance is established by generalizing the classes and marking the
+        base statechart as the main behavior. A same-named state added to the
+        derived statechart is a separate state with no inheritance relationship.
+        """
+        package = project.add_package(self._unique(f"{prefix}Pkg"))
+        base_class = package.add_class(self._unique(f"{prefix}Base"))
+        derived_class = package.add_class(self._unique(f"{prefix}Derived"))
+        derived_class.add_generalization(base_class)
+        base_statechart = base_class.add_statechart()
+        assert base_statechart is not None
+        base_statechart.create_graphics()
+        base_statechart.set_as_main_behavior()
+        base_root = base_statechart.root_state
+        assert base_root is not None
+        derived_statechart = derived_class.statechart
+        assert derived_statechart is not None
+        derived_root = derived_statechart.root_state
+        assert derived_root is not None
+        return package, base_root, derived_root
+
     def _create_activity(self, project: IRPProject, prefix: str) -> Tuple[IRPPackage, IRPClass, IRPFlowchart, IRPState]:
         package = project.add_package(self._unique(f"{prefix}Pkg"))
         classifier = package.add_class(self._unique(f"{prefix}Class"))
@@ -194,23 +217,9 @@ class TestIRPStateIntegration:
             package.delete_from_project()
 
     def test_get_inherits_from_returns_base_state(self, test_project: IRPProject) -> None:
-        package = test_project.add_package(self._unique("InheritedStatePkg"))
-        base_class = package.add_class(self._unique("BaseClass"))
-        derived_class = package.add_class(self._unique("DerivedClass"))
+        package, base_root, derived_root = self._create_inherited_root_state(test_project, "InheritedState")
         try:
-            derived_class.add_generalization(base_class)
-            base_statechart = base_class.add_statechart()
-            assert base_statechart is not None
-            base_root = base_statechart.root_state
-            assert base_root is not None
-            base_state = base_root.add_state(self._unique("SharedState"))
-            derived_statechart = derived_class.add_statechart()
-            assert derived_statechart is not None
-            derived_root = derived_statechart.root_state
-            assert derived_root is not None
-            derived_state = derived_root.add_state(base_state.name)
-
-            assert derived_state.get_inherits_from() == base_state
+            assert derived_root.get_inherits_from() == base_root
         finally:
             package.delete_from_project()
 
@@ -420,43 +429,23 @@ class TestIRPStateIntegration:
             package.delete_from_project()
 
     def test_override_and_unoverride_inheritance(self, test_project: IRPProject) -> None:
-        package = test_project.add_package(self._unique("OverrideStatePkg"))
-        base_class = package.add_class(self._unique("OverrideBaseClass"))
-        derived_class = package.add_class(self._unique("OverrideDerivedClass"))
+        package, _, derived_root = self._create_inherited_root_state(test_project, "OverrideState")
         try:
-            derived_class.add_generalization(base_class)
-            base_statechart = base_class.add_statechart()
-            assert base_statechart is not None
-            base_root = base_statechart.root_state
-            assert base_root is not None
-            base_state = base_root.add_state(self._unique("OverriddenState"))
-            derived_statechart = derived_class.add_statechart()
-            assert derived_statechart is not None
-            derived_root = derived_statechart.root_state
-            assert derived_root is not None
-            derived_state = derived_root.add_state(base_state.name)
-            assert derived_state.is_overridden == 0
-
-            derived_state.override_inheritance()
-
-            assert derived_state.is_overridden == 1
-
-            derived_state.unoverride_inheritance()
-
-            assert derived_state.is_overridden == 0
+            assert derived_root.is_overridden == 0
+            # Both members are java-api-not-implemented on Rhapsody 10.03 (COM
+            # E_NOTIMPL + Java "Not implemented"), confirmed by a live probe.
+            with pytest.raises(NotImplementedError, match="overrideInheritance: Java API reports 'Not implemented'"):
+                derived_root.override_inheritance()
+            with pytest.raises(NotImplementedError, match="unoverrideInheritance: Java API reports 'Not implemented'"):
+                derived_root.unoverride_inheritance()
         finally:
             package.delete_from_project()
 
     def test_reset_entry_and_exit_action_inheritance(self, test_project: IRPProject) -> None:
-        package, _, _, root_state = self._create_statechart(test_project, "ResetInheritance")
+        package, _, derived_root = self._create_inherited_root_state(test_project, "ResetInheritance")
         try:
-            state = root_state.add_state(self._unique("ResetState"))
-
-            entry_result = state.reset_entry_action_inheritance()
-            exit_result = state.reset_exit_action_inheritance()
-
-            assert entry_result == state
-            assert exit_result == state
+            assert derived_root.reset_entry_action_inheritance() == derived_root
+            assert derived_root.reset_exit_action_inheritance() == derived_root
         finally:
             package.delete_from_project()
 

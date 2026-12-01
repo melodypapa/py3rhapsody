@@ -609,10 +609,18 @@ class IRPState(IRPStateVertex):
     def override_inheritance(self) -> None:
         """Breaks the inheritance relationship between this state and the base-class state.
 
+        Note: A Java API probe reports ``RhapsodyRuntimeException: Not implemented``
+        on Rhapsody 10.03, and the COM binding returns E_NOTIMPL on an inherited
+        state. The member is a no-dispatch stub recorded in
+        ``java_api_not_implemented``.
+
+        Raises:
+            NotImplementedError: Always; the Java API reports Not implemented.
+
         Reference:
             com.telelogic.rhapsody.core.IRPState::overrideInheritance()
         """
-        self.call_com(lambda: self._com.overrideInheritance())
+        raise NotImplementedError("overrideInheritance: Java API reports 'Not implemented'; see java_api_not_implemented.")
 
     def reset_entry_action_inheritance(self) -> IRPState:
         """Restores the entry action inheritance relationship with the base-class state.
@@ -667,13 +675,18 @@ class IRPState(IRPStateVertex):
     def unoverride_inheritance(self) -> None:
         """Restores the inheritance relationship with the base-class state.
 
-        This method restores the relationship that was severed with
-        ``override_inheritance``.
+        Note: A Java API probe reports ``RhapsodyRuntimeException: Not implemented``
+        on Rhapsody 10.03, and the COM binding returns E_NOTIMPL on an inherited
+        state. The member is a no-dispatch stub recorded in
+        ``java_api_not_implemented``.
+
+        Raises:
+            NotImplementedError: Always; the Java API reports Not implemented.
 
         Reference:
             com.telelogic.rhapsody.core.IRPState::unoverrideInheritance()
         """
-        self.call_com(lambda: self._com.unoverrideInheritance())
+        raise NotImplementedError("unoverrideInheritance: Java API reports 'Not implemented'; see java_api_not_implemented.")
 
 
 IRPModelElement.register_wrapper("State", IRPState)

@@ -6,26 +6,17 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_annotation import IRPAn
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 
-def _cast_requirement_dispatch(com_obj: object) -> object:
-    """Cast a generic pywin dispatch to the concrete requirement interface."""
-    try:
-        from win32com.client import CastTo, DispatchBaseClass
-    except ImportError:
-        return com_obj
-    if isinstance(com_obj, DispatchBaseClass):
-        return CastTo(com_obj, "IRPRequirement")
-    return com_obj
-
-
 class IRPRequirement(IRPAnnotation):
     """Wraps ``IRPRequirement``: represents a requirement in the model."""
 
-    # IRPRequirement property parity checklist:
-    # [x] requirement_id  [x] getter  [x] setter  [x] unit test  [ ] integration test
-    # [inherited] irp_annotation / irp_unit / irp_model_element methods
+    # Override the IRPAnnotation base value so IRPModelElement's constructor
+    # casts addNewAggr's generic dispatch to IRPRequirement, not IRPAnnotation
+    # (which hides requirementID).
+    _PYWIN_INTERFACE = "IRPRequirement"
 
-    def __init__(self, com_obj: object) -> None:
-        super().__init__(_cast_requirement_dispatch(com_obj))
+    # IRPRequirement property parity checklist:
+    # [x] requirement_id  [x] getter  [x] setter  [x] unit test  [x] integration test
+    # [inherited] irp_annotation / irp_unit / irp_model_element methods
 
     @property
     def requirement_id(self) -> str:
