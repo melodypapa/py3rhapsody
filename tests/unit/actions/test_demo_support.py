@@ -1,0 +1,153 @@
+"""Unit tests for demo scaffolding: runner, project lifecycle, and discovery."""
+
+from pathlib import Path
+from typing import cast
+from unittest.mock import MagicMock
+
+import pytest
+
+from rhapsody_cli.actions.demo.support import DEMO_ROOT, DemoRunner, cleanup_demo_project, find_java_toolchain, find_reporterplus_template, open_demo_project, print_summary
+from rhapsody_cli.application import RhapsodyApplication
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
+
+
+def test_runner_records_step_outcomes_and_results() -> None:
+    runner = DemoRunner("unit")
+    runner.expect_steps(2)
+
+    value = runner.step("First step", lambda: "car")
+    runner.record("first", value)
+    runner.skip("Second step", "not available")
+
+    summary = runner.summary()
+    assert summary["name"] == "unit"
+    assert summary["steps"] == ["OK   [1/2] First step"]
+    assert summary["results"] == {"first": "car"}
+    assert summary["skipped"] == ["SKIP [2/2] Second step: not available"]
+
+
+def test_runner_skip_advances_the_step_number() -> None:
+    runner = DemoRunner("unit")
+    runner.expect_steps(3)
+
+    runner.skip("Optional first step", "not installed")
+    runner.step("Next available step", lambda: None)
+
+    assert runner.summary()["skipped"] == ["SKIP [1/3] Optional first step: not installed"]
+    assert runner.summary()["steps"] == ["OK   [2/3] Next available step"]
+
+
+def test_runner_step_propagates_exceptions_without_recording_success() -> None:
+    runner = DemoRunner("unit")
+
+    def boom() -> object:
+        raise RuntimeError("com broke")
+
+    with pytest.raises(RuntimeError, match="com broke"):
+        runner.step("Boom", boom)
+
+    assert runner.summary()["steps"] == []
+
+
+def test_demo_root_is_under_system_temp() -> None:
+    assert DEMO_ROOT.name == "rhapsody-cli-demo"
+    assert Path(DEMO_ROOT.anchor) != Path(".")
+
+
+def test_open_and_cleanup_use_an_isolated_run_directory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("rhapsody_cli.actions.demo.support.DEMO_ROOT", tmp_path)
+    example_root = tmp_path / "model-elements"
+    example_root.mkdir()
+    sentinel = example_root / "do-not-delete.txt"
+    sentinel.write_text("user data", encoding="utf-8")
+
+    project = MagicMock()
+    app = MagicMock()
+    app.open_project.return_value = project
+    runner = DemoRunner("model-elements")
+    runner.expect_steps(1)
+
+    opened = open_demo_project(cast(RhapsodyApplication, app), runner, "model-elements")
+    run_dir = runner.project_directory
+    assert opened is project
+    assert run_dir is not None
+    assert run_dir.parent == example_root
+    assert run_dir.exists()
+    app.save_all.assert_called_once()
+
+    cleanup_demo_project(cast(RhapsodyApplication, app), opened, runner, keep=False)
+
+    assert not run_dir.exists()
+    assert sentinel.read_text(encoding="utf-8") == "user data"
+    project.close.assert_called_once()
+
+
+def test_cleanup_preserves_run_directory_when_close_fails(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("rhapsody_cli.actions.demo.support.DEMO_ROOT", tmp_path)
+    app = MagicMock()
+    project = MagicMock()
+    project.close.side_effect = RuntimeError("close failed")
+    runner = DemoRunner("unit")
+    run_dir = tmp_path / "unit" / "run"
+    run_dir.mkdir(parents=True)
+    runner.set_project_directory(run_dir)
+
+    with pytest.raises(RuntimeError, match="close failed"):
+        cleanup_demo_project(cast(RhapsodyApplication, app), cast(IRPProject, project), runner, keep=False)
+
+    assert run_dir.exists()
+
+
+def test_cleanup_reports_run_directory_removal_failure(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("rhapsody_cli.actions.demo.support.DEMO_ROOT", tmp_path)
+    app = MagicMock()
+    project = MagicMock()
+    runner = DemoRunner("unit")
+    run_dir = tmp_path / "unit" / "run"
+    run_dir.mkdir(parents=True)
+    runner.set_project_directory(run_dir)
+
+    def fail_removal(path: Path) -> None:
+        raise OSError("permission denied")
+
+    monkeypatch.setattr("rhapsody_cli.actions.demo.support.shutil.rmtree", fail_removal)
+
+    with pytest.raises(RuntimeError, match="failed to remove demo run directory"):
+        cleanup_demo_project(cast(RhapsodyApplication, app), cast(IRPProject, project), runner, keep=False)
+
+
+def test_find_reporterplus_template_honors_env_override(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    template = tmp_path / "Rhapsody HTML Exporter.tpl"
+    template.write_text("template", encoding="utf-8")
+    monkeypatch.setenv("RHAPSODY_REPORTERPLUS_TEMPLATES", str(tmp_path))
+
+    assert find_reporterplus_template() == template
+
+
+def test_find_java_toolchain_returns_none_without_jdk(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("RHAPSODY_DEMO_JDK", str(tmp_path))
+
+    assert find_java_toolchain() is None
+
+
+def test_find_java_toolchain_accepts_valid_override(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    java = tmp_path / "bin" / "java.exe"
+    java.parent.mkdir()
+    java.touch()
+    monkeypatch.setenv("RHAPSODY_DEMO_JDK", str(tmp_path))
+
+    assert find_java_toolchain() == tmp_path
+
+
+def test_print_summary_writes_steps_skips_and_results(capsys: pytest.CaptureFixture[str]) -> None:
+    runner = DemoRunner("unit")
+    runner.expect_steps(2)
+    runner.step("Only step", lambda: None)
+    runner.skip("Optional step", "not installed")
+    runner.record("answer", 42)
+    print_summary(runner.summary())
+
+    out = capsys.readouterr().out
+    assert "OK   [1/2] Only step" in out
+    assert "SKIP [2/2] Optional step: not installed" in out
+    assert "answer: 42" in out
