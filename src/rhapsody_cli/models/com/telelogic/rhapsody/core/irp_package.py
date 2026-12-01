@@ -1136,17 +1136,28 @@ class IRPPackage(IRPUnit):
     def add_instance_specification(self, name: str, classifier: IRPClassifier) -> IRPModelElement:
         """Add an instance specification for a classifier.
 
+        pywin32 does not expose ``addInstanceSpecification``. Live COM creates the
+        same element through the documented metaclass factory
+        ``addNewAggr("InstanceSpecification", name)`` and binds the classifier
+        through the ``classifier`` property, after which ``populateSlots`` yields
+        the classifier's attribute slots.
+
         Args:
             name: The name of the new instance specification.
             classifier: The classifier that the instance specification should instantiate.
 
-        Raises:
-            NotImplementedError: This Java API method is not exposed by pywin32.
+        Returns:
+            The created instance specification.
 
         Reference:
             com.telelogic.rhapsody.core.IRPPackage::addInstanceSpecification(java.lang.String name, com.telelogic.rhapsody.core.IRPClassifier classifier)
         """
-        raise NotImplementedError("addInstanceSpecification is not exposed in the Rhapsody COM automation type library.")
+        created = self.add_new_aggr("InstanceSpecification", name)
+        # addNewAggr returns an IRPModelElement-typed dispatch; the classifier
+        # property only exists on the specific IRPInstanceSpecification interface.
+        spec_com = self.cast_to_interface(created._com, "IRPInstanceSpecification")
+        self.set_com_property(spec_com, "classifier", classifier._com)
+        return created
 
     @property
     def instance_specifications(self) -> IRPCollection:
