@@ -1055,14 +1055,18 @@ def test_generated_get_nested_components() -> None:
     assert result is not None
 
 
-def test_generated_add_instance_specification_raises_not_implemented() -> None:
+def test_generated_add_instance_specification_creates_via_add_new_aggr() -> None:
     fake = make_fake_element("Package")
     classifier = make_fake_element("Class", properties={"name": "x"})
+    created = make_fake_element("InstanceSpecification", properties={"name": "Spec"})
+    fake.addNewAggr.return_value = created
 
-    with pytest.raises(NotImplementedError):
-        IRPPackage(fake).add_instance_specification("x", classifier)
+    result = IRPPackage(fake).add_instance_specification("Spec", classifier)
 
-    fake.addInstanceSpecification.assert_not_called()
+    fake.addNewAggr.assert_called_once_with("InstanceSpecification", "Spec")
+    assert created.classifier is classifier._com
+    assert result is not None
+    assert result.name == "Spec"
 
 
 def test_generated_get_instance_specifications() -> None:

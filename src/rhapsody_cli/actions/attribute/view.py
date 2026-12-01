@@ -8,6 +8,7 @@ from rhapsody_cli.actions.attribute.base import AbstractAttributeAction
 from rhapsody_cli.actions.support import write_text_file
 from rhapsody_cli.cli.formatters import OutputFormatter
 from rhapsody_cli.exceptions import CliExecutionError
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_attribute import IRPAttribute
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 logger = logging.getLogger(__name__)
@@ -97,20 +98,21 @@ class AttributeViewAction(AbstractAttributeAction):
 
         Normalizes boolean flags to int for clean JSON round-trip.
         """
-        attr_type = attribute.get_type()  # type: ignore[attr-defined]
-        type_name = cast(IRPModelElement, attr_type).name if attr_type is not None else ""
+        attr = cast(IRPAttribute, attribute)
+        attr_type = attr.type
+        type_name = attr_type.name if attr_type is not None else ""
         return {
-            "name": attribute.name,
-            "guid": attribute.guid,
-            "description": attribute.description,
+            "name": attr.name,
+            "guid": attr.guid,
+            "description": attr.description,
             "type": type_name,
-            "defaultValue": attribute.get_default_value(),  # type: ignore[attr-defined]
-            "multiplicity": attribute.multiplicity,  # type: ignore[attr-defined]
-            "isStatic": int(attribute.is_static),  # type: ignore[attr-defined]
-            "visibility": attribute.visibility,  # type: ignore[attr-defined]
-            "declaration": attribute.get_declaration(),  # type: ignore[attr-defined]
-            "metaClass": attribute.meta_class,
-            "fullPath": attribute.get_full_path_name(),
+            "defaultValue": attr.default_value,
+            "multiplicity": attr.multiplicity,
+            "isStatic": int(attr.is_static),
+            "visibility": attr.visibility,
+            "declaration": attr.declaration,
+            "metaClass": attr.meta_class,
+            "fullPath": attr.get_full_path_name(),
         }
 
     def _format_output(self, data: Dict[str, object], format_type: str) -> str:

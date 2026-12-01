@@ -501,8 +501,8 @@ class IRPDiagram(IRPUnit):
         Returns:
             An ``IRPCollection`` of the created file names (the COM retval).
             pywin32 packs the trailing out-parameter into the return tuple as
-            ``(file_names, image_maps)``; on a freshly exported diagram the
-            retval holds the file names and the out slot is empty.
+            ``(file_names, image_maps)``; live COM fills a NEW collection for
+            the maps, so ``diagram_map`` is rebound to that out collection.
 
         Raises:
             RhapsodyRuntimeException: If the operation fails.
@@ -513,10 +513,11 @@ class IRPDiagram(IRPUnit):
         """
         result = self.call_com(lambda: self._com.getPicturesWithImageMap(first_file_name, diagram_map._com))
         # pywin32 packs the trailing diagram-map out-parameter into the return
-        # tuple: (file-name collection, image-map collection). JavaDoc documents
-        # the retval as the created file names; live COM leaves the out slot
-        # empty on export, so the retval is the usable payload.
-        file_names, _image_maps = cast(Tuple[object, object], result)
+        # tuple: (file-name collection, image-map collection). Live COM fills a
+        # NEW collection rather than the caller's, so rebind the caller's wrapper
+        # to expose the IRPImageMap payload while returning the file names.
+        file_names, image_maps = cast(Tuple[object, object], result)
+        diagram_map._com = image_maps
         return IRPCollection(file_names)
 
     def is_open(self) -> int:

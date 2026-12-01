@@ -397,10 +397,10 @@ def test_diagram_get_pictures_with_image_map_passes_two_args_and_returns_file_na
 
 
 def test_diagram_get_pictures_with_image_map_returns_the_file_name_retval() -> None:
-    """Live COM: retval is the created file-name collection; the out slot stays empty."""
+    """Live COM: retval is the created file-name collection; the out slot carries the image maps."""
     fake = make_fake_element("ObjectModelDiagram")
     file_names = make_fake_collection([make_fake_element("String", properties={"name": "a.emf"})])
-    out_maps = make_fake_collection([])
+    out_maps = make_fake_collection([make_fake_element("ImageMap", properties={"name": "map1"})])
     fake.getPicturesWithImageMap.return_value = (file_names, out_maps)
     diagram = IRPDiagram(fake)
     caller_map_com = make_fake_collection([])
@@ -409,3 +409,19 @@ def test_diagram_get_pictures_with_image_map_returns_the_file_name_retval() -> N
 
     assert result._com is file_names
     assert len(result) == 1
+
+
+def test_diagram_get_pictures_with_image_map_publishes_out_maps_to_caller_collection() -> None:
+    """Live COM fills a NEW collection, so the wrapper must rebind the caller's wrapper."""
+    fake = make_fake_element("ObjectModelDiagram")
+    file_names = make_fake_collection([])
+    out_maps = make_fake_collection([make_fake_element("ImageMap", properties={"name": "map1"})])
+    fake.getPicturesWithImageMap.return_value = (file_names, out_maps)
+    diagram = IRPDiagram(fake)
+    diagram_map = IRPCollection(make_fake_collection([]))
+
+    result = diagram.get_pictures_with_image_map("output.emf", diagram_map)
+
+    assert result._com is file_names
+    assert diagram_map._com is out_maps
+    assert len(diagram_map) == 1
