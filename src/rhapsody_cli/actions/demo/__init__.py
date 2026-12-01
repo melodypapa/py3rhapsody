@@ -4,7 +4,8 @@ from typing import List
 
 from rhapsody_cli.actions.abstract_action import AbstractAction
 from rhapsody_cli.actions.demo.model_elements import ModelElementsDemoAction
+from rhapsody_cli.actions.demo.save_close import SaveCloseDemoAction
 
-DEMO_ACTIONS: List[AbstractAction] = [ModelElementsDemoAction()]
+DEMO_ACTIONS: List[AbstractAction] = [ModelElementsDemoAction(), SaveCloseDemoAction()]
 
 __all__ = ["DEMO_ACTIONS"]

@@ -98,6 +98,22 @@ def test_cleanup_preserves_run_directory_when_close_fails(tmp_path: Path, monkey
     assert run_dir.exists()
 
 
+def test_cleanup_skips_a_project_already_closed_by_the_demo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("rhapsody_cli.actions.demo.support.DEMO_ROOT", tmp_path)
+    app = MagicMock()
+    project = MagicMock()
+    runner = DemoRunner("unit")
+    run_dir = tmp_path / "unit" / "run"
+    run_dir.mkdir(parents=True)
+    runner.set_project_directory(run_dir)
+    runner.mark_project_closed()
+
+    cleanup_demo_project(cast(RhapsodyApplication, app), cast(IRPProject, project), runner, keep=True)
+
+    app.save_all.assert_not_called()
+    project.close.assert_not_called()
+
+
 def test_cleanup_reports_run_directory_removal_failure(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("rhapsody_cli.actions.demo.support.DEMO_ROOT", tmp_path)
     app = MagicMock()
