@@ -13,6 +13,7 @@ import pytest
 from pytest import Config, FixtureRequest
 
 from rhapsody_cli import RhapsodyApplication
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot import IRPInstanceSlot
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification import IRPInstanceSpecification
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
@@ -88,7 +89,7 @@ def _safe_cleanup_test_project(app: RhapsodyApplication, project_dir: Path) -> N
                 pass
 
 
-def reopen_project(app: RhapsodyApplication, project_path: str) -> IRPProject:
+def reopen_project(app: IRPApplication, project_path: str) -> IRPProject:
     """Open ``project_path`` after closing whatever project is active.
 
     Rhapsody faults with ``RPC_E_SERVERFAULT`` and shows a blocking modal
