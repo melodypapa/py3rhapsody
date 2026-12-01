@@ -1,6 +1,6 @@
 # Sync todo — `common`
 
-**7 classes** · ✅ 5 archived · ⚠️ 1 complete with deviation · ⬜ 1 open
+**7 classes** · ✅ 6 archived · ⚠️ 1 complete with deviation · ⬜ 0 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -26,7 +26,7 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 | 1 | `irp_sys_ml_port_api_report` | IRPSysMLPort | `rhapsody_cli/models/elements/common/model_other_model.py` | 3 | 7 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 2 | `irp_classifier_role_api_report` | IRPClassifierRole | `rhapsody_cli/models/elements/common/model_other_model.py` | 1 | 8 | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 3 | `irp_enumeration_literal_api_report` | IRPEnumerationLiteral | `rhapsody_cli/models/elements/common/model_misc.py` | 1 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 4 | `irp_constraint_api_report` | IRPConstraint | `rhapsody_cli/models/elements/common/model_misc.py` | 1 | 1 | 7/8 (①②③④⑥⑦⑧) | ⬜ open |
+| 4 | `irp_constraint_api_report` | IRPConstraint | `rhapsody_cli/models/elements/common/model_misc.py` | 1 | 1 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 5 | `irp_comment_api_report` | IRPComment | `rhapsody_cli/models/elements/common/model_misc.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 6 | `irp_type_remediation` | IRPType | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 | 7 | `irp_type_api_report` | IRPType | `models/elements/common/model_other_model.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
@@ -82,18 +82,18 @@ One row per sync run. A step is ticked only when its evidence lands; a row is ar
 </details>
 
 <details>
-<summary><code>irp_constraint_api_report</code> · IRPConstraint · 7/8 steps · ⬜ open</summary>
+<summary><code>irp_constraint_api_report</code> · IRPConstraint · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-27):** verify_sync passes; 7/8 steps complete. §5 stays open on the populated-getter blocker.
-- **Note:** usage 9 src / 8 test refs, 1 owned member. Split `IRPConstraint` into `irp_constraint.py`; `IRPComment` stays in `irp_misc.py`. JavaDoc `getConstraintsByMe` maps to the read-only pywin32 `constraintsByMe` property.
-- [x] ① §1
-- [x] ② §2 — canonical module `irp_constraint.py`; exports and direct imports updated
-- [x] ③ §3 — 0 actionable deviations after binding migration
-- [x] ④ §4 — 2 fake-COM unit tests, 100% statements/branches
-- [ ] ⑤ §5 — 1 integration test asserts the documented empty state; populated `constraints_by_me` fixture blocked (no documented API attaches an affected element), recorded as P0 in `index.md`
-- [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_constraint.md`
-- [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_constraint.rst` + toctree entry
-- [x] ⑧ §8 — validator 0 deviations; verify_sync + --strict-getters green; unit suite 2195 passed; skill harness 90 passed; mypy/ruff/black clean
+- **Status (2026-11-30):** all owned live cases pass; the populated getter is verified through the inherited JavaDoc `IRPAnnotation.addAnchor` relationship. The unrelated full integration-suite failures remain tracked separately; this row does not claim the full suite is green.
+- **Note:** one owned JavaDoc getter maps to the read-only pywin32 `constraintsByMe` property. `IRPConstraint` now extends `IRPAnnotation` and casts generic aggregates to `IRPConstraint` in its constructor through `_PYWIN_INTERFACE`; the getter calls the exact property without accessor-level casting.
+- [x] ① §1 — one owned getter tracked with a populated-state fixture row.
+- [x] ② §2 — canonical wrapper and mirrored test/doc paths confirmed.
+- [x] ③ §3 — JavaDoc package and `getConstraintsByMe()` contract matched to the read-only `constraintsByMe` property; inheritance and interface casting aligned; validator reports 0 actionable deviations.
+- [x] ④ §4 — 4 fake-COM unit tests; focused wrapper coverage 100% (10 statements, 0 branches); full unit suite 2727 passed.
+- [x] ⑤ §5 — focused Windows live run 2 passed / 0 failed / 0 skipped. The populated test creates a class, attaches it with inherited `add_anchor`, and asserts the exact class is returned; the empty-state case also passes.
+- [x] ⑥ §6 — `docs/requirements/com/telelogic/rhapsody/core/irp_constraint.md` updated for `IRPAnnotation` inheritance and the live fixture.
+- [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_constraint.rst` updated for inherited anchor operations and the getter.
+- [x] ⑧ §8 — validator 0 actionable; `verify_sync` and `--strict-getters` pass; getter matrix/diff regenerated; skill harness 90 passed; full unit suite 2727 passed; focused coverage 100% (10 statements, 0 branches); Ruff, Black, and mypy pass; targeted Sphinx page build succeeds. The post-change full-suite prefix confirms 347 passed / 13 skipped / 7 unrelated `IRPImageMap` failures; the unbounded run's JPype/COM crash is a separate suite-wide issue, not a target failure. The full suite is not claimed green.
 
 </details>
 

@@ -383,12 +383,13 @@ def test_boolean_state_methods_use_catalog_member(method_name: str) -> None:
     assert result == 1
 
 
-def test_override_inheritance_calls_com() -> None:
+def test_override_inheritance_is_java_api_not_implemented_stub() -> None:
     fake = make_fake_element("State")
 
-    IRPState(fake).override_inheritance()
+    with pytest.raises(NotImplementedError, match="Java API reports 'Not implemented'"):
+        IRPState(fake).override_inheritance()
 
-    fake.overrideInheritance.assert_called_once_with()
+    fake.overrideInheritance.assert_not_called()
 
 
 def test_reset_entry_action_inheritance_wraps_returned_state() -> None:
@@ -429,9 +430,10 @@ def test_set_static_reaction_passes_all_arguments() -> None:
     fake.setStaticReaction.assert_called_once_with("ev", "[g]", "act")
 
 
-def test_unoverride_inheritance_calls_com() -> None:
+def test_unoverride_inheritance_is_java_api_not_implemented_stub() -> None:
     fake = make_fake_element("State")
 
-    IRPState(fake).unoverride_inheritance()
+    with pytest.raises(NotImplementedError, match="unoverrideInheritance: Java API reports 'Not implemented'"):
+        IRPState(fake).unoverride_inheritance()
 
-    fake.unoverrideInheritance.assert_called_once_with()
+    fake.unoverrideInheritance.assert_not_called()

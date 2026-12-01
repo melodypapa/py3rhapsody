@@ -9,14 +9,14 @@ Execution ledger for the 127 committed interface reports under `docs/reports/<ja
 | Interfaces with a committed API report | 127 |
 | Group files | 16 |
 | Rows tracked | 144 |
-| Rows archived | 91 |
+| Rows archived | 92 |
 | Rows complete with deviation | 24 |
-| Rows open | 20 |
+| Rows open | 19 |
 | Rows blocked | 2 |
 | Rows superseded/evidence-only (retained for audit) | 7 |
-| Step checks ticked | 1075 / 1152 |
+| Step checks ticked | 1076 / 1152 |
 | NotImplementedError evidence rows | 85 |
-| P0 blocker rows | 91 (58 interfaces) |
+| P0 blocker rows | 90 (57 interfaces) |
 | `verify_sync.py` sweep | 127 / 127 interfaces pass (2026-11-30) |
 ## Contents
 
@@ -40,7 +40,7 @@ their legacy category by class name. All 144 tracked rows are preserved.
 | [Group-activity.md](Group-activity.md) | `activity` | 12 | ✅ 9 archived · ⚠️ 1 complete with deviation · ⚠️ 2 blocked |
 | [Group-application.md](Group-application.md) | `application` | 1 | ✅ all archived |
 | [Group-classifiers.md](Group-classifiers.md) | `classifiers` | 14 | ✅ 11 archived · ⚠️ 3 complete with deviation |
-| [Group-common.md](Group-common.md) | `common` | 7 | ✅ 5 archived · ⚠️ 1 complete with deviation · ⬜ 1 open |
+| [Group-common.md](Group-common.md) | `common` | 7 | ✅ 6 archived · ⚠️ 1 complete with deviation |
 | [Group-containment.md](Group-containment.md) | `containment` | 11 | ✅ 8 archived · ✅ 1 evidenced · ✅ 2 superseded |
 | [Group-core.md](Group-core.md) | `core` | 7 | ✅ all archived |
 | [Group-diagrams.md](Group-diagrams.md) | `diagrams` | 12 | ✅ all archived |
@@ -56,14 +56,14 @@ their legacy category by class name. All 144 tracked rows are preserved.
 
 ### Progress
 
-- Progress (2026-11-30): **91 archived / 144 rows**, 24 complete with deviation, 20 open, 2 blocked, and 7 superseded/evidence-only rows retained for audit.
-- All 20 open rows are blocked on §5 live execution: 19 `support` rows have no obtainable live fixture, and 1 `common` row awaits a live case; the 2 `activity` rows carry recorded `⚠️ blocker` status.
+- Progress (2026-11-30): **92 archived / 144 rows**, 24 complete with deviation, 19 open, 2 blocked, and 7 superseded/evidence-only rows retained for audit.
+- All 19 open rows are blocked on §5 live fixtures in `support`; `IRPConstraint` is archived after populated getter verification. The 2 `activity` rows carry recorded `⚠️ blocker` status.
 - Every one of the 127 committed interface reports passes `verify_sync.py` (sweep 2026-11-30); no API-level work remains queued.
 - The statemachine, requirements, classifiers, support, templates, variables, diagrams, graphics, interactions, and relations batches landed through the merged feature branches recorded in the history below.
 ## Resume rule
 
 1. API-level sync is complete for every committed interface report; only §5 live execution remains open.
-2. The 20 open rows are the 19 `support` rows (no live fixture) plus one `common` row; the 2 `activity` blocker rows need the recorded live fixture before they can be re-run.
+2. The 19 open rows are the `support` rows (no live fixture); `IRPConstraint` is archived. The 2 `activity` blocker rows need the recorded live fixture before they can be re-run.
 3. Re-run `validate_interface.py <interface> --source authority` and `verify_sync.py <interface> --strict-getters` before changing any row.
 4. Execute SKILL.md §1–§8 for a row only when new evidence lands, and tick a step in the same response as that evidence.
 5. Mark the row archived only after its commit exists, all eight steps are ticked, and the live run passed.
@@ -130,6 +130,13 @@ their legacy category by class name. All 144 tracked rows are preserved.
   `models/support/` location before any move.
 - **Termination (pending):** IRPApplication Step 8 and the `core` remediation rows are archived; the remaining remediation rows in other category files are still open. After all of them archive, remove the deprecated `_get_method_or_property` / `_set_method_or_property` definitions from `ComHelper` in `src/rhapsody_cli/models/core.py`, drop legacy notes from `AGENTS.md`, `docs/CODE_GUIDELINES.md`, and the sync skill, and confirm `grep -rn "_method_or_property" src/ --include='*.py'` finds no definitions or call sites.
 ## History
+
+### 2026-11-30 — IRPConstraint populated-getter evidence
+
+- Resolved the `constraints_by_me` populated-fixture blocker: JavaDoc documents `IRPConstraint` as an `IRPAnnotation`, and inherited `addAnchor(target)` supplies the relationship. A real class anchored to a real constraint is returned by the getter; the resolved P0 row was removed.
+- Aligned the Python wrapper MRO with JavaDoc (`IRPConstraint` now extends `IRPAnnotation`) and moved the COM interface cast to the declarative `_PYWIN_INTERFACE` constructor path; the getter uses the exact catalog property without accessor-level casting.
+- Evidence: focused fake-COM tests 4 passed; unit coverage 100% (10 statements, 0 branches); full unit suite 2727 passed; focused live integration 2 passed / 0 failed / 0 skipped; validator, `verify_sync.py --strict-getters`, Sphinx target build, Ruff, Black, and mypy pass. Archived. The full integration suite remains not-green due to unrelated `IRPImageMap` failures and the separately investigated JPype/COM worker-thread crash; no overall suite-green claim is made.
+- The full integration baseline still has seven unrelated `IRPImageMap` failures and the separately investigated JPype/COM worker-thread crash.
 
 ### 2026-11-24 — Bulk Java-package move
 
@@ -301,6 +308,8 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 | IRPProject | `set_global_configuration` | `setGlobalConfiguration` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPProject | `set_resolve_on_demand` | `setResolveOnDemand` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPState | `create_sub_statechart` | `createSubStatechart` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
+| IRPState | `override_inheritance` | `overrideInheritance` | java-api-not-implemented | Live probe (2026-12-01): COM E_NOTIMPL on an inherited state and Java `RhapsodyRuntimeException: Not implemented` agree; recorded in `java_api_not_implemented`, report status `JAVA_API_NOT_IMPLEMENTED`, asserted in unit and integration layers. | — |
+| IRPState | `unoverride_inheritance` | `unoverrideInheritance` | java-api-not-implemented | Live probe (2026-12-01): COM E_NOTIMPL on an inherited state and Java `RhapsodyRuntimeException: Not implemented` agree; recorded in `java_api_not_implemented`, report status `JAVA_API_NOT_IMPLEMENTED`, asserted in unit and integration layers. | — |
 | IRPStatechart | `add_new_accept_event_action` | `addNewAcceptEventAction` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPStatechart | `add_new_accept_time_event` | `addNewAcceptTimeEvent` | not-exposed | Absent from the catalog; listed in `documented_unavailable`. | — |
 | IRPStatechart | `open_diagram_view` | `OpenDiagramView` | runtime-stub | The pywin32 catalog exposes `OpenDiagramView`, but the documented call is scoped to the Rhapsody-Eclipse host and is ineffective in standalone automation; the wrapper raises before COM dispatch (group row decision recorded 2026-11-29). | 2026-11-29 |
@@ -432,7 +441,6 @@ open until the live behavior is resolved.
 | IRPConfiguration | `add_to_instrumentation_scope` | 2026-11-30 live probe: the catalog call returns void but does not change `getInstrumentationScope()` (COM 0 -> 0, Java API 0 -> 0), while `addPackageToInstrumentationScope` populates it. Server-side no-op, not a binding defect; exact catalog binding retained and tracked in issue #202. |
 | IRPProject | `nodes` | `nodes` is inherited from `IRPPackage`; the project root rejects both `addNode(name)` and `addNewAggr("Node", name)`, and a nested-package node is not returned by `project.nodes`. No populated project-root fixture is available. |
 | IRPUseCase | `is_behavior_overriden` | Runtime stub (user approved 2026-11-25): setter faults live; see the NotImplementedError evidence ledger. |
-| IRPConstraint | `constraints_by_me` | JavaDoc exposes only getConstraintsByMe; the COM property is read-only and no documented API attaches an affected element, so only the empty collection is observable. |
 | IRPClassifierRole | `referenced_sequence_diagram` | JavaDoc exposes the getter/setter pair, but a real sequence diagram cannot be attached to a classifier role in the live project; only the documented empty state (`None`) is observable. The test `test_referenced_sequence_diagram_unset_returns_none` asserts that empty state; the exact COM binding is retained and the populated getter remains unresolved, tracked in issue #202. |
 | IRPTemplateParameter | `parameter_kind` setter | User-approved live skip (2026-11-30): the exact pywin32 `parameterKind` property setter accepts a value but leaves the getter unchanged on this build (probed class/type/value/instance/Class/Type/Value/model); the getter is live-verified via `setClassType()` and the setter is unit-covered. Exact catalog binding retained; tracked in issue #202. |
 ## Evidence notes

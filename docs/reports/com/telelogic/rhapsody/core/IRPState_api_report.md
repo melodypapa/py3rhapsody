@@ -72,7 +72,7 @@
 | its_statechart (property) -> itsStatechart | getItsStatechart (method) | itsStatechart (property) | MATCH | — |
 | its_swimlane (property) -> itsSwimlane | getItsSwimlane (method); setItsSwimlane (method) | itsSwimlane (property) | MATCH | — |
 | nested_statechart (property) -> nestedStatechart | getNestedStatechart (method) | nestedStatechart (property) | MATCH | — |
-| override_inheritance() -> overrideInheritance | overrideInheritance (method) | overrideInheritance (method) | MATCH | — |
+| override_inheritance() -> overrideInheritance | overrideInheritance (method) | overrideInheritance (method) | JAVA_API_NOT_IMPLEMENTED | Java API reports 'Not implemented'; NotImplementedError stub. |
 | reference_to_activity (property) -> referenceToActivity | getReferenceToActivity (method); setReferenceToActivity (method) | referenceToActivity (property) | MATCH | — |
 | reset_entry_action_inheritance() -> resetEntryActionInheritance | resetEntryActionInheritance (method) | resetEntryActionInheritance (method) | MATCH | — |
 | reset_exit_action_inheritance() -> resetExitActionInheritance | resetExitActionInheritance (method) | resetExitActionInheritance (method) | MATCH | — |
@@ -80,7 +80,7 @@
 | set_static_reaction() -> setStaticReaction | setStaticReaction (method) | setStaticReaction (method) | MATCH | — |
 | state_type (property) -> stateType | getStateType (method); setStateType (method) | stateType (property) | MATCH | — |
 | sub_state_vertices (property) -> subStateVertices | getSubStateVertices (method) | subStateVertices (property) | MATCH | — |
-| unoverride_inheritance() -> unoverrideInheritance | unoverrideInheritance (method) | unoverrideInheritance (method) | MATCH | — |
+| unoverride_inheritance() -> unoverrideInheritance | unoverrideInheritance (method) | unoverrideInheritance (method) | JAVA_API_NOT_IMPLEMENTED | Java API reports 'Not implemented'; NotImplementedError stub. |
 
 </details>
 

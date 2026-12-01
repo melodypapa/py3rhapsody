@@ -78,3 +78,8 @@ def test_requirement_is_registered_for_meta_class_requirement() -> None:
     wrapped = IRPModelElement.wrap(fake)
 
     assert isinstance(wrapped, IRPRequirement)
+
+
+def test_requirement_declares_exact_pywin_interface() -> None:
+    """The IRPAnnotation base would re-cast the dispatch down and hide requirementID."""
+    assert IRPRequirement._PYWIN_INTERFACE == "IRPRequirement"

@@ -9,13 +9,14 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 class IRPRequirement(IRPAnnotation):
     """Wraps ``IRPRequirement``: represents a requirement in the model."""
 
-    # IRPRequirement property parity checklist:
-    # [x] requirement_id  [x] getter  [x] setter  [x] unit test  [ ] integration test
-    # [inherited] irp_annotation / irp_unit / irp_model_element methods
-
-    # addNewAggr returns a generic IRPModelElement-typed dispatch; casting to
-    # this interface is applied once by IRPModelElement.__init__.
+    # Override the IRPAnnotation base value so IRPModelElement's constructor
+    # casts addNewAggr's generic dispatch to IRPRequirement, not IRPAnnotation
+    # (which hides requirementID).
     _PYWIN_INTERFACE = "IRPRequirement"
+
+    # IRPRequirement property parity checklist:
+    # [x] requirement_id  [x] getter  [x] setter  [x] unit test  [x] integration test
+    # [inherited] irp_annotation / irp_unit / irp_model_element methods
 
     @property
     def requirement_id(self) -> str:
