@@ -57,6 +57,6 @@ class ModelElementsDemoAction(SessionAwareAction):
 
     def execute(self, args: argparse.Namespace) -> None:
         """Check the session, connect, run the example, and print its summary."""
-        SessionAwareAction.execute(self, args)
+        self.validate_session()
         app = RhapsodyApplication.connect()
         print_summary(run(app, keep=args.keep))
