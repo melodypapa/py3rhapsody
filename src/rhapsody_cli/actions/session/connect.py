@@ -58,16 +58,9 @@ class ConnectAction(RootCommandAction):
             show_gui = not effective_no_gui
             app = RhapsodyApplication.connect(attach_only=effective_attach_only, show_gui=show_gui, launch_only=launch_only)
 
-            # Determine instance type
-            # If attach_only succeeded, we attached; otherwise we launched
-            instance_type = "attached" if effective_attach_only else "launched"
-
-            # If not attach_only, we need to check if we actually attached or launched
-            # by checking if a session already existed before connect
-            if not effective_attach_only and existing_session is None:
-                # First connection attempt - connect() tries attach first, then launches
-                # We can't easily distinguish, but this is a reasonable heuristic
-                instance_type = "launched"  # Assume launched if first connect
+            # Record how this process actually reached Rhapsody: connect() tries
+            # to attach first unless launch_only was requested.
+            instance_type = "attached" if app.connected_via_attach else "launched"
 
             # Record the connection string for diagnostics (best-effort;
             # older builds may not expose it).

@@ -40,7 +40,9 @@ class ExportAction(RootCommandAction, AbstractPackageAction):
             )
         try:
             app = self._connect_app()
-            package = self._resolve_and_validate_package(args.path)
+            # With no --path the export targets the project root, which is an
+            # IRPProject rather than an IRPPackage (parity with import).
+            package = self._get_active_root() if not args.path else self._resolve_and_validate_package(args.path)
             exporter = RhapsodyExporter(app=app)
             data = exporter.export(package)
             yaml_io = RhapsodyYaml()

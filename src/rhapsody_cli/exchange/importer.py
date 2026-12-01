@@ -224,7 +224,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             data_type = cast(str, spec["data_type"])
             classifier = self.resolve_classifier(data_type)
             if classifier is not None:
-                arg.set_type(classifier)  # type: ignore[attr-defined]
+                arg.type = classifier  # type: ignore[attr-defined]
             else:
                 self._warn(
                     "Cannot resolve data_type '%s' for argument '%s'",
@@ -243,7 +243,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             data_type = cast(str, spec["data_type"])
             classifier = self.resolve_classifier(data_type)
             if classifier is not None:
-                attr.set_type(classifier)  # type: ignore[attr-defined]
+                attr.type = classifier  # type: ignore[attr-defined]
             else:
                 self._warn(
                     "Cannot resolve data_type '%s' for attribute '%s'",
@@ -271,7 +271,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             classifier_name = cast(str, spec["classifier"])
             classifier = self.resolve_classifier(classifier_name)
             if classifier is not None:
-                obj.set_classifier(classifier)  # type: ignore[attr-defined]
+                obj.of_class = classifier  # type: ignore[attr-defined]
             else:
                 self._warn(
                     "Cannot resolve classifier '%s' for object '%s'",
@@ -348,7 +348,10 @@ class RhapsodyImporter(RhapsodyModelHelper):
         if "role" in spec:
             relation.relation_role_name = cast(str, spec["role"])  # type: ignore[attr-defined]
         if "visibility" in spec:
-            relation.set_visibility(cast(str, spec["visibility"]))  # type: ignore[attr-defined]
+            self._warn(
+                "pywin32 exposes IRPRelation.visibility read-only; skipped visibility for relation '%s'",
+                relation.name,
+            )
 
     def _apply_port_extras(self, port: IRPModelElement, spec: Dict[str, object]) -> None:
         """Apply Port-specific fields: is_behavioral, is_reversed, contract, provided/required_interfaces."""
@@ -394,7 +397,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             base_event_name = cast(str, spec["base_event"])
             target = self.resolve_classifier(base_event_name)
             if target is not None:
-                event.set_base_event(target)  # type: ignore[attr-defined]
+                event.base_event = target  # type: ignore[attr-defined]
             else:
                 self._warn(
                     "Cannot resolve base_event '%s' for event '%s'",
@@ -405,7 +408,7 @@ class RhapsodyImporter(RhapsodyModelHelper):
             super_event_name = cast(str, spec["super_event"])
             target = self.resolve_classifier(super_event_name)
             if target is not None:
-                event.set_super_event(target)  # type: ignore[attr-defined]
+                event.super_event = target  # type: ignore[attr-defined]
             else:
                 self._warn(
                     "Cannot resolve super_event '%s' for event '%s'",
@@ -432,4 +435,4 @@ class RhapsodyImporter(RhapsodyModelHelper):
         if "requirement_id" in spec:
             requirement.requirement_id = cast(str, spec["requirement_id"])  # type: ignore[attr-defined]
         if "body" in spec:
-            requirement.set_body(cast(str, spec["body"]))  # type: ignore[attr-defined]
+            requirement.body = cast(str, spec["body"])  # type: ignore[attr-defined]

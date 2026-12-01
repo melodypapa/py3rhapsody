@@ -131,39 +131,6 @@ class ComHelper:
         return com_obj
 
     @classmethod
-    def _get_method_or_property(cls, com_obj: object, method_name: str, prop_name: str) -> Any:
-        """Read a value from ``com_obj``, preferring the Java-style method.
-
-        Some Rhapsody COM automation Prog IDs (e.g. the Java-mirroring
-        ``Rhapsody.Application``) expose model element attributes as methods
-        (``getName()``, ``getGUID()``, ...), while others (e.g.
-        ``Rhapsody2.Application.1``) expose the same data as bare COM
-        properties (``name``, ``GUID``, ...). Prefer the method when present,
-        and fall back to the bare property otherwise.
-
-        Returns ``Any`` because COM property values are dynamically typed.
-
-        .. deprecated::
-            Legacy dual-binding probe. Synced wrappers call exactly one
-            pywin32-exposed member via :meth:`call_com` / :meth:`get_com_property`.
-        """
-        if hasattr(com_obj, method_name):
-            return cls.call_com(lambda: getattr(com_obj, method_name)())
-        return cls.call_com(lambda: getattr(com_obj, prop_name))
-
-    @classmethod
-    def _set_method_or_property(cls, com_obj: object, method_name: str, prop_name: str, value: object) -> None:
-        """Write a value to ``com_obj``, preferring the Java-style setter method.
-
-        .. deprecated::
-            Legacy dual-binding probe. Synced wrappers use :meth:`set_com_property`.
-        """
-        if hasattr(com_obj, method_name):
-            cls.call_com(lambda: getattr(com_obj, method_name)(value))
-        else:
-            cls.call_com(lambda: setattr(com_obj, prop_name, value))
-
-    @classmethod
     def get_com_property(cls, com_obj: object, prop_name: str) -> Any:
         """Read one pywin32-exposed COM property (authoritative name; no fallback).
 
