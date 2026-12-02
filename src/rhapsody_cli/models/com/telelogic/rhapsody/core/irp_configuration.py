@@ -66,14 +66,18 @@ class IRPConfiguration(IRPUnit):
     # [inherited] irp_unit / irp_model_element methods (covered by rp_unit / rp_model_element checklists)
     # No deprecated IRPConfiguration methods.
 
-    def add_initial_instance(self, instance: IRPInstance) -> None:
+    def add_initial_instance(self, instance: IRPModelElement) -> None:
         """Adds an initial instance to the configuration.
 
+        The COM member accepts any model element; the getting-started guide
+        passes an ``IRPClass`` to instantiate objects of that class from the
+        generated main function.
+
         Args:
-            instance: The instance to add.
+            instance: The instance (or class) to add.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPConfiguration::addInitialInstance(IRPInstance instance)
+            com.telelogic.rhapsody.core.IRPConfiguration::addInitialInstance(newVal)
         """
         self.call_com(lambda: self._com.addInitialInstance(instance._com))
 

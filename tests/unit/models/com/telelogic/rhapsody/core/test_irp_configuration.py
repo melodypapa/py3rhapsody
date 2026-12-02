@@ -2,7 +2,7 @@
 
 import pytest
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPComponent, IRPConfiguration, IRPInstance, IRPUnit
+from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPClass, IRPComponent, IRPConfiguration, IRPInstance, IRPUnit
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
@@ -196,6 +196,16 @@ def test_add_initial_instance() -> None:
     fake.addInitialInstance.return_value = None
     coll.add_initial_instance(instance)
     fake.addInitialInstance.assert_called_once_with(instance._com)
+
+
+def test_configuration_add_initial_instance_accepts_classifier_forwarder() -> None:
+    writer_com = make_fake_element("Class")
+    fake = make_fake_element("Configuration")
+    configuration = IRPConfiguration(fake)
+
+    configuration.add_initial_instance(IRPClass(writer_com))
+
+    fake.addInitialInstance.assert_called_once_with(writer_com)
 
 
 def test_add_package_to_instrumentation_scope() -> None:
