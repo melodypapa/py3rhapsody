@@ -24,11 +24,10 @@ class IRPVariable(IRPUnit):
     # [x] add_element_default_value  [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] add_string_default_value  [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] get_declaration  [x] impl  [x] docstring  [x] unit test  [x] integration test
-    # [x] get_default_value  [x] impl  [x] docstring  [x] unit test  [x] integration test
+    # [x] default_value (property)  [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] get_type  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] get_value_specifications  [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] set_declaration  [x] impl  [x] docstring  [x] unit test  [x] integration test
-    # [x] set_default_value  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [x] set_type  [x] impl  [x] docstring  [x] unit test  [ ] integration test
     # [x] set_type_declaration  [x] impl  [x] docstring  [x] unit test  [x] integration test
     # [inherited] irp_unit / irp_model_element methods (covered by rp_unit / rp_model_element checklists)
@@ -73,16 +72,29 @@ class IRPVariable(IRPUnit):
         """
         return str(self._get_method_or_property(self._com, "getDeclaration", "declaration"))
 
-    def get_default_value(self) -> str:
+    @property
+    def default_value(self) -> str:
         """Returns the default value that was set for the variable.
 
         Returns:
             The default value as a string.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPVariable::getDefaultValue()
+            com.telelogic.rhapsody.core.IRPVariable::defaultValue
         """
-        return str(self._get_method_or_property(self._com, "getDefaultValue", "defaultValue"))
+        return str(self.get_com_property(self._com, "defaultValue"))
+
+    @default_value.setter
+    def default_value(self, default_value: str) -> None:
+        """Sets a new default value for the variable.
+
+        Args:
+            default_value: The new default value.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPVariable::defaultValue
+        """
+        self.set_com_property(self._com, "defaultValue", default_value)
 
     def get_type(self) -> "IRPClassifier":
         """Returns the type of the variable.
@@ -117,17 +129,6 @@ class IRPVariable(IRPUnit):
         """
         self._set_method_or_property(self._com, "setDeclaration", "declaration", declaration)
 
-    def set_default_value(self, default_value: str) -> None:
-        """Sets a new default value for the variable.
-
-        Args:
-            default_value: The new default value.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPVariable::setDefaultValue(java.lang.String defaultValue)
-        """
-        self._set_method_or_property(self._com, "setDefaultValue", "defaultValue", default_value)
-
     def set_type(self, type_: IRPClassifier) -> None:
         """Sets the type of the variable.
 
@@ -148,10 +149,7 @@ class IRPVariable(IRPUnit):
         Reference:
             com.telelogic.rhapsody.core.IRPVariable::setTypeDeclaration(java.lang.String newVal)
         """
-        # TODO: Under Rhapsody2.Application.1 the 'typeDeclaration' property is not settable (or the
-        # 'setTypeDeclaration' method is absent), so this silently no-ops. Persist the type declaration
-        # via the metatype property system in a future Rhapsody build.
-        self._set_method_or_property(self._com, "setTypeDeclaration", "typeDeclaration", new_val)
+        self.call_com(lambda: self._com.setTypeDeclaration(new_val))
 
 
 IRPModelElement.register_wrapper("Variable", IRPVariable)

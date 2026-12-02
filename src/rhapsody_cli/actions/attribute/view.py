@@ -104,7 +104,7 @@ class AttributeViewAction(AbstractAttributeAction):
             "guid": attribute.guid,
             "description": attribute.description,
             "type": type_name,
-            "defaultValue": attribute.get_default_value(),  # type: ignore[attr-defined]
+            "defaultValue": attribute.default_value,  # type: ignore[attr-defined]
             "multiplicity": attribute.multiplicity,  # type: ignore[attr-defined]
             "isStatic": int(attribute.is_static),  # type: ignore[attr-defined]
             "visibility": attribute.visibility,  # type: ignore[attr-defined]

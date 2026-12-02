@@ -49,11 +49,11 @@ def test_variable_get_declaration_delegates_to_com() -> None:
     assert variable.get_declaration() == "int*"
 
 
-def test_variable_get_default_value_delegates_to_com() -> None:
-    fake = make_fake_element("Variable", getDefaultValue="0")
+def test_variable_default_value_property_reads_com_property() -> None:
+    fake = make_fake_element("Variable", properties={"defaultValue": "0"})
     variable = IRPVariable(fake)
 
-    assert variable.get_default_value() == "0"
+    assert variable.default_value == "0"
 
 
 def test_variable_get_type_wraps_result() -> None:
@@ -87,13 +87,13 @@ def test_variable_set_declaration_delegates_to_com() -> None:
     fake.setDeclaration.assert_called_once_with("int*")
 
 
-def test_variable_set_default_value_delegates_to_com() -> None:
+def test_variable_default_value_property_writes_com_property() -> None:
     fake = make_fake_element("Variable")
     variable = IRPVariable(fake)
 
-    variable.set_default_value("42")
+    variable.default_value = "42"
 
-    fake.setDefaultValue.assert_called_once_with("42")
+    assert fake.defaultValue == "42"
 
 
 def test_variable_set_type_delegates_to_com() -> None:
@@ -118,6 +118,15 @@ def test_variable_set_type_declaration_delegates_to_com() -> None:
 # =============================================================================
 # IRPAttribute tests
 # =============================================================================
+
+
+def test_attribute_inherits_default_value_property() -> None:
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_attribute import IRPAttribute
+
+    fake = make_fake_element("Attribute", properties={"defaultValue": "true"})
+    attribute = IRPAttribute(fake)
+
+    assert attribute.default_value == "true"
 
 
 def test_attribute_get_is_constant_returns_int() -> None:
