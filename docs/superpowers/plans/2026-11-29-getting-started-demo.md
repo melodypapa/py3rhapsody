@@ -2253,8 +2253,8 @@ def test_statechart_example(demo_app) -> None:
 
 **Interfaces (consumes):** `IRPClass`/`IRPClassifier`: `add_generalization`, `add_superclass`, `generalizations`, `delete_generalization`, `base_classifiers`, `delete_superclass`, `derived_classifiers`, `find_derived_classifier`, `find_base_classifier`, `find_generalization`; `IRPGeneralization.base_class`; `add_attribute`, `attributes`, `find_attribute`, `delete_attribute`, `get_attributes_including_bases()`; `IRPAttribute.visibility`/`is_constant`/`is_static`/`is_reference` properties; `add_operation`, `add_triggered_operation`, `add_destructor`, `add_constructor`, `operations`, `IRPOperation.is_trigger`/`is_ctor`/`is_dtor`/`is_final`/`body`/`returns`/`visibility`; `delete_destructor`, `delete_operation`.
 
-- [ ] **Step 1: Failing unit test** — registration + listing only, `tests/unit/actions/test_demo_class_demo.py`.
-- [ ] **Step 2: Implement** — `src/rhapsody_cli/actions/demo/class_demo.py`. The runner mirrors the PDF `ClassDemo` sequence step by step (~120 lines; each PDF "System.out.println" checkpoint becomes a `runner.record`):
+- [x] **Step 1: Failing unit test** — registration + listing only, `tests/unit/actions/test_demo_class_demo.py`.
+- [x] **Step 2: Implement** — `src/rhapsody_cli/actions/demo/class_demo.py`. The runner mirrors the PDF `ClassDemo` sequence step by step (~120 lines; each PDF "System.out.println" checkpoint becomes a `runner.record`):
 
 ```python
 """``rhapsody-cli demo class-demo`` — PDF sections 22-39 (ClassDemo).
@@ -2404,7 +2404,7 @@ class ClassDemoDemoAction(SessionAwareAction):
 
     def init_arguments(self, sub_parser: "argparse._SubParsersAction[argparse.ArgumentParser]") -> None:
         """Register the subcommand and its --keep flag."""
-        parser = sub_parser.add_parser("class-demo", help="PDF section 18: classes, attributes, operations walkthrough")
+        parser = sub_parser.add_parser("class-demo", help="PDF section 22: classes, attributes, operations walkthrough")
         parser.add_argument("--keep", action="store_true", help="Keep the throwaway project files")
 
     def execute(self, args: argparse.Namespace) -> None:
@@ -2416,9 +2416,9 @@ class ClassDemoDemoAction(SessionAwareAction):
 
 (Details: `kinds: Dict[str, str] = {}` — typed, no `Any`; `IRPAttribute.is_constant` getter returns `int` per wrapper; set with `True` as the setter accepts `bool` — verify against the wrapper setter signature `is_constant(self, is_constant: bool)`; `camera.operations` re-read after deletes as the PDF does. If `set_resolution.is_final = True` fails type check against an `int`-typed setter, use `1` — match the wrapper's declared setter type.)
 
-- [ ] **Step 3: Finalize `__init__.py`** to the canonical Task 3 listing (11 actions) and **remove the two skips** in `tests/unit/commands/test_demo_command.py`.
+- [x] **Step 3: Finalize `__init__.py`** to the canonical Task 3 listing (11 actions) and **remove the two skips** in `tests/unit/commands/test_demo_command.py`.
 
-- [ ] **Step 4: Integration test** — `tests/integration/getting_started/test_class_demo.py`:
+- [x] **Step 4: Integration test** — `tests/integration/getting_started/test_class_demo.py`:
 
 ```python
 """Integration: demo class-demo reproduces PDF ClassDemo live."""
@@ -2440,14 +2440,16 @@ def test_class_demo_example(demo_app) -> None:
     assert summary["results"]["attribute_count"] == "4"
     assert summary["results"]["attribute_count_after_delete"] == "3"
     assert summary["results"]["stills_own_attributes"] == "1"
-    assert summary["results"]["stills_attributes_including_bases"] == "5"
+    assert summary["results"]["stills_attributes_including_bases"] == "4"  # 3 remaining Camera attributes + hasTimer
     assert "checkBatteryStrength:triggered" in summary["results"]["operation_kinds"]
     assert "setResolution:final" in summary["results"]["final_operations"].replace(":", ":")
 ```
 
 (Fix the last assertion to `assert "setResolution" in summary["results"]["final_operations"]` — `final_operations` is a name list.)
 
-- [ ] **Step 5: Full quality gate + commit**
+- [x] **Step 5: Full quality gate + commit**
+
+Full gate passed: Ruff, Black, mypy, and 2713 unit tests (2 skipped).
 
 ```bash
 ruff check src/ tests/ && black --check src/ tests/ && mypy src/ tests/ && pytest tests/unit
