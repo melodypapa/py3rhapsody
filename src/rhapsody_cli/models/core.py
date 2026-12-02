@@ -57,10 +57,14 @@ class ComHelper:
 
     @classmethod
     def _wrap_if_element(cls, value: Any) -> Any:
-        """Wrap ``value`` if it looks like a Rhapsody model element."""
-        if hasattr(value, "getMetaClass") or hasattr(value, "metaClass"):
-            return cls.wrap(value)
-        return value
+        """Wrap a collection item when it has a registered Rhapsody element interface."""
+        if value is None or isinstance(value, (str, bytes, int, float, bool)):
+            return value
+        try:
+            wrapped = cls.wrap(value)
+        except (AttributeError, RhapsodyRuntimeException):
+            return value
+        return value if wrapped is None else wrapped
 
     @classmethod
     def wrap(cls, com_obj: object) -> IRPModelElement | None:
@@ -76,10 +80,25 @@ class ComHelper:
         """
         if com_obj is None:
             return None  # Truthfully return None instead of wrapping it
-        meta_class = str(cls.get_com_property(com_obj, "metaClass"))
         from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
-        wrapper_cls = cls._WRAPPER_REGISTRY.get(meta_class, IRPModelElement)
+        try:
+            meta_class = str(cls.get_com_property(com_obj, "metaClass"))
+        except (AttributeError, RhapsodyRuntimeException) as meta_class_error:
+            try:
+                interface_name = str(cls.get_com_property(com_obj, "interfaceName"))
+            except (AttributeError, RhapsodyRuntimeException):
+                raise meta_class_error from None
+        else:
+            wrapper_cls = cls._WRAPPER_REGISTRY.get(meta_class)
+            if wrapper_cls is not None:
+                return wrapper_cls(com_obj)
+            try:
+                interface_name = str(cls.get_com_property(com_obj, "interfaceName"))
+            except (AttributeError, RhapsodyRuntimeException):
+                return IRPModelElement(com_obj)
+        registry_key = interface_name[3:] if interface_name.startswith("IRP") else interface_name
+        wrapper_cls = cls._WRAPPER_REGISTRY.get(registry_key, IRPModelElement)
         return wrapper_cls(com_obj)
 
     @classmethod
