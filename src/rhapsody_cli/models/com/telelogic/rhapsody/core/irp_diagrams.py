@@ -403,30 +403,37 @@ class IRPDiagram(IRPUnit):
         """
         return str(self.call_com(lambda: self._com.getLastVisualizationModifiedTime()))
 
-    def get_picture(self) -> "IRPGraphElement":
-        """Returns the picture for this diagram.
-
-        Returns:
-            The wrapped graph element representing the picture.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::getPicture()
-        """
-        return cast("IRPGraphElement", self.wrap(self.call_com(lambda: self._com.getPicture())))
-
-    def get_picture_as(self, format_: str) -> "IRPGraphElement":
-        """Returns the picture in the specified format.
+    def get_picture(self, filename: str) -> None:
+        """Saves the diagram as an EMF file at the specified full path.
 
         Args:
-            format_: The format for the picture.
-
-        Returns:
-            The wrapped graph element representing the picture.
+            filename: Full path and filename for the EMF output.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::getPictureAs(java.lang.String format)
+            com.telelogic.rhapsody.core.IRPDiagram::getPicture(java.lang.String filename)
         """
-        return cast("IRPGraphElement", self.wrap(self.call_com(lambda: self._com.getPictureAs(format_))))
+        self.call_com(lambda: self._com.getPicture(filename))
+
+    def get_picture_as(self, first_file_name: str, image_format: str, get_image_maps: int, diagram_map: IRPCollection) -> IRPCollection:
+        """Saves the diagram in a graphic format and returns generated filenames.
+
+        Args:
+            first_file_name: Name/path for the first output file.
+            image_format: Output format: EMF, BMP, JPEG, JPG, or TIFF.
+            get_image_maps: ``1`` to request image-map information, otherwise ``0``.
+            diagram_map: Collection used for the returned ``IRPImageMap`` objects.
+
+        Returns:
+            Collection containing the names of files created.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPDiagram::getPictureAs(
+            java.lang.String firstFileName, java.lang.String imageFormat,
+            int getImageMaps, IRPCollection diagrammap)
+        """
+        filenames, returned_map = self.call_com(lambda: self._com.getPictureAs(first_file_name, image_format, get_image_maps, diagram_map._com))
+        diagram_map._com = returned_map
+        return IRPCollection(filenames)
 
     def get_picture_as_divided_metafiles(self, first_file_name: str) -> IRPCollection:
         """Saves the diagram as one or more EMF metafiles.

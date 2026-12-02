@@ -29,6 +29,32 @@ def test_diagram_close_diagram_delegates_to_com() -> None:
     fake.closeDiagram.assert_called_once_with()
 
 
+def test_diagram_get_picture_passes_filename_to_com() -> None:
+    fake = make_fake_element("ObjectModelDiagram")
+    diagram = IRPDiagram(fake)
+
+    diagram.get_picture("out.omd")
+
+    fake.getPicture.assert_called_once_with("out.omd")
+
+
+def test_diagram_get_picture_as_passes_arguments_and_wraps_filenames() -> None:
+    fake = make_fake_element("ObjectModelDiagram")
+    diagram = IRPDiagram(fake)
+    diagram_map = IRPCollection(make_fake_collection([]))
+    original_map = diagram_map._com
+    filenames = make_fake_collection(["omd.jpg"])
+    returned_map = make_fake_collection(["image-map"])
+    fake.getPictureAs.return_value = (filenames, returned_map)
+
+    result = diagram.get_picture_as("omd.jpg", "JPG", 0, diagram_map)
+
+    fake.getPictureAs.assert_called_once_with("omd.jpg", "JPG", 0, original_map)
+    assert isinstance(result, IRPCollection)
+    assert result._com is filenames
+    assert diagram_map._com is returned_map
+
+
 def test_diagram_get_picture_as_divided_metafiles_passes_first_filename() -> None:
     fake = make_fake_element("ActivityDiagram")
     returned_files = make_fake_collection([])
