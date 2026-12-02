@@ -136,25 +136,25 @@ git commit -m "feat: add IRPAttribute.default_value and set_type_declaration wra
 
 ---
 
-### Task 2: Fix `IRPDiagram.get_picture`/`get_picture_as` arity; add `IRPConnector.add_transition`; widen `add_initial_instance`
+### Task 2: Fix `IRPDiagram.get_picture`/`get_picture_as` arity; reuse inherited transition support; widen `add_initial_instance`
 
 **Files:**
 - Modify: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_diagrams.py` (replace `get_picture`/`get_picture_as` bodies and signatures)
-- Modify: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_graphics.py` (add `add_transition` to `IRPConnector`)
+- Existing: `IRPConnector` inherits `add_transition` from `IRPStateVertex` in `irp_statemachine.py`; do not add a duplicate child override.
 - Modify: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_configuration.py` (annotation only)
 - Test: `tests/unit/models/com/telelogic/rhapsody/core/test_irp_diagrams.py`
-- Test: `tests/unit/models/com/telelogic/rhapsody/core/test_irp_graphics.py`
+- Existing test: `tests/unit/models/com/telelogic/rhapsody/core/test_irp_statemachine.py::TestRPStateVertex.test_add_transition_delegates_and_wraps` covers the inherited implementation.
 - Test: existing `add_initial_instance` test file (`rg -l "add_initial_instance" tests/unit`)
 
 **Interfaces (produces):**
 - `IRPDiagram.get_picture(self, filename: str) -> None`
 - `IRPDiagram.get_picture_as(self, first_file_name: str, image_format: str, get_image_maps: int, diagram_map: IRPCollection) -> IRPCollection`
-- `IRPConnector.add_transition(self, to: IRPStateVertex) -> IRPTransition`
+- `IRPConnector.add_transition` is inherited from `IRPStateVertex` and needs no child implementation.
 - `IRPConfiguration.add_initial_instance(self, instance: IRPModelElement) -> None` (annotation widened; body unchanged)
 
 Note: the corrected `IRPDiagram` members mirror the already-correct `IRPStatechart.get_picture`/`get_picture_as` implementations verbatim (see `irp_statechart.py:422-452`), including the `(filenames, returned_map)` tuple handling in `get_picture_as`. No existing callers/tests use the old wrong shapes (verified 2026-11-29).
 
-- [ ] **Step 1: Write the failing tests** — append to `tests/unit/models/com/telelogic/rhapsody/core/test_irp_diagrams.py`:
+- [x] **Step 1: Write the failing tests** — append to `tests/unit/models/com/telelogic/rhapsody/core/test_irp_diagrams.py`:
 
 ```python
 def test_diagram_get_picture_passes_filename_to_com() -> None:
@@ -180,23 +180,7 @@ def test_diagram_get_picture_as_passes_four_args_and_returns_filenames() -> None
 
 (Imports `IRPObjectModelDiagram`/`IRPCollection`/`make_fake_collection` follow the existing header of that test file — extend the existing imports rather than duplicating.)
 
-Append to `tests/unit/models/com/telelogic/rhapsody/core/test_irp_graphics.py`:
-
-```python
-def test_connector_add_transition_returns_wrapped_transition() -> None:
-    transition_com = make_fake_element("Transition")
-    fake = make_fake_element("Connector")
-    fake.addTransition.return_value = transition_com
-    connector = IRPConnector(fake)
-    target = IRPState(make_fake_element("State"))
-
-    result = connector.add_transition(target)
-
-    fake.addTransition.assert_called_once_with(target._com)
-    assert isinstance(result, IRPTransition)
-```
-
-(Extend the imports at the top of the file with `IRPConnector`, `IRPState`, `IRPTransition` from their full package paths.)
+The existing `IRPStateVertex.add_transition` unit test covers the shared binding inherited by `IRPConnector`; do not add a connector override or duplicate test.
 
 Append to the existing `add_initial_instance` unit test (locate via `rg -l "add_initial_instance" tests/unit`): a test asserting the wrapper accepts an `IRPClass` forwarder:
 
@@ -211,12 +195,11 @@ def test_configuration_add_initial_instance_accepts_classifier_forwarder() -> No
     fake.addInitialInstance.assert_called_once_with(writer_com)
 ```
 
-- [ ] **Step 2: Run tests, verify they fail**
+- [x] **Step 2: Run tests, verify they fail**
 
-Run: `pytest tests/unit/models/com/telelogic/rhapsody/core/test_irp_diagrams.py tests/unit/models/com/telelogic/rhapsody/core/test_irp_graphics.py -k "get_picture or add_transition or initial_instance" -v`
-Expected: FAIL — wrong arity / missing `add_transition` / annotation mismatch.
+The new diagram calls initially failed with arity errors, and the classifier-forwarder test had a static argument-type mismatch. Existing transition coverage remained valid because `IRPConnector` inherits `IRPStateVertex.add_transition`.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 In `irp_diagrams.py` replace the two members (bodies mirror `irp_statechart.py`):
 
@@ -255,24 +238,7 @@ In `irp_diagrams.py` replace the two members (bodies mirror `irp_statechart.py`)
         return IRPCollection(filenames)
 ```
 
-In `irp_graphics.py` inside `class IRPConnector(IRPStateVertex)`, add (import `IRPTransition` from `rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interactions` — check the file header; if `irp_interactions` already imports graphics-side modules, place the import inside the method to avoid a cycle, mirroring how the repo handles cross-module wrapper imports):
-
-```python
-    def add_transition(self, to: IRPStateVertex) -> IRPTransition:
-        """Adds a transition from this connector to the target state vertex.
-
-        Args:
-            to: The target state vertex.
-
-        Returns:
-            The created transition.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPConnector::addTransition(
-            IRPStateVertex to)
-        """
-        return IRPTransition(self.call_com(lambda: self._com.addTransition(to._com)))
-```
+`IRPConnector` already inherits `add_transition` from `IRPStateVertex` (`irp_statemachine.py`), with coverage in `test_irp_statemachine.py::TestRPStateVertex.test_add_transition_delegates_and_wraps`; do not duplicate this binding on the child.
 
 In `irp_configuration.py`, change the annotation and docstring of `add_initial_instance` (body unchanged):
 
@@ -295,22 +261,17 @@ In `irp_configuration.py`, change the annotation and docstring of `add_initial_i
 
 (Add `IRPModelElement` to the file's existing `irp_model_element` import if not already imported.)
 
-- [ ] **Step 4: Run tests, verify pass**
+- [x] **Step 4: Run tests, verify pass**
 
-Run: `pytest tests/unit/models/com/telelogic/rhapsody/core/test_irp_diagrams.py tests/unit/models/com/telelogic/rhapsody/core/test_irp_graphics.py -v`
-Expected: all PASS (no other test asserts the removed shapes).
+Ran the focused diagram/configuration tests, then the full unit suite; all passed.
 
-- [ ] **Step 5: Quality gate**
+- [x] **Step 5: Quality gate**
 
-Run: `ruff check src/ tests/ && black --check src/ tests/ && mypy src/ tests/ && pytest tests/unit`
-Expected: clean.
+`ruff check src/ tests/`, `black --check src/ tests/`, `mypy src/ tests/`, and `pytest tests/unit` passed.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
-```bash
-git add src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_diagrams.py src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_graphics.py src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_configuration.py tests/unit/models/com/telelogic/rhapsody/core/
-git commit -m "fix: correct IRPDiagram picture-export arity, add IRPConnector.add_transition"
-```
+The configuration annotation/test and diagram export signature/tests were committed separately: `fcadc0d3` and `14edf2c0`. The inherited connector transition binding was not duplicated.
 
 ---
 
@@ -1967,8 +1928,8 @@ def test_build_run_example(demo_app) -> None:
 
 **Interfaces (consumes):** `find_reporterplus_template()` (Task 3); `app.report(format, output_file_name)`; `IRPProject.generate_report(model_scope, template_name, doc_type, file_path, show_document, silent_mode)`; `IRPDiagram.get_picture(filename)` (fixed in Task 2); `IRPDiagram.get_picture_as(first_file_name, image_format, get_image_maps, diagram_map)` (fixed in Task 2).
 
-- [ ] **Step 1: Failing unit test** — registration + listing + a skip-path test with `RHAPSODY_REPORTERPLUS_TEMPLATES` pointed at an empty dir.
-- [ ] **Step 2: Implement** — `src/rhapsody_cli/actions/demo/reports.py`:
+- [x] **Step 1: Failing unit test** — registration + listing + a skip-path test with `RHAPSODY_REPORTERPLUS_TEMPLATES` pointed at an empty dir.
+- [x] **Step 2: Implement** — `src/rhapsody_cli/actions/demo/reports.py`:
 
 ```python
 """``rhapsody-cli demo reports`` — PDF sections 17-21 (ExtractInfo).
@@ -1982,29 +1943,29 @@ import argparse
 from typing import cast
 
 from rhapsody_cli.actions.abstract_action import SessionAwareAction
-from rhapsody_cli.actions.demo.support import DEMO_ROOT, DemoRunner, DemoSummary, cleanup_demo_project, find_reporterplus_template, open_demo_project, print_summary
+from rhapsody_cli.actions.demo.support import DemoRunner, DemoSummary, cleanup_demo_project, find_reporterplus_template, open_demo_project, print_summary
 from rhapsody_cli.application import RhapsodyApplication
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_class import IRPClass
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 
 
 def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
     """Run the PDF ExtractInfo example and return the summary."""
     runner = DemoRunner("reports")
-    runner.expect_steps(7)
+    runner.expect_steps(8)
     project = open_demo_project(app, runner, "reports")
     try:
-        vehicles = runner.step("Add package Vehicles", lambda: project.add_package("Vehicles"))
+        vehicles = cast(IRPPackage, runner.step("Add package Vehicles", lambda: project.add_package("Vehicles")))
 
-        def _build_model() -> object:
-            car = cast(IRPClass, vehicles.add_class("Car"))
-            jeep = cast(IRPClass, vehicles.add_class("Jeep"))
-            convertible = cast(IRPClass, vehicles.add_class("Convertible"))
-            cool_jeep = cast(IRPClass, vehicles.add_class("CoolJeep"))
+        def _build_model() -> IRPDiagram:
+            car = vehicles.add_class("Car")
+            jeep = vehicles.add_class("Jeep")
+            convertible = vehicles.add_class("Convertible")
+            cool_jeep = vehicles.add_class("CoolJeep")
             jeep.add_generalization(car)
             convertible.add_generalization(car)
             cool_jeep.add_generalization(jeep)
-            omd = vehicles.add_object_model_diagram("vehicle_omd")
+            omd = cast(IRPDiagram, vehicles.add_object_model_diagram("vehicle_omd"))
             relation_types = app.create_new_collection()
             relation_types.set_size(1)
             relation_types.set_string(1, "Inheritance")
@@ -2014,7 +1975,10 @@ def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
         omd = cast(IRPDiagram, runner.step("Build Vehicles model + populated OMD (PDF: ExtractInfo setup)", _build_model))
         runner.step("Save project (PDF: prj.save)", lambda: project.save())
 
-        out_dir = DEMO_ROOT / "reports" / "reports_and_pictures"
+        project_directory = runner.project_directory
+        if project_directory is None:
+            raise RuntimeError("reports demo project directory was not initialized")
+        out_dir = project_directory / "reports_and_pictures"
         out_dir.mkdir(parents=True, exist_ok=True)
         runner.step("app.report RTF (PDF: app.report)", lambda: app.report("RTF", str(out_dir / "project_report")))
         runner.record("rtf_written", (out_dir / "project_report.rtf").exists())
@@ -2034,7 +1998,7 @@ def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
             runner.record("reporterplus_used", template)
         return runner.summary()
     finally:
-        cleanup_demo_project(app, project, "reports", keep)
+        cleanup_demo_project(app, project, runner, keep)
 
 
 class ReportsDemoAction(SessionAwareAction):
@@ -2056,7 +2020,7 @@ class ReportsDemoAction(SessionAwareAction):
         print_summary(run(app, keep=args.keep))
 ```
 
-- [ ] **Step 3: Integration test** — `tests/integration/getting_started/test_reports.py`:
+- [x] **Step 3: Integration test** — `tests/integration/getting_started/test_reports.py`:
 
 ```python
 """Integration: demo reports reproduces PDF section 17 live."""
@@ -2064,10 +2028,11 @@ class ReportsDemoAction(SessionAwareAction):
 import pytest
 
 from rhapsody_cli.actions.demo.reports import run
+from rhapsody_cli.application import RhapsodyApplication
 
 
 @pytest.mark.integration
-def test_reports_example(demo_app) -> None:
+def test_reports_example(demo_app: RhapsodyApplication) -> None:
     summary = run(demo_app, keep=False)
     assert summary["results"]["rtf_written"] == "True"
     assert summary["results"]["emf_written"] == "True"
@@ -2077,7 +2042,7 @@ def test_reports_example(demo_app) -> None:
         pytest.skip(reporterplus_steps[0])
 ```
 
-- [ ] **Step 4: Commit** — `git commit -m "feat: add demo reports example (PDF section 17)"`.
+- [x] **Step 4: Commit** — `git commit -m "feat: add demo reports example (PDF section 17)"`.
 
 ---
 
@@ -2089,7 +2054,7 @@ def test_reports_example(demo_app) -> None:
 - Test: `tests/unit/actions/test_demo_statechart.py`
 - Test: `tests/integration/getting_started/test_statechart.py`
 
-**Interfaces (consumes):** `IRPClassifier.add_statechart` → `IRPStatechart`; `IRPStatechart.root_state` (property), `get_all_triggers()`, `its_class` (property), `create_graphics()`; `IRPState.add_state`, `set_entry_action`, `set_exit_action`, `get_entry_action`, `get_exit_action`, `create_default_transition(root)`, `add_transition(to)`, `add_connector("Condition")`, `add_termination_state()`; `IRPConnector.add_transition(to)` (added Task 2); `IRPTransition.set_its_trigger(str)` → `IRPTrigger`, `set_its_action`, `set_its_guard` → `IRPGuard`, `get_its_trigger().get_body()`, `get_its_source`/`get_its_target` (properties per wrapper — verify exact member form: `get_its_source` is a method per the wrapper listing); `IRPClassifier.add_attribute` → `IRPAttribute.default_value` (Task 1), `set_type_declaration` (Task 1).
+**Interfaces (consumes):** `IRPClassifier.add_statechart` → `IRPStatechart`; `IRPStatechart.root_state` (property), `get_all_triggers()`, `its_class` (property), `create_graphics()`; `IRPState.add_state`, `set_entry_action`, `set_exit_action`, `get_entry_action`, `get_exit_action`, `create_default_transition(root)`, `add_transition(to)`, `add_connector("Condition")`, `add_termination_state()`; `IRPConnector.add_transition(to)` (inherited from `IRPStateVertex`; no child override); `IRPTransition.set_its_trigger(str)` → `IRPTrigger`, `set_its_action`, `set_its_guard` → `IRPGuard`, `get_its_trigger().get_body()`, `get_its_source`/`get_its_target` (properties per wrapper — verify exact member form: `get_its_source` is a method per the wrapper listing); `IRPClassifier.add_attribute` → `IRPAttribute.default_value` (Task 1), `set_type_declaration` (Task 1).
 
 - [ ] **Step 1: Failing unit test** — registration + listing only (runner covered live; statechart fakes would be 20+ members deep for no real gain), `tests/unit/actions/test_demo_statechart.py`.
 - [ ] **Step 2: Implement** — `src/rhapsody_cli/actions/demo/statechart.py`:
