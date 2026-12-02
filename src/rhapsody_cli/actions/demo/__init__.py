@@ -3,6 +3,7 @@
 from typing import List
 
 from rhapsody_cli.actions.abstract_action import AbstractAction
+from rhapsody_cli.actions.demo.build_run import BuildRunDemoAction
 from rhapsody_cli.actions.demo.codegen import CodegenDemoAction
 from rhapsody_cli.actions.demo.collection_tricks import CollectionTricksDemoAction
 from rhapsody_cli.actions.demo.collections import CollectionsDemoAction
@@ -18,6 +19,7 @@ DEMO_ACTIONS: List[AbstractAction] = [
     CollectionTricksDemoAction(),
     DiagramsDemoAction(),
     CodegenDemoAction(),
+    BuildRunDemoAction(),
     SaveCloseDemoAction(),
 ]
 

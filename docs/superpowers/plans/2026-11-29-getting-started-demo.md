@@ -1858,9 +1858,9 @@ def test_codegen_example(demo_app) -> None:
 
 **Interfaces (consumes):** `find_java_toolchain()` (Task 3); `IRPClass.add_operation`, `IRPOperation.body` setter; `IRPProject.active_configuration` → `IRPConfiguration` (`add_initial_instance`, `initialization_code` setter, `build_set` setter); `IRPProject.active_component` → `IRPComponent` (`build_type` setter); `app.generate()`, `app.build()`, `app.run_application()`.
 
-- [ ] **Step 1: Failing unit test** — `tests/unit/actions/test_demo_build_run.py`: registration + listing + a skip test with `RHAPSODY_DEMO_JDK` pointed at an empty dir (`monkeypatch`), asserting `summary["skipped"]` is non-empty and no build steps ran.
+- [x] **Step 1: Failing unit test** — `tests/unit/actions/test_demo_build_run.py`: registration + listing + a skip test with `RHAPSODY_DEMO_JDK` pointed at an empty dir (`monkeypatch`), asserting `summary["skipped"]` is non-empty and no build steps ran.
 
-- [ ] **Step 2: Implement** — `src/rhapsody_cli/actions/demo/build_run.py`:
+- [x] **Step 2: Implement** — `src/rhapsody_cli/actions/demo/build_run.py`:
 
 ```python
 """``rhapsody-cli demo build-run`` — PDF sections 18-19.
@@ -1935,7 +1935,7 @@ class BuildRunDemoAction(SessionAwareAction):
 
 (Add `from typing import cast`; runner.expect_steps should match the actual step count — count at implementation time and set accordingly; the skip path means later steps never run, which the runner tolerates.)
 
-- [ ] **Step 3: Integration test** — `tests/integration/getting_started/test_build_run.py`:
+- [x] **Step 3: Integration test** — `tests/integration/getting_started/test_build_run.py`:
 
 ```python
 """Integration: demo build-run reproduces PDF section 14 live (Java target)."""
@@ -1953,7 +1953,7 @@ def test_build_run_example(demo_app) -> None:
     assert summary["results"]["ran"] == "True"
 ```
 
-- [ ] **Step 4: Commit** — `git commit -m "feat: add demo build-run example (PDF section 14)"`.
+- [x] **Step 4: Commit** — `git commit -m "feat: add demo build-run example (PDF section 14)"`.
 
 ---
 
