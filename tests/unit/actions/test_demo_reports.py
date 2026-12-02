@@ -34,7 +34,7 @@ def test_reports_skip_reporterplus_when_template_directory_is_empty(tmp_path: Pa
 
     app = MagicMock()
     project = MagicMock()
-    app.open_project.return_value = project
+    app.create_new_project.return_value = project
     package = MagicMock()
     project.add_package.return_value = package
     app.create_new_collection.return_value = MagicMock()
@@ -46,4 +46,5 @@ def test_reports_skip_reporterplus_when_template_directory_is_empty(tmp_path: Pa
     assert summary["results"]["emf_written"] == "False"
     assert summary["results"]["jpg_written"] == "False"
     project.generate_report.assert_not_called()
+    app.open_project.assert_not_called()
     project.close.assert_called_once()

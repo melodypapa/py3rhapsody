@@ -9,7 +9,9 @@ import pytest
 
 from rhapsody_cli.actions.demo import DEMO_ACTIONS
 from rhapsody_cli.actions.demo.build_run import BuildRunDemoAction, run
+from rhapsody_cli.actions.demo.support import DemoRunner
 from rhapsody_cli.application import RhapsodyApplication
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 
 
 def test_action_registration() -> None:
@@ -30,14 +32,53 @@ def test_build_run_skips_when_jdk_is_missing(tmp_path: Path, monkeypatch: pytest
     monkeypatch.setattr("rhapsody_cli.actions.demo.support.DEMO_ROOT", tmp_path)
     monkeypatch.setenv("RHAPSODY_DEMO_JDK", str(tmp_path))
     app = MagicMock()
+    app.language = "C++"
     project = MagicMock()
-    app.open_project.return_value = project
+    app.create_new_project.return_value = project
 
     summary = run(cast(RhapsodyApplication, app))
 
-    assert summary["skipped"] == ["SKIP [2/13] Build and run: no JDK found (set RHAPSODY_DEMO_JDK)"]
+    assert summary["skipped"] == ["SKIP [3/16] Build and run: no JDK found (set RHAPSODY_DEMO_JDK)"]
+    assert app.language == "C++"
     app.generate.assert_not_called()
     app.build.assert_not_called()
     app.run_application.assert_not_called()
+    app.open_project.assert_not_called()
     project.close.assert_called_once()
     assert not Path(summary["results"]["project_file"]).exists()
+
+
+def test_build_run_sets_project_language_to_java(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    app = MagicMock()
+    app.language = "C++"
+    project = MagicMock()
+    package = MagicMock()
+    writer = MagicMock()
+    operation = MagicMock()
+    configuration = MagicMock()
+    component = MagicMock()
+    project.add_package.return_value = package
+    package.add_class.return_value = writer
+    writer.add_operation.return_value = operation
+    project.active_configuration = configuration
+    project.active_component = component
+
+    def fake_open_demo_project(app_arg: RhapsodyApplication, runner: DemoRunner, example_name: str) -> IRPProject:
+        assert app_arg.language == "Java"
+        return cast(IRPProject, runner.step(f"Open {example_name}", lambda: project))
+
+    monkeypatch.setattr("rhapsody_cli.actions.demo.build_run.find_java_toolchain", lambda: tmp_path)
+    monkeypatch.setattr("rhapsody_cli.actions.demo.build_run.open_demo_project", fake_open_demo_project)
+    monkeypatch.setattr("rhapsody_cli.actions.demo.build_run.cleanup_demo_project", MagicMock())
+
+    summary = run(cast(RhapsodyApplication, app))
+
+    assert app.language == "C++"
+    project.set_language.assert_not_called()
+    project.save.assert_called_once_with()
+    app.generate.assert_called_once_with()
+    app.build.assert_called_once_with()
+    app.run_application.assert_called_once_with()
+    app.terminate_application.assert_called_once_with()
+    assert summary["results"]["ran"] == "True"
+    assert len(summary["steps"]) == 16

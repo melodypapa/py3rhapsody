@@ -1,7 +1,7 @@
 """``rhapsody-cli demo build-run`` — PDF sections 14-19.
 
-Generates, builds, and runs the HelloWorld model. Targets the Java language
-(new projects default to Java); skips cleanly when no JDK is available.
+Generates, builds, and runs the HelloWorld model. Explicitly targets Java
+because new projects can default to C++; skips cleanly when no JDK is available.
 """
 
 import argparse
@@ -19,9 +19,15 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPacka
 
 def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
     """Run the PDF build/run example and return the summary."""
+    previous_language = app.language
     runner = DemoRunner("build-run")
-    runner.expect_steps(13)
-    project = open_demo_project(app, runner, "build-run")
+    runner.expect_steps(16)
+    try:
+        runner.step("Set application language to Java", lambda: setattr(app, "language", "Java"))
+        project = open_demo_project(app, runner, "build-run")
+    except Exception:
+        app.language = previous_language
+        raise
     try:
         if find_java_toolchain() is None:
             runner.skip("Build and run", "no JDK found (set RHAPSODY_DEMO_JDK)")
@@ -42,13 +48,18 @@ def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
         component = cast(IRPComponent, runner.step("Get active component", lambda: project.active_component))
         runner.step("setBuildType executable (PDF: IRPComponent.setBuildType)", lambda: setattr(component, "build_type", "executable"))
         runner.step("setBuildSet debug (PDF: IRPConfiguration.setBuildSet)", lambda: setattr(configuration, "build_set", "debug"))
+        runner.step("Save project and subunits before generation", lambda: project.save())
         runner.step("generate()", lambda: app.generate())
         runner.step("build()", lambda: app.build())
         runner.step("runApplication()", lambda: app.run_application())
+        runner.step("terminateApplication()", lambda: app.terminate_application())
         runner.record("ran", True)
         return runner.summary()
     finally:
-        cleanup_demo_project(app, project, runner, keep)
+        try:
+            cleanup_demo_project(app, project, runner, keep)
+        finally:
+            app.language = previous_language
 
 
 class BuildRunDemoAction(SessionAwareAction):

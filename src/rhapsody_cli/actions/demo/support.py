@@ -111,10 +111,13 @@ def open_demo_project(app: RhapsodyApplication, runner: DemoRunner, example_name
     runner.set_project_directory(work_dir)
 
     project_name = "Demo_" + "".join(part.capitalize() for part in example_name.split("-"))
-    app.create_new_project(str(work_dir), project_name)
-    project = app.open_project(str(work_dir / f"{project_name}.rpy"))
+    project = app.create_new_project(str(work_dir), project_name)
+    project_file = next((path for path in (work_dir / f"{project_name}.rpyx", work_dir / f"{project_name}.rpy") if path.is_file()), None)
+    if project is None:
+        project_file = project_file or work_dir / f"{project_name}.rpy"
+        project = app.open_project(str(project_file))
     project.allow_auto_save(1)
-    runner.record("project_file", work_dir / f"{project_name}.rpy")
+    runner.record("project_file", project_file or work_dir / f"{project_name}.rpyx")
     runner.step(f"Create and open throwaway project {project_name}", lambda: project)
     return project
 

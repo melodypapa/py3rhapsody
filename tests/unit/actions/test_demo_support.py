@@ -63,6 +63,12 @@ def test_open_and_cleanup_use_an_isolated_run_directory(tmp_path: Path, monkeypa
 
     project = MagicMock()
     app = MagicMock()
+
+    def create_project(directory: str, project_name: str) -> IRPProject:
+        (Path(directory) / f"{project_name}.rpyx").touch()
+        return cast(IRPProject, project)
+
+    app.create_new_project.side_effect = create_project
     app.open_project.return_value = project
     runner = DemoRunner("model-elements")
     runner.expect_steps(1)
@@ -73,6 +79,9 @@ def test_open_and_cleanup_use_an_isolated_run_directory(tmp_path: Path, monkeypa
     assert run_dir is not None
     assert run_dir.parent == example_root
     assert run_dir.exists()
+    project_file = run_dir / "Demo_ModelElements.rpyx"
+    app.open_project.assert_not_called()
+    assert runner.summary()["results"]["project_file"] == str(project_file)
     app.save_all.assert_called_once()
 
     cleanup_demo_project(cast(RhapsodyApplication, app), opened, runner, keep=False)
