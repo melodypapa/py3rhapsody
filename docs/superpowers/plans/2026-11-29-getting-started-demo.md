@@ -2528,7 +2528,7 @@ git commit -m "test: verify all getting-started demo examples against live Rhaps
 
 **Interfaces (consumes):** the 11 demo subcommand names; the wrapper property/method mapping table below.
 
-- [ ] **Step 1: Write the guideline** — `docs/user_guide/getting_started_with_the_api.rst`. Structure (complete content; code blocks are the canonical Python translations shown in demos):
+- [x] **Step 1: Write the guideline** — `docs/user_guide/getting_started_with_the_api.rst`. Structure (complete content; code blocks are the canonical Python translations shown in demos):
 
 Sections mirror the PDF Q&A flow; each ends with a "Run it live" directive. Use this skeleton with real content (write full prose for each — no placeholders):
 
@@ -2764,14 +2764,13 @@ Run it live: ``rhapsody-cli demo class-demo``
 
 Add a closing **"Java → Python member mapping"** table section covering the non-obvious renames used above: `getCount()` → `count`, `getItem(i)` → `get_item(i)` (1-based), `getNestedElementsRecursive()` → `get_nested_elements_recursive()`, `getClasses()` → `classes`, `getGeneralizations()` → `generalizations`, `getAttributesIncludingBases()` → `get_attributes_including_bases()`, `getMetaClass()` → `meta_class`, `getInterfaceName()` → `interface_name`, `getDisplayName()` → `display_name`, `setIsConstant(1)` → `is_constant = True`, `getBody()` (transition) → `get_its_trigger().get_body()`, `createDefaultTransition` → `create_default_transition`, `addTransition` → `add_transition` / `set_its_trigger`, `getRootState()` → `root_state`, `getAllTriggers()` → `get_all_triggers()`, `getItsClass()` → `its_class`.
 
-- [ ] **Step 2: Wire the toctree** — in `docs/index.rst`, in the User Guide list after `user_guide/quickstart`, add `   user_guide/getting_started_with_the_api`.
+- [x] **Step 2: Wire the toctree** — in `docs/index.rst`, in the User Guide list after `user_guide/quickstart`, add `   user_guide/getting_started_with_the_api`.
 
-- [ ] **Step 3: Build the docs**
+- [x] **Step 3: Build the docs**
 
-Run: `cd docs && python -m sphinx -b html -W --keep-going . _build/html 2>&1 | tail -5` (or the repo's docs toolchain if Makefile differs)
-Expected: builds with no errors; new page present in the User Guide tree.
+The HTML build succeeds and includes the new page. Strict `-W` exits nonzero on 302 pre-existing orphan-document and MyST cross-reference warnings in generated reports/sync-todo pages; no warning points to the new guide or its toctree entry.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add docs/user_guide/getting_started_with_the_api.rst docs/index.rst
