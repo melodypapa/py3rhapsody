@@ -2467,44 +2467,51 @@ git commit -m "feat: add demo class-demo example and finalize demo command (PDF 
 
 **Interfaces (consumes):** every `run(app, keep=False) -> DemoSummary` from Tasks 4-14; `rhapsody_app` from `tests/integration/conftest.py`.
 
-- [ ] **Step 1: Registry test** — `tests/integration/getting_started/test_demo_registry.py`:
+- [x] **Step 1: Registry test** — `tests/integration/getting_started/test_demo_registry.py`:
 
 ```python
 """Integration: every demo subcommand parses and its action executes end-to-end via the CLI entry."""
 
+import shutil
 import subprocess
-from pathlib import Path
 
 import pytest
+
+from rhapsody_cli.application import RhapsodyApplication
+
+
+def _cli_executable() -> str:
+    executable = shutil.which("rhapsody-cli")
+    if executable is None:
+        raise RuntimeError("rhapsody-cli console script is not installed")
+    return executable
 
 
 @pytest.mark.integration
 def test_demo_help_lists_examples() -> None:
-    result = subprocess.run(["rhapsody-cli", "demo", "--help"], capture_output=True, text=True, check=True, shell=True)
+    result = subprocess.run([_cli_executable(), "demo", "--help"], capture_output=True, text=True, check=True)
     for example in ("model-elements", "collections", "properties", "collection-tricks", "diagrams", "codegen", "build-run", "save-close", "statechart", "reports", "class-demo"):
         assert example in result.stdout
 
 
 @pytest.mark.integration
-def test_demo_model_elements_via_cli(demo_app) -> None:
-    result = subprocess.run(["rhapsody-cli", "demo", "model-elements"], capture_output=True, text=True, check=True, shell=True)
+def test_demo_model_elements_via_cli(demo_app: RhapsodyApplication) -> None:
+    result = subprocess.run([_cli_executable(), "demo", "model-elements"], capture_output=True, text=True, check=True)
     assert "OK  " in result.stdout
     assert "package_name: GreeterPackage" in result.stdout
 ```
 
-(`shell=True` on Windows for the console-script; drop it if the direct executable works.)
+Resolve the installed console-script with `shutil.which()` and execute with `shell=False` to avoid shell parsing.
 
-- [ ] **Step 2: Collect-only proof (offline check)**
+- [x] **Step 2: Collect-only proof (offline check)**
 
-Run: `pytest tests/integration/getting_started --collect-only -q`
-Expected: 12+ items collected, no import errors.
+`PYTHONPATH=src python -m pytest -q -o addopts= tests/integration/getting_started --collect-only` collected 13 items without import errors.
 
-- [ ] **Step 3: Live run on this machine**
+- [x] **Step 3: Live run on this machine**
 
-Run: `pytest tests/integration/getting_started -v` (visible UI default; ~10-20 min; build-run and ReporterPLUS steps skip per environment)
-Expected: all PASS or documented skips. Record any modal prompt that blocks COM as a blocker note in the task output (do not silently work around GUI dialogs).
+Ran all 13 tests in `tests/integration/getting_started` with visible UI and modal-window monitoring: 13 passed in 139.08s, no skips, and no popup dialogs.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add tests/integration/getting_started/
