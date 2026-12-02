@@ -12,6 +12,7 @@ from rhapsody_cli.actions.demo.model_elements import ModelElementsDemoAction
 from rhapsody_cli.actions.demo.properties import PropertiesDemoAction
 from rhapsody_cli.actions.demo.reports import ReportsDemoAction
 from rhapsody_cli.actions.demo.save_close import SaveCloseDemoAction
+from rhapsody_cli.actions.demo.statechart import StatechartDemoAction
 
 DEMO_ACTIONS: List[AbstractAction] = [
     ModelElementsDemoAction(),
@@ -22,6 +23,7 @@ DEMO_ACTIONS: List[AbstractAction] = [
     CodegenDemoAction(),
     BuildRunDemoAction(),
     SaveCloseDemoAction(),
+    StatechartDemoAction(),
     ReportsDemoAction(),
 ]
 

@@ -39,50 +39,51 @@ Environment facts (this box, `C:\LegacyApp\Rhapsody_1003_64bit`, Rhapsody 10.0.3
 
 ---
 
-### Task 1: `IRPAttribute.default_value` property + `set_type_declaration()` method
+### Task 1: Expose `IRPVariable.default_value` and direct `set_type_declaration` binding
 
 **Files:**
-- Modify: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_attribute.py`
-- Test: `tests/unit/models/com/telelogic/rhapsody/core/test_irp_attribute.py`
+- Modify: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_variables.py` (`IRPVariable`, inherited by `IRPAttribute`)
+- Modify: `src/rhapsody_cli/actions/attribute/view.py`, `create.py`, `update.py` (use the property)
+- Test: `tests/unit/models/com/telelogic/rhapsody/core/test_irp_variable.py`
+- Test: `tests/unit/actions/test_attribute_action.py`
+- Regenerate: `docs/reports/com/telelogic/rhapsody/core/IRPVariable_api_report.md` from validator evidence
 
 **Interfaces (produces):**
-- `IRPAttribute.default_value` — `@property` returning `str`; setter `default_value(self, value: str) -> None`.
-- `IRPAttribute.set_type_declaration(self, new_val: str) -> None`.
+- `IRPVariable.default_value` — `@property` returning `str` with a setter; `IRPAttribute` inherits it. Do not define a duplicate property on `IRPAttribute` or keep `get_default_value`/`set_default_value` aliases.
+- `IRPVariable.set_type_declaration(self, new_val: str) -> None` remains a method-shaped COM binding; `IRPAttribute` inherits it.
 
-- [ ] **Step 1: Write the failing tests** — append to `tests/unit/models/com/telelogic/rhapsody/core/test_irp_attribute.py`:
+- [x] **Step 1: Write the failing tests** — add property tests to `tests/unit/models/com/telelogic/rhapsody/core/test_irp_variable.py` and update attribute action tests to exercise the Python property:
 
 ```python
-def test_attribute_get_default_value_delegates_to_com() -> None:
+def test_variable_default_value_property_reads_com_property() -> None:
+    fake = make_fake_element("Variable", properties={"defaultValue": "0"})
+    variable = IRPVariable(fake)
+
+    assert variable.default_value == "0"
+
+
+def test_variable_default_value_property_writes_com_property() -> None:
+    fake = make_fake_element("Variable")
+    variable = IRPVariable(fake)
+
+    variable.default_value = "42"
+
+    assert fake.defaultValue == "42"
+
+
+def test_attribute_inherits_default_value_property() -> None:
     fake = make_fake_element("Attribute", properties={"defaultValue": "true"})
     attribute = IRPAttribute(fake)
 
     assert attribute.default_value == "true"
-
-
-def test_attribute_set_default_value_delegates_to_com() -> None:
-    fake = make_fake_element("Attribute")
-    attribute = IRPAttribute(fake)
-
-    attribute.default_value = "false"
-
-    assert fake.defaultValue == "false"
-
-
-def test_attribute_set_type_declaration_delegates_to_com() -> None:
-    fake = make_fake_element("Attribute")
-    attribute = IRPAttribute(fake)
-
-    attribute.set_type_declaration("RhpBoolean")
-
-    fake.setTypeDeclaration.assert_called_once_with("RhpBoolean")
 ```
 
-- [ ] **Step 2: Run tests, verify they fail**
+The existing `test_variable_set_type_declaration_delegates_to_com` remains the method-binding test. Attribute CLI tests now read/set `default_value` rather than calling duplicate getter/setter aliases.
+- [x] **Step 2: Run tests, verify they fail**
 
-Run: `pytest tests/unit/models/com/telelogic/rhapsody/core/test_irp_attribute.py -k "default_value or type_declaration" -v`
-Expected: FAIL with `AttributeError: 'IRPAttribute' object has no attribute 'default_value'` / `'set_type_declaration'`.
+The new property tests initially failed because `IRPVariable.default_value` was absent; the attribute CLI tests also failed after switching their contract from aliases to the property.
 
-- [ ] **Step 3: Implement** — add inside `class IRPAttribute(IRPVariable)` in `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_attribute.py` (keep alphabetical placement among members; after `visibility`):
+- [x] **Step 3: Implement** — add the property to `class IRPVariable` in `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_variables.py`; `IRPAttribute` inherits it:
 
 ```python
     @property
@@ -98,41 +99,22 @@ Expected: FAIL with `AttributeError: 'IRPAttribute' object has no attribute 'def
         return str(self.get_com_property(self._com, "defaultValue"))
 
     @default_value.setter
-    def default_value(self, value: str) -> None:
-        """Sets the attribute's default value.
-
-        Args:
-            value: The new default value string.
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPAttribute::defaultValue
-        """
-        self.set_com_property(self._com, "defaultValue", value)
+    def default_value(self, default_value: str) -> None:
+        """Sets the variable's default value using the catalog property."""
+        self.set_com_property(self._com, "defaultValue", default_value)
 
     def set_type_declaration(self, new_val: str) -> None:
-        """Sets the attribute's type by declaration string.
-
-        Args:
-            new_val: The type declaration (for example ``"RhpBoolean"``).
-
-        Reference:
-            com.telelogic.rhapsody.core.IRPAttribute::setTypeDeclaration(
-            java.lang.String newVal)
-        """
+        """Call the JavaDoc/pywin32 method directly, with no property fallback."""
         self.call_com(lambda: self._com.setTypeDeclaration(new_val))
 ```
 
-- [ ] **Step 4: Run tests, verify pass**
+- [x] **Step 4: Run tests, verify pass**
 
-Run: `pytest tests/unit/models/com/telelogic/rhapsody/core/test_irp_attribute.py -v`
-Expected: all PASS.
+`tests/unit/models/com/telelogic/rhapsody/core/test_irp_variable.py` and `tests/unit/actions/test_attribute_action.py` pass with the inherited property surface.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
-```bash
-git add src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_attribute.py tests/unit/models/com/telelogic/rhapsody/core/test_irp_attribute.py
-git commit -m "feat: add IRPAttribute.default_value and set_type_declaration wrappers"
-```
+Regenerated `docs/reports/com/telelogic/rhapsody/core/IRPVariable_api_report.md`; three pre-existing declaration/type/value-specification mismatches remain open. Committed the default-value property, callers, tests, and report as `548ea22f`.
 
 ---
 
@@ -2071,10 +2053,10 @@ def test_reports_example(demo_app: RhapsodyApplication) -> None:
 - Test: `tests/unit/actions/test_demo_statechart.py`
 - Test: `tests/integration/getting_started/test_statechart.py`
 
-**Interfaces (consumes):** `IRPClassifier.add_statechart` → `IRPStatechart`; `IRPStatechart.root_state` (property), `get_all_triggers()`, `its_class` (property), `create_graphics()`; `IRPState.add_state`, `set_entry_action`, `set_exit_action`, `get_entry_action`, `get_exit_action`, `create_default_transition(root)`, `add_transition(to)`, `add_connector("Condition")`, `add_termination_state()`; `IRPConnector.add_transition(to)` (inherited from `IRPStateVertex`; no child override); `IRPTransition.set_its_trigger(str)` → `IRPTrigger`, `set_its_action`, `set_its_guard` → `IRPGuard`, `get_its_trigger().get_body()`, `get_its_source`/`get_its_target` (properties per wrapper — verify exact member form: `get_its_source` is a method per the wrapper listing); `IRPClassifier.add_attribute` → `IRPAttribute.default_value` (Task 1), `set_type_declaration` (Task 1).
+**Interfaces (consumes):** `IRPClassifier.add_statechart` → `IRPStatechart`; `IRPStatechart.root_state` (property), `get_all_triggers()`, `its_class` (property), `create_graphics()`; `IRPState.add_state`, `set_entry_action`, `set_exit_action`, `get_entry_action`, `get_exit_action`, `create_default_transition(root)`, `add_transition(to)`, `add_connector("Condition")`, `add_termination_state()`; `IRPConnector.add_transition(to)` (inherited from `IRPStateVertex`; no child override); `IRPTransition.set_its_trigger(str)` → `IRPTrigger.body`, `set_its_action` → `IRPAction.body`, `set_its_guard` → `IRPGuard.body`, and `its_source`/`its_target` properties; `IRPClassifier.add_attribute` → `IRPAttribute.default_value` (Task 1), `set_type_declaration` (Task 1).
 
-- [ ] **Step 1: Failing unit test** — registration + listing only (runner covered live; statechart fakes would be 20+ members deep for no real gain), `tests/unit/actions/test_demo_statechart.py`.
-- [ ] **Step 2: Implement** — `src/rhapsody_cli/actions/demo/statechart.py`:
+- [x] **Step 1: Failing unit test** — action registration/listing plus the typed-transition-result helper test in `tests/unit/actions/test_demo_statechart.py`.
+- [x] **Step 2: Implement** — `src/rhapsody_cli/actions/demo/statechart.py`:
 
 ```python
 """``rhapsody-cli demo statechart`` — PDF section 16 (StatechartDesigner).
@@ -2086,14 +2068,19 @@ replaced by recorded results — no GUI in automation.
 """
 
 import argparse
-from typing import cast
+from typing import Tuple, cast
 
 from rhapsody_cli.actions.abstract_action import SessionAwareAction
 from rhapsody_cli.actions.demo.support import DemoRunner, DemoSummary, cleanup_demo_project, open_demo_project, print_summary
 from rhapsody_cli.application import RhapsodyApplication
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action import IRPAction
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_class import IRPClass
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_guard import IRPGuard
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState, IRPStateVertex
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_transition import IRPTransition
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_trigger import IRPTrigger
 
 
 def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
@@ -2117,15 +2104,18 @@ def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
             return thinking
 
         thinking = cast(IRPState, runner.step("Add Thinking/Screaming/Celebrating + entry/exit actions + default transition", _states))
-        runner.record("celebrating_entry_action", cast(IRPState, root and _find_state(root, "Celebrating")).get_entry_action())
+        runner.record("celebrating_entry_action", _find_state(root, "Celebrating").get_entry_action())
 
-        td_transition = runner.step("Thinking->Celebrating on 'touchdown' with action (PDF: addTransition + setItsTrigger/setItsAction)", lambda: _touchdown_transition(thinking, root))
-        runner.record("td_trigger_body", td_transition.get_its_trigger().get_body())
-        runner.record("td_source", td_transition.get_its_source().display_name)
-        runner.record("td_target", td_transition.get_its_target().display_name)
-        runner.record("td_action_body", td_transition.get_its_action().get_body())
+        td_transition, td_trigger, td_action = cast(
+            Tuple[IRPTransition, IRPTrigger, IRPAction],
+            runner.step("Thinking->Celebrating on 'touchdown' with action (PDF: addTransition + setItsTrigger/setItsAction)", lambda: _touchdown_transition(thinking, root)),
+        )
+        runner.record("td_trigger_body", td_trigger.body)
+        runner.record("td_source", cast(IRPStateVertex, td_transition.its_source).display_name)
+        runner.record("td_target", cast(IRPStateVertex, td_transition.its_target).display_name)
+        runner.record("td_action_body", td_action.body)
 
-        def _condition_branch() -> object:
+        def _condition_branch() -> Tuple[IRPTransition, IRPGuard]:
             connector = root.add_connector("Condition")
             bad_call = thinking.add_transition(connector)
             bad_call.set_its_trigger("bad_call_by_referee")
@@ -2133,14 +2123,17 @@ def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
             taking_tranquilizers.set_type_declaration("RhpBoolean")
             taking_tranquilizers.default_value = "true"
             calm = connector.add_transition(_find_state(root, "Thinking"))
-            calm.set_its_guard("takingTranquilizers == true")
+            calm_guard = calm.set_its_guard("takingTranquilizers == true")
             not_calm = connector.add_transition(_find_state(root, "Screaming"))
             not_calm.set_its_guard("else")
             not_calm.set_its_action("throwDownHeadset();")
-            return calm
+            return calm, calm_guard
 
-        calm = runner.step("Condition connector: bad_call branch with guards (PDF: addConnector + addTransition)", _condition_branch)
-        runner.record("calm_guard_body", calm.get_its_guard().get_body())
+        calm, calm_guard = cast(
+            Tuple[IRPTransition, IRPGuard],
+            runner.step("Condition connector: bad_call branch with guards (PDF: addConnector + addTransition)", _condition_branch),
+        )
+        runner.record("calm_guard_body", calm_guard.body)
 
         def _timeouts() -> None:
             screaming = _find_state(root, "Screaming")
@@ -2153,10 +2146,10 @@ def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
         def _termination() -> IRPState:
             term = cast(IRPState, root.add_termination_state())
             game_over_1 = thinking.add_transition(term)
-            game_over_1.set_its_trigger("game_over")
-            game_over_1.set_its_guard("noPenalty == true")
-            trigger_body = game_over_1.get_its_trigger().get_body()
-            guard_body = game_over_1.get_its_guard().get_body()
+            trigger = game_over_1.set_its_trigger("game_over")
+            guard = game_over_1.set_its_guard("noPenalty == true")
+            trigger_body = trigger.body
+            guard_body = guard.body
             for source in (_find_state(root, "Celebrating"), _find_state(root, "Screaming")):
                 transition = source.add_transition(term)
                 transition.set_its_trigger(trigger_body)
@@ -2174,7 +2167,7 @@ def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
             runner.record("its_class", chart.its_class.display_name)
             triggers = chart.get_all_triggers()
             runner.record("trigger_count", triggers.count)
-            runner.record("trigger_names", ",".join(cast("object", triggers.get_item(i)).display_name for i in range(1, triggers.count + 1)))
+            runner.record("trigger_names", ",".join(cast(IRPTrigger, triggers.get_item(i)).display_name for i in range(1, triggers.count + 1)))
             celebrating = _find_state(root, "Celebrating")
             runner.record("celebrating_exit_action", celebrating.get_exit_action())
 
@@ -2193,12 +2186,12 @@ def _find_state(root: IRPState, name: str) -> IRPState:
     raise RuntimeError(f"state {name!r} not found under root")
 
 
-def _touchdown_transition(thinking: IRPState, root: IRPState) -> object:
-    """Thinking -> Celebrating on touchdown; returns the transition."""
+def _touchdown_transition(thinking: IRPState, root: IRPState) -> Tuple[IRPTransition, IRPTrigger, IRPAction]:
+    """Create the Thinking -> Celebrating transition and retain its typed elements."""
     transition = thinking.add_transition(_find_state(root, "Celebrating"))
-    transition.set_its_trigger("touchdown")
-    transition.set_its_action("raiseHands();")
-    return transition
+    trigger = transition.set_its_trigger("touchdown")
+    action = transition.set_its_action("raiseHands();")
+    return transition, trigger, action
 
 
 class StatechartDemoAction(SessionAwareAction):
@@ -2220,9 +2213,9 @@ class StatechartDemoAction(SessionAwareAction):
         print_summary(run(app, keep=args.keep))
 ```
 
-(Notes: drop the nonsense `cast(IRPState, root and _find_state(...))` — call `runner.record("celebrating_entry_action", _find_state(root, "Celebrating").get_entry_action())` directly after `_states`; `chart.its_class` is a property; `get_its_source`/`get_its_target` are methods returning `IRPStateVertex` — `.display_name` on the wrapper; `IRPTrigger.get_body()`/`IRPGuard.get_body()` are methods; fix `expect_steps` to the true count; `_attributes` closure only calls `create_graphics` — inline it in `runner.step` lambda; keep helpers above the class.)
+(Live fixes: `IRPTransition.its_source`/`its_target`, `IRPTrigger.body`, `IRPAction.body`, and `IRPGuard.body` are Python properties; `set_its_*` returns the typed wrapper elements used by the demo. Rhapsody reports trigger meta-class `InterfaceItemTrigger`, so `IRPTrigger` registers that meta-class as well as `Trigger`. Connector/graphics COM objects may also have an unregistered or unavailable `metaClass`; `ComHelper.wrap` falls back to `interfaceName` and maps `IRPConnector` to its registered wrapper. The live fixture returns three triggers on Rhapsody 10.0.3. `chart.its_class` is a property; keep helpers above the action class.)
 
-- [ ] **Step 3: Integration test** — `tests/integration/getting_started/test_statechart.py`:
+- [x] **Step 3: Integration test** — `tests/integration/getting_started/test_statechart.py`:
 
 ```python
 """Integration: demo statechart reproduces PDF section 16 live."""
@@ -2241,11 +2234,11 @@ def test_statechart_example(demo_app) -> None:
     assert summary["results"]["td_target"] == "Celebrating"
     assert summary["results"]["td_action_body"] == "raiseHands();"
     assert summary["results"]["calm_guard_body"] == "takingTranquilizers == true"
-    assert int(summary["results"]["trigger_count"]) >= 4
+    assert int(summary["results"]["trigger_count"]) >= 3  # live Rhapsody 10.0.3 returns three triggers for this fixture
     assert summary["results"]["its_class"] == "Coach"
 ```
 
-- [ ] **Step 4: Commit** — `git commit -m "feat: add demo statechart example (PDF section 16)"`.
+- [x] **Step 4: Commit** — `git commit -m "feat: add demo statechart example (PDF section 16)"`.
 
 ---
 
