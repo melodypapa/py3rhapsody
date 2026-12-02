@@ -360,7 +360,7 @@ class TestSessionAwareAction:
         action = _FakeSessionAction(command_id="test")
 
         with pytest.raises(CliExecutionError, match="Not connected"):
-            action.validate_session()
+            SessionAwareAction.validate_session(action)
 
     def test_validate_session_updates_activity_with_valid_session(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         from rhapsody_cli.session import Session, SessionManager
@@ -379,7 +379,7 @@ class TestSessionAwareAction:
         session_file.write_text(json.dumps(session))
         monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
 
-        _FakeSessionAction(command_id="test").validate_session()
+        SessionAwareAction.validate_session(_FakeSessionAction(command_id="test"))
 
         loaded = json.loads(session_file.read_text())
         last_activity = datetime.fromisoformat(loaded["last_activity"])
