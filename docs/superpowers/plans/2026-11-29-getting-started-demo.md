@@ -307,7 +307,7 @@ class DemoRunner:
     def summary(self) -> DemoSummary: ...
 
 def open_demo_project(app: RhapsodyApplication, runner: DemoRunner, example_name: str) -> IRPProject: ...
-def cleanup_demo_project(app: RhapsodyApplication, project: IRPProject, example_name: str, keep: bool) -> None: ...
+def cleanup_demo_project(app: RhapsodyApplication, project: IRPProject, runner: DemoRunner, keep: bool) -> None: ...
 def find_reporterplus_template() -> Optional[Path]: ...   # env: RHAPSODY_REPORTERPLUS_TEMPLATES
 def find_java_toolchain() -> Optional[Path]: ...          # env: RHAPSODY_DEMO_JDK
 def print_summary(summary: DemoSummary) -> None: ...      # CLI rendering
@@ -1819,30 +1819,42 @@ def test_codegen_example(demo_app) -> None:
 
 **Interfaces (consumes):** `find_java_toolchain()` (Task 3); `IRPClass.add_operation`, `IRPOperation.body` setter; `IRPProject.active_configuration` → `IRPConfiguration` (`add_initial_instance`, `initialization_code` setter, `build_set` setter); `IRPProject.active_component` → `IRPComponent` (`build_type` setter); `app.generate()`, `app.build()`, `app.run_application()`.
 
-- [x] **Step 1: Failing unit test** — `tests/unit/actions/test_demo_build_run.py`: registration + listing + a skip test with `RHAPSODY_DEMO_JDK` pointed at an empty dir (`monkeypatch`), asserting `summary["skipped"]` is non-empty and no build steps ran.
+- [x] **Step 1: Failing unit test** — `tests/unit/actions/test_demo_build_run.py`: registration/listing, the missing-JDK skip path, and a positive mocked path verifying Java selection, save-before-generate, build/run, and runtime termination.
 
 - [x] **Step 2: Implement** — `src/rhapsody_cli/actions/demo/build_run.py`:
 
 ```python
 """``rhapsody-cli demo build-run`` — PDF sections 18-19.
 
-Generates, builds, and runs the HelloWorld model. Targets the Java language
-(new projects default to Java); skips cleanly when no JDK is available.
+Generates, builds, and runs the HelloWorld model. Sets the application language
+explicitly to Java because this Rhapsody installation defaults new projects to
+C++; restores the prior language afterward. Skips cleanly when no JDK is available.
 """
 
 import argparse
+from typing import cast
 
 from rhapsody_cli.actions.abstract_action import SessionAwareAction
 from rhapsody_cli.actions.demo.support import DemoRunner, DemoSummary, cleanup_demo_project, find_java_toolchain, open_demo_project, print_summary
 from rhapsody_cli.application import RhapsodyApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_class import IRPClass
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component import IRPComponent
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_configuration import IRPConfiguration
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 
 
 def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
     """Run the PDF build/run example and return the summary."""
+    previous_language = app.language
     runner = DemoRunner("build-run")
-    runner.expect_steps(9)
-    project = open_demo_project(app, runner, "build-run")
+    runner.expect_steps(16)
+    try:
+        runner.step("Set application language to Java", lambda: setattr(app, "language", "Java"))
+        project = open_demo_project(app, runner, "build-run")
+    except Exception:
+        app.language = previous_language
+        raise
     try:
         if find_java_toolchain() is None:
             runner.skip("Build and run", "no JDK found (set RHAPSODY_DEMO_JDK)")
@@ -1866,13 +1878,18 @@ def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
         component = runner.step("Get active component", lambda: project.active_component)
         runner.step("setBuildType executable (PDF: IRPComponent.setBuildType)", lambda: setattr(component, "build_type", "executable"))
         runner.step("setBuildSet debug (PDF: IRPConfiguration.setBuildSet)", lambda: setattr(configuration, "build_set", "debug"))
+        runner.step("Save project and subunits before generation", lambda: project.save())
         runner.step("generate()", lambda: app.generate())
         runner.step("build()", lambda: app.build())
         runner.step("runApplication()", lambda: app.run_application())
-        runner.record("ran", "True")
+        runner.step("terminateApplication()", lambda: app.terminate_application())
+        runner.record("ran", True)
         return runner.summary()
     finally:
-        cleanup_demo_project(app, project, "build-run", keep)
+        try:
+            cleanup_demo_project(app, project, runner, keep)
+        finally:
+            app.language = previous_language
 
 
 class BuildRunDemoAction(SessionAwareAction):
@@ -1894,7 +1911,7 @@ class BuildRunDemoAction(SessionAwareAction):
         print_summary(run(app, keep=args.keep))
 ```
 
-(Add `from typing import cast`; runner.expect_steps should match the actual step count — count at implementation time and set accordingly; the skip path means later steps never run, which the runner tolerates.)
+Live verification (2026-12-02) found this Rhapsody installation defaults new projects to C++ and reported a missing C++ makefile. Set `app.language` to Java before project creation, save before generation, and restore the original language after cleanup. A first successful Java run left the `jdkrun.bat` runtime process holding the build directory; adding `terminateApplication()` released it. The monitored hidden-UI integration run then passed without any popup. `runner.expect_steps(16)` includes language selection, project creation, all demo steps, and runtime termination.
 
 - [x] **Step 3: Integration test** — `tests/integration/getting_started/test_build_run.py`:
 
@@ -1914,7 +1931,7 @@ def test_build_run_example(demo_app) -> None:
     assert summary["results"]["ran"] == "True"
 ```
 
-- [x] **Step 4: Commit** — `git commit -m "feat: add demo build-run example (PDF section 14)"`.
+- [x] **Step 4: Commit** — initial example commit `b6104a50`; live build/run hardening commit `f583d076`.
 
 ---
 
@@ -2164,7 +2181,7 @@ def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
         runner.step("Extract info the JOptionPane dialog used to display", _extract)
         return runner.summary()
     finally:
-        cleanup_demo_project(app, project, "statechart", keep)
+        cleanup_demo_project(app, project, runner, keep)
 
 
 def _find_state(root: IRPState, name: str) -> IRPState:
@@ -2382,7 +2399,7 @@ def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
         runner.step("Populate closing class diagram (PDF: ClassDemo closing snippet)", _diagram)
         return runner.summary()
     finally:
-        cleanup_demo_project(app, project, "class-demo", keep)
+        cleanup_demo_project(app, project, runner, keep)
 
 
 class ClassDemoDemoAction(SessionAwareAction):
