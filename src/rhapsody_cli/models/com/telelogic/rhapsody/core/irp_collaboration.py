@@ -349,19 +349,16 @@ class IRPCollaboration(IRPUnit):
         """
         return cast("IRPMessage", self.wrap(self.call_com(lambda: self._com.addStateInvariant(invariant, classifier._com))))
 
-    def add_system_border(self, name: str) -> IRPUnit:
-        """Adds a system border to the collaboration.
-
-        Args:
-            name: The name of the system border.
+    def add_system_border(self) -> IRPClassifierRole:
+        """Adds a System Border element to a sequence diagram.
 
         Returns:
-            The wrapped ``IRPUnit`` created.
+            The wrapped classifier role representing the system border.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPCollaboration::addSystemBorder(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPCollaboration::addSystemBorder()
         """
-        return cast("IRPUnit", self.wrap(self.call_com(lambda: self._com.addSystemBorder(name))))
+        return cast("IRPClassifierRole", self.wrap(self.call_com(lambda: self._com.addSystemBorder())))
 
     def add_time_constraint(self, time_constraint: str, state: IRPMessage) -> IRPMessage:
         """Adds a time constraint to the specified state invariant.

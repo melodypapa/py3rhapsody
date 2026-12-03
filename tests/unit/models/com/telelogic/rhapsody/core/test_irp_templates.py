@@ -98,11 +98,10 @@ class TestRPTemplateParameter:
         tp.set_representative(IRPModelElement(rep))
         fake.setRepresentative.assert_called_once_with(rep)
 
-    def test_set_class_type_delegates(self) -> None:
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
-
+    def test_set_class_type_is_no_arg_com_call(self) -> None:
         fake = make_fake_element("TemplateParameter")
-        clf = make_fake_element("Class", properties={"name": "C1"})
         tp = IRPTemplateParameter(fake)
-        tp.set_class_type(IRPClassifier(clf))
-        fake.setClassType.assert_called_once_with(clf)
+
+        tp.set_class_type()
+
+        fake.setClassType.assert_called_once_with()

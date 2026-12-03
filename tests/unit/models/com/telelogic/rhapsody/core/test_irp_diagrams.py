@@ -8,6 +8,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiag
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import IRPAXViewCtrl
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
@@ -305,6 +306,28 @@ def test_diagram_populate_diagram_passes_elements_relation_types_and_content_mod
     diagram.populate_diagram(elements, relation_types, "among")
 
     fake.populateDiagram.assert_called_once_with(elements._com, relation_types._com, "among")
+
+
+def test_diagram_open_diagram_view_is_no_arg_and_wraps_controller() -> None:
+    fake = make_fake_element("ActivityDiagram")
+    controller = make_fake_element("AXViewCtrl")
+    fake.OpenDiagramView.return_value = controller
+    diagram = IRPDiagram(fake)
+
+    result = diagram.open_diagram_view()
+
+    fake.OpenDiagramView.assert_called_once_with()
+    assert isinstance(result, IRPAXViewCtrl)
+    assert result._com is controller
+
+
+def test_diagram_get_picture_ex_uses_documented_three_arg_shape() -> None:
+    fake = make_fake_element("ObjectModelDiagram")
+    diagram = IRPDiagram(fake)
+
+    diagram.get_picture_ex("out.png", "100", 1)
+
+    fake.getPictureEx.assert_called_once_with("out.png", "100", 1)
 
 
 def test_diagram_get_pictures_with_image_map_wraps_pywin_return_and_passes_two_args() -> None:

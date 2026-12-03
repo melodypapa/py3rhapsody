@@ -1,5 +1,6 @@
 """Statemachine model-element wrappers (auto-generated stubs)."""
 
+import warnings
 from typing import TYPE_CHECKING, Optional, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
@@ -295,12 +296,26 @@ class IRPState(IRPStateVertex):
         return cast("IRPTransition", self.wrap(self.call_com(lambda: self._com.createDefaultTransition(from_._com))))
 
     def create_nested_statechart(self) -> "IRPStatechart":
-        """Deprecated. Use ``createSubStatechart()`` instead.
+        """Deprecated. Use :meth:`create_sub_statechart` instead.
+
+        Note: the pywin32 binding still works, so the exact COM member is
+        retained and a ``DeprecationWarning`` is emitted on each call.
+
+        Returns:
+            The new statechart that was created.
+
+        Raises:
+            RhapsodyRuntimeException: If the underlying COM call fails.
 
         Reference:
             com.telelogic.rhapsody.core.IRPState::createNestedStatechart()
         """
-        raise NotImplementedError
+        warnings.warn(
+            "createNestedStatechart is deprecated; use createSubStatechart() instead.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return cast("IRPStatechart", self.wrap(self.call_com(lambda: self._com.createNestedStatechart())))
 
     def create_sub_statechart(self) -> "IRPStatechart":
         """Creates a sub-statechart for the state.

@@ -312,6 +312,27 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 probe proved the pywin32 `addGraphicalElementItem` alias works with a real `IRPGraphElement`
 (SWR_ELEM_00036). The wrapper now forwards to that member, so the stub row was removed; a row
 for a member that no longer raises `NotImplementedError` fails Step 8 as stale.
+## Deprecated members (2026-12-03)
+
+JavaDoc deprecation is checked from `docs/java_api/deprecated-list.html` and each
+interface's own `Deprecated` tag. The disposition is evidence-based, not automatic:
+
+| Situation | Disposition |
+| --- | --- |
+| Deprecated, pywin32 member callable | Keep the exact binding and method/property shape; emit `DeprecationWarning` naming the JavaDoc replacement. |
+| Deprecated, absent from pywin32, documented replacement exists | Remove the Python method and record the removal here (user decision 2026-12-03). |
+| Deprecated, Java API reports `Not implemented` | `NotImplementedError` stub with catalog/report/ledger evidence. |
+| Deprecated because the Rhapsody feature was removed (e.g. Design Manager), catalog still exposes the member | Keep the binding; leave live verification open as a blocker. |
+
+Live-confirmed callable deprecated members that now emit `DeprecationWarning` and have passing integration tests: `IRPHyperLink.get_display_option` (generic `addNewAggr` HyperLink fixture) and `IRPState.create_nested_statechart` (real state in a class-owned statechart).
+
+### Removed deprecated members
+
+| Interface | Java member | Removed Python member | Replacement | Reason |
+| --- | --- | --- | --- | --- |
+| IRPModelElement | `getStereotype` | `get_stereotype` | `get_stereotypes` | Deprecated in JavaDoc ("multiple stereotypes"), absent from pywin32; user-approved removal 2026-12-03. |
+| IRPModelElement | `setStereotype` | `set_stereotype` | `add_stereotype` / `add_specific_stereotype` / `remove_stereotype` | Same evidence as above; user-approved removal 2026-12-03. |
+
 ## P0 integration-test blockers (2026-11-24)
 
 These rows track unresolved live behavior, not a claim that the wrapper binding is incorrect. Under

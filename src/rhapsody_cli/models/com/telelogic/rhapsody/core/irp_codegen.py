@@ -140,7 +140,7 @@ class IRPDiagSynthAPI(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPDiagSynthAPI::addInstance(long addedToSD, java.lang.String instanceNavExp)
         """
-        return int(self.call_com(lambda: self._com.addInstance(added_to_s_d, instance_nav_exp)))
+        return int(self.call_com(lambda: self._com.AddInstance(added_to_s_d, instance_nav_exp)))
 
     def add_synth_sd_to_model2(self, p_msc_orig: "IRPSequenceDiagram", synth_s_d: int, open_s_d: int) -> int:
         """Adds a synthesized sequence diagram to the model.
@@ -159,7 +159,7 @@ class IRPDiagSynthAPI(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPDiagSynthAPI::addSynthSDToModel2(com.telelogic.rhapsody.core.IRPSequenceDiagram pMscOrig, long synthSD, int openSD)
         """
-        return int(self.call_com(lambda: self._com.addSynthSDToModel2(p_msc_orig._com, synth_s_d, open_s_d)))
+        return int(self.call_com(lambda: self._com.AddSynthSDToModel2(p_msc_orig._com, synth_s_d, open_s_d)))
 
     def create_sd2(self, p_msc_orig: "IRPSequenceDiagram", testedmscname: str) -> int:
         """Creates a sequence diagram.
@@ -177,7 +177,7 @@ class IRPDiagSynthAPI(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPDiagSynthAPI::createSD2(com.telelogic.rhapsody.core.IRPSequenceDiagram pMscOrig, java.lang.String testedmscname)
         """
-        return int(self.call_com(lambda: self._com.createSD2(p_msc_orig._com, testedmscname)))
+        return int(self.call_com(lambda: self._com.CreateSD2(p_msc_orig._com, testedmscname)))
 
     def receive_message(self, p_tested_s_d: int, p_event_sent: int) -> None:
         """Receives a sequence diagram message.
@@ -192,7 +192,7 @@ class IRPDiagSynthAPI(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPDiagSynthAPI::receiveMessage(long pTestedSD, long pEventSent)
         """
-        self.call_com(lambda: self._com.receiveMessage(p_tested_s_d, p_event_sent))
+        self.call_com(lambda: self._com.ReceiveMessage(p_tested_s_d, p_event_sent))
 
     def remove_synth_sd_to_model2(self, p_msc_orig: "IRPSequenceDiagram") -> int:
         """Removes a synthesized sequence diagram from the model.
@@ -210,7 +210,7 @@ class IRPDiagSynthAPI(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPDiagSynthAPI::removeSynthSDToModel2(com.telelogic.rhapsody.core.IRPSequenceDiagram pMscOrig)
         """
-        return int(self.call_com(lambda: self._com.removeSynthSDToModel2(p_msc_orig._com)))
+        return int(self.call_com(lambda: self._com.RemoveSynthSDToModel2(p_msc_orig._com)))
 
     def s_d_add_condition_mark(self, p_tested_s_d: int, instance: str, text: str, type_: str) -> int:
         """Sends a condition mark to an instance in a sequence diagram.
@@ -230,7 +230,7 @@ class IRPDiagSynthAPI(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPDiagSynthAPI::sDAddConditionMark(long pTestedSD, java.lang.String instance, java.lang.String text, java.lang.String type)
         """
-        return int(self.call_com(lambda: self._com.sDAddConditionMark(p_tested_s_d, instance, text, type_)))
+        return int(self.call_com(lambda: self._com.SDAddConditionMark(p_tested_s_d, instance, text, type_)))
 
     def send_message(self, p_tested_s_d: int, source: str, target: str, event: str, operation: str, type_: str) -> int:
         """Sends a sequence diagram message.
@@ -255,7 +255,7 @@ class IRPDiagSynthAPI(IRPModelElement):
                 java.lang.String target, java.lang.String event,
                 java.lang.String operation, java.lang.String type)
         """
-        return int(self.call_com(lambda: self._com.sendMessage(p_tested_s_d, source, target, event, operation, type_)))
+        return int(self.call_com(lambda: self._com.SendMessage(p_tested_s_d, source, target, event, operation, type_)))
 
 
 class IRPExternalCheckRegistry(IRPModelElement):
@@ -589,7 +589,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::addDiagramToViewsList(com.telelogic.rhapsody.core.IRPDiagram view)
         """
-        return int(self.call_com(lambda: self._com.addDiagramToViewsList(view._com)))
+        return int(self.call_com(lambda: self._com.AddDiagramToViewsList(view._com)))
 
     def add_filter_element_type(self, element_type: str) -> None:
         """Adds an element type to the list of element types that the search
@@ -605,7 +605,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::addFilterElementType(java.lang.String elementType)
         """
-        self.call_com(lambda: self._com.addFilterElementType(element_type))
+        self.call_com(lambda: self._com.AddFilterElementType(element_type))
 
     def add_filter_search_in_field(self, search_in_field: str) -> None:
         """Adds an element field to the list of element fields that the search
@@ -618,7 +618,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::addFilterSearchInField(java.lang.String searchInField)
         """
-        self.call_com(lambda: self._com.addFilterSearchInField(search_in_field))
+        self.call_com(lambda: self._com.AddFilterSearchInField(search_in_field))
 
     def add_filter_stereotype(self, stereotype: "IRPStereotype") -> None:
         """Specifies that the search should be limited to model elements with a
@@ -635,7 +635,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::addFilterStereotype(com.telelogic.rhapsody.core.IRPStereotype stereotype)
         """
-        self.call_com(lambda: self._com.addFilterStereotype(stereotype._com))
+        self.call_com(lambda: self._com.AddFilterStereotype(stereotype._com))
 
     def add_filter_sub_query(self, sub_query: "IRPTableLayout", use_with_not_operator: int) -> None:
         """Adds a subquery to the list of subqueries specified for the search.
@@ -651,7 +651,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::addFilterSubQuery(com.telelogic.rhapsody.core.IRPTableLayout subQuery, int useWithNotOperator)
         """
-        self.call_com(lambda: self._com.addFilterSubQuery(sub_query._com, use_with_not_operator))
+        self.call_com(lambda: self._com.AddFilterSubQuery(sub_query._com, use_with_not_operator))
 
     def add_matrix_to_views_list(self, view: "IRPMatrixView") -> int:
         """Adds the specified matrix to the list of views to be searched for
@@ -669,7 +669,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::addMatrixToViewsList(com.telelogic.rhapsody.core.IRPMatrixView view)
         """
-        return int(self.call_com(lambda: self._com.addMatrixToViewsList(view._com)))
+        return int(self.call_com(lambda: self._com.AddMatrixToViewsList(view._com)))
 
     def add_search_scope(self, scope_element: "IRPModelElement") -> None:
         """Adds an element to the scope for the search.
@@ -684,7 +684,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::addSearchScope(com.telelogic.rhapsody.core.IRPModelElement scopeElement)
         """
-        self.call_com(lambda: self._com.addSearchScope(scope_element._com))
+        self.call_com(lambda: self._com.AddSearchScope(scope_element._com))
 
     def add_table_to_views_list(self, view: "IRPTableView") -> int:
         """Adds the specified table to the list of views to be searched for
@@ -702,7 +702,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::addTableToViewsList(com.telelogic.rhapsody.core.IRPTableView view)
         """
-        return int(self.call_com(lambda: self._com.addTableToViewsList(view._com)))
+        return int(self.call_com(lambda: self._com.AddTableToViewsList(view._com)))
 
     def get_filter_element_types(self) -> "IRPCollection":
         """Returns the element types that are to be searched for the search text.
@@ -890,7 +890,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::getFilterSubQueryUseWithNotOperator(com.telelogic.rhapsody.core.IRPTableLayout subQuery)
         """
-        return int(self.call_com(lambda: self._com.getFilterSubQueryUseWithNotOperator(sub_query._com)))
+        return int(self.call_com(lambda: self._com.GetFilterSubQueryUseWithNotOperator(sub_query._com)))
 
     def get_filter_tag_find_as(self) -> str:
         """Returns the type of search that was specified for the tag name and
@@ -1001,7 +1001,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::getView(int Index)
         """
-        return self.wrap(self.call_com(lambda: self._com.getView(index)))
+        return self.wrap(self.call_com(lambda: self._com.GetView(index)))
 
     def get_view_count(self) -> int:
         """Returns the number of views in the list of views that are to be
@@ -1032,7 +1032,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::loadFromQuery(com.telelogic.rhapsody.core.IRPTableLayout query)
         """
-        self.call_com(lambda: self._com.loadFromQuery(query._com))
+        self.call_com(lambda: self._com.LoadFromQuery(query._com))
 
     def remove_filter_element_types(self) -> None:
         """Removes any element type filters that you defined to limit the search
@@ -1044,7 +1044,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::removeFilterElementTypes()
         """
-        self.call_com(lambda: self._com.removeFilterElementTypes())
+        self.call_com(lambda: self._com.RemoveFilterElementTypes())
 
     def remove_filter_references(self) -> None:
         """Removes reference search criterion that was defined for the search
@@ -1056,7 +1056,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::removeFilterReferences()
         """
-        self.call_com(lambda: self._com.removeFilterReferences())
+        self.call_com(lambda: self._com.RemoveFilterReferences())
 
     def remove_filter_search_in_fields(self) -> None:
         """Removes any element field filters that you defined to limit the
@@ -1068,7 +1068,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::removeFilterSearchInFields()
         """
-        self.call_com(lambda: self._com.removeFilterSearchInFields())
+        self.call_com(lambda: self._com.RemoveFilterSearchInFields())
 
     def remove_filter_stereotypes(self) -> None:
         """Removes any stereotype filter that was defined to limit the search to
@@ -1080,7 +1080,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::removeFilterStereotypes()
         """
-        self.call_com(lambda: self._com.removeFilterStereotypes())
+        self.call_com(lambda: self._com.RemoveFilterStereotypes())
 
     def remove_filter_sub_queries(self) -> None:
         """Removes the subquery criteria that were specified for the search.
@@ -1091,7 +1091,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::removeFilterSubQueries()
         """
-        self.call_com(lambda: self._com.removeFilterSubQueries())
+        self.call_com(lambda: self._com.RemoveFilterSubQueries())
 
     def remove_filter_sub_query(self, sub_query: "IRPTableLayout") -> int:
         """Removes the specified subquery from the search.
@@ -1109,7 +1109,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::removeFilterSubQuery(com.telelogic.rhapsody.core.IRPTableLayout subQuery)
         """
-        return int(self.call_com(lambda: self._com.removeFilterSubQuery(sub_query._com)))
+        return int(self.call_com(lambda: self._com.RemoveFilterSubQuery(sub_query._com)))
 
     def remove_filter_tag(self) -> None:
         """Removes the tag name and tag value criteria that were defined for
@@ -1121,7 +1121,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::removeFilterTag()
         """
-        self.call_com(lambda: self._com.removeFilterTag())
+        self.call_com(lambda: self._com.RemoveFilterTag())
 
     def remove_search_scope_element(self, scope_element: "IRPModelElement") -> int:
         """Removes the specified model element from the scope for the search.
@@ -1139,7 +1139,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::removeSearchScopeElement(com.telelogic.rhapsody.core.IRPModelElement scopeElement)
         """
-        return int(self.call_com(lambda: self._com.removeSearchScopeElement(scope_element._com)))
+        return int(self.call_com(lambda: self._com.RemoveSearchScopeElement(scope_element._com)))
 
     def remove_view(self, index: int) -> None:
         """Removes the specified view from the list of views to be searched for
@@ -1154,7 +1154,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::removeView(int Index)
         """
-        self.call_com(lambda: self._com.removeView(index))
+        self.call_com(lambda: self._com.RemoveView(index))
 
     def reset_search_scope(self) -> None:
         """Resets the search scope to include the entire project, or all
@@ -1166,7 +1166,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::resetSearchScope()
         """
-        self.call_com(lambda: self._com.resetSearchScope())
+        self.call_com(lambda: self._com.ResetSearchScope())
 
     def save_as_query(self, query_owner: "IRPPackage") -> "IRPTableLayout":
         """Saves the search query object that you defined as a query in your
@@ -1185,7 +1185,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::saveAsQuery(com.telelogic.rhapsody.core.IRPPackage queryOwner)
         """
-        return IRPTableLayout(self.call_com(lambda: self._com.saveAsQuery(query_owner._com)))
+        return IRPTableLayout(self.call_com(lambda: self._com.SaveAsQuery(query_owner._com)))
 
     def set_filter_reference(
         self,
@@ -1225,7 +1225,7 @@ class IRPSearchQuery(IRPModelElement):
                 int includeReferencedElementsInSearchResults)
         """
         self.call_com(
-            lambda: self._com.setFilterReference(
+            lambda: self._com.SetFilterReference(
                 quantity_operator,
                 number_of_references,
                 relation_kind,
@@ -1236,7 +1236,7 @@ class IRPSearchQuery(IRPModelElement):
             )
         )
 
-    def set_filter_tag(self, tag_name: str, tag_value: str, match_case: int, match_whole_word: int, find_as: str) -> None:
+    def set_filter_tag(self, tag_name: str, tag_value: str, match_case: int, match_whole_word: int, find_as: int) -> None:
         """Sets tag name and tag value criteria for the search query.
 
         Args:
@@ -1245,8 +1245,8 @@ class IRPSearchQuery(IRPModelElement):
             match_case: Use 1 to require an exact match in terms of upper and
                 lower case, 0 otherwise.
             match_whole_word: Use 1 to require a whole word match, 0 otherwise.
-            find_as: Use one of the constants defined in SearchFindAsEnum to
-                indicate the type of search.
+            find_as: One of the `SearchFindAsEnum` values as a COM integer
+                (for example `RP_SEARCH_EXACT = 0`, `RP_SEARCH_REGEX = 2`).
 
         Raises:
             RhapsodyRuntimeException: If an error occurs in the Rhapsody API.
@@ -1254,7 +1254,7 @@ class IRPSearchQuery(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPSearchQuery::setFilterTag(java.lang.String tagName, java.lang.String tagValue, int matchCase, int matchWholeWord, char findAs)
         """
-        self.call_com(lambda: self._com.setFilterTag(tag_name, tag_value, match_case, match_whole_word, find_as))
+        self.call_com(lambda: self._com.SetFilterTag(tag_name, tag_value, match_case, match_whole_word, find_as))
 
     def get_filter_sub_queries_operator(self) -> str:
         """Returns indication of how the specified subqueries are to be combined

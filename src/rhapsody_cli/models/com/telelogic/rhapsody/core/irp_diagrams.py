@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, Optional, Tuple, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPUnit
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import IRPAXViewCtrl
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
@@ -306,16 +307,16 @@ class IRPDiagram(IRPUnit):
         """
         raise NotImplementedError("isDiagramView is not exposed by the registered pywin32 interface.")
 
-    def open_diagram_view(self, name: str) -> None:
-        """Opens the diagram view with the specified name.
+    def open_diagram_view(self) -> "IRPAXViewCtrl":
+        """Opens a view of this diagram.
 
-        Args:
-            name: The name of the diagram view to open.
+        Returns:
+            The wrapped AX view controller for the opened diagram view.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::openDiagramView(java.lang.String name)
+            com.telelogic.rhapsody.core.IRPDiagram::openDiagramView()
         """
-        self.call_com(lambda: self._com.openDiagramView(name))
+        return IRPAXViewCtrl(self.call_com(lambda: self._com.OpenDiagramView()))
 
     def rearrange_ports(self) -> None:
         """Rearranges the ports on the diagram.
@@ -450,22 +451,18 @@ class IRPDiagram(IRPUnit):
         """
         return IRPCollection(self.call_com(lambda: self._com.getPictureAsDividedMetafiles(first_file_name)))
 
-    def get_picture_ex(self, x: int, y: int, width: int, height: int) -> "IRPGraphElement":
-        """Returns a picture for the specified region.
+    def get_picture_ex(self, filename: str, export_scale: str, smart_zoom: int) -> None:
+        """Saves the diagram as a picture with the given export settings.
 
         Args:
-            x: The X coordinate.
-            y: The Y coordinate.
-            width: The width.
-            height: The height.
-
-        Returns:
-            The wrapped graph element representing the picture.
+            filename: The output file name.
+            export_scale: The export scale to use.
+            smart_zoom: Whether to use smart zooming (1) or not (0).
 
         Reference:
-            com.telelogic.rhapsody.core.IRPDiagram::getPictureEx(int x, int y, int width, int height)
+            com.telelogic.rhapsody.core.IRPDiagram::getPictureEx(java.lang.String filename, java.lang.String exportScale, int smartZoom)
         """
-        return cast("IRPGraphElement", self.wrap(self.call_com(lambda: self._com.getPictureEx(x, y, width, height))))
+        self.call_com(lambda: self._com.getPictureEx(filename, export_scale, smart_zoom))
 
     def get_pictures_with_image_map(self, first_file_name: str, diagram_map: "IRPCollection") -> "IRPCollection":
         """Saves the diagram as EMF file(s) and populates the given collection with image-map info.

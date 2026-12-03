@@ -502,7 +502,10 @@ def collect_wrapper_arg_types(interface_name: str, models_root: Path) -> Dict[st
                 elif "|" in base:
                     union_types = [item for item in base.split("|") if item.lower() not in {"none", "nonetype"}]
                     base = union_types[0] if len(union_types) == 1 else base
-                base = base.split(".")[-1].strip('"').lower()
+                # Quoted forward references (``'IRPGraphElement'``) are the
+                # norm in wrappers with postponed annotations; strip both
+                # quote styles so they classify as COM model wrappers.
+                base = base.split(".")[-1].strip("'\"").lower()
                 if base in ("str", "string"):
                     declared.append("str")
                 elif base in ("int", "long"):

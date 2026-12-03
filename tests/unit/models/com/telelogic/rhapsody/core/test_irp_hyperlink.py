@@ -2,6 +2,8 @@
 
 from typing import cast
 
+import pytest
+
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPDependency, IRPHyperLink
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_element
@@ -44,10 +46,12 @@ def test_target_property_reads_and_writes_catalogued_com_property() -> None:
     assert link.target is not None and link.target.name == "Other"
 
 
-def test_get_display_option_calls_catalogued_method() -> None:
-    fake = make_fake_element("HyperLink", getDisplayOption=2)
+def test_get_display_option_warns_and_calls_catalogued_method() -> None:
+    fake = make_fake_element("HyperLink", getDisplayOption=None)
 
-    assert IRPHyperLink(fake).get_display_option() == 2
+    with pytest.warns(DeprecationWarning, match="getTextToDisplayType"):
+        IRPHyperLink(fake).get_display_option()
+
     fake.getDisplayOption.assert_called_once_with()
 
 

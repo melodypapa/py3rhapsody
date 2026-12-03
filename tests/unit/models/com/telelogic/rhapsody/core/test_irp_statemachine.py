@@ -2,6 +2,8 @@
 
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPState, IRPStateVertex
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
@@ -159,6 +161,18 @@ class TestRPState:
         wrapped = s.create_default_transition(IRPState(from_))
         assert wrapped.name == "DT1"
         fake.createDefaultTransition.assert_called_once_with(from_)
+
+    def test_create_nested_statechart_warns_and_binds_com(self) -> None:
+        fake = make_fake_element("State")
+        result = make_fake_element("Statechart", properties={"name": "Nested"})
+        fake.createNestedStatechart.return_value = result
+        state = IRPState(fake)
+
+        with pytest.warns(DeprecationWarning, match="createSubStatechart"):
+            wrapped = state.create_nested_statechart()
+
+        assert wrapped.name == "Nested"
+        fake.createNestedStatechart.assert_called_once_with()
 
     def test_create_sub_statechart_delegates_and_wraps(self) -> None:
         fake = make_fake_element("State")

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import warnings
+
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_dependency import IRPDependency
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
@@ -53,13 +55,21 @@ class IRPHyperLink(IRPDependency):
         """
         self.set_com_property(self._com, "target", target._com)
 
-    def get_display_option(self) -> int:
-        """Returns the display option for the hyperlink.
+    def get_display_option(self) -> None:
+        """Deprecated Java member; the COM call reports its option through out parameters.
+
+        Note: JavaDoc declares ``void getDisplayOption(char pVal, String pDisplayName)``
+        and marks it deprecated; the callable COM member returns no value.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPHyperLink::getDisplayOption()
+            com.telelogic.rhapsody.core.IRPHyperLink::getDisplayOption(char pVal, java.lang.String pDisplayName)
         """
-        return int(self.call_com(lambda: self._com.getDisplayOption()))
+        warnings.warn(
+            "getDisplayOption is deprecated; use getTextToDisplayType() and getTextToDisplay() instead.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        self.call_com(lambda: self._com.getDisplayOption())
 
     def set_display_option(self, display_option: int) -> None:
         """Sets the display option for the hyperlink.

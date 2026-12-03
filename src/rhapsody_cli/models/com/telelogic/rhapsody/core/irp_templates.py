@@ -139,16 +139,13 @@ class IRPTemplateParameter(IRPVariable):
         """
         return self.wrap(self._get_method_or_property(self._com, "getRepresentative", "representative"))
 
-    def set_class_type(self, class_type: "IRPClassifier") -> None:
+    def set_class_type(self) -> None:
         """Sets the type of the parameter to "class".
 
-        Args:
-            class_type: The classifier to set as the class type.
-
         Reference:
-            com.telelogic.rhapsody.core.IRPTemplateParameter::setClassType(com.telelogic.rhapsody.core.IRPClassifier classType)
+            com.telelogic.rhapsody.core.IRPTemplateParameter::setClassType()
         """
-        self.call_com(lambda: self._com.setClassType(class_type._com))
+        self.call_com(lambda: self._com.setClassType())
 
     def set_parameter_kind(self, parameter_kind: str) -> None:
         """Specifies the type of the template parameter.

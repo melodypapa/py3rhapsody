@@ -22,14 +22,14 @@ class TestRPAXViewCtrl:
         fake = make_fake_element("AXViewCtrl")
         obj = IRPAXViewCtrl(fake)
         obj.do_command(1)
-        fake.doCommand.assert_called_once_with(1)
+        fake.DoCommand.assert_called_once_with(1)
 
     def test_execute_command_delegates_to_com(self) -> None:
         fake = make_fake_element("AXViewCtrl")
         coll = IRPCollection(make_fake_collection([make_fake_element("X")]))
         obj = IRPAXViewCtrl(fake)
         obj.execute_command("x", coll, coll)
-        fake.executeCommand.assert_called_once_with("x", coll._com, coll._com)
+        fake.ExecuteCommand.assert_called_once_with("x", coll._com, coll._com)
 
 
 class TestRPExternalIDERegistry:
@@ -37,129 +37,129 @@ class TestRPExternalIDERegistry:
         fake = make_fake_element("ExternalIDERegistry")
         obj = IRPExternalIDERegistry(fake)
         obj.progress_task_asynch_callback(1, 1)
-        fake.progressTaskAsynchCallback.assert_called_once_with(1, 1)
+        fake.ProgressTaskAsynchCallback.assert_called_once_with(1, 1)
 
     def test_progress_task_asynch_eliminate_delegates_to_com(self) -> None:
         fake = make_fake_element("ExternalIDERegistry")
         obj = IRPExternalIDERegistry(fake)
         obj.progress_task_asynch_eliminate(1, 1)
-        fake.progressTaskAsynchEliminate.assert_called_once_with(1, 1)
+        fake.ProgressTaskAsynchEliminate.assert_called_once_with(1, 1)
 
     def test_send_i_d_e_text_message_delegates_to_com(self) -> None:
         fake = make_fake_element("ExternalIDERegistry")
         obj = IRPExternalIDERegistry(fake)
         obj.send_ide_text_message("x")
-        fake.sendIDETextMessage.assert_called_once_with("x")
+        fake.SendIDETextMessage.assert_called_once_with("x")
 
 
 class TestRPInternalOEMPlugin:
     def test_active_project_about_to_change_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
-        fake.activeProjectAboutToChange.return_value = 1
+        fake.ActiveProjectAboutToChange.return_value = 1
         obj = IRPInternalOEMPlugin(fake)
         result = obj.active_project_about_to_change()
-        fake.activeProjectAboutToChange.assert_called_once_with()
+        fake.ActiveProjectAboutToChange.assert_called_once_with()
         assert result == 1
 
     def test_active_project_has_changed_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
-        fake.activeProjectHasChanged.return_value = 1
+        fake.ActiveProjectHasChanged.return_value = 1
         obj = IRPInternalOEMPlugin(fake)
         result = obj.active_project_has_changed()
-        fake.activeProjectHasChanged.assert_called_once_with()
+        fake.ActiveProjectHasChanged.assert_called_once_with()
         assert result == 1
 
     def test_on_menu_item_select_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
-        fake.onMenuItemSelect.return_value = "value"
+        fake.OnMenuItemSelect.return_value = "value"
         obj = IRPInternalOEMPlugin(fake)
         result = obj.on_menu_item_select("x")
-        fake.onMenuItemSelect.assert_called_once_with("x")
+        fake.OnMenuItemSelect.assert_called_once_with("x")
         assert result == "value"
 
     def test_on_menu_item_select_with_parameters_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
-        fake.onMenuItemSelectWithParameters.return_value = "value"
+        fake.OnMenuItemSelectWithParameters.return_value = "value"
         obj = IRPInternalOEMPlugin(fake)
         result = obj.on_menu_item_select_with_parameters("x", "x")
-        fake.onMenuItemSelectWithParameters.assert_called_once_with("x", "x")
+        fake.OnMenuItemSelectWithParameters.assert_called_once_with("x", "x")
         assert result == "value"
 
     def test_rhap_plugin_animation_stopped_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
-        fake.rhapPluginAnimationStopped.return_value = 1
+        fake.RhapPluginAnimationStopped.return_value = 1
         obj = IRPInternalOEMPlugin(fake)
         result = obj.rhap_plugin_animation_stopped()
-        fake.rhapPluginAnimationStopped.assert_called_once_with()
+        fake.RhapPluginAnimationStopped.assert_called_once_with()
         assert result == 1
 
     def test_rhp_plugin_animation_started_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
-        fake.rhpPluginAnimationStarted.return_value = 1
+        fake.RhpPluginAnimationStarted.return_value = 1
         obj = IRPInternalOEMPlugin(fake)
         result = obj.rhp_plugin_animation_started()
-        fake.rhpPluginAnimationStarted.assert_called_once_with()
+        fake.RhpPluginAnimationStarted.assert_called_once_with()
         assert result == 1
 
     def test_rhp_plugin_cleanup_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
-        fake.rhpPluginCleanup.return_value = 1
+        fake.RhpPluginCleanup.return_value = 1
         obj = IRPInternalOEMPlugin(fake)
         result = obj.rhp_plugin_cleanup()
-        fake.rhpPluginCleanup.assert_called_once_with()
+        fake.RhpPluginCleanup.assert_called_once_with()
         assert result == 1
 
     def test_rhp_plugin_do_command_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
         obj = IRPInternalOEMPlugin(fake)
         obj.rhp_plugin_do_command("x")
-        fake.rhpPluginDoCommand.assert_called_once_with("x")
+        fake.RhpPluginDoCommand.assert_called_once_with("x")
 
     def test_rhp_plugin_final_cleanup_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
-        fake.rhpPluginFinalCleanup.return_value = 1
+        fake.RhpPluginFinalCleanup.return_value = 1
         obj = IRPInternalOEMPlugin(fake)
         result = obj.rhp_plugin_final_cleanup()
-        fake.rhpPluginFinalCleanup.assert_called_once_with()
+        fake.RhpPluginFinalCleanup.assert_called_once_with()
         assert result == 1
 
     def test_rhp_plugin_init_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
-        fake.rhpPluginInit.return_value = 1
+        fake.RhpPluginInit.return_value = 1
         obj = IRPInternalOEMPlugin(fake)
         result = obj.rhp_plugin_init()
-        fake.rhpPluginInit.assert_called_once_with()
+        fake.RhpPluginInit.assert_called_once_with()
         assert result == 1
 
     def test_rhp_plugin_invoke_item_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
-        fake.rhpPluginInvokeItem.return_value = 1
+        fake.RhpPluginInvokeItem.return_value = 1
         obj = IRPInternalOEMPlugin(fake)
         result = obj.rhp_plugin_invoke_item()
-        fake.rhpPluginInvokeItem.assert_called_once_with()
+        fake.RhpPluginInvokeItem.assert_called_once_with()
         assert result == 1
 
     def test_rhp_plugin_on_i_d_e_build_done_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
         obj = IRPInternalOEMPlugin(fake)
         obj.rhp_plugin_on_ide_build_done("x")
-        fake.rhpPluginOnIDEBuildDone.assert_called_once_with("x")
+        fake.RhpPluginOnIDEBuildDone.assert_called_once_with("x")
 
     def test_rhp_plugin_set_application_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
         target = make_fake_element("X")
-        fake.rhpPluginSetApplication.return_value = 1
+        fake.RhpPluginSetApplication.return_value = 1
         obj = IRPInternalOEMPlugin(fake)
         result = obj.rhp_plugin_set_application(cast(RhapsodyApplication, IRPModelElement.wrap(target)))
-        fake.rhpPluginSetApplication.assert_called_once_with(target)
+        fake.RhpPluginSetApplication.assert_called_once_with(target)
         assert result == 1
 
     def test_rhp_saving_project_delegates_to_com(self) -> None:
         fake = make_fake_element("InternalOEMPlugin")
-        fake.rhpSavingProject.return_value = 1
+        fake.RhpSavingProject.return_value = 1
         obj = IRPInternalOEMPlugin(fake)
         result = obj.rhp_saving_project()
-        fake.rhpSavingProject.assert_called_once_with()
+        fake.RhpSavingProject.assert_called_once_with()
         assert result == 1
 
 
@@ -168,7 +168,7 @@ class TestRPPlugInWindow:
         fake = make_fake_element("PlugInWindow")
         obj = IRPPlugInWindow(fake)
         obj.destroy_window()
-        fake.destroyWindow.assert_called_once_with()
+        fake.DestroyWindow.assert_called_once_with()
 
     def test_get_docking_delegates_to_com(self) -> None:
         fake = make_fake_element("PlugInWindow")
@@ -210,7 +210,7 @@ class TestRPPlugInWindow:
         fake = make_fake_element("PlugInWindow")
         obj = IRPPlugInWindow(fake)
         obj.show_window(1)
-        fake.showWindow.assert_called_once_with(1)
+        fake.ShowWindow.assert_called_once_with(1)
 
 
 class TestRPProgressBar:
@@ -298,7 +298,7 @@ class TestRPowListListener:
         fake = make_fake_element("owListListener")
         obj = IRPowListListener(fake)
         obj.dbl_click_notify(1, 1, "x")
-        fake.dblClickNotify.assert_called_once_with(1, 1, "x")
+        fake.DblClickNotify.assert_called_once_with(1, 1, "x")
 
     def test_set_obj_i_d_delegates_to_com(self) -> None:
         fake = make_fake_element("owListListener")
@@ -312,13 +312,13 @@ class TestRPowPaneMgr:
         fake = make_fake_element("owPaneMgr")
         obj = IRPowPaneMgr(fake)
         obj.add_tab_notify(1, 1, "x", "x")
-        fake.addTabNotify.assert_called_once_with(1, 1, "x", "x")
+        fake.AddTabNotify.assert_called_once_with(1, 1, "x", "x")
 
     def test_close_tab_notify_delegates_to_com(self) -> None:
         fake = make_fake_element("owPaneMgr")
         obj = IRPowPaneMgr(fake)
         obj.close_tab_notify("x")
-        fake.closeTabNotify.assert_called_once_with("x")
+        fake.CloseTabNotify.assert_called_once_with("x")
 
     def test_get_o_w_list_listener_delegates_to_com(self) -> None:
         fake = make_fake_element("owPaneMgr")
@@ -342,7 +342,7 @@ class TestRPowTextListener:
         fake = make_fake_element("owTextListener")
         obj = IRPowTextListener(fake)
         obj.dbl_click_notify(1, "x")
-        fake.dblClickNotify.assert_called_once_with(1, "x")
+        fake.DblClickNotify.assert_called_once_with(1, "x")
 
     def test_set_obj_i_d_delegates_to_com(self) -> None:
         fake = make_fake_element("owTextListener")
