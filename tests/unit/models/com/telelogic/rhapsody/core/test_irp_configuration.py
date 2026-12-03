@@ -2,8 +2,11 @@
 
 import pytest
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPClass, IRPComponent, IRPConfiguration, IRPInstance, IRPUnit
+from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPComponent, IRPConfiguration
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_class import IRPClass
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
 
@@ -192,7 +195,7 @@ def test_time_model_setter() -> None:
 def test_add_initial_instance() -> None:
     fake = make_fake_element("Configuration")
     coll = IRPConfiguration(fake)
-    instance = IRPInstance(make_fake_element("Instance"))
+    instance = IRPModelElement(make_fake_element("Instance"))
     fake.addInitialInstance.return_value = None
     coll.add_initial_instance(instance)
     fake.addInitialInstance.assert_called_once_with(instance._com)
@@ -211,7 +214,7 @@ def test_configuration_add_initial_instance_accepts_classifier_forwarder() -> No
 def test_add_package_to_instrumentation_scope() -> None:
     fake = make_fake_element("Configuration")
     coll = IRPConfiguration(fake)
-    package = IRPUnit(make_fake_element("Unit"))
+    package = IRPPackage(make_fake_element("Package"))
     fake.addPackageToInstrumentationScope.return_value = None
     coll.add_package_to_instrumentation_scope(package)
     fake.addPackageToInstrumentationScope.assert_called_once_with(package._com)
@@ -220,16 +223,16 @@ def test_add_package_to_instrumentation_scope() -> None:
 def test_add_to_instrumentation_scope() -> None:
     fake = make_fake_element("Configuration")
     coll = IRPConfiguration(fake)
-    element = IRPUnit(make_fake_element("Unit"))
+    classifier = IRPClassifier(make_fake_element("Class"))
     fake.addToInstrumentationScope.return_value = None
-    coll.add_to_instrumentation_scope(element)
-    fake.addToInstrumentationScope.assert_called_once_with(element._com)
+    coll.add_to_instrumentation_scope(classifier)
+    fake.addToInstrumentationScope.assert_called_once_with(classifier._com)
 
 
 def test_delete_initial_instance() -> None:
     fake = make_fake_element("Configuration")
     coll = IRPConfiguration(fake)
-    instance = IRPInstance(make_fake_element("Instance"))
+    instance = IRPModelElement(make_fake_element("Instance"))
     fake.deleteInitialInstance.return_value = None
     coll.delete_initial_instance(instance)
     fake.deleteInitialInstance.assert_called_once_with(instance._com)
@@ -239,7 +242,8 @@ def test_get_directory() -> None:
     fake = make_fake_element("Configuration")
     coll = IRPConfiguration(fake)
     fake.getDirectory.return_value = "value"
-    assert coll.get_directory() == "value"
+    assert coll.get_directory(1, "nawName") == "value"
+    fake.getDirectory.assert_called_once_with(1, "nawName")
 
 
 def test_get_executable_name() -> None:
@@ -267,14 +271,16 @@ def test_get_makefile_name() -> None:
     fake = make_fake_element("Configuration")
     coll = IRPConfiguration(fake)
     fake.getMakefileName.return_value = "value"
-    assert coll.get_makefile_name() == "value"
+    assert coll.get_makefile_name(1) == "value"
+    fake.getMakefileName.assert_called_once_with(1)
 
 
 def test_get_target_name() -> None:
     fake = make_fake_element("Configuration")
     coll = IRPConfiguration(fake)
     fake.getTargetName.return_value = "value"
-    assert coll.get_target_name() == "value"
+    assert coll.get_target_name(1) == "value"
+    fake.getTargetName.assert_called_once_with(1)
 
 
 def test_needs_code_generation() -> None:
@@ -287,16 +293,16 @@ def test_needs_code_generation() -> None:
 def test_remove_from_instrumentation_scope() -> None:
     fake = make_fake_element("Configuration")
     coll = IRPConfiguration(fake)
-    element = IRPUnit(make_fake_element("Unit"))
+    classifier = IRPClassifier(make_fake_element("Class"))
     fake.removeFromInstrumentationScope.return_value = None
-    coll.remove_from_instrumentation_scope(element)
-    fake.removeFromInstrumentationScope.assert_called_once_with(element._com)
+    coll.remove_from_instrumentation_scope(classifier)
+    fake.removeFromInstrumentationScope.assert_called_once_with(classifier._com)
 
 
 def test_remove_package_from_instrumentation_scope() -> None:
     fake = make_fake_element("Configuration")
     coll = IRPConfiguration(fake)
-    package = IRPUnit(make_fake_element("Unit"))
+    package = IRPPackage(make_fake_element("Package"))
     fake.removePackageFromInstrumentationScope.return_value = None
     coll.remove_package_from_instrumentation_scope(package)
     fake.removePackageFromInstrumentationScope.assert_called_once_with(package._com)
@@ -307,8 +313,8 @@ def test_set_directory() -> None:
     coll = IRPConfiguration(fake)
     value = "V"
     fake.setDirectory.return_value = None
-    coll.set_directory(value)
-    fake.setDirectory.assert_called_once_with(value)
+    coll.set_directory(1, value)
+    fake.setDirectory.assert_called_once_with(1, value)
 
 
 def test_set_its_component() -> None:
@@ -323,7 +329,7 @@ def test_set_its_component() -> None:
 def test_get_path() -> None:
     configuration = IRPConfiguration(make_fake_element("Configuration"))
     with pytest.raises(NotImplementedError):
-        configuration.get_path()
+        configuration.get_path(1)
 
 
 def test_set_path() -> None:

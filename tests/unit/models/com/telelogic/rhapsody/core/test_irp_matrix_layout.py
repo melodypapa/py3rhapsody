@@ -1,5 +1,11 @@
 """Unit tests for IRPMatrixLayout."""
 
+import sys
+from types import ModuleType
+from unittest.mock import Mock
+
+import pytest
+
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_matrix_layout import IRPMatrixLayout
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
@@ -106,7 +112,6 @@ class TestIRPMatrixLayout:
         IRPMatrixLayout(fake).set_from_element_types_query_to_use(query)
 
         fake.SetFromElementTypesQueryToUse.assert_called_once_with(query._com)
-        fake.setFromElementTypesQueryToUse.assert_not_called()
 
     def test_set_from_element_types_query_to_use_accepts_none(self) -> None:
         fake = make_fake_element("MatrixLayout")
@@ -114,7 +119,6 @@ class TestIRPMatrixLayout:
         IRPMatrixLayout(fake).set_from_element_types_query_to_use(None)
 
         fake.SetFromElementTypesQueryToUse.assert_called_once_with(None)
-        fake.setFromElementTypesQueryToUse.assert_not_called()
 
     def test_set_from_element_types_use_query_or_elements_list_passes_int(self) -> None:
         fake = make_fake_element("MatrixLayout")
@@ -140,7 +144,6 @@ class TestIRPMatrixLayout:
         IRPMatrixLayout(fake).set_to_element_types_query_to_use(query)
 
         fake.SetToElementTypesQueryToUse.assert_called_once_with(query._com)
-        fake.setToElementTypesQueryToUse.assert_not_called()
 
     def test_set_to_element_types_query_to_use_accepts_none(self) -> None:
         fake = make_fake_element("MatrixLayout")
@@ -148,7 +151,6 @@ class TestIRPMatrixLayout:
         IRPMatrixLayout(fake).set_to_element_types_query_to_use(None)
 
         fake.SetToElementTypesQueryToUse.assert_called_once_with(None)
-        fake.setToElementTypesQueryToUse.assert_not_called()
 
     def test_set_to_element_types_use_query_or_elements_list_passes_int(self) -> None:
         fake = make_fake_element("MatrixLayout")
@@ -157,3 +159,26 @@ class TestIRPMatrixLayout:
 
         fake.SetToElementTypesUseQueryOrElementsList.assert_called_once_with(0)
         fake.setToElementTypesUseQueryOrElementsList.assert_not_called()
+
+    def test_init_casts_generic_pywin_dispatch_to_matrix_layout_interface(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        class RawDispatch:
+            pass
+
+        class MatrixLayoutDispatch:
+            def __init__(self) -> None:
+                self.GetCellElementTypes = Mock(return_value=make_fake_collection([]))
+
+        raw = RawDispatch()
+        typed = MatrixLayoutDispatch()
+        cast_to = Mock(return_value=typed)
+        client_module = ModuleType("win32com.client")
+        client_module.__dict__.update({"CastTo": cast_to, "DispatchBaseClass": RawDispatch})
+        parent_module = ModuleType("win32com")
+        parent_module.__dict__["client"] = client_module
+        monkeypatch.setitem(sys.modules, "win32com", parent_module)
+        monkeypatch.setitem(sys.modules, "win32com.client", client_module)
+
+        layout = IRPMatrixLayout(raw)
+
+        cast_to.assert_called_once_with(raw, "IRPMatrixLayout")
+        assert isinstance(layout.get_cell_element_types(), IRPCollection)

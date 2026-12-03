@@ -1,5 +1,11 @@
 """Unit tests for IRPTableLayout."""
 
+import sys
+from types import ModuleType
+from unittest.mock import Mock
+
+import pytest
+
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_table_layout import IRPTableLayout
@@ -191,7 +197,6 @@ class TestIRPTableLayout:
 
         assert isinstance(IRPTableLayout(fake).get_result_list(scope), IRPCollection)
         fake.GetResultList.assert_called_once_with(scope._com)
-        fake.getResultList.assert_not_called()
 
     def test_get_to_element_types_returns_collection(self) -> None:
         fake = make_fake_element("TableLayout")
@@ -359,7 +364,6 @@ class TestIRPTableLayout:
         IRPTableLayout(fake).set_from_element_types_query_to_use(None)
 
         fake.SetFromElementTypesQueryToUse.assert_called_once_with(None)
-        fake.setFromElementTypesQueryToUse.assert_not_called()
 
     def test_set_from_element_types_use_query_or_elements_list_delegates(self) -> None:
         fake = make_fake_element("TableLayout")
@@ -400,7 +404,6 @@ class TestIRPTableLayout:
         IRPTableLayout(fake).set_to_element_types_query_to_use(None)
 
         fake.SetToElementTypesQueryToUse.assert_called_once_with(None)
-        fake.setToElementTypesQueryToUse.assert_not_called()
 
     def test_set_to_element_types_use_query_or_elements_list_delegates(self) -> None:
         fake = make_fake_element("TableLayout")
@@ -408,3 +411,26 @@ class TestIRPTableLayout:
         IRPTableLayout(fake).set_to_element_types_use_query_or_elements_list(0)
 
         fake.SetToElementTypesUseQueryOrElementsList.assert_called_once_with(0)
+
+    def test_init_casts_generic_pywin_dispatch_to_table_layout_interface(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        class RawDispatch:
+            pass
+
+        class TableLayoutDispatch:
+            def __init__(self) -> None:
+                self.ColumnCount = 3
+
+        raw = RawDispatch()
+        typed = TableLayoutDispatch()
+        cast_to = Mock(return_value=typed)
+        client_module = ModuleType("win32com.client")
+        client_module.__dict__.update({"CastTo": cast_to, "DispatchBaseClass": RawDispatch})
+        parent_module = ModuleType("win32com")
+        parent_module.__dict__["client"] = client_module
+        monkeypatch.setitem(sys.modules, "win32com", parent_module)
+        monkeypatch.setitem(sys.modules, "win32com.client", client_module)
+
+        layout = IRPTableLayout(raw)
+
+        cast_to.assert_called_once_with(raw, "IRPTableLayout")
+        assert layout.column_count == 3

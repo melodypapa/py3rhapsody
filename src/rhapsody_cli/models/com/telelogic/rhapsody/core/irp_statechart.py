@@ -6,19 +6,19 @@ from typing import TYPE_CHECKING, Optional, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPClass
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ide import IRPAXViewCtrl
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_event_action import IRPAcceptEventAction
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_time_event import IRPAcceptTimeEvent
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_ax_view_ctrl import IRPAXViewCtrl
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPStatechartDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart_diagram import IRPStatechartDiagram
 
 
 class IRPStatechart(IRPClass):
@@ -283,15 +283,21 @@ class IRPStatechart(IRPClass):
         return IRPGraphElement(raw_text_box)
 
     def open_diagram_view(self) -> IRPAXViewCtrl:
-        """Opens the statechart view in the Rhapsody-Eclipse integration.
+        """Rejects the Eclipse-internal view API in standalone COM automation.
 
-        Returns:
-            The ActiveX view controller for the opened diagram.
+        ``openDiagramView`` is used internally by the Rhapsody-Eclipse
+        integration and is not supported by the standalone COM wrapper. The
+        pywin32 catalog exposes ``OpenDiagramView``, but the documented call is
+        ineffective outside the Eclipse host, so the wrapper raises before any
+        COM dispatch.
+
+        Raises:
+            NotImplementedError: The Rhapsody-Eclipse integration is required.
 
         Reference:
             com.telelogic.rhapsody.core.IRPStatechart::openDiagramView()
         """
-        return IRPAXViewCtrl(self.call_com(lambda: self._com.OpenDiagramView()))
+        raise NotImplementedError("openDiagramView is internal to the Rhapsody-Eclipse integration and is not supported by standalone COM automation.")
 
     def close_diagram(self) -> None:
         """Closes the statechart diagram.
@@ -496,7 +502,7 @@ class IRPStatechart(IRPClass):
         Reference:
             com.telelogic.rhapsody.core.IRPStatechart::getRootState()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
 
         return cast(Optional[IRPState], self.wrap(self.get_com_property(self._com, "rootState")))
 
@@ -509,7 +515,7 @@ class IRPStatechart(IRPClass):
         Reference:
             com.telelogic.rhapsody.core.IRPStatechart::getStatechartDiagram()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPStatechartDiagram
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart_diagram import IRPStatechartDiagram
 
         return cast(IRPStatechartDiagram, self.wrap(self.call_com(lambda: self._com.getStatechartDiagram())))
 

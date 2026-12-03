@@ -7,24 +7,6 @@
 
 ---
 
-## SWR_ELEM_00008: RPDiagram Wrapper
-
-**ID:** SWR_ELEM_00008
-**Title:** RPDiagram wraps IRPDiagram, the base interface for all Rhapsody diagram types
-**Status:** Implemented
-**Priority:** Medium
-**Description:**
-`RPDiagram` shall extend `IRPUnit` to wrap `IRPDiagram`. It shall expose Java-mirrored
-methods: `closeDiagram()`, `addTextBox(text, x_position, y_position, width, height)`
-(returns wrapped text box), `getCustomViews()` (returns `IRPCollection`), and
-`getCorrespondingGraphicElements(model_element)` (accepts an `IRPModelElement`, returns
-`IRPCollection`). The wrapper shall register itself for the meta class
-`"ActivityDiagram"`.
-**Implementation:** src/rhapsody_cli/models/elements/diagrams.py:RPDiagram
-**Last Changed:** 2026-07-07
-
----
-
 ## SWR_ELEM_00013: Element Module Registration on Import
 
 **ID:** SWR_ELEM_00013

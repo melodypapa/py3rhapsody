@@ -5,6 +5,7 @@ import uuid
 import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operand import IRPInteractionOperand
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operator import IRPInteractionOperator
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
@@ -30,9 +31,10 @@ class TestIRPInteractionOperatorIntegration:
         try:
             operator = self._operator(pkg)
             operand_name = self._unique("Operand")
-            operator.add_new_aggr("InteractionOperand", operand_name)
+            operand = operator.add_new_aggr("InteractionOperand", operand_name)
+            assert isinstance(operand, IRPInteractionOperand)
 
-            assert any(operand.name == operand_name for operand in operator.interaction_operands)
+            assert operand in list(operator.interaction_operands)
         finally:
             pkg.delete_from_project()
 

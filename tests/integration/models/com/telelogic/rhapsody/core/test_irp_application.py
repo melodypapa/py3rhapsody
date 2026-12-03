@@ -28,11 +28,11 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core import (
 )
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import IRPUnit
-from tests.integration.conftest import TEST_PROJECT_DIR, TEST_PROJECT_NAME
+from tests.integration.conftest import TEST_PROJECT_DIR, TEST_PROJECT_NAME, reopen_project
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -79,8 +79,7 @@ class TestIRPApplicationIntegration:
         assert rhapsody_app.is_hidden_ui is True
 
     def test_open_project_returns_the_real_project(self, rhapsody_app: IRPApplication, test_project: IRPProject) -> None:
-        rhapsody_app.save_all()
-        opened = rhapsody_app.open_project(str(TEST_PROJECT_DIR / "TestProject.rpyx"))
+        opened = reopen_project(rhapsody_app, str(TEST_PROJECT_DIR / "TestProject.rpyx"))
 
         assert opened == rhapsody_app.active_project()
         assert opened.name == TEST_PROJECT_NAME
@@ -99,9 +98,7 @@ class TestIRPApplicationIntegration:
         # Close the temporary project to release its COM/file handle before switching back.
         rhapsody_app.save_all()
         created.close()
-        # Save the shared project immediately before reopening it.
-        rhapsody_app.save_all()
-        reopened = rhapsody_app.open_project(str(TEST_PROJECT_DIR / "TestProject.rpyx"))
+        reopened = reopen_project(rhapsody_app, str(TEST_PROJECT_DIR / "TestProject.rpyx"))
         assert reopened == rhapsody_app.active_project()
         assert reopened.name == TEST_PROJECT_NAME
 
@@ -185,8 +182,7 @@ class TestIRPApplicationIntegration:
         assert isinstance(rhapsody_app.get_external_roundtrip_invoker(), IRPExternalRoundtripInvoker)
 
     def test_generate_elements_runs_on_real_collection(self, rhapsody_app: IRPApplication, test_project: IRPProject) -> None:
-        rhapsody_app.save_all()
-        project = rhapsody_app.open_project(str(TEST_PROJECT_DIR / "TestProject.rpyx"))
+        project = reopen_project(rhapsody_app, str(TEST_PROJECT_DIR / "TestProject.rpyx"))
         generated_package = project.add_package(f"GeneratedPackage_{uuid.uuid4().hex[:8]}")
         try:
             collection = project.packages
@@ -279,7 +275,7 @@ class TestIRPApplicationIntegration:
             rhapsody_app.set_hidden_ui(original_hidden_ui)
 
     def test_clear_output_window(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
-        assert rhapsody_app.clear_output_window("0") is None  # type: ignore[func-returns-value]
+        assert rhapsody_app.clear_output_window("Log") is None  # type: ignore[func-returns-value]
 
     def test_close_all_animated_sequence_diagrams(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
         assert rhapsody_app.close_all_animated_sequence_diagrams(0) is None  # type: ignore[func-returns-value]
@@ -296,9 +292,7 @@ class TestIRPApplicationIntegration:
 
     def test_get_diagram_of_selected_element_returns_diagram_for_selected_graph_item(self, rhapsody_app: IRPApplication, test_project: IRPProject) -> None:
         package = test_project.add_package(f"SelectedDiagramPkg_{uuid.uuid4().hex}")
-        original_hidden_ui = rhapsody_app.is_hidden_ui
         try:
-            rhapsody_app.set_hidden_ui(False)
             classifier = package.add_class(f"SelectedDiagramClass_{uuid.uuid4().hex}")
             statechart = classifier.add_statechart()
             assert statechart is not None
@@ -324,7 +318,6 @@ class TestIRPApplicationIntegration:
                 diagram.close_diagram()
         finally:
             package.delete_from_project()
-            rhapsody_app.set_hidden_ui(original_hidden_ui)
 
     def test_error_message(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
         result = rhapsody_app.error_message()
@@ -473,4 +466,6 @@ class TestIRPApplicationIntegration:
         assert Path(rhapsody_app.user_omroot).is_dir()
 
     def test_write_to_output_window(self, rhapsody_app: IRPApplication, live_fixtures: dict[str, object]) -> None:
-        assert rhapsody_app.write_to_output_window("0", "0") is None  # type: ignore[func-returns-value]
+        # JavaDoc: title must be Log, Build, Configuration Management or Animation.
+        # "0" makes Rhapsody raise a blocking "unnamed file ... incorrect path" modal.
+        assert rhapsody_app.write_to_output_window("Log", "integration test output") is None  # type: ignore[func-returns-value]

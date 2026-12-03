@@ -4,7 +4,8 @@
 - Java package: `com.telelogic.rhapsody.core`
 - Target wrapper: `IRPTransition` (`src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_transition.py`)
 - Members: Python `20`, Java `23`, pywin32 `20`
-- Deviation items: `2` (actionable `0`, expected binding differences `2`, wrapper backlog `0`)
+- Deviation items: `0` (actionable `0`, expected binding differences `0`, wrapper backlog `0`)
+- Resolved stubs (not counted as deviations): `0` (JavaDoc member implemented as a NotImplementedError stub; `UNAVAILABLE_DOCUMENTED` or `JAVA_API_NOT_IMPLEMENTED`)
 - Status legend: `MATCH` verified binding · `UNAVAILABLE_DOCUMENTED` pywin32 lacks the member (NotImplementedError stub) · `JAVA_API_NOT_IMPLEMENTED` Java API reports 'Not implemented' (NotImplementedError stub) · `ALIAS_DOCUMENTED` documented alias · actionable rows are named by code in `Comparison details`
 
 ## Comparison details
@@ -18,6 +19,12 @@
 | --- | --- | --- | --- | --- |
 | override_inheritance() (no static COM member) | overrideInheritance (method) | overrideInheritance (method) | JAVA_API_NOT_IMPLEMENTED | Java API reports 'Not implemented'; NotImplementedError stub. |
 | unoverride_inheritance() (no static COM member) | unoverrideInheritance (method) | unoverrideInheritance (method) | JAVA_API_NOT_IMPLEMENTED | Java API reports 'Not implemented'; NotImplementedError stub. |
+
+## Resolved Stubs (not deviations)
+
+| Python model wrapper | Java API | pywin32 | Status | Recommended change |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
 
 ## Wrapper Backlog
 

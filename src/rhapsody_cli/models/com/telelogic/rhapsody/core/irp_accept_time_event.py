@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
 
 
 class IRPAcceptTimeEvent(IRPState):

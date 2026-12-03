@@ -17,6 +17,18 @@ def test_relation_is_a_unit() -> None:
     assert relation.name == "assoc1"
 
 
+def test_wrap_dispatches_association_end_to_relation() -> None:
+    wrapped = IRPModelElement.wrap(make_fake_element("AssociationEnd"))
+
+    assert isinstance(wrapped, IRPRelation)
+
+
+def test_wrap_dispatches_association_to_relation() -> None:
+    wrapped = IRPModelElement.wrap(make_fake_element("Association"))
+
+    assert isinstance(wrapped, IRPRelation)
+
+
 def test_relation_add_qualifier_delegates_to_com() -> None:
     fake = make_fake_element("Relation")
     qualifier = make_fake_element("Class", properties={"name": "Key"})

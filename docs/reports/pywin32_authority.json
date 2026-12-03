@@ -4924,6 +4924,9 @@
     "IRPCollection": {
       "add_graphical_item": "addGraphicalItem"
     },
+    "IRPNode": {
+      "cpu_type": "getCPUtype"
+    },
     "IRPStatechart": {
       "graphical_elements": "getGraphicalElements",
       "is_main_behavior": "getIsMainBehavior",
@@ -4935,6 +4938,9 @@
       "icon": "getIcon",
       "is_new_term": "getIsNewTerm",
       "of_meta_class": "getOfMetaClass"
+    },
+    "IRPProgressBar": {
+      "tick": "getTick"
     }
   },
   "documented_intentionally_unsupported": {
@@ -5092,6 +5098,9 @@
     ]
   },
   "documented_unavailable": {
+    "IRPActivityDiagram": [
+      "decomposeSwimlane"
+    ],
     "IRPActor": [
       "addEventReceptionWithEvent",
       "updateContainedDiagramsOnServer"
@@ -5141,6 +5150,16 @@
       "isNeedToMigrate",
       "setLinkType"
     ],
+    "IRPDiagram": [
+      "createDiagramView",
+      "getCustomViews",
+      "getDiagramViewOf",
+      "getDiagramViews",
+      "isDiagramView",
+      "rearrangePorts",
+      "setCustomViews",
+      "updateViewOnServer"
+    ],
     "IRPInstance": [
       "getAllNestedElements",
       "updateContainedDiagramsOnServer"
@@ -5182,6 +5201,9 @@
       "migrateDesignManagerLinks",
       "setGlobalConfiguration",
       "setResolveOnDemand"
+    ],
+    "IRPState": [
+      "createSubStatechart"
     ],
     "IRPStatechart": [
       "addNewAcceptEventAction",

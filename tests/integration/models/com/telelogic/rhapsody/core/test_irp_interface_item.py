@@ -99,7 +99,7 @@ class TestIRPInterfaceItemIntegration:
             op1.add_argument(match_arg)
             op2.add_argument(match_arg)
             nonmatching_argument = op3.add_argument(other_arg)
-            nonmatching_argument.set_declaration("char")
+            nonmatching_argument.declaration = "char"
             assert op1.match_on_signature(op2) is True
             assert op1.match_on_signature(op3) is False
         finally:

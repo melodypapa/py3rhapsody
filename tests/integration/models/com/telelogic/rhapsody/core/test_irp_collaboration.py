@@ -4,8 +4,10 @@ import uuid
 
 import pytest
 
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action_block import IRPActionBlock
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier_role import IRPClassifierRole
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPCollaborationDiagram
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration_diagram import IRPCollaborationDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 
@@ -76,8 +78,8 @@ class TestIRPCollaborationIntegration:
         pkg = test_project.add_package(self._unique("Interaction_OccurrencesPkg"))
         try:
             _, collaboration = self._collaboration(pkg)
-            # No documented API populates this read-only property on a fresh collaboration.
-            assert len(list(collaboration.interaction_occurrences)) == 0
+            occurrence = collaboration.add_interaction_occurrence()
+            assert occurrence in list(collaboration.interaction_occurrences)
         finally:
             pkg.delete_from_project()
 
@@ -85,8 +87,8 @@ class TestIRPCollaborationIntegration:
         pkg = test_project.add_package(self._unique("Interaction_OperatorsPkg"))
         try:
             _, collaboration = self._collaboration(pkg)
-            # No documented API populates this read-only property on a fresh collaboration.
-            assert len(list(collaboration.interaction_operators)) == 0
+            operator = collaboration.add_interaction_operator()
+            assert operator in list(collaboration.interaction_operators)
         finally:
             pkg.delete_from_project()
 
@@ -120,5 +122,148 @@ class TestIRPCollaborationIntegration:
         try:
             _, collaboration = self._collaboration(pkg)
             assert collaboration.mode == "EXISTENTIAL"
+        finally:
+            pkg.delete_from_project()
+
+    @staticmethod
+    def _roles(pkg: IRPPackage, collaboration: IRPCollaboration) -> tuple[IRPClassifierRole, IRPClassifierRole]:
+        sender_class = pkg.add_class(f"Sender_{uuid.uuid4().hex[:8]}")
+        receiver_class = pkg.add_class(f"Receiver_{uuid.uuid4().hex[:8]}")
+        sender = collaboration.add_classifier_role(f"Sender_{uuid.uuid4().hex[:8]}", sender_class)
+        receiver = collaboration.add_classifier_role(f"Receiver_{uuid.uuid4().hex[:8]}", receiver_class)
+        return sender, receiver
+
+    def test_add_action_block(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("Action_BlockPkg"))
+        try:
+            _, collaboration = self._collaboration(pkg)
+            sender, _ = self._roles(pkg, collaboration)
+            action_block = collaboration.add_action_block(sender)
+            assert isinstance(action_block, IRPActionBlock)
+            assert action_block in list(collaboration.messages)
+        finally:
+            pkg.delete_from_project()
+
+    def test_add_cancelled_timeout(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("Cancelled_TimeoutPkg"))
+        try:
+            _, collaboration = self._collaboration(pkg)
+            _, receiver = self._roles(pkg, collaboration)
+            message = collaboration.add_cancelled_timeout(receiver)
+            assert message in list(collaboration.messages)
+        finally:
+            pkg.delete_from_project()
+
+    def test_add_condition_mark(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("Condition_MarkPkg"))
+        try:
+            _, collaboration = self._collaboration(pkg)
+            sender, _ = self._roles(pkg, collaboration)
+            message = collaboration.add_condition_mark(sender)
+            assert message in list(collaboration.messages)
+        finally:
+            pkg.delete_from_project()
+
+    def test_add_destruction_event(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("Destruction_EventPkg"))
+        try:
+            _, collaboration = self._collaboration(pkg)
+            sender, _ = self._roles(pkg, collaboration)
+            message = collaboration.add_destruction_event(sender)
+            assert message in list(collaboration.messages)
+        finally:
+            pkg.delete_from_project()
+
+    def test_add_found_message(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("Found_MessagePkg"))
+        try:
+            _, collaboration = self._collaboration(pkg)
+            _, receiver = self._roles(pkg, collaboration)
+            message = collaboration.add_found_message(receiver)
+            assert message in list(collaboration.messages)
+        finally:
+            pkg.delete_from_project()
+
+    def test_add_lost_message(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("Lost_MessagePkg"))
+        try:
+            _, collaboration = self._collaboration(pkg)
+            sender, _ = self._roles(pkg, collaboration)
+            message = collaboration.add_lost_message(sender)
+            assert message in list(collaboration.messages)
+        finally:
+            pkg.delete_from_project()
+
+    def test_add_state_invariant_with_time_constraint(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("State_InvariantPkg"))
+        try:
+            _, collaboration = self._collaboration(pkg)
+            sender, _ = self._roles(pkg, collaboration)
+            state_invariant = collaboration.add_state_invariant("ready", sender)
+            assert state_invariant in list(collaboration.messages)
+            time_constraint = collaboration.add_time_constraint("10ms", state_invariant)
+            assert time_constraint in list(collaboration.messages)
+        finally:
+            pkg.delete_from_project()
+
+    def test_add_time_observation(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("Time_ObservationPkg"))
+        try:
+            _, collaboration = self._collaboration(pkg)
+            sender, _ = self._roles(pkg, collaboration)
+            state_invariant = collaboration.add_state_invariant("ready", sender)
+            time_observation = collaboration.add_time_observation("10ms", state_invariant)
+            assert time_observation in list(collaboration.messages)
+        finally:
+            pkg.delete_from_project()
+
+    def test_add_time_interval(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("Time_IntervalPkg"))
+        try:
+            _, collaboration = self._collaboration(pkg)
+            _, receiver = self._roles(pkg, collaboration)
+            message = collaboration.add_time_interval(receiver)
+            assert message in list(collaboration.messages)
+        finally:
+            pkg.delete_from_project()
+
+    def test_add_system_border(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("System_BorderPkg"))
+        try:
+            _, collaboration = self._collaboration(pkg)
+            system_border = collaboration.add_system_border()
+            assert system_border in list(collaboration.classifier)
+        finally:
+            pkg.delete_from_project()
+
+    def test_add_ctor_and_dtor(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("Ctor_DtorPkg"))
+        try:
+            _, collaboration = self._collaboration(pkg)
+            sender_class = pkg.add_class(self._unique("SenderClass"))
+            sender = collaboration.add_classifier_role(self._unique("Sender"), sender_class)
+            # JavaDoc scopes addCtor/addDtor to a real constructor/destructor of
+            # the classifier role; a plain operation makes Rhapsody reject both
+            # calls with E_FAIL.
+            ctor_operation = sender_class.add_constructor("")
+            dtor_operation = sender_class.add_destructor()
+            ctor = collaboration.add_ctor(ctor_operation, "", sender, sender)
+            assert ctor in list(collaboration.messages)
+            dtor = collaboration.add_dtor(dtor_operation, "", sender, sender)
+            assert dtor in list(collaboration.messages)
+        finally:
+            pkg.delete_from_project()
+
+    def test_add_reply_message_and_timeout(self, test_project: IRPProject) -> None:
+        pkg = test_project.add_package(self._unique("Reply_TimeoutPkg"))
+        try:
+            _, collaboration = self._collaboration(pkg)
+            sender_class = pkg.add_class(self._unique("SenderClass"))
+            sender = collaboration.add_classifier_role(self._unique("Sender"), sender_class)
+            operation = sender_class.add_operation(self._unique("ReplyOperation"))
+            reply = collaboration.add_reply_message(operation, "", sender, sender)
+            assert reply in list(collaboration.messages)
+            timeout = collaboration.add_timeout(operation, "", sender, sender)
+            assert timeout in list(collaboration.messages)
         finally:
             pkg.delete_from_project()

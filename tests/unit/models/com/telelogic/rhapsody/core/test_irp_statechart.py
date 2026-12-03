@@ -10,8 +10,8 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IR
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interface_item import IRPInterfaceItem
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart as IRPStatechartModuleClass
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
 
@@ -116,16 +116,14 @@ def test_add_text_box_passes_text_and_geometry() -> None:
     assert result._com is text_box
 
 
-def test_open_diagram_view_wraps_ax_view_controller() -> None:
+def test_open_diagram_view_rejects_standalone_com_usage() -> None:
     fake = make_fake_element("Statechart")
-    view_controller = make_fake_element("AXViewCtrl")
-    fake.OpenDiagramView.return_value = view_controller
     statechart = IRPStatechart(fake)
 
-    result = statechart.open_diagram_view()
+    with pytest.raises(NotImplementedError, match="Rhapsody-Eclipse"):
+        statechart.open_diagram_view()
 
-    fake.OpenDiagramView.assert_called_once_with()
-    assert result._com is view_controller
+    fake.OpenDiagramView.assert_not_called()
 
 
 @pytest.mark.parametrize("method_name", ["addNewAcceptEventAction", "addNewAcceptTimeEvent"])

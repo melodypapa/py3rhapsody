@@ -25,6 +25,7 @@ class TestConnectAction:
 
         mock_app = MagicMock()
         mock_app.version.return_value = "9.0.0"
+        mock_app.connected_via_attach = True
 
         with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app):
             action = ConnectAction()
@@ -39,6 +40,21 @@ class TestConnectAction:
         session_data = json.loads(session_file.read_text())
         assert session_data["connected"] is True
         assert session_data["timeout_minutes"] == 5  # Default
+        assert session_data["instance_type"] == "attached"
+
+    def test_connect_records_launched_instance(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Connect records 'launched' only when it actually launched Rhapsody."""
+        session_dir = tmp_path / ".rhapsody-cli"
+        monkeypatch.setattr(SessionManager, "SESSION_DIR", session_dir)
+
+        mock_app = MagicMock()
+        mock_app.connected_via_attach = False
+
+        with patch("rhapsody_cli.actions.session.connect.RhapsodyApplication.connect", return_value=mock_app):
+            ConnectAction().execute(argparse.Namespace(timeout=None, attach_only=False, no_gui=False))
+
+        session_data = json.loads((session_dir / "session.json").read_text())
+        assert session_data["instance_type"] == "launched"
 
     def test_connect_already_connected(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         """Connect informs user if already connected."""

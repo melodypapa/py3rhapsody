@@ -326,12 +326,13 @@ class TestAttributeViewAction:
         mock_attr.multiplicity = "1"
         mock_attr.is_static = True
         mock_attr.visibility = "private"
-        mock_attr.get_declaration.return_value = "float threshold = 25.0;"
+        mock_attr.declaration = "float threshold = 25.0;"
         mock_attr.get_full_path_name.return_value = "Sensors/TemperatureSensor/threshold"
 
         mock_type = MagicMock()
         mock_type.name = "Temperature"
-        mock_attr.get_type.return_value = mock_type
+        mock_attr.type = mock_type
+        mock_attr.get_type.assert_not_called()
 
         return mock_attr
 

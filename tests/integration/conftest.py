@@ -13,9 +13,11 @@ import pytest
 from pytest import Config, FixtureRequest
 
 from rhapsody_cli import RhapsodyApplication
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_slot import IRPInstanceSlot
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification import IRPInstanceSpecification
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
+from tests.conftest import ui_is_hidden
 from tests.java_api_bridge import JavaApiBridge
 
 # Add unit directory to Python path so imports from unit tests work
@@ -93,6 +95,34 @@ def _safe_cleanup_test_project(app: RhapsodyApplication, project_dir: Path) -> N
                 pass
 
 
+def reopen_project(app: IRPApplication, project_path: str) -> IRPProject:
+    """Open ``project_path`` after closing whatever project is active.
+
+    Rhapsody faults with ``RPC_E_SERVERFAULT`` and shows a blocking modal
+    ("an unnamed file contains an incorrect path") when ``openProject`` is
+    called for a project that is still open. Saving and closing first keeps
+    the COM session usable for the rest of the run.
+    """
+    app.save_all()
+    active = app.active_project()
+
+    def normalize(value: object) -> str:
+        return str(value).replace("/", "\\").lower()
+
+    if active is not None and normalize(active.get_full_path_name()) == normalize(project_path):
+        # Already open: openProject on an open project raises RPC_E_SERVERFAULT.
+        return active
+    # Switching projects: close every open project so a hidden duplicate cannot
+    # leave a modal "incorrect path" dialog blocking the COM thread.
+    for open_project in app.projects:
+        open_project.close()
+    app.save_all()
+    project = app.open_project(project_path)
+    if project is None:
+        raise RuntimeError(f"Rhapsody did not report an active project after opening {project_path}")
+    return project
+
+
 @pytest.fixture(scope="session")
 def rhapsody_app(rhapsody_instance: Optional[RhapsodyApplication], request: FixtureRequest) -> Optional[RhapsodyApplication]:
     """Session-scoped Rhapsody application fixture.
@@ -105,8 +135,8 @@ def rhapsody_app(rhapsody_instance: Optional[RhapsodyApplication], request: Fixt
     app = rhapsody_instance
     if app is None:
         return None
-    if not request.config.getoption("--rhapsody-hidden-ui", default=False):
-        # Bring window to foreground when a test needs visual rendering.
+    if not ui_is_hidden(request.config):
+        # Only when the caller explicitly opted into the visible UI.
         try:
             app.bring_window_to_top()
         except Exception:
@@ -124,9 +154,9 @@ def rhapsody_session(rhapsody_app: Optional[RhapsodyApplication]) -> Generator[O
     a ``connected: true`` record with no live instance would mislead CLI
     commands that discover the app through the session file.
 
-    A new Rhapsody instance is launched with the GUI visible by default to ensure
-    proper rendering and display of model elements. Non-visual runs can use the
-    ``--rhapsody-hidden-ui`` pytest option.
+    A new Rhapsody instance is launched with the GUI hidden by default; driving
+    the visible GUI through COM can crash Rhapsody's BCGControlBar library. Use
+    ``--rhapsody-visible-ui`` only for tests that assert visible rendering.
 
     The session file is stored in the user's home directory and has a
     long timeout (30 minutes) to accommodate slow test runs.
@@ -205,11 +235,11 @@ def test_project(rhapsody_app: RhapsodyApplication, _test_project_directory: Pat
 
 @pytest.fixture(scope="session")
 def java_bridge(request: FixtureRequest) -> Generator[JavaApiBridge, None, None]:
-    """One JVM for the whole integration session, attached to the running instance.
+    """One JVM for the whole integration session, for the Java bridge tests only.
 
     Skipped by default: Rhapsody's JNI layer calls COM from native JVM threads
-    that were never COM-initialized, so starting the JVM mid-suite raises
-    ``Windows fatal exception: code 0x800401f0``. Opt in with ``--java-api-tests``.
+    that were never COM-initialized, producing ``Windows fatal exception: code
+    0x800401f0``. Opt in with ``--java-api-tests`` in a fresh process.
     """
     if not request.config.getoption("--java-api-tests", default=False):
         pytest.skip("Java API bridge requires --java-api-tests (native JVM threads call COM without CoInitialize)")
@@ -225,23 +255,21 @@ def java_bridge(request: FixtureRequest) -> Generator[JavaApiBridge, None, None]
 def spec_and_slot(test_project: IRPProject) -> Generator[Tuple[IRPInstanceSpecification, IRPInstanceSlot, IRPInstanceSpecification], None, None]:
     """Build a real InstanceSpecification through COM only.
 
-    ``addNewAggr`` creates the unit, assigning its classifier plus
-    ``populateSlots`` produces a genuine slot, and ``CastTo`` binds the
-    concrete interface. No JVM is started, so no native Java thread calls COM
-    without ``CoInitialize``.
+    pywin32 lacks ``addInstanceSpecification``; the wrapper uses the documented
+    ``addNewAggr`` metaclass factory plus the ``classifier`` property. Keeping the
+    fixture COM-only avoids starting a JVM, whose native threads call COM without
+    ``CoInitialize`` and fault with 0x800401f0 during a full pytest run.
     """
     from win32com.client import CastTo
 
-    package = test_project.add_package(f"Spec_{uuid.uuid4().hex[:8]}")
+    package_name = f"JavaSpec_{uuid.uuid4().hex[:8]}"
+    package = test_project.add_package(package_name)
     try:
         classifier = package.add_class("SpecCls")
         classifier.add_attribute("key")
-        raw_spec = package.add_new_aggr("InstanceSpecification", "Spec")
-        raw_value_spec = package.add_new_aggr("InstanceSpecification", "ValueSpec")
-        spec = IRPInstanceSpecification(CastTo(raw_spec._com, "IRPInstanceSpecification"))
-        value_spec = IRPInstanceSpecification(CastTo(raw_value_spec._com, "IRPInstanceSpecification"))
-        spec.classifier = classifier
-        value_spec.classifier = classifier
+        spec = IRPInstanceSpecification(CastTo(package.add_instance_specification("Spec", classifier)._com, "IRPInstanceSpecification"))
+        value_spec = IRPInstanceSpecification(CastTo(package.add_instance_specification("ValueSpec", classifier)._com, "IRPInstanceSpecification"))
+
         spec.populate_slots()
         slots = list(spec.instance_slots)
         assert len(slots) >= 1

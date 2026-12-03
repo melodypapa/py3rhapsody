@@ -2,57 +2,53 @@
 
 ## Summary
 - Java package: `com.telelogic.rhapsody.core`
-- Target wrapper: `IRPDiagSynthAPI` (`src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_codegen.py`)
-- Members: Python `7`, Java `8`, pywin32 `8`
-- Deviation items: `11` (actionable `10`, expected binding differences `1`, wrapper backlog `0`)
+- Target wrapper: `IRPDiagSynthAPI` (`src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_diag_synth_api.py`)
+- Members: Python `8`, Java `8`, pywin32 `13`
+- Deviation items: `0` (actionable `0`, expected binding differences `0`, wrapper backlog `0`)
+- Resolved stubs (not counted as deviations): `0` (JavaDoc member implemented as a NotImplementedError stub; `UNAVAILABLE_DOCUMENTED` or `JAVA_API_NOT_IMPLEMENTED`)
 - Status legend: `MATCH` verified binding · `UNAVAILABLE_DOCUMENTED` pywin32 lacks the member (NotImplementedError stub) · `JAVA_API_NOT_IMPLEMENTED` Java API reports 'Not implemented' (NotImplementedError stub) · `ALIAS_DOCUMENTED` documented alias · actionable rows are named by code in `Comparison details`
 
 ## Comparison details
 
 | Python model wrapper | Java API | pywin32 | Comparison status | Recommended change |
 | --- | --- | --- | --- | --- |
-| add_instance() -> addInstance | addInstance (method) | AddInstance (method) | COM_MEMBER_NOT_EXPOSED; ACCESSOR_ALIAS_MISMATCH | Change the COM call to a member exposed by the registered pywin32 interface. |
-| add_synth_sd_to_model2() -> addSynthSDToModel2 | addSynthSDToModel2 (method) | AddSynthSDToModel2 (method) | COM_MEMBER_NOT_EXPOSED; ACCESSOR_ALIAS_MISMATCH | Change the COM call to a member exposed by the registered pywin32 interface. |
-| create_sd2() -> createSD2 | createSD2 (method) | CreateSD2 (method) | COM_MEMBER_NOT_EXPOSED; ACCESSOR_ALIAS_MISMATCH | Change the COM call to a member exposed by the registered pywin32 interface. |
-| — | getInterfaceName (method) | interfaceName (property) | MISSING_PYTHON_WRAPPER; ACCESSOR_ALIAS_MISMATCH | Implement the Python wrapper, or record the Java member in documented_intentionally_unsupported with a rationale. |
-| remove_synth_sd_to_model2() -> removeSynthSDToModel2 | removeSynthSDToModel2 (method) | RemoveSynthSDToModel2 (method) | COM_MEMBER_NOT_EXPOSED; ACCESSOR_ALIAS_MISMATCH | Change the COM call to a member exposed by the registered pywin32 interface. |
-| s_d_add_condition_mark() -> sDAddConditionMark | sDAddConditionMark (method) | SDAddConditionMark (method) | COM_MEMBER_NOT_EXPOSED; ACCESSOR_ALIAS_MISMATCH | Change the COM call to a member exposed by the registered pywin32 interface. |
-| send_message() -> sendMessage | sendMessage (method) | SendMessage (method) | COM_MEMBER_NOT_EXPOSED; ACCESSOR_ALIAS_MISMATCH | Change the COM call to a member exposed by the registered pywin32 interface. |
-| receive_message() -> ReceiveMessage | — | ReceiveMessage (method) | SIGNATURE_TYPE_MISMATCH | Wrapper passes types ['int', 'int'] but pywin32 declares ['object', 'object']. Match the documented COM parameter types. |
-| add_instance() -> addInstance | — | addInstance (method) | SIGNATURE_TYPE_MISMATCH | Wrapper passes types ['int', 'str'] but pywin32 declares ['object', 'str']. Match the documented COM parameter types. |
-| add_synth_sd_to_model2() -> addSynthSDToModel2 | — | addSynthSDToModel2 (method) | SIGNATURE_TYPE_MISMATCH | Wrapper passes types ['com', 'int', 'int'] but pywin32 declares ['com', 'object', 'int']. Match the documented COM parameter types. |
+
+## Expected Binding Differences
+
+| Python model wrapper | Java API | pywin32 | Status | Recommended change |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
+
+## Resolved Stubs (not deviations)
+
+| Python model wrapper | Java API | pywin32 | Status | Recommended change |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
+
+## Wrapper Backlog
+
+| Python model wrapper | Java API | pywin32 | Status | Recommended change |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
 
 <details>
-<summary>Correct items (0) — bindings verified against pywin32</summary>
+<summary>Correct items (8) — bindings verified against pywin32</summary>
 
 
 ## Correct Items
 
 | Python model wrapper | Java API | pywin32 | Status | Recommended change |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| add_instance() -> AddInstance | addInstance (method) | AddInstance (method); addInstance (method) | MATCH | — |
+| add_synth_sd_to_model2() -> AddSynthSDToModel2 | addSynthSDToModel2 (method) | AddSynthSDToModel2 (method); addSynthSDToModel2 (method) | MATCH | — |
+| create_sd2() -> CreateSD2 | createSD2 (method) | CreateSD2 (method); createSD2 (method) | MATCH | — |
+| interface_name (property) -> interfaceName | getInterfaceName (method) | interfaceName (property) | MATCH | — |
+| receive_message() -> ReceiveMessage | receiveMessage (method) | ReceiveMessage (method); receiveMessage (method) | MATCH | — |
+| remove_synth_sd_to_model2() -> RemoveSynthSDToModel2 | removeSynthSDToModel2 (method) | RemoveSynthSDToModel2 (method); removeSynthSDToModel2 (method) | MATCH | — |
+| s_d_add_condition_mark() -> SDAddConditionMark | sDAddConditionMark (method) | SDAddConditionMark (method) | MATCH | — |
+| send_message() -> SendMessage | sendMessage (method) | SendMessage (method) | MATCH | — |
 
 </details>
 
 ## AI Fix Guidance
-
-### COM_MEMBER_NOT_EXPOSED; ACCESSOR_ALIAS_MISMATCH (6 findings)
-- **Target:** `IRPDiagSynthAPI` in `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_codegen.py`
-- **Affected call(s):** add_instance() -> addInstance; add_synth_sd_to_model2() -> addSynthSDToModel2; create_sd2() -> createSD2; remove_synth_sd_to_model2() -> removeSynthSDToModel2; s_d_add_condition_mark() -> sDAddConditionMark; send_message() -> sendMessage
-- **Recommended change:** Change the COM call to a member exposed by the registered pywin32 interface.
-- **Test action:** Add or update a unit test with a fake COM object that verifies the selected member/property and returned value.
-
-### MISSING_PYTHON_WRAPPER; ACCESSOR_ALIAS_MISMATCH (1 finding)
-- **Target:** `IRPDiagSynthAPI` in `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_codegen.py`
-- **Affected call(s):** —
-- **Java signature(s):** `IRPDiagSynthAPI.getInterfaceName()`
-- **Recommended change:** Implement the Python wrapper, or record the Java member in documented_intentionally_unsupported with a rationale.
-- **Test action:** Add or update a unit test with a fake COM object that verifies the selected member/property and returned value.
-
-### SIGNATURE_TYPE_MISMATCH (3 findings)
-- **Target:** `IRPDiagSynthAPI` in `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_codegen.py`
-- **Affected call(s):** receive_message() -> ReceiveMessage; add_instance() -> addInstance; add_synth_sd_to_model2() -> addSynthSDToModel2
-- **Recommended change:** Wrapper passes types ['int', 'int'] but pywin32 declares ['object', 'object']. Match the documented COM parameter types.
-- **Recommended change:** Wrapper passes types ['int', 'str'] but pywin32 declares ['object', 'str']. Match the documented COM parameter types.
-- **Recommended change:** Wrapper passes types ['com', 'int', 'int'] but pywin32 declares ['com', 'object', 'int']. Match the documented COM parameter types.
-- **Test action:** Add or update a unit test with a fake COM object that verifies the selected member/property and returned value.
+No deviations require changes.

@@ -3,7 +3,6 @@
 import uuid
 
 import pytest
-from win32com.client import CastTo
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_matrix_layout import IRPMatrixLayout
@@ -16,9 +15,11 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProje
 class TestIRPMatrixLayoutIntegration:
     """Integration tests for IRPMatrixLayout with real Rhapsody COM API.
 
-    No documented COM member creates a matrix layout directly, so the fixture
-    creates both matrix objects through ``addNewAggr`` and explicitly attaches
-    the layout to the view with ``IRPMatrixView.setItsMatrixLayout``.
+    A fresh ``addNewAggr("MatrixView")`` view has no layout attached (live COM
+    faults ``GetItsMatrixLayout`` with ``Unspecified error`` until one is set),
+    so the fixture creates a matrix layout through ``addNewAggr("MatrixLayout")``
+    and attaches it with ``setItsMatrixLayout`` before reading it back
+    (live-verified 2026-11-30 through the Java API bridge).
     """
 
     @staticmethod
@@ -27,13 +28,13 @@ class TestIRPMatrixLayoutIntegration:
 
     def _layout(self, project: IRPProject, prefix: str) -> tuple[IRPPackage, IRPMatrixLayout]:
         package = project.add_package(self._unique(f"{prefix}Pkg"))
-        matrix_view = package.add_new_aggr("MatrixView", self._unique(f"{prefix}View"))
-        matrix_layout = package.add_new_aggr("MatrixLayout", self._unique(f"{prefix}Layout"))
-        assert isinstance(matrix_view, IRPMatrixView)
-        assert isinstance(matrix_layout, IRPMatrixLayout)
-        view = IRPMatrixView(CastTo(matrix_view._com, "IRPMatrixView"))
-        layout = IRPMatrixLayout(CastTo(matrix_layout._com, "IRPMatrixLayout"))
-        view.set_its_matrix_layout(layout)
+        view = package.add_new_aggr("MatrixView", self._unique(f"{prefix}View"))
+        assert isinstance(view, IRPMatrixView)
+        created = package.add_new_aggr("MatrixLayout", self._unique(f"{prefix}Layout"))
+        assert isinstance(created, IRPMatrixLayout)
+        view.set_its_matrix_layout(created)
+        layout = view.get_its_matrix_layout()
+        assert isinstance(layout, IRPMatrixLayout)
         return package, layout
 
     def test_get_cell_element_types(self, test_project: IRPProject) -> None:

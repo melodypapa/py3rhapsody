@@ -394,11 +394,14 @@ class TestIRPStatechartIntegration:
         finally:
             package.delete_from_project()
 
-    @pytest.mark.skip(reason="User-approved 2026-11-29: AddNewEdgeByType returns COM -2147221498 for all four JavaDoc metaTypes with real graph nodes. See P0 blocker ledger and issue #202.")
+    @pytest.mark.skip(
+        reason=(
+            "User-approved 2026-11-29: AddNewEdgeByType returns COM -2147221498 for the real-node 'anchor' case; "
+            "probes found the same for all four JavaDoc metaTypes. See P0 blocker ledger and issue #202."
+        )
+    )
     def test_add_new_edge_by_type_is_user_approved_skip(self, test_project: IRPProject) -> None:
-        """Intended coverage for graphical-only connector creation. Kept skipped, not passing:
-        Rhapsody 10.03 rejects every documented metaType on this Rhapsody build.
-        """
+        """Single committed case for graphical-only connector creation; all documented types remain blocked live."""
         package, _, statechart = self._create_statechart(test_project, "ConnectorType")
         try:
             root_state = statechart.root_state
@@ -408,28 +411,20 @@ class TestIRPStatechartIntegration:
             source_node = statechart.add_new_node_for_element(source_state, 20, 20, 80, 50)
             target_node = statechart.add_new_node_for_element(target_state, 200, 20, 80, 50)
 
+            initial_count = statechart.graphical_elements.count
             edge = statechart.add_new_edge_by_type("anchor", source_node, 60, 40, target_node, 240, 40)
 
-            assert edge is not None
-            assert statechart.graphical_elements.count > 0
+            assert isinstance(edge, IRPGraphEdge)
+            assert statechart.graphical_elements.count == initial_count + 1
+            assert edge in list(statechart.graphical_elements)
         finally:
             package.delete_from_project()
 
-    @pytest.mark.skip(
-        reason=(
-            "User-approved 2026-11-29: OpenDiagramView returns COM -2147221504 with hidden "
-            "and visible GUI; JavaDoc scopes it to Rhapsody-Eclipse integration and the "
-            "statechart diagram COM object has no openDiagramView member. "
-            "See P0 blocker ledger and issue #202."
-        )
-    )
-    def test_open_diagram_view_is_user_approved_skip(self, test_project: IRPProject) -> None:
-        """Intended live coverage for the ActiveX diagram view controller. Kept skipped,
-        not passing: this Rhapsody build rejects the call outside Eclipse integration.
-        """
+    def test_open_diagram_view_is_not_supported_outside_eclipse(self, test_project: IRPProject) -> None:
+        """The standalone wrapper rejects a method documented for Eclipse integration only."""
         package, _, statechart = self._create_statechart(test_project, "DiagramView")
         try:
-            controller = statechart.open_diagram_view()
-            assert controller is not None
+            with pytest.raises(NotImplementedError, match="Rhapsody-Eclipse"):
+                statechart.open_diagram_view()
         finally:
             package.delete_from_project()

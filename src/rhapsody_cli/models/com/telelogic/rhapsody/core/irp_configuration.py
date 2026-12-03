@@ -9,8 +9,9 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCo
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component import IRPComponent
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 
 
 class IRPConfiguration(IRPUnit):
@@ -74,43 +75,43 @@ class IRPConfiguration(IRPUnit):
         generated main function.
 
         Args:
-            instance: The instance (or class) to add.
+            instance: The model element to add as an initial instance.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPConfiguration::addInitialInstance(newVal)
+            com.telelogic.rhapsody.core.IRPConfiguration::addInitialInstance(com.telelogic.rhapsody.core.IRPModelElement newVal)
         """
         self.call_com(lambda: self._com.addInitialInstance(instance._com))
 
-    def add_package_to_instrumentation_scope(self, package: IRPUnit) -> None:
+    def add_package_to_instrumentation_scope(self, package: IRPPackage) -> None:
         """Adds a package to the instrumentation scope.
 
         Args:
             package: The package to add to instrumentation scope.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPConfiguration::addPackageToInstrumentationScope(IRPPackage package)
+            com.telelogic.rhapsody.core.IRPConfiguration::addPackageToInstrumentationScope(com.telelogic.rhapsody.core.IRPPackage pVal)
         """
         self.call_com(lambda: self._com.addPackageToInstrumentationScope(package._com))
 
-    def add_to_instrumentation_scope(self, element: IRPUnit) -> None:
+    def add_to_instrumentation_scope(self, classifier: IRPClassifier) -> None:
         """Adds an element to the instrumentation scope.
 
         Args:
-            element: The element to add to instrumentation scope.
+            classifier: The classifier to add to instrumentation scope.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPConfiguration::addToInstrumentationScope(IRPModelElement element)
+            com.telelogic.rhapsody.core.IRPConfiguration::addToInstrumentationScope(com.telelogic.rhapsody.core.IRPClassifier pVal)
         """
-        self.call_com(lambda: self._com.addToInstrumentationScope(element._com))
+        self.call_com(lambda: self._com.addToInstrumentationScope(classifier._com))
 
-    def delete_initial_instance(self, instance: IRPInstance) -> None:
+    def delete_initial_instance(self, instance: IRPModelElement) -> None:
         """Deletes an initial instance from the configuration.
 
         Args:
-            instance: The instance to delete.
+            instance: The model element to remove from the initial instances.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPConfiguration::deleteInitialInstance(IRPInstance instance)
+            com.telelogic.rhapsody.core.IRPConfiguration::deleteInitialInstance(com.telelogic.rhapsody.core.IRPModelElement newVal)
         """
         self.call_com(lambda: self._com.deleteInitialInstance(instance._com))
 
@@ -189,16 +190,20 @@ class IRPConfiguration(IRPUnit):
         """
         self.set_com_property(self._com, "compilerSwitches", value)
 
-    def get_directory(self) -> str:
+    def get_directory(self, fullpath: int, name: str) -> str:
         """Returns the directory for the configuration.
+
+        Args:
+            fullpath: ``1`` to return the full path, ``0`` to return the name only.
+            name: The directory name selector.
 
         Returns:
             The directory string.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPConfiguration::getDirectory()
+            com.telelogic.rhapsody.core.IRPConfiguration::getDirectory(int fullpath, java.lang.String nawName)
         """
-        return str(self.call_com(lambda: self._com.getDirectory()))
+        return str(self.call_com(lambda: self._com.getDirectory(fullpath, name)))
 
     def get_executable_name(self) -> str:
         """Returns the executable name for the configuration.
@@ -362,22 +367,31 @@ class IRPConfiguration(IRPUnit):
         """
         return str(self.call_com(lambda: self._com.getMainName()))
 
-    def get_makefile_name(self) -> str:
+    def get_makefile_name(self, fullpath: int) -> str:
         """Returns the makefile name for the configuration.
+
+        Args:
+            fullpath: ``1`` to return the full path, ``0`` to return the name only.
 
         Returns:
             The makefile name string.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPConfiguration::getMakefileName()
+            com.telelogic.rhapsody.core.IRPConfiguration::getMakefileName(int fullpath)
         """
-        return str(self.call_com(lambda: self._com.getMakefileName()))
+        return str(self.call_com(lambda: self._com.getMakefileName(fullpath)))
 
-    def get_path(self) -> str:
+    def get_path(self, full_path: int) -> str:
         """JavaDoc ``getPath``; absent from pywin32.
 
+        Args:
+            full_path: ``1`` to return the full path, ``0`` to return the name only.
+
+        Raises:
+            NotImplementedError: Always; the member is unavailable in pywin32.
+
         Reference:
-            com.telelogic.rhapsody.core.IRPConfiguration::getPath()
+            com.telelogic.rhapsody.core.IRPConfiguration::getPath(int fullPath)
         """
         raise NotImplementedError("getPath is not exposed by pywin32")
 
@@ -449,16 +463,19 @@ class IRPConfiguration(IRPUnit):
         """
         self.set_com_property(self._com, "statechartImplementation", value)
 
-    def get_target_name(self) -> str:
+    def get_target_name(self, fullpath: int) -> str:
         """Returns the target name for the configuration.
+
+        Args:
+            fullpath: ``1`` to return the full path, ``0`` to return the name only.
 
         Returns:
             The target name string.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPConfiguration::getTargetName()
+            com.telelogic.rhapsody.core.IRPConfiguration::getTargetName(int fullpath)
         """
-        return str(self.call_com(lambda: self._com.getTargetName()))
+        return str(self.call_com(lambda: self._com.getTargetName(fullpath)))
 
     @property
     def time_model(self) -> str:
@@ -492,38 +509,39 @@ class IRPConfiguration(IRPUnit):
         """
         return int(self.call_com(lambda: self._com.needsCodeGeneration()))
 
-    def remove_from_instrumentation_scope(self, element: IRPUnit) -> None:
+    def remove_from_instrumentation_scope(self, classifier: IRPClassifier) -> None:
         """Removes an element from instrumentation scope.
 
         Args:
-            element: The element to remove from instrumentation scope.
+            classifier: The classifier to remove from instrumentation scope.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPConfiguration::removeFromInstrumentationScope(IRPModelElement element)
+            com.telelogic.rhapsody.core.IRPConfiguration::removeFromInstrumentationScope(com.telelogic.rhapsody.core.IRPClassifier pVal)
         """
-        self.call_com(lambda: self._com.removeFromInstrumentationScope(element._com))
+        self.call_com(lambda: self._com.removeFromInstrumentationScope(classifier._com))
 
-    def remove_package_from_instrumentation_scope(self, package: IRPUnit) -> None:
+    def remove_package_from_instrumentation_scope(self, package: IRPPackage) -> None:
         """Removes a package from instrumentation scope.
 
         Args:
             package: The package to remove from instrumentation scope.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPConfiguration::removePackageFromInstrumentationScope(IRPPackage package)
+            com.telelogic.rhapsody.core.IRPConfiguration::removePackageFromInstrumentationScope(com.telelogic.rhapsody.core.IRPPackage pVal)
         """
         self.call_com(lambda: self._com.removePackageFromInstrumentationScope(package._com))
 
-    def set_directory(self, value: str) -> None:
+    def set_directory(self, fullpath: int, name: str) -> None:
         """Sets the directory for the configuration.
 
         Args:
-            value: The directory string.
+            fullpath: ``1`` to set the full path, ``0`` to set the name only.
+            name: The new directory name.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPConfiguration::setDirectory(java.lang.String value)
+            com.telelogic.rhapsody.core.IRPConfiguration::setDirectory(int fullpath, java.lang.String newName)
         """
-        self.call_com(lambda: self._com.setDirectory(value))
+        self.call_com(lambda: self._com.setDirectory(fullpath, name))
 
     def set_its_component(self, component: IRPComponent) -> None:
         """Sets the component for this configuration.

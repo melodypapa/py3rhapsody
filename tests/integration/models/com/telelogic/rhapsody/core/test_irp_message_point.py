@@ -51,8 +51,9 @@ class TestIRPMessagePointIntegration:
         try:
             point, _, _, _ = self._message_point(pkg)
 
-            # Rhapsody reports the live message-point type in uppercase.
-            assert point.type in ("SENT", "RECEIVED")
+            # Live contract: the point of a sent message reports the type
+            # value 'SENT' (JavaDoc documents no constants for getType).
+            assert point.type == "SENT"
         finally:
             pkg.delete_from_project()
 

@@ -22,7 +22,7 @@ from typing import Generator, Optional
 
 import pytest
 from _pytest.config.argparsing import Parser
-from pytest import FixtureRequest
+from pytest import Config, FixtureRequest
 
 from rhapsody_cli import RhapsodyApplication
 
@@ -32,8 +32,25 @@ def pytest_addoption(parser: Parser) -> None:
         "--rhapsody-hidden-ui",
         action="store_true",
         default=False,
-        help="Run integration/system cases with the Rhapsody UI hidden",
+        help="Deprecated: the UI is hidden by default; kept as a no-op for existing commands",
     )
+    parser.addoption(
+        "--rhapsody-visible-ui",
+        action="store_true",
+        default=False,
+        help="Run integration/system cases with the Rhapsody UI visible (opt-in)",
+    )
+
+
+def ui_is_hidden(config: Config) -> bool:
+    """Return whether live tests should keep Rhapsody headless.
+
+    Hidden UI is the default because driving the visible GUI through COM can
+    crash Rhapsody's BCGControlBar library with a fatal user-callback
+    exception. Only an explicit ``--rhapsody-visible-ui`` opt-in restores the
+    old behavior. ``--rhapsody-hidden-ui`` remains accepted as a no-op alias.
+    """
+    return not config.getoption("--rhapsody-visible-ui", default=False)
 
 
 @pytest.fixture(scope="session")
@@ -41,14 +58,15 @@ def rhapsody_instance(request: FixtureRequest) -> Generator[Optional[RhapsodyApp
     """Single owner of the Rhapsody process lifecycle.
 
     Launches (or attaches to) one Rhapsody instance for the whole test session
-    and quits it on teardown. The opt-in ``--rhapsody-hidden-ui`` flag passes
-    ``show_gui=False`` and explicitly hides the application. Yields ``None``
-    when Rhapsody cannot be reached so dependent fixtures can skip gracefully.
+    and quits it on teardown. The UI is hidden by default (``show_gui=False``
+    plus an explicit ``set_hidden_ui(True)``); ``--rhapsody-visible-ui`` opts
+    back into the visible GUI. Yields ``None`` when Rhapsody cannot be reached
+    so dependent fixtures can skip gracefully.
 
     Finalized last because it is the root dependency of every Rhapsody fixture,
     so ``app.quit()`` runs only after all other teardown has finished.
     """
-    hidden_ui = request.config.getoption("--rhapsody-hidden-ui", default=False)
+    hidden_ui = ui_is_hidden(request.config)
     try:
         app = RhapsodyApplication.connect(attach_only=False, show_gui=not hidden_ui)
         if hidden_ui:

@@ -6,14 +6,14 @@ from typing import TYPE_CHECKING, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
 
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_event_action import IRPAcceptEventAction
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_time_event import IRPAcceptTimeEvent
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_activity_diagram import IRPActivityDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_call_operation import IRPCallOperation
-    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPActivityDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_object_node import IRPObjectNode
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_pin import IRPPin
@@ -257,7 +257,7 @@ class IRPFlowchart(IRPStatechart):
         Reference:
             com.telelogic.rhapsody.core.IRPFlowchart::getFlowchartDiagram()
         """
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPActivityDiagram
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_activity_diagram import IRPActivityDiagram
 
         return IRPActivityDiagram(self.call_com(lambda: self._com.getFlowchartDiagram()))
 

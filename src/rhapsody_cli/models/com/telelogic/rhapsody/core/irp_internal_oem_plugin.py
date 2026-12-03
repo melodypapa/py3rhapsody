@@ -1,0 +1,234 @@
+"""Wraps ``com.telelogic.rhapsody.core.IRPInternalOEMPlugin``."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+
+if TYPE_CHECKING:
+    from rhapsody_cli.application import RhapsodyApplication
+
+
+class IRPInternalOEMPlugin(IRPModelElement):
+    """Wraps ``IRPInternalOEMPlugin``."""
+
+    # IRPInternalOEMPlugin method parity checklist:
+    # [x] active_project_about_to_change   [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] active_project_has_changed      [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] on_menu_item_select             [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] on_menu_item_select_with_parameters [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] rhap_plugin_animation_stopped   [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] rhp_plugin_animation_started    [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] rhp_plugin_cleanup             [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] rhp_plugin_do_command           [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] rhp_plugin_final_cleanup        [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] rhp_plugin_init                [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] rhp_plugin_invoke_item          [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] rhp_plugin_on_ide_build_done      [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] rhp_plugin_set_application      [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # [x] rhp_saving_project             [x] impl  [x] docstring  [x] unit test  [ ] integration test
+    # No deprecated IRPInternalOEMPlugin methods.
+
+    def active_project_about_to_change(self) -> int:
+        """Notify the plugin that the active project is about to change.
+
+        Returns:
+            The result of the notification.
+
+        Raises:
+            RhapsodyRuntimeException: If the operation fails.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::activeProjectAboutToChange()
+        """
+        return int(self.call_com(lambda: self._com.ActiveProjectAboutToChange()))
+
+    def active_project_has_changed(self) -> int:
+        """Notify the plugin that the active project has changed.
+
+        Returns:
+            The result of the notification.
+
+        Raises:
+            RhapsodyRuntimeException: If the operation fails.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::activeProjectHasChanged()
+        """
+        return int(self.call_com(lambda: self._com.ActiveProjectHasChanged()))
+
+    def on_menu_item_select(self, menu_item: str) -> str:
+        """Select a given menu item.
+
+        Args:
+            menu_item: The menu item to select.
+
+        Returns:
+            The result of the menu item selection.
+
+        Raises:
+            RhapsodyRuntimeException: If the operation fails.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::onMenuItemSelect(java.lang.String menuItem)
+        """
+        return str(self.call_com(lambda: self._com.OnMenuItemSelect(menu_item)))
+
+    def on_menu_item_select_with_parameters(self, menu_item: str, parameters: str) -> str:
+        """For internal use only.
+
+        Args:
+            menu_item: The menu item to select.
+            parameters: Additional parameters for the menu item selection.
+
+        Returns:
+            The result of the menu item selection.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::onMenuItemSelectWithParameters(java.lang.String menuItem, java.lang.String parameters)
+        """
+        return str(self.call_com(lambda: self._com.OnMenuItemSelectWithParameters(menu_item, parameters)))
+
+    def rhap_plugin_animation_stopped(self) -> int:
+        """Notify the plugin that animation has stopped.
+
+        Returns:
+            The result of the notification.
+
+        Raises:
+            RhapsodyRuntimeException: If the operation fails.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhapPluginAnimationStopped()
+        """
+        return int(self.call_com(lambda: self._com.RhapPluginAnimationStopped()))
+
+    def rhp_plugin_animation_started(self) -> int:
+        """Notify the plugin that animation has started.
+
+        Returns:
+            The result of the notification.
+
+        Raises:
+            RhapsodyRuntimeException: If the operation fails.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginAnimationStarted()
+        """
+        return int(self.call_com(lambda: self._com.RhpPluginAnimationStarted()))
+
+    def rhp_plugin_cleanup(self) -> int:
+        """Perform cleanup of the plugin.
+
+        Returns:
+            The result of the cleanup operation.
+
+        Raises:
+            RhapsodyRuntimeException: If the operation fails.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginCleanup()
+        """
+        return int(self.call_com(lambda: self._com.RhpPluginCleanup()))
+
+    def rhp_plugin_do_command(self, the_command: str) -> None:
+        """Notify the plugin to execute a command.
+
+        Args:
+            the_command: The command to execute.
+
+        Raises:
+            RhapsodyRuntimeException: If the operation fails.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginDoCommand(java.lang.String theCommand)
+        """
+        self.call_com(lambda: self._com.RhpPluginDoCommand(the_command))
+
+    def rhp_plugin_final_cleanup(self) -> int:
+        """Perform final cleanup of the plugin.
+
+        Returns:
+            The result of the final cleanup operation.
+
+        Raises:
+            RhapsodyRuntimeException: If the operation fails.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginFinalCleanup()
+        """
+        return int(self.call_com(lambda: self._com.RhpPluginFinalCleanup()))
+
+    def rhp_plugin_init(self) -> int:
+        """Initialize the plugin.
+
+        Returns:
+            The result of the initialization.
+
+        Raises:
+            RhapsodyRuntimeException: If the operation fails.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginInit()
+        """
+        return int(self.call_com(lambda: self._com.RhpPluginInit()))
+
+    def rhp_plugin_invoke_item(self) -> int:
+        """Invoke an item of the plugin.
+
+        Returns:
+            The result of the item invocation.
+
+        Raises:
+            RhapsodyRuntimeException: If the operation fails.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginInvokeItem()
+        """
+        return int(self.call_com(lambda: self._com.RhpPluginInvokeItem()))
+
+    def rhp_plugin_on_ide_build_done(self, build_status: str) -> None:
+        """Notify the plugin that an IDE build is done.
+
+        Args:
+            build_status: The status of the build.
+
+        Raises:
+            RhapsodyRuntimeException: If the operation fails.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginOnIDEBuildDone(java.lang.String buildStatus)
+        """
+        self.call_com(lambda: self._com.RhpPluginOnIDEBuildDone(build_status))
+
+    def rhp_plugin_set_application(self, p_r_p_app: RhapsodyApplication) -> int:
+        """Set the IRPApplication of the plugin.
+
+        Args:
+            p_r_p_app: The IRPApplication instance to set.
+
+        Returns:
+            The result of setting the application.
+
+        Raises:
+            RhapsodyRuntimeException: If the operation fails.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpPluginSetApplication(com.telelogic.rhapsody.core.IRPApplication pRPApp)
+        """
+        return int(self.call_com(lambda: self._com.RhpPluginSetApplication(p_r_p_app._com)))
+
+    def rhp_saving_project(self) -> int:
+        """Notify the plugin that a Rhapsody save is occurring.
+
+        Returns:
+            The result of the notification.
+
+        Raises:
+            RhapsodyRuntimeException: If the operation fails.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPInternalOEMPlugin::rhpSavingProject()
+        """
+        return int(self.call_com(lambda: self._com.RhpSavingProject()))

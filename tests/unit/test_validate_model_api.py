@@ -611,6 +611,35 @@ def test_markdown_report_includes_java_package() -> None:
     assert "- Java package: `com.telelogic.rhapsody.core`" in report
 
 
+def test_markdown_report_excludes_resolved_stubs_from_deviation_count() -> None:
+    informational = [
+        ("open_diagram_view()", "openDiagramView (method)", "OpenDiagramView (method)", "UNAVAILABLE_DOCUMENTED", "Documented decision: unsupported."),
+        ("override_inheritance()", "overrideInheritance (method)", "overrideInheritance (method)", "JAVA_API_NOT_IMPLEMENTED", "Not implemented."),
+        ("python_only()", "—", "pythonOnly (method)", "PYTHON_ONLY_MEMBER", "Remove the extra member."),
+    ]
+
+    report = render_markdown_report(
+        "IRPStatechart",
+        [],
+        "IRPStatechart",
+        "src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_statechart.py",
+        {},
+        (1, 4, 4),
+        authoritative=True,
+        informational_rows=informational,
+    )
+
+    assert "- Deviation items: `1` (actionable `0`, expected binding differences `1`, wrapper backlog `0`)" in report
+    assert "- Resolved stubs (not counted as deviations): `2`" in report
+    assert "## Resolved Stubs (not deviations)" in report
+    resolved_section = report.split("## Resolved Stubs (not deviations)")[1].split("## Wrapper Backlog")[0]
+    expected_section = report.split("## Expected Binding Differences")[1].split("## Resolved Stubs")[0]
+    assert "open_diagram_view()" in resolved_section
+    assert "override_inheritance()" in resolved_section
+    assert "open_diagram_view()" not in expected_section
+    assert "python_only()" in expected_section
+
+
 def test_markdown_report_counts_deviation_items_across_all_tables() -> None:
     """Deviations count items, not kinds: actionable rows, expected binding
     differences, and wrapper backlog members all add to the total."""

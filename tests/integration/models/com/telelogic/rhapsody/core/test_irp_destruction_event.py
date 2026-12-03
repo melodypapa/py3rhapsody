@@ -21,10 +21,11 @@ class TestIRPDestructionEventIntegration:
         try:
             diagram = pkg.add_collaboration_diagram(self._unique("DestructionDiagram"))
             collaboration = diagram.get_logical_collaboration()
-            classifier = pkg.add_class(self._unique("DestructionClassifier"))
-            role = collaboration.add_classifier_role(self._unique("DestructionLifeline"), classifier)
 
-            event = collaboration.add_destruction_event(role)
+            lifeline_class = pkg.add_class(self._unique("DestructionSender"))
+            lifeline = collaboration.add_classifier_role(self._unique("DestructionLifeline"), lifeline_class)
+
+            event = collaboration.add_destruction_event(lifeline)
 
             assert isinstance(event, IRPDestructionEvent)
         finally:

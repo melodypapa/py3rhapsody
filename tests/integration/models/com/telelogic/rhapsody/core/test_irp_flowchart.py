@@ -6,13 +6,13 @@ import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_event_action import IRPAcceptEventAction
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_accept_time_event import IRPAcceptTimeEvent
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_activity_diagram import IRPActivityDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_call_operation import IRPCallOperation
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPActivityDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_object_node import IRPObjectNode
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_swimlane import IRPSwimlane
 
 
@@ -93,7 +93,7 @@ class TestIRPFlowchartIntegration:
             referenced = self._activity(pkg)
             created = flowchart.add_call_behavior(referenced)
             assert isinstance(created, IRPState)
-            target = created.get_reference_to_activity()
+            target = created.reference_to_activity
             assert target is not None
             assert target.binary_id == referenced.binary_id
         finally:
@@ -126,7 +126,7 @@ class TestIRPFlowchartIntegration:
             referenced = self._activity(pkg)
             created = flowchart.add_reference_activity(referenced)
             assert isinstance(created, IRPState)
-            target = created.get_reference_to_activity()
+            target = created.reference_to_activity
             assert target is not None
             assert target.binary_id == referenced.binary_id
         finally:

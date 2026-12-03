@@ -1,9 +1,9 @@
 """Integration tests for IRPInteractionOperand with live Rhapsody COM API."""
 
 import uuid
+from typing import cast
 
 import pytest
-from win32com.client import CastTo
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operand import IRPInteractionOperand
@@ -23,9 +23,19 @@ class TestIRPInteractionOperandIntegration:
         diagram = pkg.add_collaboration_diagram(self._unique("OperandDiagram"))
         collaboration = IRPCollaboration(diagram.get_logical_collaboration()._com)
         operator = collaboration.add_interaction_operator()
-        operand = operator.add_new_aggr("InteractionOperand", self._unique("Operand"))
-        return IRPInteractionOperand(CastTo(operand._com, "IRPInteractionOperand"))
+        operands = operator.interaction_operands
+        assert operands.count >= 1
+        operand = cast(IRPInteractionOperand, operands[0])
+        assert isinstance(operand, IRPInteractionOperand)
+        return operand
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: a fresh interaction operator has zero operands and "
+            "no documented COM or Java API creates one programmatically (COM + Java probes "
+            "agree). Exact catalog bindings retained; issue #202."
+        )
+    )
     def test_contained_messages(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("OperandMessagesPkg"))
         try:
@@ -35,6 +45,13 @@ class TestIRPInteractionOperandIntegration:
         finally:
             pkg.delete_from_project()
 
+    @pytest.mark.skip(
+        reason=(
+            "2026-11-30 live blocker: a fresh interaction operator has zero operands and "
+            "no documented COM or Java API creates one programmatically (COM + Java probes "
+            "agree). Exact catalog bindings retained; issue #202."
+        )
+    )
     def test_interaction_constraint(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("OperandConstraintPkg"))
         try:

@@ -16,8 +16,9 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_action import IRPAction
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_class import IRPClass
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_guard import IRPGuard
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state_vertex import IRPStateVertex
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState, IRPStateVertex
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_transition import IRPTransition
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_trigger import IRPTrigger
 
@@ -37,13 +38,13 @@ def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
             thinking = root.add_state("Thinking")
             root.add_state("Screaming")
             celebrating = root.add_state("Celebrating")
-            celebrating.set_entry_action("exchangeHighFives();")
-            celebrating.set_exit_action("calmDown();")
+            celebrating.entry_action = "exchangeHighFives();"
+            celebrating.exit_action = "calmDown();"
             thinking.create_default_transition(root)
             return thinking
 
         thinking = cast(IRPState, runner.step("Add Thinking/Screaming/Celebrating + entry/exit actions + default transition", _states))
-        runner.record("celebrating_entry_action", _find_state(root, "Celebrating").get_entry_action())
+        runner.record("celebrating_entry_action", _find_state(root, "Celebrating").entry_action)
 
         td_transition, td_trigger, td_action = cast(
             Tuple[IRPTransition, IRPTrigger, IRPAction],
@@ -102,7 +103,7 @@ def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
             runner.record("trigger_count", triggers.count)
             trigger_names = [cast(IRPTrigger, triggers.get_item(index)).display_name for index in range(1, triggers.count + 1)]
             runner.record("trigger_names", ",".join(trigger_names))
-            runner.record("celebrating_exit_action", _find_state(root, "Celebrating").get_exit_action())
+            runner.record("celebrating_exit_action", _find_state(root, "Celebrating").exit_action)
 
         runner.step("Extract info the JOptionPane dialog used to display", _extract)
         return runner.summary()

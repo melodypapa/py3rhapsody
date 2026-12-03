@@ -15,7 +15,13 @@ The IRPConstraint interface represents a constraint element.
 API reference
 -------------
 
-Wraps ``IRPConstraint``: a constraint element. The JavaDoc accessor is exposed
-by pywin32 as a read-only ``constraintsByMe`` property.
+Wraps ``IRPConstraint``, a constraint element. It extends ``IRPAnnotation``
+and inherits its anchor operations. JavaDoc defines ``constraints_by_me`` as
+all model elements affected by this constraint; the populated relationship is
+created with ``add_anchor``.
+
+.. automethod:: rhapsody_cli.models.com.telelogic.rhapsody.core.irp_constraint.IRPConstraint.add_anchor
+
+.. autoproperty:: rhapsody_cli.models.com.telelogic.rhapsody.core.irp_constraint.IRPConstraint.anchored_by_me
 
 .. autoproperty:: rhapsody_cli.models.com.telelogic.rhapsody.core.irp_constraint.IRPConstraint.constraints_by_me

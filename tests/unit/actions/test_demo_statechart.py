@@ -8,7 +8,7 @@ import pytest
 
 from rhapsody_cli.actions.demo import DEMO_ACTIONS
 from rhapsody_cli.actions.demo.statechart import StatechartDemoAction
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statemachine import IRPState
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_state import IRPState
 
 
 def test_action_registration() -> None:

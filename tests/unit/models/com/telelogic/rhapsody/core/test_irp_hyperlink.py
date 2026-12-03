@@ -58,6 +58,6 @@ def test_get_display_option_warns_and_calls_catalogued_method() -> None:
 def test_set_display_option_calls_catalogued_method() -> None:
     fake = make_fake_element("HyperLink")
 
-    IRPHyperLink(fake).set_display_option(1)
+    IRPHyperLink(fake).set_display_option(1, "label")
 
-    fake.setDisplayOption.assert_called_once_with(1)
+    fake.setDisplayOption.assert_called_once_with(1, "label")

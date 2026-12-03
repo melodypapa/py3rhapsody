@@ -22,6 +22,11 @@ class IRPTableView(IRPUnit):
     before any COM dispatch.
     """
 
+    #: Live COM paths (``addNewAggr``) return table views typed at the generic
+    #: ``IRPModelElement`` interface; the base constructor casts such dispatches
+    #: to the interface below before storing them.
+    _PYWIN_INTERFACE = "IRPTableView"
+
     # IRPTableView method parity checklist:
     # [x] get_cell_elements              JavaDoc-only      NotImplementedError stub (documented_unavailable)  [x] unit test  [ ] integration test
     # [x] get_cell_string                JavaDoc-only      NotImplementedError stub (documented_unavailable)  [x] unit test  [ ] integration test

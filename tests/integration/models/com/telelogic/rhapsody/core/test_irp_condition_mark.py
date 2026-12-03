@@ -11,6 +11,7 @@ import uuid
 
 import pytest
 
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_condition_mark import IRPConditionMark
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 
@@ -22,10 +23,10 @@ class TestIRPConditionMarkIntegration:
         package = test_project.add_package(f"ConditionMarkPkg_{uuid.uuid4().hex}")
         try:
             diagram = package.add_sequence_diagram(f"ConditionMarkDiagram_{uuid.uuid4().hex}")
-            collaboration = diagram.get_logical_collaboration()
-            classifier = package.add_class(f"ConditionLine_{uuid.uuid4().hex}")
-            role = collaboration.add_classifier_role(f"ConditionRole_{uuid.uuid4().hex}", classifier)
-            condition_mark = collaboration.add_condition_mark(role)
+            collaboration = IRPCollaboration(diagram.get_logical_collaboration()._com)
+            lifeline_class = package.add_class(f"ConditionMarkClass_{uuid.uuid4().hex}")
+            lifeline = collaboration.add_classifier_role(f"ConditionMarkLifeline_{uuid.uuid4().hex}", lifeline_class)
+            condition_mark = collaboration.add_condition_mark(lifeline)
 
             assert isinstance(condition_mark, IRPConditionMark)
         finally:

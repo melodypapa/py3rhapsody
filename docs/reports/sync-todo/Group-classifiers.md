@@ -1,6 +1,6 @@
 # Sync todo — `classifiers`
 
-**16 classes** · ✅ 11 archived · ⚠️ 3 complete with deviation · ⬜ 2 open
+**14 classes** · ✅ 11 archived · ⚠️ 3 complete with deviation · ⬜ 0 open
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -28,38 +28,37 @@ Merged from `Group-classifiers-1.md`, `Group-classifiers-2.md`; the per-row cont
 | 1 | `irp_statechart_api_report` | IRPStatechart | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_statechart.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 2 | `irp_stereotype_api_report` | IRPStereotype | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_stereotype.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
 | 3 | `irp_actor_api_report` | IRPActor | `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_actor.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 4 | `irp_exception_api_report` | IRPException | — | — | 0 | 0/8 | ⬜ open |
-| 5 | `irp_extension_point_api_report` | IRPExtensionPoint | — | — | 0 | 0/8 | ⬜ open |
-| 6 | `irp_classifier_remediation` | IRPClassifier | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 7 | `irp_association_class_remediation` | IRPAssociationClass | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 8 | `irp_operation_remediation` | IRPOperation | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 9 | `irp_class_remediation` | IRPClass | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 10 | `irp_use_case_remediation` | IRPUseCase | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
-| 11 | `irp_interface_item_remediation` | IRPInterfaceItem | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 12 | `irp_classifier_api_report` | IRPClassifier | `models/elements/classifiers/model_classifier.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 13 | `irp_operation_api_report` | IRPOperation | `models/elements/classifiers/model_operation.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 14 | `irp_association_class_api_report` | IRPAssociationClass | `models/elements/classifiers/model_association_class.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 15 | `irp_interface_item_api_report` | IRPInterfaceItem | `models/elements/classifiers/model_interface_item.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
-| 16 | `irp_usecase_api_report` | IRPUseCase | `models/elements/classifiers/model_usecase.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 4 | `irp_classifier_remediation` | IRPClassifier | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 5 | `irp_association_class_remediation` | IRPAssociationClass | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 6 | `irp_operation_remediation` | IRPOperation | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 7 | `irp_class_remediation` | IRPClass | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 8 | `irp_use_case_remediation` | IRPUseCase | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ⚠️ complete with deviation |
+| 9 | `irp_interface_item_remediation` | IRPInterfaceItem | — | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 10 | `irp_classifier_api_report` | IRPClassifier | `models/elements/classifiers/model_classifier.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 11 | `irp_operation_api_report` | IRPOperation | `models/elements/classifiers/model_operation.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 12 | `irp_association_class_api_report` | IRPAssociationClass | `models/elements/classifiers/model_association_class.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 13 | `irp_interface_item_api_report` | IRPInterfaceItem | `models/elements/classifiers/model_interface_item.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 14 | `irp_usecase_api_report` | IRPUseCase | `models/elements/classifiers/model_usecase.py` | — | — | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
 
 ## Row details
 
 <details>
 <summary><code>irp_statechart_api_report</code> · IRPStatechart · 8/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** 8/8 steps; ⚠️ complete with deviation. `overrideInheritance` / `unoverrideInheritance` are confirmed `java-api-not-implemented` stubs — the Java API probe reports `Not implemented`, so they are resolved outcomes and **not deviations**. The two live skips (`add_new_edge_by_type`, `open_diagram_view`) remain user-approved deviations with P0 rows and issue #202.
+- **Status (2026-11-29):** 8/8 steps; ⚠️ complete with deviation. `overrideInheritance` / `unoverrideInheritance` are confirmed `java-api-not-implemented` stubs — the Java API probe reports `Not implemented`, so they are resolved outcomes and **not deviations**. `add_new_edge_by_type` remains the sole user-approved live skip with a P0 row and issue #202. `open_diagram_view` now raises `NotImplementedError` in the standalone wrapper because JavaDoc scopes it to internal Rhapsody-Eclipse integration.
 - **Note:** the wrapper/tests had already been moved to the canonical package. Registered typelib was available on 2026-11-25; `docs/reports/com/telelogic/rhapsody/core/IRPStatechart_api_report.md` and the catalog entry were generated. JavaDoc declares 32 owned members; validator reports 0 actionable deviations after the sync.
-- **Audit (2026-11-29):** validator 0 actionable (2 `not-exposed` stubs: `addNewAcceptEventAction`, `addNewAcceptTimeEvent`; 2 `java-api-not-implemented` stubs: `overrideInheritance`, `unoverrideInheritance`). The latter two are confirmed by the Java API probe and are resolved outcomes, not deviations — their `NotImplementedError` assertions pass in both mirrored layers. Populated `get_inherits_from` coverage passes with the PDF-guided fixture (generalization plus statechart on the base class only). `add_new_edge_by_type` (-2147221498) and `open_diagram_view` (-2147221504) are the two user-approved live skips; exact catalog bindings are retained. `verify_sync --strict-getters` green; unit 33 passed at 94 statements / 46 branches (100%); skill harness 90 passed; live integration 29 passed / 2 approved skips.
+- **Audit (2026-11-29):** validator 0 actionable (2 `not-exposed` stubs: `addNewAcceptEventAction`, `addNewAcceptTimeEvent`; 2 `java-api-not-implemented` stubs: `overrideInheritance`, `unoverrideInheritance`). The latter two are confirmed by the Java API probe and are resolved outcomes, not deviations — their `NotImplementedError` assertions pass in both mirrored layers. Populated `get_inherits_from` coverage passes with the PDF-guided fixture (generalization plus statechart on the base class only). `add_new_edge_by_type` (-2147221498) is the remaining user-approved live skip. `open_diagram_view` now raises `NotImplementedError` before dispatch in standalone COM because JavaDoc scopes it to internal Rhapsody-Eclipse integration. `verify_sync --strict-getters` green; unit 33 passed at 94 statements / 46 branches (100%); skill harness 90 passed; focused live integration after replacing the Eclipse-only skip with an exception assertion: 30 passed / 1 approved edge skip.
 - [x] ① §1 — per-run checklist published with all 32 owned JavaDoc members and 9 getter fixture rows; inherited APIs tracked separately.
 - [x] ② §2 — JavaDoc package, canonical wrapper, exports, mirrored unit/integration paths confirmed; no shim or class move required.
-- [x] ③ §3 — typelib catalog refreshed and manual exception decisions preserved; all 32 JavaDoc members reconciled. `addNewAcceptEventAction` and `addNewAcceptTimeEvent` are documented-unavailable; all other bindings match catalog member and shape. `validate_interface.py IRPStatechart --source authority`: 0 actionable deviations.
+- [x] ③ §3 — typelib catalog refreshed and manual exception decisions preserved; all 32 JavaDoc members reconciled. `addNewAcceptEventAction` and `addNewAcceptTimeEvent` are documented-unavailable; other callable bindings match the catalog. `open_diagram_view` is an explicit standalone-runtime `NotImplementedError` because its JavaDoc scope is Rhapsody-Eclipse integration. `validate_interface.py IRPStatechart --source authority`: 0 actionable deviations.
 - [x] ④ §4 — updated fake-COM tests failed first (21 red), then passed; focused file 33 passed; full unit suite 2192 passed. Coverage: `PYTHONPATH=src python -m pytest tests/unit/models/com/telelogic/rhapsody/core/test_irp_statechart.py --cov=rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart --cov-report=term-missing -q -o addopts=` → 96 statements, 50 branches, 0 missing/partial, 100.00%.
-- [x] ⑤ §5 — Windows live run 2026-11-29 on a freshly launched Rhapsody 10.03 (`--rhapsody-hidden-ui`): `PYTHONPATH=src python -m pytest tests/integration/models/com/telelogic/rhapsody/core/test_irp_statechart.py --rhapsody-hidden-ui -q -o addopts=` → **29 passed / 2 user-approved skips** in 29.26s, 0 failed / 0 xfail. Populated identity assertion for `get_inherits_from` uses the PDF-guided fixture (class generalization plus statechart on the base class only). `overrideInheritance` / `unoverrideInheritance` are confirmed `java-api-not-implemented` stubs (Java API: `RhapsodyRuntimeException: Not implemented`) — resolved outcomes, not deviations; both mirrored layers assert `NotImplementedError`. Remaining deviations: `add_new_edge_by_type` (-2147221498) and `open_diagram_view` (-2147221504, Rhapsody-Eclipse only), approved skips recorded in the P0 ledger with issue #202; exact catalog bindings are retained.
+- [x] ⑤ §5 — Windows live run 2026-11-29 on a freshly launched Rhapsody 10.03 (`--rhapsody-hidden-ui`): `PYTHONPATH=src python -m pytest tests/integration/models/com/telelogic/rhapsody/core/test_irp_statechart.py --rhapsody-hidden-ui -q -o addopts=` → **29 passed / 2 user-approved skips** in 29.26s, 0 failed / 0 xfail. Populated identity assertion for `get_inherits_from` uses the PDF-guided fixture (class generalization plus statechart on the base class only). `overrideInheritance` / `unoverrideInheritance` are confirmed `java-api-not-implemented` stubs (Java API: `RhapsodyRuntimeException: Not implemented`) — resolved outcomes, not deviations; both mirrored layers assert `NotImplementedError`. At that time, `add_new_edge_by_type` and `open_diagram_view` were skipped.
+- [x] ⑤ §5 (re-probe 2026-11-29): after making `open_diagram_view` a standalone `NotImplementedError` with no COM dispatch, the focused live run completed **30 passed / 1 user-approved skip** in 29.03s. The remaining skip is `add_new_edge_by_type` (-2147221498); the Eclipse-only view method now has an explicit supported exception contract.
 - [x] ⑥ §6 — moved stable `SWR_ELEM_00011` into `docs/requirements/com/telelogic/rhapsody/core/irp_statechart.md`; added blocked live-limitation requirement `SWR_ELEM_00036`.
 - [x] ⑦ §7 — `docs/api/com/telelogic/rhapsody/core/irp_statechart.rst` documents all 32 public members; added to the package toctree and updated the legacy element label.
 - [x] ⑧ §8 — report regenerated with `python scripts/validate_model_api.py IRPStatechart --source authority --path docs/reports` (0 actionable; 2 documented-unavailable stubs; 30 correct bindings); getter matrix/diff regenerated by script. `verify_sync.py IRPStatechart --strict-getters` green (5 property rows OK); skill harness 90 passed; full unit suite 2199 passed; focused coverage 96 statements / 50 branches, 100.00%; integration collection 26 tests; ruff/black/mypy clean. Row stays open only for §5 live blockers above.
 - [x] ⑧ §8 (re-run 2026-11-29, current main `7e91f71`, macOS) — validator 0 actionable; `verify_sync.py IRPStatechart --strict-getters` green; focused unit 33 passed, coverage 96 statements / 50 branches, 100.00%; skill harness 90 passed; full unit suite 2370 passed; integration collection 26 tests (macOS: collection-only, §5 live blockers unchanged and still open).
-- [x] ⑧ §8 (re-run 2026-11-29, branch `feature/classifiers-api-sync`, Windows) — `validate_interface.py IRPStatechart --source authority`: no actionable deviations (2 `not-exposed` stubs); `verify_sync.py IRPStatechart --strict-getters` green, including the two `java-api-not-implemented` ledger rows and both user-approved skip markers. Focused unit 33 passed → 94 statements, 46 branches, 0 missing/partial, 100.00%; skill harness 90 passed; full unit suite 2422 passed; live integration 29 passed / 0 failed / 2 user-approved skips (`test_add_new_edge_by_type_is_user_approved_skip`, `test_open_diagram_view_is_user_approved_skip`). Report regenerated from authority; requirement doc and P0 blocker ledger updated. ruff/black/mypy clean. Row set to `⚠️ complete with deviation`; the two Java-confirmed stubs are resolved outcomes, and only the two approved live skips stay open.
+- [x] ⑧ §8 (re-run 2026-11-29, branch `feature/classifiers-api-sync`, Windows) — `validate_interface.py IRPStatechart --source authority`: no actionable deviations (2 `not-exposed` stubs); `verify_sync.py IRPStatechart --strict-getters` green, including the two `java-api-not-implemented` ledger rows and the remaining user-approved edge skip. Focused unit 33 passed → 94 statements, 46 branches, 0 missing/partial, 100.00%; skill harness 90 passed; full unit suite 2422 passed; the historical live run had 29 passed / 2 skips before the standalone `open_diagram_view` exception test was added. Report regenerated from authority; requirement doc and P0 blocker ledger updated. ruff/black/mypy clean. Row set to `⚠️ complete with deviation`; the two Java-confirmed stubs are resolved outcomes, and only the approved edge skip stays open.
 
 </details>
 
@@ -96,38 +95,6 @@ Merged from `Group-classifiers-1.md`, `Group-classifiers-2.md`; the per-row cont
 - [x] ⑦ §7 — added `docs/api/com/telelogic/rhapsody/core/irp_actor.rst` for the 3 Python public members and linked it in the package toctree.
 - [x] ⑧ §8 — validator and `verify_sync.py` report 0 actionable deviations; skill harness 49 passed. Full unit suite 2197 passed; full integration suite 468 passed / 8 failed, the same 8 application failures as baseline (467 passed / 8 failed); focused Actor integration 3 passed. Full ruff/black/mypy passed. Sphinx dummy build exited 0 with expected H2 requirement/report-toctree warnings and no API RST diagnostics.
 - Getter fixture matrix: `getIsBehaviorOverriden()` / `is_behavior_overriden` — real package-owned actor; set writable property to `True`; assert property reads `True` and round-trip back to `False`; `tests/integration/models/com/telelogic/rhapsody/core/test_irp_actor.py::test_is_behavior_overriden`; delete actor/package.
-
-</details>
-
-<details>
-<summary><code>irp_exception_api_report</code> · IRPException · 0/8 steps · ⬜ open</summary>
-
-- **Status (2026-11-29):** still blocked — re-checked `docs/java_api/com/telelogic/rhapsody/core/IRPException.html` and `docs/reports/com/telelogic/rhapsody/core/IRPException_api_report.md`, both absent; `validate_interface.py IRPException --source authority` exits 2 (`JavaDoc not found`). A canonical wrapper and unit test exist but cannot be synced without JavaDoc evidence; no files were changed.
-- **Note:** The group ledger's earlier "0 owned methods" note is not JavaDoc evidence and is not accepted as a disposition.
-- [ ] ① §1 — blocked because the target JavaDoc file is absent; no owned members can be safely enumerated.
-- [ ] ② §2 — `python .agents/skills/rhapsody-sync/scripts/validate_interface.py IRPException --source typelib` exits 2: `IRPException` JavaDoc not found under `docs/java_api`; package cannot be verified against JavaDoc.
-- [ ] ③ §3 — blocked by missing `docs/java_api/com/telelogic/rhapsody/core/IRPException.html`; no report was generated. Do not infer the interface has zero owned members from the former ledger note.
-- [ ] ④ §4 — not started; wrapper/tests unchanged because JavaDoc evidence is missing.
-- [ ] ⑤ §5 — not started; member inventory unavailable.
-- [ ] ⑥ §6 — not changed; cannot verify whether an entry exists or determine JavaDoc summary.
-- [ ] ⑦ §7 — not changed; cannot document unverified public members.
-- [ ] ⑧ §8 — blocked, validator exit 2. Resume only after JavaDoc is restored under `docs/java_api/<package>/IRPException.html`.
-
-</details>
-
-<details>
-<summary><code>irp_extension_point_api_report</code> · IRPExtensionPoint · 0/8 steps · ⬜ open</summary>
-
-- **Status (2026-11-29):** still blocked — re-checked `docs/java_api/com/telelogic/rhapsody/core/IRPExtensionPoint.html` and `docs/reports/com/telelogic/rhapsody/core/IRPExtensionPoint_api_report.md`, both absent; `validate_interface.py IRPExtensionPoint --source authority` exits 2 (`JavaDoc not found`). No wrapper or tests exist; nothing was changed.
-- **Note:** The group ledger's earlier “0 owned methods” note is not JavaDoc evidence and is not accepted as a disposition.
-- [ ] ① §1 — blocked because the target JavaDoc file is absent; no owned members can be safely enumerated.
-- [ ] ② §2 — `python .agents/skills/rhapsody-sync/scripts/validate_interface.py IRPExtensionPoint --source typelib` exits 2: JavaDoc not found under `docs/java_api`; package cannot be verified against JavaDoc.
-- [ ] ③ §3 — blocked by missing `docs/java_api/com/telelogic/rhapsody/core/IRPExtensionPoint.html`; no report was generated. Do not infer the interface has zero owned members from the former ledger note.
-- [ ] ④ §4 — not started; wrappers/tests unchanged because JavaDoc evidence is missing.
-- [ ] ⑤ §5 — not started; member inventory unavailable.
-- [ ] ⑥ §6 — not changed; cannot verify whether an entry exists or determine JavaDoc summary.
-- [ ] ⑦ §7 — not changed; cannot document unverified public members.
-- [ ] ⑧ §8 — blocked, validator exit 2. Resume only after JavaDoc is restored under `docs/java_api/<package>/IRPExtensionPoint.html`.
 
 </details>
 

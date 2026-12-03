@@ -71,16 +71,17 @@ class IRPHyperLink(IRPDependency):
         )
         self.call_com(lambda: self._com.getDisplayOption())
 
-    def set_display_option(self, display_option: int) -> None:
+    def set_display_option(self, new_text_to_display_type: int, new_text_to_display: str) -> None:
         """Sets the display option for the hyperlink.
 
         Args:
-            display_option: The display option value.
+            new_text_to_display_type: The text-to-display type value.
+            new_text_to_display: The text to display for the hyperlink.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPHyperLink::setDisplayOption(int displayOption)
+            com.telelogic.rhapsody.core.IRPHyperLink::setDisplayOption(int newTextToDisplayType, java.lang.String newTextToDisplay)
         """
-        self.call_com(lambda: self._com.setDisplayOption(display_option))
+        self.call_com(lambda: self._com.setDisplayOption(new_text_to_display_type, new_text_to_display))
 
 
 IRPModelElement.register_wrapper("HyperLink", IRPHyperLink)

@@ -16,9 +16,15 @@ class IRPTableLayout(IRPUnit):
     (``GetColumnName``, ``SetColumnName``, ``AddColumn``, ...) and
     ``getColumnCount`` as the read-only ``ColumnCount`` COM property, so the
     wrapper calls those exact members while keeping the JavaDoc-derived
-    snake_case Python surface. The ``GetResultList`` and query setters keep the
-    catalog's lowercase spellings that carry the COM signature metadata.
+    snake_case Python surface. ``GetResultList`` and the query setters use
+    the capital spellings — the live pywin32 surface exposes only those; the
+    catalog's lowercase twins are not callable (verified live 2026-11-30).
     """
+
+    #: Live COM paths return table layouts typed at a foreign/generic
+    #: interface; the base constructor casts such dispatches to the interface
+    #: below before storing them.
+    _PYWIN_INTERFACE = "IRPTableLayout"
 
     # IRPTableLayout method parity checklist:
     # [x] add_column                    [x] impl  [x] docstring  [x] unit test  [ ] integration test

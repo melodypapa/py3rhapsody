@@ -435,3 +435,9 @@ class IRPRelation(IRPUnit):
             com.telelogic.rhapsody.core.IRPRelation::setQualifierType(com.telelogic.rhapsody.core.IRPClassifier pVal)
         """
         self.call_com(lambda: self._com.setQualifierType(p_val._com))
+
+
+# addRelation/addRelationTo return an "AssociationEnd" dispatch; getRelations
+# items report "Association". Both resolve to IRPRelation.
+IRPModelElement.register_wrapper("Association", IRPRelation)
+IRPModelElement.register_wrapper("AssociationEnd", IRPRelation)

@@ -57,14 +57,20 @@ class ComHelper:
 
     @classmethod
     def _wrap_if_element(cls, value: Any) -> Any:
-        """Wrap a collection item when it has a registered Rhapsody element interface."""
-        if value is None or isinstance(value, (str, bytes, int, float, bool)):
-            return value
+        """Wrap ``value`` if it looks like a Rhapsody model element."""
+        is_element = False
         try:
-            wrapped = cls.wrap(value)
-        except (AttributeError, RhapsodyRuntimeException):
-            return value
-        return value if wrapped is None else wrapped
+            is_element = hasattr(value, "getMetaClass") or hasattr(value, "metaClass")
+        except Exception:
+            # A COM dispatch may raise on a missing property instead of
+            # AttributeError; the interface-name probe below still applies.
+            pass
+        if not is_element:
+            try:
+                is_element = hasattr(value, "interfaceName")
+            except Exception:
+                pass
+        return cls.wrap(value) if is_element else value
 
     @classmethod
     def wrap(cls, com_obj: object) -> IRPModelElement | None:
@@ -80,59 +86,59 @@ class ComHelper:
         """
         if com_obj is None:
             return None  # Truthfully return None instead of wrapping it
+        return cls._wrapper_class_for(com_obj)(com_obj)
+
+    @classmethod
+    def _wrapper_class_for(cls, com_obj: object) -> type[IRPModelElement]:
+        """Resolve the wrapper class for one raw COM object.
+
+        Primary registry key is the ``metaClass`` property. Two live-object
+        families need the ``interfaceName`` fallback (one authoritative
+        pywin32 property read, never a name-probing chain):
+
+        - graphics-layer objects (``IRPGraphNode``/``IRPGraphEdge``/...) do not
+          implement the ``IRPModelElement`` dispatch at all, so ``metaClass``
+          is an unknown name for them;
+        - connector elements report type-specific meta classes
+          (``Condition``, ``JunctionConnector``, ...) that are not registry
+          keys, while their ``interfaceName`` maps by dropping the ``IRP``
+          prefix (``IRPConnector`` -> ``Connector``).
+        """
         from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
         try:
             meta_class = str(cls.get_com_property(com_obj, "metaClass"))
-        except (AttributeError, RhapsodyRuntimeException) as meta_class_error:
-            try:
-                interface_name = str(cls.get_com_property(com_obj, "interfaceName"))
-            except (AttributeError, RhapsodyRuntimeException):
-                raise meta_class_error from None
-        else:
-            wrapper_cls = cls._WRAPPER_REGISTRY.get(meta_class)
-            if wrapper_cls is not None:
-                return wrapper_cls(com_obj)
-            try:
-                interface_name = str(cls.get_com_property(com_obj, "interfaceName"))
-            except (AttributeError, RhapsodyRuntimeException):
-                return IRPModelElement(com_obj)
-        registry_key = interface_name[3:] if interface_name.startswith("IRP") else interface_name
-        wrapper_cls = cls._WRAPPER_REGISTRY.get(registry_key, IRPModelElement)
-        return wrapper_cls(com_obj)
+        except (AttributeError, RhapsodyRuntimeException):
+            meta_class = ""
+        if meta_class in cls._WRAPPER_REGISTRY:
+            return cls._WRAPPER_REGISTRY[meta_class]
+        try:
+            interface_name = str(cls.get_com_property(com_obj, "interfaceName"))
+        except (AttributeError, RhapsodyRuntimeException):
+            return IRPModelElement
+        key = interface_name[3:] if interface_name.startswith("IRP") else interface_name
+        return cls._WRAPPER_REGISTRY.get(key, IRPModelElement)
 
     @classmethod
-    def _get_method_or_property(cls, com_obj: object, method_name: str, prop_name: str) -> Any:
-        """Read a value from ``com_obj``, preferring the Java-style method.
+    def cast_to_interface(cls, com_obj: object, interface_name: str) -> object:
+        """Cast one typed pywin dispatch to the named COM interface.
 
-        Some Rhapsody COM automation Prog IDs (e.g. the Java-mirroring
-        ``Rhapsody.Application``) expose model element attributes as methods
-        (``getName()``, ``getGUID()``, ...), while others (e.g.
-        ``Rhapsody2.Application.1``) expose the same data as bare COM
-        properties (``name``, ``GUID``, ...). Prefer the method when present,
-        and fall back to the bare property otherwise.
-
-        Returns ``Any`` because COM property values are dynamically typed.
-
-        .. deprecated::
-            Legacy dual-binding probe. Synced wrappers call exactly one
-            pywin32-exposed member via :meth:`call_com` / :meth:`get_com_property`.
+        Some COM calls return dispatches whose type info is a generic/foreign
+        interface (e.g. ``addNewAggr`` returns an ``IRPModelElement``-typed
+        dispatch for the created ``IRPMatrixView``), so the specific wrapper
+        members are missing from the generated surface. Casting re-wraps the
+        same object at its real interface. Returns ``com_obj`` unchanged when
+        pywin32 is unavailable (unit tests on any OS) or the object is not a
+        generated dispatch (fakes and dynamic proxies resolve members at call
+        time already).
         """
-        if hasattr(com_obj, method_name):
-            return cls.call_com(lambda: getattr(com_obj, method_name)())
-        return cls.call_com(lambda: getattr(com_obj, prop_name))
-
-    @classmethod
-    def _set_method_or_property(cls, com_obj: object, method_name: str, prop_name: str, value: object) -> None:
-        """Write a value to ``com_obj``, preferring the Java-style setter method.
-
-        .. deprecated::
-            Legacy dual-binding probe. Synced wrappers use :meth:`set_com_property`.
-        """
-        if hasattr(com_obj, method_name):
-            cls.call_com(lambda: getattr(com_obj, method_name)(value))
-        else:
-            cls.call_com(lambda: setattr(com_obj, prop_name, value))
+        try:
+            from win32com.client import CastTo, DispatchBaseClass
+        except ImportError:
+            return com_obj
+        if isinstance(com_obj, DispatchBaseClass):
+            return CastTo(com_obj, interface_name)
+        return com_obj
 
     @classmethod
     def get_com_property(cls, com_obj: object, prop_name: str) -> Any:

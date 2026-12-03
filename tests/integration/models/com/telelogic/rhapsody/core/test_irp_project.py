@@ -9,15 +9,37 @@ from pathlib import Path
 
 import pytest
 
+from rhapsody_cli import RhapsodyApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
+from tests.integration.conftest import reopen_project
 
 
 @pytest.mark.integration
 class TestIRPProjectIntegration:
     """Integration tests for IRPProject with real Rhapsody COM API."""
+
+    def test_save_as_and_prev_version_on_scratch_project(self, rhapsody_app: RhapsodyApplication, tmp_path: Path) -> None:
+        """saveAs/saveAsPrevVersion write copies without touching the shared project."""
+        rhapsody_app.save_all()
+        original = rhapsody_app.active_project()
+        original_path = original.get_full_path_name() if original is not None else None
+        scratch = tmp_path / f"SaveAsScratch_{uuid.uuid4().hex[:8]}"
+        scratch.mkdir()
+        project = rhapsody_app.create_new_project(str(scratch), "SaveAsScratch")
+        assert project is not None
+        try:
+            target = scratch / "SavedAs.rpyx"
+            assert project.save_as(str(target)) is None  # type: ignore[func-returns-value]
+            assert target.exists()
+            prev = scratch / "PrevVersion.rpyx"
+            assert project.save_as_prev_version(str(prev), "7.6.1") is None  # type: ignore[func-returns-value]
+            assert prev.exists()
+        finally:
+            if original_path is not None:
+                reopen_project(rhapsody_app, original_path)
 
     @staticmethod
     def _unique(prefix: str = "Test") -> str:
@@ -206,8 +228,15 @@ class TestIRPProjectGenerated:
         finally:
             pkg.delete_from_project()
 
-    def test_open_csv_file(self, test_project: IRPProject) -> None:
-        assert test_project.open_csv_file(self._unique("MissingCsv"), 0) is None  # type: ignore[func-returns-value]
+    def test_open_csv_file(self, test_project: IRPProject, tmp_path: Path) -> None:
+        """Open a real CSV file: a missing path raises Rhapsody's blocking "incorrect path" modal."""
+        csv_file = tmp_path / f"Requirements_{self._unique('Csv')}.csv"
+        csv_file.write_text("ID,Text\nREQ-1,Sample requirement\n", encoding="utf-8")
+        try:
+            assert test_project.open_csv_file(str(csv_file), 0) is None  # type: ignore[func-returns-value]
+            assert test_project.reload_csv_file(str(csv_file)) is None  # type: ignore[func-returns-value]
+        finally:
+            assert test_project.close_csv_file(str(csv_file)) is None  # type: ignore[func-returns-value]
 
     def test_enable_rhapsody_model_manager(self, test_project: IRPProject) -> None:
         """JavaDoc IRPProject.enableRhapsodyModelManager exists, but pywin32 does not expose it (absent from docs/reports/pywin32_authority.json), so the stub raises NotImplementedError."""

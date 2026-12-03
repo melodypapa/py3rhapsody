@@ -6,6 +6,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_annotation import IRPAnnotation
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_constraint import IRPConstraint
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
@@ -16,6 +17,7 @@ def test_is_registered_for_meta_class_constraint() -> None:
     fake = make_fake_element("Constraint", properties={"name": "C1"})
     wrapped = IRPModelElement.wrap(fake)
     assert isinstance(wrapped, IRPConstraint)
+    assert isinstance(wrapped, IRPAnnotation)
     assert wrapped.name == "C1"
 
 
@@ -45,9 +47,11 @@ def test_constraints_by_me_casts_generic_pywin_dispatch_to_constraint_interface(
     monkeypatch.setitem(sys.modules, "win32com", parent_module)
     monkeypatch.setitem(sys.modules, "win32com.client", client_module)
 
-    result = IRPConstraint(raw).constraints_by_me
-
+    constraint = IRPConstraint(raw)
     cast_to.assert_called_once_with(raw, "IRPConstraint")
+
+    result = constraint.constraints_by_me
+
     assert isinstance(result, IRPCollection)
     assert result._com is typed.constraintsByMe
 

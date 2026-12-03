@@ -3,9 +3,11 @@
 import uuid
 
 import pytest
+from win32com.client import CastTo
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance_specification import IRPInstanceSpecification
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort
@@ -830,12 +832,17 @@ class TestIRPPackageIntegration:
             pkg.delete_from_project()
 
     def test_add_instance_specification(self, test_project: IRPProject) -> None:
-        """JavaDoc IRPPackage.addInstanceSpecification exists, but pywin32 does not expose it (absent from docs/reports/pywin32_authority.json), so the stub raises NotImplementedError."""
+        """pywin32 lacks addInstanceSpecification; addNewAggr + classifier is the live route."""
         pkg = self._pkg(test_project)
         try:
             classifier = pkg.add_class(self._unique("InstCls"))
-            with pytest.raises(NotImplementedError):
-                pkg.add_instance_specification(self._unique("InstSpec"), classifier)
+            classifier.add_attribute("key")
+            spec = pkg.add_instance_specification(self._unique("InstSpec"), classifier)
+            assert spec is not None
+            assert spec.meta_class == "InstanceSpecification"
+            wrapped_spec = IRPInstanceSpecification(CastTo(spec._com, "IRPInstanceSpecification"))
+            wrapped_spec.populate_slots()
+            assert len(list(wrapped_spec.instance_slots)) >= 1
         finally:
             pkg.delete_from_project()
 

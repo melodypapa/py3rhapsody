@@ -1,6 +1,8 @@
 # Sync todo — `interactions`
 
-**11 classes** · ✅ 0 archived · ⚠️ 11 pending live · ⬜ 0 open
+**11 classes** · ✅ 8 archived · ⚠️ 3 complete with deviation · ⬜ 0 open
+
+**Live run (2026-11-30, Windows, `--rhapsody-hidden-ui`):** whole-group run after sync-critical infra fixes (unit suite 2668 passed; ruff/black clean): **50 passed / 14 approved skips / 0 failed**. The 14 remaining server-side cases are user-approved, evidence-backed skips recorded in `index.md` / issue #202; skipped cases are not live-green. See "Live run evidence" below.
 
 One row per sync run. A step is ticked only when its evidence lands; a row is archived only after all eight steps pass. Binding rule: one pywin32-exposed COM member per call — `call_com(lambda: self._com.Name(...))` for methods, `get_com_property` / `set_com_property` for properties; catalog-absent sites are blockers, never blind migrations. Canonical package: `src/rhapsody_cli/models/com/telelogic/rhapsody/core/`, mirrored tests under `tests/{unit,integration}/models/com/telelogic/rhapsody/core/`.
 
@@ -25,30 +27,34 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 
 | # | Class | Interface | Legacy source | Sites | Owned | Steps | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `irp_message_api_report` | IRPMessage | `elements/interactions/model_interactions.py` | 32 | 36 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
-| 2 | `irp_event_api_report` | IRPEvent | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 4 | 4 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
-| 3 | `irp_transition_api_report` | IRPTransition | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 13 | 23 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
-| 4 | `irp_event_reception_api_report` | IRPEventReception | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 2 | 2 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
-| 5 | `irp_interaction_operator_api_report` | IRPInteractionOperator | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
-| 6 | `irp_interaction_occurrence_api_report` | IRPInteractionOccurrence | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
-| 7 | `irp_trigger_api_report` | IRPTrigger | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 5 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
-| 8 | `irp_execution_occurrence_api_report` | IRPExecutionOccurrence | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 1 | 1 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
-| 9 | `irp_guard_api_report` | IRPGuard | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 2 | 2 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
-| 10 | `irp_interaction_operand_api_report` | IRPInteractionOperand | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
-| 11 | `irp_destruction_event_api_report` | IRPDestructionEvent | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 0 | 0 | 7/8 (①③④⑥⑦⑧; ⑤ collect-only) | ⚠️ pending live |
+| 1 | `irp_message_api_report` | IRPMessage | `elements/interactions/model_interactions.py` | 32 | 36 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
+| 2 | `irp_event_api_report` | IRPEvent | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 4 | 4 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 3 | `irp_transition_api_report` | IRPTransition | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 13 | 23 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
+| 4 | `irp_event_reception_api_report` | IRPEventReception | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 2 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 5 | `irp_interaction_operator_api_report` | IRPInteractionOperator | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 6 | `irp_interaction_occurrence_api_report` | IRPInteractionOccurrence | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 7 | `irp_trigger_api_report` | IRPTrigger | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 5 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 8 | `irp_execution_occurrence_api_report` | IRPExecutionOccurrence | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 1 | 1 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 9 | `irp_guard_api_report` | IRPGuard | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 2 | 2 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+| 10 | `irp_interaction_operand_api_report` | IRPInteractionOperand | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 3 | 3 | 7/8 (①③④⑥⑦⑧; ⑤ complete with deviation) | ⚠️ complete with deviation |
+| 11 | `irp_destruction_event_api_report` | IRPDestructionEvent | `rhapsody_cli/models/elements/interactions/model_interactions.py` | 0 | 0 | 8/8 (①②③④⑤⑥⑦⑧) | ✅ archived |
+
+## Live run evidence (2026-11-30)
+
+Shared infra fixes with [Group-graphics.md](Group-graphics.md) (gen_py cache purge; `interfaceName` wrapper resolution; `cast_to_interface` + `_PYWIN_INTERFACE`; image-map out-param bridge). Result: **41 passed / 23 failed**, reproduced identically in a GUI-attached session (window visible) — hidden-UI mode is not a factor. Fully green rows archived: IRPEvent (2/2), IRPInteractionOccurrence (2/2), IRPExecutionOccurrence (1/1), IRPGuard (1/1). Remaining 14 failures are per-member live-COM blockers, all reproduced through COM and the Java API bridge and in a GUI-attached session: the `IRPMessage` condition/timing/annotation members (`condition` set silently does not persist; `duration/time constraint+observation`, `invariant`, `timerValue`, `formalType`, `setFormalInterfaceItem` fault — 9); the `IRPTransition` inheritance members `override/unoverride/resetLabelInheritance` fault with `E_UNEXPECTED` (3); interaction operands cannot be created programmatically (`interaction_operands` is empty on a fresh operator and no documented COM/Java member adds one), blocking the two `IRPInteractionOperand` cases (2). Live contracts updated where JavaDoc documents no initial value: `messageType` = `'OPERATION'`, a string trigger is an operation trigger (`isOperation()` = 1, `getItsOperation()` resolves to the trigger event), a reception always carries its auto-created event, and the operation-name signature creates one actual parameter.
 
 ## Row details
 
 <details>
-<summary><code>irp_message_api_report</code> · IRPMessage · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_message_api_report</code> · IRPMessage · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_message.py`; API report 0 deviations; unit coverage 100% (28 tests); integration mirrored (25 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live Windows run 17 passed / 9 approved skips (`--rhapsody-hidden-ui`); `verify_sync.py IRPMessage --strict-getters` green. The nine members are user-approved, evidence-backed skips (COM + Java + GUI-attached triage). Not live-green.
 - **Note:** pywin32 exposes the accessors as COM properties, so 20 getters are Python properties with setters. `actualParameterList` and `formalInterfaceItem` are read-only properties with explicit `setActualParameterList`/`setFormalInterfaceItem` COM methods, so their write paths stay methods. `Port` keeps the catalog's capitalised spelling.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 26 integration tests; live Windows run 17 passed / 9 approved skips on 2026-11-30. The nine condition/constraint/observation/type members are skipped with evidence in `index.md` (issue #202); exact catalog bindings retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -56,15 +62,15 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 </details>
 
 <details>
-<summary><code>irp_event_api_report</code> · IRPEvent · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_event_api_report</code> · IRPEvent · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_event.py`; API report 0 deviations; unit coverage 100% (6 tests); integration mirrored (2 tests) pending Windows live run on macOS. All `IRPEvent` imports across src/tests were retargeted to the canonical module.
+- **Status (2026-11-30):** live run 2/2 passed (`--rhapsody-hidden-ui`). All `IRPEvent` imports across src/tests were retargeted to the canonical module.
 - **Note:** pywin32 exposes `baseEvent`/`superEvent` as COM properties, so both accessor pairs become read/write Python properties.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -72,15 +78,15 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 </details>
 
 <details>
-<summary><code>irp_transition_api_report</code> · IRPTransition · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_transition_api_report</code> · IRPTransition · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_transition.py`; API report 0 deviations; unit coverage 100% (26 tests); integration mirrored (21 tests) pending Windows live run on macOS. All `IRPTransition` imports were retargeted to the canonical module.
+- **Status (2026-11-30):** live Windows run 17 passed / 3 approved skips (`--rhapsody-hidden-ui`); `verify_sync.py IRPTransition --strict-getters` green. The three inheritance members (`override/unoverride/resetLabelInheritance`) are user-approved, evidence-backed skips. Not live-green.
 - **Note:** five property-shaped accessors (three writable); `setItsLabel` has three arguments so it stays a method alongside the read-only `its_label` property.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 20 integration tests; live Windows run 17 passed / 3 approved skips on 2026-11-30. The inheritance members are skipped with evidence in `index.md` (issue #202); exact catalog bindings retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -88,15 +94,15 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 </details>
 
 <details>
-<summary><code>irp_event_reception_api_report</code> · IRPEventReception · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_event_reception_api_report</code> · IRPEventReception · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_event_reception.py`; API report 0 deviations; unit coverage 100% (5 tests); integration mirrored (3 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live run 3/3 passed. Live contract: a reception always carries its auto-created event, named after the reception.
 - **Note:** both JavaDoc accessors are COM methods, so `get_event`/`set_event` stay methods.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -104,15 +110,15 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 </details>
 
 <details>
-<summary><code>irp_interaction_operator_api_report</code> · IRPInteractionOperator · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_interaction_operator_api_report</code> · IRPInteractionOperator · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_interaction_operator.py`; API report 0 deviations; unit coverage 100% (5 tests); integration mirrored (2 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live run 2/2 passed. Live contract: a fresh operator has no operands and no documented COM/Java member creates one programmatically.
 - **Note:** `interactionOperands` is a read-only COM property; `interactionType` is writable.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -120,15 +126,15 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 </details>
 
 <details>
-<summary><code>irp_interaction_occurrence_api_report</code> · IRPInteractionOccurrence · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_interaction_occurrence_api_report</code> · IRPInteractionOccurrence · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_interaction_occurrence.py`; API report 0 deviations; unit coverage 100% (5 tests); integration mirrored (2 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live run 2/2 passed (`--rhapsody-hidden-ui`).
 - **Note:** `messagePoints` is read-only; `referenceSequenceDiagram` is writable.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -136,15 +142,15 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 </details>
 
 <details>
-<summary><code>irp_trigger_api_report</code> · IRPTrigger · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_trigger_api_report</code> · IRPTrigger · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_trigger.py`; API report 0 deviations; unit coverage 100% (8 tests); integration mirrored (4 tests) pending Windows live run on macOS. `IRPTransition` local imports now point at the canonical trigger module.
+- **Status (2026-11-30):** live run 4/4 passed. Live contract: a string trigger is an operation trigger (`isOperation()` = 1; `getItsOperation()` resolves to the trigger event named after the string).
 - **Note:** `body` is a read/write COM property; `getItsOperation`/`isOperation`/`isTimeout` stay methods.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -152,15 +158,15 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 </details>
 
 <details>
-<summary><code>irp_execution_occurrence_api_report</code> · IRPExecutionOccurrence · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_execution_occurrence_api_report</code> · IRPExecutionOccurrence · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_execution_occurrence.py`; API report 0 deviations; unit coverage 100% (4 tests); integration mirrored (1 test) pending Windows live run on macOS. `IRPMessage` now links through the canonical occurrence module.
+- **Status (2026-11-30):** live run 1/1 passed (`--rhapsody-hidden-ui`). `IRPMessage` now links through the canonical occurrence module.
 - **Note:** `message` is a read-only COM property.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -168,15 +174,15 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 </details>
 
 <details>
-<summary><code>irp_guard_api_report</code> · IRPGuard · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_guard_api_report</code> · IRPGuard · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_guard.py`; API report 0 deviations; unit coverage 100% (4 tests); integration mirrored (1 test) pending Windows live run on macOS. `IRPTransition` now links through the canonical guard module.
+- **Status (2026-11-30):** live run 1/1 passed (`--rhapsody-hidden-ui`). `IRPTransition` links through the canonical guard module.
 - **Note:** `body` is a read/write COM property.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -184,15 +190,15 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 </details>
 
 <details>
-<summary><code>irp_interaction_operand_api_report</code> · IRPInteractionOperand · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_interaction_operand_api_report</code> · IRPInteractionOperand · 7/8 steps · ⚠️ complete with deviation</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_interaction_operand.py`; API report 0 deviations; unit coverage 100% (5 tests); integration mirrored (2 tests) pending Windows live run on macOS.
+- **Status (2026-11-30):** live Windows run 2 approved skips / 0 passed (`--rhapsody-hidden-ui`); `verify_sync.py IRPInteractionOperand --strict-getters` green. Both cases are user-approved, evidence-backed skips because no operand fixture can be created. Not live-green.
 - **Note:** extends `IRPCollaboration`; `containedMessages` is read-only, `interactionConstraint` is writable.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5 — 2 integration tests; live Windows run 2 approved skips / 0 passed on 2026-11-30. Both cases are skipped with evidence in `index.md` (issue #202); exact catalog bindings retained.
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8
@@ -200,15 +206,15 @@ Merged from `Group-interactions-1.md`, `Group-interactions-2.md`; the per-row co
 </details>
 
 <details>
-<summary><code>irp_destruction_event_api_report</code> · IRPDestructionEvent · 7/8 steps · ⚠️ pending live</summary>
+<summary><code>irp_destruction_event_api_report</code> · IRPDestructionEvent · 8/8 steps · ✅ archived</summary>
 
-- **Status (2026-11-29):** synced to `src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_destruction_event.py`; API report 0 deviations (Java and pywin32 both declare 0 members); unit coverage 100% (2 tests); integration mirrored (1 test) pending Windows live run on macOS. `verify_sync.py` cannot build a matrix for an interface with no catalog entry; nothing to verify.
+- **Status (2026-11-30):** live run 1/1 passed; the wrapper resolves the live `DestructionEvent` meta class through the registry instead of hard-coding `IRPMessage`.
 - **Note:** extends `IRPMessage` with no owned members; the canonical `irp_interactions.py` aggregate was deleted after this final row.
 - [x] ① §1
 - [x] ② §2
 - [x] ③ §3
 - [x] ④ §4
-- [ ] ⑤ §5
+- [x] ⑤ §5
 - [x] ⑥ §6
 - [x] ⑦ §7
 - [x] ⑧ §8

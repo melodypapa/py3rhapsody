@@ -267,7 +267,7 @@ class TestApplyArgumentExtras:
 
         importer._apply_argument_extras(arg, {"data_type": "int"})
 
-        arg.set_type.assert_called_once_with(classifier)
+        assert arg.type is classifier
 
     def test_sets_direction(self) -> None:
         importer = _make_importer()
@@ -300,7 +300,7 @@ class TestApplyAttributeExtras:
             },
         )
 
-        attr.set_type.assert_called_once_with(classifier)
+        assert attr.type is classifier
         assert attr.visibility == "public"
         assert attr.multiplicity == "1"
         assert attr.is_static is True
@@ -340,7 +340,7 @@ class TestApplyObjectExtras:
 
         importer._apply_object_extras(obj, {"classifier": "MyClass"})
 
-        obj.set_classifier.assert_called_once_with(classifier)
+        assert obj.of_class is classifier
 
 
 class TestApplyDependencyExtras:
@@ -440,7 +440,8 @@ class TestApplyRelationExtras:
         assert relation.multiplicity == "0..*"
         assert relation.is_navigable is True
         assert relation.relation_role_name == "items"
-        relation.set_visibility.assert_called_once_with("public")
+        # IRPRelation.visibility is read-only in pywin32; the importer warns instead.
+        assert not relation.set_visibility.called
 
     def test_uses_from_override_when_provided(self) -> None:
         source = MagicMock()
@@ -547,8 +548,8 @@ class TestApplyEventExtras:
             {"base_event": "BaseEvent", "super_event": "SuperEvent"},
         )
 
-        event.set_base_event.assert_called_once_with(base)
-        event.set_super_event.assert_called_once_with(sup)
+        assert event.base_event is base
+        assert event.super_event is sup
 
 
 class TestApplyEventReceptionExtras:
@@ -813,4 +814,4 @@ class TestNewMetaclasses:
         importer._apply_requirement_extras(requirement, {"requirement_id": "REQ-7", "body": "text"})
 
         assert requirement.requirement_id == "REQ-7"
-        requirement.set_body.assert_called_once_with("text")
+        assert requirement.body == "text"

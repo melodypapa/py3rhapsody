@@ -40,6 +40,16 @@ class RhapsodyApplication(IRPApplication):
             com_obj: The COM object returned by GetActiveObject or Dispatch.
         """
         super().__init__(com_obj)
+        self._connected_via_attach = False
+
+    @property
+    def connected_via_attach(self) -> bool:
+        """True when :meth:`connect` attached to an already-running instance.
+
+        Set only by :meth:`connect`; read-only for consumers (the
+        ``--no-save``/``instance_type`` session logic keys off it).
+        """
+        return self._connected_via_attach
 
     @classmethod
     def _attach(cls) -> "RhapsodyApplication":
@@ -99,13 +109,15 @@ class RhapsodyApplication(IRPApplication):
         """
         if not launch_only:
             try:
-                return cls._attach()
+                app = cls._attach()
+                app._connected_via_attach = True
+                return app
             except RhapsodyConnectionError:
                 if attach_only:
                     raise
         app = cls._launch()
-        if show_gui:
-            app.set_hidden_ui(False)
+        app._connected_via_attach = False
+        app.set_hidden_ui(not show_gui)
         return app
 
     def disconnect(self) -> None:

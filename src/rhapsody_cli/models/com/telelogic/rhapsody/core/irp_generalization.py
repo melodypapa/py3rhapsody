@@ -60,10 +60,9 @@ class IRPGeneralization(IRPModelElement):
     def extension_point(self) -> str:
         """The extension point name for this generalization.
 
-        JavaDoc declares ``IRPExtensionPoint``, but the registered pywin32
-        ``extensionPoint`` property returns a string (empty on a fresh
-        generalization); wrapping it as a model element faults. The COM string
-        shape is authoritative here.
+        JavaDoc declares the extension point as a ``java.lang.String``, and the
+        registered pywin32 ``extensionPoint`` property returns the same string
+        (empty on a fresh generalization).
 
         Reference:
             com.telelogic.rhapsody.core.IRPGeneralization::getExtensionPoint()
@@ -78,7 +77,7 @@ class IRPGeneralization(IRPModelElement):
         string writes with COM error ``-2147221494`` (live blocker).
 
         Reference:
-            com.telelogic.rhapsody.core.IRPGeneralization::setExtensionPoint(com.telelogic.rhapsody.core.IRPExtensionPoint extensionPoint)
+            com.telelogic.rhapsody.core.IRPGeneralization::setExtensionPoint(java.lang.String extensionPoint)
         """
         self.set_com_property(self._com, "extensionPoint", extension_point)
 

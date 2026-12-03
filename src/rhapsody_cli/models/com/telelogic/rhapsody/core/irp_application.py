@@ -1208,7 +1208,7 @@ class IRPApplication(IRPModelElement):
         if result is None:
             return None
 
-        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagrams import IRPDiagram
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
 
         return IRPDiagram(result)
 

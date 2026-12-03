@@ -807,7 +807,7 @@ def apply_pywin32_authority(rows: Rows, interface_name: str, authority: Authorit
         authoritative_names = java_names or _pywin32_cell_names(row[2])
         intentionally_documented = "MISSING_PYTHON_WRAPPER" in statuses and bool(authoritative_names) and authoritative_names.issubset(intentionally_unsupported)
         resolution_documented = intentionally_documented or bool(java_names and java_names.issubset(unavailable)) or _has_documented_partial_unavailability(row)
-        wrapper_names = {label.split("()", maxsplit=1)[0] for label in row[0].split("; ") if label != "—"}
+        wrapper_names = {_python_wrapper_name(label) for label in row[0].split("; ") if label != "—"}
         alias_documented = bool(wrapper_names) and all(name in aliases for name in wrapper_names) and _alias_targets_java(aliases, wrapper_names, java_names)
         java_stub_documentable = _java_api_not_implemented(row)
         remaining: List[str] = []
@@ -1034,6 +1034,11 @@ def render_markdown_report(
     java_package: str = JAVA_PACKAGE,
 ) -> str:
     """Render a comparison summary, five-column deviation table, and AI repair guidance."""
+    informational = list(informational_rows or [])
+    resolved_statuses = {"UNAVAILABLE_DOCUMENTED", "JAVA_API_NOT_IMPLEMENTED"}
+    resolved_rows = [row for row in informational if len(row) > 3 and row[3] in resolved_statuses]
+    expected_rows = [row for row in informational if row not in resolved_rows]
+    backlog_rows = list(backlog_rows or [])
     lines = [
         f"# Rhapsody API Validation: {interface_name}",
         "",
@@ -1041,9 +1046,12 @@ def render_markdown_report(
         f"- Java package: `{java_package}`",
         f"- Target wrapper: `{wrapper_class}` (`{wrapper_path}`)",
         f"- Members: Python `{member_counts[0]}`, Java `{member_counts[1]}`, pywin32 `{member_counts[2]}`",
-        f"- Deviation items: `{len(rows) + len(informational_rows or []) + len(backlog_rows or [])}` "
-        f"(actionable `{len(rows)}`, expected binding differences `{len(informational_rows or [])}`, "
-        f"wrapper backlog `{len(backlog_rows or [])}`)",
+        f"- Deviation items: `{len(rows) + len(expected_rows) + len(backlog_rows)}` "
+        f"(actionable `{len(rows)}`, expected binding differences `{len(expected_rows)}`, "
+        f"wrapper backlog `{len(backlog_rows)}`)",
+        f"- Resolved stubs (not counted as deviations): `{len(resolved_rows)}` "
+        "(JavaDoc member implemented as a NotImplementedError stub; "
+        "`UNAVAILABLE_DOCUMENTED` or `JAVA_API_NOT_IMPLEMENTED`)",
         "- Status legend: `MATCH` verified binding · `UNAVAILABLE_DOCUMENTED` pywin32 lacks the member (NotImplementedError stub) · "
         "`JAVA_API_NOT_IMPLEMENTED` Java API reports 'Not implemented' (NotImplementedError stub) · "
         "`ALIAS_DOCUMENTED` documented alias · actionable rows are named by code in `Comparison details`",
@@ -1065,8 +1073,9 @@ def render_markdown_report(
         lines.append("| — | — | — | PASS | No change needed. |")
 
     if authoritative:
-        _append_report_table(lines, "## Expected Binding Differences", informational_rows or [])
-        _append_report_table(lines, "## Wrapper Backlog", backlog_rows or [])
+        _append_report_table(lines, "## Expected Binding Differences", expected_rows)
+        _append_report_table(lines, "## Resolved Stubs (not deviations)", resolved_rows)
+        _append_report_table(lines, "## Wrapper Backlog", backlog_rows)
 
     correct_count = len(matched_rows or [])
     lines.extend(

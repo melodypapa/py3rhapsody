@@ -5,8 +5,8 @@ from typing import cast
 import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPFlow, IRPFlowchart, IRPFlowItem, IRPSysMLPort, IRPUnit
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration_diagram import IRPCollaborationDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram_types import IRPCollaborationDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
@@ -1055,14 +1055,18 @@ def test_generated_get_nested_components() -> None:
     assert result is not None
 
 
-def test_generated_add_instance_specification_raises_not_implemented() -> None:
+def test_generated_add_instance_specification_creates_via_add_new_aggr() -> None:
     fake = make_fake_element("Package")
     classifier = make_fake_element("Class", properties={"name": "x"})
+    created = make_fake_element("InstanceSpecification", properties={"name": "Spec"})
+    fake.addNewAggr.return_value = created
 
-    with pytest.raises(NotImplementedError):
-        IRPPackage(fake).add_instance_specification("x", classifier)
+    result = IRPPackage(fake).add_instance_specification("Spec", classifier)
 
-    fake.addInstanceSpecification.assert_not_called()
+    fake.addNewAggr.assert_called_once_with("InstanceSpecification", "Spec")
+    assert created.classifier is classifier._com
+    assert result is not None
+    assert result.name == "Spec"
 
 
 def test_generated_get_instance_specifications() -> None:

@@ -35,11 +35,13 @@ def test_export_json_payload_default_scope(capsys: MagicMock) -> None:
     args = MagicMock(path=None, file="out.yaml", format="json")
 
     with patch.object(action, "_connect_app", return_value=MagicMock()):
-        with patch.object(action, "_resolve_and_validate_package", return_value=MagicMock()):
+        with patch.object(action, "_get_active_root", return_value=MagicMock()) as mock_root:
             with patch("rhapsody_cli.actions.transfer.export.RhapsodyExporter") as mock_exporter:
                 with patch("rhapsody_cli.actions.transfer.export.RhapsodyYaml"):
                     mock_exporter.return_value.exchange_stats = {"elements": 0, "skipped": []}
                     action.execute(args)
+
+    mock_root.assert_called_once_with()
 
     payload = json.loads(capsys.readouterr().out)
     assert payload["scope_path"] == "(project root)"

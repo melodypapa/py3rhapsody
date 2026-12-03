@@ -16,14 +16,24 @@ class TestIRPConstraintIntegration:
     def _unique(prefix: str = "Test") -> str:
         return f"{prefix}_{uuid.uuid4().hex[:8]}"
 
-    def test_constraints_by_me_empty_state(self, test_project: IRPProject) -> None:
-        pkg = test_project.add_package(self._unique("ConstraintPkg"))
+    def test_constraints_by_me(self, test_project: IRPProject) -> None:
+        package = test_project.add_package(self._unique("ConstraintPkg"))
         try:
-            element = pkg.add_new_aggr("Constraint", self._unique("Constraint"))
-            constraint = IRPConstraint(element._com)
+            target = package.add_class(self._unique("AffectedClass"))
+            constraint = package.add_new_aggr("Constraint", self._unique("Constraint"))
             assert isinstance(constraint, IRPConstraint)
-            # JavaDoc exposes only getConstraintsByMe; no documented API attaches
-            # a constrained element. Tracked as a P0 blocker in the sync ledger.
+
+            constraint.add_anchor(target)
+
+            assert target in list(constraint.constraints_by_me)
+        finally:
+            package.delete_from_project()
+
+    def test_constraints_by_me_empty_state(self, test_project: IRPProject) -> None:
+        package = test_project.add_package(self._unique("ConstraintPkg"))
+        try:
+            constraint = package.add_new_aggr("Constraint", self._unique("Constraint"))
+            assert isinstance(constraint, IRPConstraint)
             assert len(list(constraint.constraints_by_me)) == 0
         finally:
-            pkg.delete_from_project()
+            package.delete_from_project()
