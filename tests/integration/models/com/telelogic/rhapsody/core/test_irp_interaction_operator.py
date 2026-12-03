@@ -21,7 +21,7 @@ class TestIRPInteractionOperatorIntegration:
     def _operator(self, pkg: IRPPackage) -> IRPInteractionOperator:
         diagram = pkg.add_collaboration_diagram(self._unique("OperatorDiagram"))
         collaboration = IRPCollaboration(diagram.get_logical_collaboration()._com)
-        operator = collaboration.add_interaction_operator(self._unique("Operator"))
+        operator = collaboration.add_interaction_operator()
         assert isinstance(operator, IRPInteractionOperator)
         return operator
 
@@ -29,8 +29,10 @@ class TestIRPInteractionOperatorIntegration:
         pkg = test_project.add_package(self._unique("OperatorOperandsPkg"))
         try:
             operator = self._operator(pkg)
+            operand_name = self._unique("Operand")
+            operator.add_new_aggr("InteractionOperand", operand_name)
 
-            assert operator.interaction_operands.count >= 1
+            assert any(operand.name == operand_name for operand in operator.interaction_operands)
         finally:
             pkg.delete_from_project()
 

@@ -4,7 +4,6 @@ import uuid
 
 import pytest
 
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_destruction_event import IRPDestructionEvent
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 
@@ -21,9 +20,11 @@ class TestIRPDestructionEventIntegration:
         pkg = test_project.add_package(self._unique("DestructionPkg"))
         try:
             diagram = pkg.add_collaboration_diagram(self._unique("DestructionDiagram"))
-            collaboration = IRPCollaboration(diagram.get_logical_collaboration()._com)
+            collaboration = diagram.get_logical_collaboration()
+            classifier = pkg.add_class(self._unique("DestructionClassifier"))
+            role = collaboration.add_classifier_role(self._unique("DestructionLifeline"), classifier)
 
-            event = collaboration.add_destruction_event(self._unique("DestructionEvent"))
+            event = collaboration.add_destruction_event(role)
 
             assert isinstance(event, IRPDestructionEvent)
         finally:

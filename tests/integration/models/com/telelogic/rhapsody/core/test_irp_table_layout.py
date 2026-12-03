@@ -3,6 +3,7 @@
 import uuid
 
 import pytest
+from win32com.client import CastTo
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
@@ -17,8 +18,9 @@ class TestIRPTableLayoutIntegration:
     """Integration tests for IRPTableLayout with real Rhapsody COM API.
 
     A table layout is reached through a TableView created with the generic
-    ``addNewAggr`` aggregator; the fixture then adds one general-attribute
-    column so the column accessors have a real column to work with.
+    ``addNewAggr`` aggregator. Both COM dispatches are cast to their published
+    interfaces and attached with ``setItsTableLayout``; the fixture then adds
+    one general-attribute column so the column accessors have a real column.
     """
 
     @staticmethod
@@ -27,12 +29,23 @@ class TestIRPTableLayoutIntegration:
 
     def _layout(self, project: IRPProject, prefix: str) -> tuple[IRPPackage, IRPTableLayout]:
         package = project.add_package(self._unique(f"{prefix}Pkg"))
-        view = package.add_new_aggr("TableView", self._unique(f"{prefix}View"))
-        assert isinstance(view, IRPTableView)
-        layout = view.get_its_table_layout()
+        raw_view = package.add_new_aggr("TableView", self._unique(f"{prefix}View"))
+        raw_layout = package.add_new_aggr("TableLayout", self._unique(f"{prefix}Layout"))
+        assert isinstance(raw_view, IRPTableView)
+        assert isinstance(raw_layout, IRPTableLayout)
+        view = IRPTableView(CastTo(raw_view._com, "IRPTableView"))
+        layout = IRPTableLayout(CastTo(raw_layout._com, "IRPTableLayout"))
+        view.set_its_table_layout(layout)
         layout.add_column("GENERAL_ATTRIBUTE", "NAME", self._unique(f"{prefix}Column"))
-        assert isinstance(layout, IRPTableLayout)
         return package, layout
+
+    def _implementation_layout(self, project: IRPProject, prefix: str) -> tuple[IRPPackage, IRPTableLayout, int]:
+        """Add a user-defined-method column; implementation setters require one."""
+        package, layout = self._layout(project, prefix)
+        # Rhapsody only accepts implementation setters on a genuine
+        # "User Defined Method" column; the Java constant name does not create one.
+        layout.add_column("User Defined Method", "NAME", self._unique(f"{prefix}ImplColumn"))
+        return package, layout, 1
 
     @staticmethod
     def _strings(app: IRPApplication, values: list[str]) -> IRPCollection:
@@ -95,81 +108,82 @@ class TestIRPTableLayoutIntegration:
             package.delete_from_project()
 
     def test_column_implementation_allow_new(self, test_project: IRPProject) -> None:
-        package, layout = self._layout(test_project, "TableLayoutAllowNew")
+        package, layout, index = self._implementation_layout(test_project, "TableLayoutAllowNew")
         try:
-            layout.set_column_implementation_cell_type(0, "MODEL_ELEMENT")
-            layout.set_column_implementation_allow_new(0, 1)
+            layout.set_column_implementation_cell_type(index, "Model element")
+            layout.set_column_implementation_allow_new(index, 1)
 
-            assert layout.get_column_implementation_allow_new(0) == 1
+            assert layout.get_column_implementation_allow_new(index) == 1
         finally:
             package.delete_from_project()
 
     def test_column_implementation_allow_select(self, test_project: IRPProject) -> None:
-        package, layout = self._layout(test_project, "TableLayoutAllowSelect")
+        package, layout, index = self._implementation_layout(test_project, "TableLayoutAllowSelect")
         try:
-            layout.set_column_implementation_cell_type(0, "MODEL_ELEMENT")
-            layout.set_column_implementation_allow_select(0, 1)
+            layout.set_column_implementation_cell_type(index, "Model element")
+            layout.set_column_implementation_allow_select(index, 1)
 
-            assert layout.get_column_implementation_allow_select(0) == 1
+            assert layout.get_column_implementation_allow_select(index) == 1
         finally:
             package.delete_from_project()
 
     def test_column_implementation_cell_type(self, test_project: IRPProject) -> None:
-        package, layout = self._layout(test_project, "TableLayoutCellType")
+        package, layout, index = self._implementation_layout(test_project, "TableLayoutCellType")
         try:
-            layout.set_column_implementation_cell_type(0, "MODEL_ELEMENT")
+            layout.set_column_implementation_cell_type(index, "MODEL_ELEMENT")
 
-            assert layout.get_column_implementation_cell_type(0) == "MODEL_ELEMENT"
+            assert layout.get_column_implementation_cell_type(index) == "Model element"
         finally:
             package.delete_from_project()
 
     def test_column_implementation_display_property(self, test_project: IRPProject) -> None:
-        package, layout = self._layout(test_project, "TableLayoutDisplayProperty")
+        package, layout, index = self._implementation_layout(test_project, "TableLayoutDisplayProperty")
         try:
-            layout.set_column_implementation_cell_type(0, "MODEL_ELEMENT")
-            layout.set_column_implementation_display_property(0, "NAME")
+            layout.set_column_implementation_cell_type(index, "Model element")
+            layout.set_column_implementation_display_property(index, "NAME")
 
-            assert layout.get_column_implementation_display_property(0) == "NAME"
+            assert layout.get_column_implementation_display_property(index) == "NAME"
         finally:
             package.delete_from_project()
 
     def test_column_implementation_getter_code(self, test_project: IRPProject) -> None:
-        package, layout = self._layout(test_project, "TableLayoutGetterCode")
+        package, layout, index = self._implementation_layout(test_project, "TableLayoutGetterCode")
         try:
-            layout.set_column_implementation_cell_type(0, "MODEL_ELEMENT")
-            layout.set_column_implementation_getter_code(0, "return name;")
+            layout.set_column_implementation_cell_type(index, "Model element")
+            layout.set_column_implementation_getter_code(index, "return name;")
 
-            assert layout.get_column_implementation_getter_code(0) == "return name;"
+            assert layout.get_column_implementation_getter_code(index) == "return name;"
         finally:
             package.delete_from_project()
 
     def test_column_implementation_imports(self, test_project: IRPProject) -> None:
-        package, layout = self._layout(test_project, "TableLayoutImports")
+        package, layout, index = self._implementation_layout(test_project, "TableLayoutImports")
         try:
-            layout.set_column_implementation_cell_type(0, "MODEL_ELEMENT")
-            layout.set_column_implementation_imports(0, "java.util.List")
+            layout.set_column_implementation_cell_type(index, "Model element")
+            layout.set_column_implementation_imports(index, "java.util.List")
 
-            assert layout.get_column_implementation_imports(0) == "java.util.List"
+            # Rhapsody appends its own default imports after the requested one.
+            assert "java.util.List" in layout.get_column_implementation_imports(index)
         finally:
             package.delete_from_project()
 
     def test_column_implementation_picker_code(self, test_project: IRPProject) -> None:
-        package, layout = self._layout(test_project, "TableLayoutPickerCode")
+        package, layout, index = self._implementation_layout(test_project, "TableLayoutPickerCode")
         try:
-            layout.set_column_implementation_cell_type(0, "MODEL_ELEMENT")
-            layout.set_column_implementation_picker_code(0, "return picker;")
+            layout.set_column_implementation_cell_type(index, "Model element")
+            layout.set_column_implementation_picker_code(index, "return picker;")
 
-            assert layout.get_column_implementation_picker_code(0) == "return picker;"
+            assert layout.get_column_implementation_picker_code(index) == "return picker;"
         finally:
             package.delete_from_project()
 
     def test_column_implementation_setter_code(self, test_project: IRPProject) -> None:
-        package, layout = self._layout(test_project, "TableLayoutSetterCode")
+        package, layout, index = self._implementation_layout(test_project, "TableLayoutSetterCode")
         try:
-            layout.set_column_implementation_cell_type(0, "MODEL_ELEMENT")
-            layout.set_column_implementation_setter_code(0, "name = value;")
+            layout.set_column_implementation_cell_type(index, "Model element")
+            layout.set_column_implementation_setter_code(index, "name = value;")
 
-            assert layout.get_column_implementation_setter_code(0) == "name = value;"
+            assert layout.get_column_implementation_setter_code(index) == "name = value;"
         finally:
             package.delete_from_project()
 

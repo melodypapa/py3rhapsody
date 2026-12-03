@@ -1,9 +1,9 @@
 """Integration tests for IRPInteractionOperand with live Rhapsody COM API."""
 
 import uuid
-from typing import cast
 
 import pytest
+from win32com.client import CastTo
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_interaction_operand import IRPInteractionOperand
@@ -22,12 +22,9 @@ class TestIRPInteractionOperandIntegration:
     def _operand(self, pkg: IRPPackage) -> IRPInteractionOperand:
         diagram = pkg.add_collaboration_diagram(self._unique("OperandDiagram"))
         collaboration = IRPCollaboration(diagram.get_logical_collaboration()._com)
-        operator = collaboration.add_interaction_operator(self._unique("OperandOperator"))
-        operands = operator.interaction_operands
-        assert operands.count >= 1
-        operand = cast(IRPInteractionOperand, operands[0])
-        assert isinstance(operand, IRPInteractionOperand)
-        return operand
+        operator = collaboration.add_interaction_operator()
+        operand = operator.add_new_aggr("InteractionOperand", self._unique("Operand"))
+        return IRPInteractionOperand(CastTo(operand._com, "IRPInteractionOperand"))
 
     def test_contained_messages(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("OperandMessagesPkg"))

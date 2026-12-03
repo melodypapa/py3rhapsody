@@ -51,7 +51,8 @@ class TestIRPMessagePointIntegration:
         try:
             point, _, _, _ = self._message_point(pkg)
 
-            assert point.type in ("Send", "Receive")
+            # Rhapsody reports the live message-point type in uppercase.
+            assert point.type in ("SENT", "RECEIVED")
         finally:
             pkg.delete_from_project()
 

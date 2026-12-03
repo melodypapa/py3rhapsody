@@ -96,14 +96,18 @@ class DemoRunner:
         return {"name": self._name, "steps": list(self._steps), "results": dict(self._results), "skipped": list(self._skipped)}
 
 
-def open_demo_project(app: RhapsodyApplication, runner: DemoRunner, example_name: str) -> IRPProject:
+def open_demo_project(app: RhapsodyApplication, runner: DemoRunner, example_name: str, language: Optional[str] = None) -> IRPProject:
     """Create and open an isolated throwaway project for one demo.
 
     ``save_all()`` runs before switching projects to avoid Rhapsody's modal
-    save prompt. The unique run directory prevents collisions between
-    concurrent invocations and ensures cleanup can remove only this run's data.
+    save prompt. If requested, set the application language after saving the
+    current project and immediately before creating the new project. The unique
+    run directory prevents collisions between concurrent invocations and
+    ensures cleanup can remove only this run's data.
     """
     app.save_all()
+    if language is not None:
+        runner.step(f"Set application language to {language}", lambda: setattr(app, "language", language))
     example_root = DEMO_ROOT / example_name
     example_root.mkdir(parents=True, exist_ok=True)
     work_dir = example_root / uuid4().hex

@@ -33,6 +33,8 @@ def test_build_run_skips_when_jdk_is_missing(tmp_path: Path, monkeypatch: pytest
     monkeypatch.setenv("RHAPSODY_DEMO_JDK", str(tmp_path))
     app = MagicMock()
     app.language = "C++"
+    app.projects = []
+    app.active_project.return_value = None
     project = MagicMock()
     app.create_new_project.return_value = project
 
@@ -51,6 +53,8 @@ def test_build_run_skips_when_jdk_is_missing(tmp_path: Path, monkeypatch: pytest
 def test_build_run_sets_project_language_to_java(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     app = MagicMock()
     app.language = "C++"
+    app.projects = []
+    app.active_project.return_value = None
     project = MagicMock()
     package = MagicMock()
     writer = MagicMock()
@@ -63,9 +67,10 @@ def test_build_run_sets_project_language_to_java(tmp_path: Path, monkeypatch: py
     project.active_configuration = configuration
     project.active_component = component
 
-    def fake_open_demo_project(app_arg: RhapsodyApplication, runner: DemoRunner, example_name: str) -> IRPProject:
-        assert app_arg.language == "Java"
-        return cast(IRPProject, runner.step(f"Open {example_name}", lambda: project))
+    def fake_open_demo_project(app_arg: RhapsodyApplication, runner: DemoRunner, example_name: str, language: str) -> IRPProject:
+        assert language == "Java"
+        runner.step("Set application language to Java", lambda: setattr(app_arg, "language", language))
+        return cast(IRPProject, runner.step("Create and open throwaway project Demo_BuildRun", lambda: project))
 
     monkeypatch.setattr("rhapsody_cli.actions.demo.build_run.find_java_toolchain", lambda: tmp_path)
     monkeypatch.setattr("rhapsody_cli.actions.demo.build_run.open_demo_project", fake_open_demo_project)
@@ -82,3 +87,41 @@ def test_build_run_sets_project_language_to_java(tmp_path: Path, monkeypatch: py
     app.terminate_application.assert_called_once_with()
     assert summary["results"]["ran"] == "True"
     assert len(summary["steps"]) == 16
+
+
+def test_build_run_restores_open_projects_after_demo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    app = MagicMock()
+    app.language = "C++"
+    previous_project = MagicMock()
+    previous_project.current_directory = str(tmp_path)
+    previous_project.filename = "Existing.rpyx"
+    restored_project = MagicMock()
+    app.projects = [previous_project]
+    app.active_project.return_value = previous_project
+    app.open_project.return_value = restored_project
+    previous_project.close.side_effect = lambda: setattr(app, "projects", [])
+
+    demo_project = MagicMock()
+    package = MagicMock()
+    writer = MagicMock()
+    operation = MagicMock()
+    demo_project.add_package.return_value = package
+    package.add_class.return_value = writer
+    writer.add_operation.return_value = operation
+    demo_project.active_configuration = MagicMock()
+    demo_project.active_component = MagicMock()
+
+    def fake_open_demo_project(app_arg: RhapsodyApplication, runner: DemoRunner, example_name: str, language: str) -> IRPProject:
+        assert previous_project.close.call_count == 1
+        runner.step("Set application language to Java", lambda: setattr(app_arg, "language", language))
+        return cast(IRPProject, runner.step("Create and open throwaway project Demo_BuildRun", lambda: demo_project))
+
+    monkeypatch.setattr("rhapsody_cli.actions.demo.build_run.find_java_toolchain", lambda: tmp_path)
+    monkeypatch.setattr("rhapsody_cli.actions.demo.build_run.open_demo_project", fake_open_demo_project)
+    monkeypatch.setattr("rhapsody_cli.actions.demo.build_run.cleanup_demo_project", MagicMock())
+
+    run(cast(RhapsodyApplication, app))
+
+    previous_project.close.assert_called_once_with()
+    app.open_project.assert_called_once_with(str(tmp_path / "Existing.rpyx"))
+    restored_project.become_active_project.assert_called_once_with()

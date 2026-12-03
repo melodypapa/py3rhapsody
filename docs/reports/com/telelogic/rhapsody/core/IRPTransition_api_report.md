@@ -4,7 +4,7 @@
 - Java package: `com.telelogic.rhapsody.core`
 - Target wrapper: `IRPTransition` (`src/rhapsody_cli/models/com/telelogic/rhapsody/core/irp_transition.py`)
 - Members: Python `20`, Java `23`, pywin32 `20`
-- Deviation items: `0` (actionable `0`, expected binding differences `0`, wrapper backlog `0`)
+- Deviation items: `2` (actionable `0`, expected binding differences `2`, wrapper backlog `0`)
 - Status legend: `MATCH` verified binding · `UNAVAILABLE_DOCUMENTED` pywin32 lacks the member (NotImplementedError stub) · `JAVA_API_NOT_IMPLEMENTED` Java API reports 'Not implemented' (NotImplementedError stub) · `ALIAS_DOCUMENTED` documented alias · actionable rows are named by code in `Comparison details`
 
 ## Comparison details
@@ -16,7 +16,8 @@
 
 | Python model wrapper | Java API | pywin32 | Status | Recommended change |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| override_inheritance() (no static COM member) | overrideInheritance (method) | overrideInheritance (method) | JAVA_API_NOT_IMPLEMENTED | Java API reports 'Not implemented'; NotImplementedError stub. |
+| unoverride_inheritance() (no static COM member) | unoverrideInheritance (method) | unoverrideInheritance (method) | JAVA_API_NOT_IMPLEMENTED | Java API reports 'Not implemented'; NotImplementedError stub. |
 
 ## Wrapper Backlog
 
@@ -25,7 +26,7 @@
 | — | — | — | — | — |
 
 <details>
-<summary>Correct items (16) — bindings verified against pywin32</summary>
+<summary>Correct items (14) — bindings verified against pywin32</summary>
 
 
 ## Correct Items
@@ -45,11 +46,12 @@
 | its_source (property) -> itsSource | getItsSource (method); setItsSource (method) | itsSource (property) | MATCH | — |
 | its_statechart (property) -> itsStatechart | getItsStatechart (method); setItsStatechart (method) | itsStatechart (property) | MATCH | — |
 | its_target (property) -> itsTarget | getItsTarget (method); setItsTarget (method) | itsTarget (property) | MATCH | — |
-| override_inheritance() -> overrideInheritance | overrideInheritance (method) | overrideInheritance (method) | MATCH | — |
 | reset_label_inheritance() -> resetLabelInheritance | resetLabelInheritance (method) | resetLabelInheritance (method) | MATCH | — |
-| unoverride_inheritance() -> unoverrideInheritance | unoverrideInheritance (method) | unoverrideInheritance (method) | MATCH | — |
 
 </details>
 
 ## AI Fix Guidance
-No deviations require changes.
+The two `JAVA_API_NOT_IMPLEMENTED` rows are expected binding differences: the
+Java API probe reports `RhapsodyRuntimeException: Not implemented` for
+`overrideInheritance` and `unoverrideInheritance`, so the wrapper raises
+`NotImplementedError` without COM dispatch.

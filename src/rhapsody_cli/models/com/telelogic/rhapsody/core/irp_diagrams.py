@@ -493,7 +493,8 @@ class IRPDiagram(IRPUnit):
                 java.lang.String firstFileName, com.telelogic.rhapsody.core.IRPCollection diagrammap)
         """
         result = self.call_com(lambda: self._com.getPicturesWithImageMap(first_file_name, diagram_map._com))
-        file_names, _ = cast(Tuple[object, object], result)
+        file_names, returned_map = cast(Tuple[object, object], result)
+        diagram_map._com = returned_map
         return IRPCollection(file_names)
 
     def is_open(self) -> int:

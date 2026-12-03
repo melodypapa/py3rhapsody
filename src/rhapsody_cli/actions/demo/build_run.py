@@ -5,7 +5,8 @@ because new projects can default to C++; skips cleanly when no JDK is available.
 """
 
 import argparse
-from typing import cast
+from pathlib import Path
+from typing import List, Optional, cast
 
 from rhapsody_cli.actions.abstract_action import SessionAwareAction
 from rhapsody_cli.actions.demo.support import DemoRunner, DemoSummary, cleanup_demo_project, find_java_toolchain, open_demo_project, print_summary
@@ -15,20 +16,55 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component import IRPCom
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_configuration import IRPConfiguration
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
+
+
+def _project_file(project: IRPProject) -> str:
+    """Return the saved project file path from its Rhapsody unit properties."""
+    return str(Path(project.current_directory) / project.filename)
+
+
+def _restore_open_projects(app: RhapsodyApplication, project_files: List[str], active_project_file: Optional[str], language: str) -> None:
+    """Reopen the user's saved projects and restore the active project and language."""
+    app.language = language
+    open_projects = cast(List[IRPProject], list(app.projects))
+    projects_by_file = {_project_file(project): project for project in open_projects}
+    active_project: Optional[IRPProject] = None
+    for project_file in project_files:
+        project = projects_by_file.get(project_file)
+        if project is None:
+            project = app.open_project(project_file)
+            projects_by_file[project_file] = project
+        if project_file == active_project_file:
+            active_project = project
+    if active_project is not None:
+        active_project.become_active_project()
 
 
 def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
     """Run the PDF build/run example and return the summary."""
     previous_language = app.language
+    previous_projects = cast(List[IRPProject], list(app.projects))
+    previous_active_project = app.active_project()
+    project_files: List[str] = []
+    active_project_file = _project_file(previous_active_project) if previous_active_project is not None else None
+    project: Optional[IRPProject] = None
     runner = DemoRunner("build-run")
     runner.expect_steps(16)
     try:
-        runner.step("Set application language to Java", lambda: setattr(app, "language", "Java"))
-        project = open_demo_project(app, runner, "build-run")
-    except Exception:
-        app.language = previous_language
-        raise
-    try:
+        app.save_all()
+        for previous_project in previous_projects:
+            project_file = _project_file(previous_project)
+            if project_file not in project_files:
+                project_files.append(project_file)
+        if active_project_file is not None and active_project_file not in project_files:
+            project_files.append(active_project_file)
+            if previous_active_project is not None:
+                previous_projects.append(previous_active_project)
+        for previous_project in previous_projects:
+            previous_project.close()
+
+        project = open_demo_project(app, runner, "build-run", language="Java")
         if find_java_toolchain() is None:
             runner.skip("Build and run", "no JDK found (set RHAPSODY_DEMO_JDK)")
             return runner.summary()
@@ -57,9 +93,10 @@ def run(app: RhapsodyApplication, keep: bool = False) -> DemoSummary:
         return runner.summary()
     finally:
         try:
-            cleanup_demo_project(app, project, runner, keep)
+            if project is not None:
+                cleanup_demo_project(app, project, runner, keep)
         finally:
-            app.language = previous_language
+            _restore_open_projects(app, project_files, active_project_file, previous_language)
 
 
 class BuildRunDemoAction(SessionAwareAction):

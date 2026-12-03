@@ -127,9 +127,12 @@ def test_add_classifier_role_for_instance() -> None:
 def test_add_condition_mark() -> None:
     fake = make_fake_element("Collaboration")
     collab = IRPCollaboration(fake)
-    name = "N1"
+    classifier_role = IRPClassifierRole(make_fake_element("ClassifierRole", properties={"name": "R1"}))
     fake.addConditionMark.return_value = make_fake_element("Unit", properties={"name": "R1"})
-    result = collab.add_condition_mark(name)
+
+    result = collab.add_condition_mark(classifier_role)
+
+    fake.addConditionMark.assert_called_once_with(classifier_role._com)
     assert result.name == "R1"
 
 
@@ -154,9 +157,12 @@ def test_add_data_flow() -> None:
 def test_add_destruction_event() -> None:
     fake = make_fake_element("Collaboration")
     collab = IRPCollaboration(fake)
-    name = "N1"
+    classifier_role = IRPClassifierRole(make_fake_element("ClassifierRole", properties={"name": "R1"}))
     fake.addDestructionEvent.return_value = make_fake_element("Unit", properties={"name": "R1"})
-    result = collab.add_destruction_event(name)
+
+    result = collab.add_destruction_event(classifier_role)
+
+    fake.addDestructionEvent.assert_called_once_with(classifier_role._com)
     assert result.name == "R1"
 
 
@@ -172,19 +178,33 @@ def test_add_dtor() -> None:
 def test_add_duration_constraint() -> None:
     fake = make_fake_element("Collaboration")
     collab = IRPCollaboration(fake)
-    name = "N1"
-    fake.addDurationConstraint.return_value = make_fake_element("Unit", properties={"name": "R1"})
-    result = collab.add_duration_constraint(name)
-    assert result.name == "R1"
+    constraint = "{1,2} UserTime"
+    start_state = IRPMessage(make_fake_element("Message", properties={"name": "Start"}))
+    end_state = IRPMessage(make_fake_element("Message", properties={"name": "End"}))
+    message_com = make_fake_element("Message", properties={"name": "DurationConstraint"})
+    fake.addDurationConstraint.return_value = message_com
+
+    result = collab.add_duration_constraint(constraint, start_state, end_state)
+
+    fake.addDurationConstraint.assert_called_once_with(constraint, start_state._com, end_state._com)
+    assert isinstance(result, IRPMessage)
+    assert result._com is message_com
 
 
 def test_add_duration_observation() -> None:
     fake = make_fake_element("Collaboration")
     collab = IRPCollaboration(fake)
-    name = "N1"
-    fake.addDurationObservation.return_value = make_fake_element("Unit", properties={"name": "R1"})
-    result = collab.add_duration_observation(name)
-    assert result.name == "R1"
+    observation = "{1,2}"
+    start_state = IRPMessage(make_fake_element("Message", properties={"name": "Start"}))
+    end_state = IRPMessage(make_fake_element("Message", properties={"name": "End"}))
+    message_com = make_fake_element("Message", properties={"name": "DurationObservation"})
+    fake.addDurationObservation.return_value = message_com
+
+    result = collab.add_duration_observation(observation, start_state, end_state)
+
+    fake.addDurationObservation.assert_called_once_with(observation, start_state._com, end_state._com)
+    assert isinstance(result, IRPMessage)
+    assert result._com is message_com
 
 
 def test_add_found_message() -> None:
@@ -199,18 +219,22 @@ def test_add_found_message() -> None:
 def test_add_interaction_occurrence() -> None:
     fake = make_fake_element("Collaboration")
     collab = IRPCollaboration(fake)
-    name = "N1"
     fake.addInteractionOccurrence.return_value = make_fake_element("Unit", properties={"name": "R1"})
-    result = collab.add_interaction_occurrence(name)
+
+    result = collab.add_interaction_occurrence()
+
+    fake.addInteractionOccurrence.assert_called_once_with()
     assert result.name == "R1"
 
 
 def test_add_interaction_operator() -> None:
     fake = make_fake_element("Collaboration")
     collab = IRPCollaboration(fake)
-    name = "N1"
     fake.addInteractionOperator.return_value = make_fake_element("Unit", properties={"name": "R1"})
-    result = collab.add_interaction_operator(name)
+
+    result = collab.add_interaction_operator()
+
+    fake.addInteractionOperator.assert_called_once_with()
     assert result.name == "R1"
 
 
@@ -251,10 +275,16 @@ def test_add_reply_message() -> None:
 def test_add_state_invariant() -> None:
     fake = make_fake_element("Collaboration")
     collab = IRPCollaboration(fake)
-    name = "N1"
-    fake.addStateInvariant.return_value = make_fake_element("Unit", properties={"name": "R1"})
-    result = collab.add_state_invariant(name)
-    assert result.name == "R1"
+    invariant = "state is ready"
+    classifier_role = IRPClassifierRole(make_fake_element("ClassifierRole", properties={"name": "R1"}))
+    message_com = make_fake_element("Message", properties={"name": "StateInvariant"})
+    fake.addStateInvariant.return_value = message_com
+
+    result = collab.add_state_invariant(invariant, classifier_role)
+
+    fake.addStateInvariant.assert_called_once_with(invariant, classifier_role._com)
+    assert isinstance(result, IRPMessage)
+    assert result._com is message_com
 
 
 def test_add_system_border() -> None:
@@ -269,10 +299,16 @@ def test_add_system_border() -> None:
 def test_add_time_constraint() -> None:
     fake = make_fake_element("Collaboration")
     collab = IRPCollaboration(fake)
-    name = "N1"
-    fake.addTimeConstraint.return_value = make_fake_element("Unit", properties={"name": "R1"})
-    result = collab.add_time_constraint(name)
-    assert result.name == "R1"
+    constraint = "{d..t} UserTime"
+    state = IRPMessage(make_fake_element("Message", properties={"name": "StateInvariant"}))
+    message_com = make_fake_element("Message", properties={"name": "TimeConstraint"})
+    fake.addTimeConstraint.return_value = message_com
+
+    result = collab.add_time_constraint(constraint, state)
+
+    fake.addTimeConstraint.assert_called_once_with(constraint, state._com)
+    assert isinstance(result, IRPMessage)
+    assert result._com is message_com
 
 
 def test_add_time_interval() -> None:
@@ -287,19 +323,30 @@ def test_add_time_interval() -> None:
 def test_add_time_observation() -> None:
     fake = make_fake_element("Collaboration")
     collab = IRPCollaboration(fake)
-    name = "N1"
-    fake.addTimeObservation.return_value = make_fake_element("Unit", properties={"name": "R1"})
-    result = collab.add_time_observation(name)
-    assert result.name == "R1"
+    observation = "{now}"
+    state = IRPMessage(make_fake_element("Message", properties={"name": "StateInvariant"}))
+    message_com = make_fake_element("Message", properties={"name": "TimeObservation"})
+    fake.addTimeObservation.return_value = message_com
+
+    result = collab.add_time_observation(observation, state)
+
+    fake.addTimeObservation.assert_called_once_with(observation, state._com)
+    assert isinstance(result, IRPMessage)
+    assert result._com is message_com
 
 
 def test_add_timeout() -> None:
     fake = make_fake_element("Collaboration")
     collab = IRPCollaboration(fake)
-    name = "N1"
-    fake.addTimeout.return_value = make_fake_element("Unit", properties={"name": "R1"})
-    result = collab.add_timeout(name)
-    assert result.name == "R1"
+    sender = IRPClassifierRole(make_fake_element("ClassifierRole", properties={"name": "Sender"}))
+    message_com = make_fake_element("Message", properties={"name": "Timeout"})
+    fake.addTimeout.return_value = message_com
+
+    result = collab.add_timeout(None, "100", sender, None)
+
+    fake.addTimeout.assert_called_once_with(None, "100", sender._com, None)
+    assert isinstance(result, IRPMessage)
+    assert result._com is message_com
 
 
 def test_generate_sequence_wraps_documented_result() -> None:

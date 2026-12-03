@@ -44,14 +44,18 @@ class TestIRPTriggerIntegration:
     def test_get_its_operation(self, test_project: IRPProject) -> None:
         package, trigger = self._trigger(test_project)
         try:
-            assert trigger.get_its_operation() is None
+            # A trigger created from an event text resolves to that event as
+            # its interface item; confirmed through the Java API bridge.
+            operation = trigger.get_its_operation()
+            assert operation is not None
+            assert operation.name == "evt"
         finally:
             package.delete_from_project()
 
     def test_is_operation(self, test_project: IRPProject) -> None:
         package, trigger = self._trigger(test_project)
         try:
-            assert trigger.is_operation() == 0
+            assert trigger.is_operation() == 1
         finally:
             package.delete_from_project()
 

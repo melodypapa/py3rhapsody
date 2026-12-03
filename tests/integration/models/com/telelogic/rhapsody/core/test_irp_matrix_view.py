@@ -3,6 +3,7 @@
 import uuid
 
 import pytest
+from win32com.client import CastTo
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_matrix_layout import IRPMatrixLayout
@@ -15,9 +16,9 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProje
 class TestIRPMatrixViewIntegration:
     """Integration tests for IRPMatrixView with real Rhapsody COM API.
 
-    No documented COM member creates a matrix view directly, so the fixture
-    creates one through the generic ``addNewAggr`` aggregator. The five
-    members absent from the pywin32 catalog raise ``NotImplementedError``
+    The fixture creates the view and its layout through ``addNewAggr``, then
+    attaches them through the documented ``setItsMatrixLayout`` method. The
+    five members absent from the pywin32 catalog raise ``NotImplementedError``
     before dispatch and are asserted here with their documented evidence.
     """
 
@@ -27,8 +28,14 @@ class TestIRPMatrixViewIntegration:
 
     def _matrix_view(self, project: IRPProject, prefix: str) -> tuple[IRPPackage, IRPMatrixView]:
         package = project.add_package(self._unique(f"{prefix}Pkg"))
-        view = package.add_new_aggr("MatrixView", self._unique(f"{prefix}View"))
-        assert isinstance(view, IRPMatrixView)
+        matrix_view = package.add_new_aggr("MatrixView", self._unique(f"{prefix}View"))
+        matrix_layout = package.add_new_aggr("MatrixLayout", self._unique(f"{prefix}Layout"))
+        assert isinstance(matrix_view, IRPMatrixView)
+        assert isinstance(matrix_layout, IRPMatrixLayout)
+        view = IRPMatrixView(CastTo(matrix_view._com, "IRPMatrixView"))
+        layout = IRPMatrixLayout(CastTo(matrix_layout._com, "IRPMatrixLayout"))
+        view.set_its_matrix_layout(layout)
+        view.open()
         return package, view
 
     def test_include_descendants_from_scope(self, test_project: IRPProject) -> None:
@@ -59,18 +66,21 @@ class TestIRPMatrixViewIntegration:
     def test_get_from_scope(self, test_project: IRPProject) -> None:
         package, view = self._matrix_view(test_project, "MatrixViewFromScopeCollection")
         try:
-            assert isinstance(view.get_from_scope(), IRPCollection)
+            scope_class = package.add_class(self._unique("FromScopeClass"))
+            view.set_from_scope(package.classes)
+
+            assert any(element.name == scope_class.name for element in view.get_from_scope())
         finally:
             package.delete_from_project()
 
     def test_set_from_scope(self, test_project: IRPProject) -> None:
         package, view = self._matrix_view(test_project, "MatrixViewSetFromScope")
         try:
-            scope = view.get_from_scope()
+            scope_class = package.add_class(self._unique("FromScopeClass"))
 
-            view.set_from_scope(scope)
+            view.set_from_scope(package.classes)
 
-            assert view.get_from_scope().count == scope.count
+            assert any(element.name == scope_class.name for element in view.get_from_scope())
         finally:
             package.delete_from_project()
 
@@ -111,18 +121,21 @@ class TestIRPMatrixViewIntegration:
     def test_get_to_scope(self, test_project: IRPProject) -> None:
         package, view = self._matrix_view(test_project, "MatrixViewToScopeCollection")
         try:
-            assert isinstance(view.get_to_scope(), IRPCollection)
+            scope_class = package.add_class(self._unique("ToScopeClass"))
+            view.set_to_scope(package.classes)
+
+            assert any(element.name == scope_class.name for element in view.get_to_scope())
         finally:
             package.delete_from_project()
 
     def test_set_to_scope(self, test_project: IRPProject) -> None:
         package, view = self._matrix_view(test_project, "MatrixViewSetToScope")
         try:
-            scope = view.get_to_scope()
+            scope_class = package.add_class(self._unique("ToScopeClass"))
 
-            view.set_to_scope(scope)
+            view.set_to_scope(package.classes)
 
-            assert view.get_to_scope().count == scope.count
+            assert any(element.name == scope_class.name for element in view.get_to_scope())
         finally:
             package.delete_from_project()
 

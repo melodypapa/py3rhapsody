@@ -105,14 +105,16 @@ class TestIRPMatrixLayout:
 
         IRPMatrixLayout(fake).set_from_element_types_query_to_use(query)
 
-        fake.setFromElementTypesQueryToUse.assert_called_once_with(query._com)
+        fake.SetFromElementTypesQueryToUse.assert_called_once_with(query._com)
+        fake.setFromElementTypesQueryToUse.assert_not_called()
 
     def test_set_from_element_types_query_to_use_accepts_none(self) -> None:
         fake = make_fake_element("MatrixLayout")
 
         IRPMatrixLayout(fake).set_from_element_types_query_to_use(None)
 
-        fake.setFromElementTypesQueryToUse.assert_called_once_with(None)
+        fake.SetFromElementTypesQueryToUse.assert_called_once_with(None)
+        fake.setFromElementTypesQueryToUse.assert_not_called()
 
     def test_set_from_element_types_use_query_or_elements_list_passes_int(self) -> None:
         fake = make_fake_element("MatrixLayout")
@@ -137,14 +139,16 @@ class TestIRPMatrixLayout:
 
         IRPMatrixLayout(fake).set_to_element_types_query_to_use(query)
 
-        fake.setToElementTypesQueryToUse.assert_called_once_with(query._com)
+        fake.SetToElementTypesQueryToUse.assert_called_once_with(query._com)
+        fake.setToElementTypesQueryToUse.assert_not_called()
 
     def test_set_to_element_types_query_to_use_accepts_none(self) -> None:
         fake = make_fake_element("MatrixLayout")
 
         IRPMatrixLayout(fake).set_to_element_types_query_to_use(None)
 
-        fake.setToElementTypesQueryToUse.assert_called_once_with(None)
+        fake.SetToElementTypesQueryToUse.assert_called_once_with(None)
+        fake.setToElementTypesQueryToUse.assert_not_called()
 
     def test_set_to_element_types_use_query_or_elements_list_passes_int(self) -> None:
         fake = make_fake_element("MatrixLayout")

@@ -40,12 +40,17 @@ class TestIRPEventReceptionIntegration:
         finally:
             pkg.delete_from_project()
 
-    def test_get_event_when_unset(self, test_project: IRPProject) -> None:
+    def test_get_event_on_new_reception_returns_its_event(self, test_project: IRPProject) -> None:
         pkg = test_project.add_package(self._unique("ReceptionUnsetPkg"))
         try:
-            reception = self._reception(pkg)
+            classifier = pkg.add_class(self._unique("ReceptionClass"))
+            reception_name = self._unique("Reception")
+            reception = classifier.add_event_reception(reception_name)
 
-            assert reception.get_event() is None
+            event = reception.get_event()
+
+            assert isinstance(event, IRPEvent)
+            assert event.name == reception_name
         finally:
             pkg.delete_from_project()
 

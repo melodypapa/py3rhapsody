@@ -91,6 +91,42 @@ def test_open_and_cleanup_use_an_isolated_run_directory(tmp_path: Path, monkeypa
     project.close.assert_called_once()
 
 
+def test_open_demo_project_sets_language_after_saving_existing_projects(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("rhapsody_cli.actions.demo.support.DEMO_ROOT", tmp_path)
+    events: list[str] = []
+    project = MagicMock()
+
+    class FakeApplication:
+        def __init__(self) -> None:
+            self._language = "C++"
+
+        @property
+        def language(self) -> str:
+            return self._language
+
+        @language.setter
+        def language(self, value: str) -> None:
+            events.append(f"language:{value}")
+            self._language = value
+
+        def save_all(self) -> None:
+            events.append("save")
+
+        def create_new_project(self, project_location: str, project_name: str) -> IRPProject:
+            events.append("create")
+            (Path(project_location) / f"{project_name}.rpyx").touch()
+            return cast(IRPProject, project)
+
+    app = cast(RhapsodyApplication, FakeApplication())
+    runner = DemoRunner("build-run")
+    runner.expect_steps(2)
+
+    open_demo_project(app, runner, "build-run", language="Java")
+
+    assert events == ["save", "language:Java", "create"]
+    assert runner.summary()["steps"][0] == "OK   [1/2] Set application language to Java"
+
+
 def test_cleanup_preserves_run_directory_when_close_fails(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("rhapsody_cli.actions.demo.support.DEMO_ROOT", tmp_path)
     app = MagicMock()

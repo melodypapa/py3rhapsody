@@ -5206,6 +5206,10 @@
     "IRPStatechart": [
       "overrideInheritance",
       "unoverrideInheritance"
+    ],
+    "IRPTransition": [
+      "overrideInheritance",
+      "unoverrideInheritance"
     ]
   },
   "signatures": {

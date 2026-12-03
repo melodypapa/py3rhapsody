@@ -33,6 +33,12 @@ def pytest_addoption(parser: Config) -> None:
         default=False,
         help="Keep test artifacts after integration test run for debugging",
     )
+    parser.addoption(
+        "--java-api-tests",
+        action="store_true",
+        default=False,
+        help="Run the in-process JVM bridge self-tests (native JVM threads call COM without CoInitialize)",
+    )
 
 
 def _safe_cleanup_test_project(app: RhapsodyApplication, project_dir: Path) -> None:
@@ -198,8 +204,15 @@ def test_project(rhapsody_app: RhapsodyApplication, _test_project_directory: Pat
 
 
 @pytest.fixture(scope="session")
-def java_bridge() -> Generator[JavaApiBridge, None, None]:
-    """One JVM for the whole integration session, attached to the running instance."""
+def java_bridge(request: FixtureRequest) -> Generator[JavaApiBridge, None, None]:
+    """One JVM for the whole integration session, attached to the running instance.
+
+    Skipped by default: Rhapsody's JNI layer calls COM from native JVM threads
+    that were never COM-initialized, so starting the JVM mid-suite raises
+    ``Windows fatal exception: code 0x800401f0``. Opt in with ``--java-api-tests``.
+    """
+    if not request.config.getoption("--java-api-tests", default=False):
+        pytest.skip("Java API bridge requires --java-api-tests (native JVM threads call COM without CoInitialize)")
     bridge = JavaApiBridge()
     bridge.start()
     try:
@@ -209,36 +222,29 @@ def java_bridge() -> Generator[JavaApiBridge, None, None]:
 
 
 @pytest.fixture
-def java_spec_and_slot(java_bridge: JavaApiBridge, test_project: IRPProject) -> Generator[Tuple[IRPInstanceSpecification, IRPInstanceSlot, IRPInstanceSpecification], None, None]:
-    """Build a real InstanceSpecification through the Java API (no COM factory exists).
+def spec_and_slot(test_project: IRPProject) -> Generator[Tuple[IRPInstanceSpecification, IRPInstanceSlot, IRPInstanceSpecification], None, None]:
+    """Build a real InstanceSpecification through COM only.
 
-    The Java-created element is found through pywin32 and cast to the concrete
-    COM interface so the Python wrapper can exercise its own members.
+    ``addNewAggr`` creates the unit, assigning its classifier plus
+    ``populateSlots`` produces a genuine slot, and ``CastTo`` binds the
+    concrete interface. No JVM is started, so no native Java thread calls COM
+    without ``CoInitialize``.
     """
     from win32com.client import CastTo
 
-    app = java_bridge.attach()
-    project = app.activeProject()
-    package_name = f"JavaSpec_{uuid.uuid4().hex[:8]}"
-    java_package = project.addPackage(package_name)
+    package = test_project.add_package(f"Spec_{uuid.uuid4().hex[:8]}")
     try:
-        classifier = java_package.addClass("SpecCls")
-        classifier.addAttribute("key")
-        java_package.addInstanceSpecification("Spec", classifier)
-        java_package.addInstanceSpecification("ValueSpec", classifier)
-
-        py_package = test_project.find_nested_element(package_name, "Package")
-        assert py_package is not None
-        found_spec = py_package.find_nested_element("Spec", "InstanceSpecification")
-        assert found_spec is not None
-        spec = IRPInstanceSpecification(CastTo(found_spec._com, "IRPInstanceSpecification"))
-        found_value_spec = py_package.find_nested_element("ValueSpec", "InstanceSpecification")
-        assert found_value_spec is not None
-        value_spec = IRPInstanceSpecification(CastTo(found_value_spec._com, "IRPInstanceSpecification"))
-
+        classifier = package.add_class("SpecCls")
+        classifier.add_attribute("key")
+        raw_spec = package.add_new_aggr("InstanceSpecification", "Spec")
+        raw_value_spec = package.add_new_aggr("InstanceSpecification", "ValueSpec")
+        spec = IRPInstanceSpecification(CastTo(raw_spec._com, "IRPInstanceSpecification"))
+        value_spec = IRPInstanceSpecification(CastTo(raw_value_spec._com, "IRPInstanceSpecification"))
+        spec.classifier = classifier
+        value_spec.classifier = classifier
         spec.populate_slots()
         slots = list(spec.instance_slots)
         assert len(slots) >= 1
         yield spec, slots[0], value_spec
     finally:
-        java_package.deleteFromProject()
+        package.delete_from_project()

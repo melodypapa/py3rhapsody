@@ -3,6 +3,7 @@
 import uuid
 
 import pytest
+from win32com.client import CastTo
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_matrix_layout import IRPMatrixLayout
@@ -16,8 +17,8 @@ class TestIRPMatrixLayoutIntegration:
     """Integration tests for IRPMatrixLayout with real Rhapsody COM API.
 
     No documented COM member creates a matrix layout directly, so the fixture
-    creates a matrix view through the generic ``addNewAggr`` aggregator and
-    reaches its layout through ``IRPMatrixView.getItsMatrixLayout``.
+    creates both matrix objects through ``addNewAggr`` and explicitly attaches
+    the layout to the view with ``IRPMatrixView.setItsMatrixLayout``.
     """
 
     @staticmethod
@@ -26,10 +27,13 @@ class TestIRPMatrixLayoutIntegration:
 
     def _layout(self, project: IRPProject, prefix: str) -> tuple[IRPPackage, IRPMatrixLayout]:
         package = project.add_package(self._unique(f"{prefix}Pkg"))
-        view = package.add_new_aggr("MatrixView", self._unique(f"{prefix}View"))
-        assert isinstance(view, IRPMatrixView)
-        layout = view.get_its_matrix_layout()
-        assert isinstance(layout, IRPMatrixLayout)
+        matrix_view = package.add_new_aggr("MatrixView", self._unique(f"{prefix}View"))
+        matrix_layout = package.add_new_aggr("MatrixLayout", self._unique(f"{prefix}Layout"))
+        assert isinstance(matrix_view, IRPMatrixView)
+        assert isinstance(matrix_layout, IRPMatrixLayout)
+        view = IRPMatrixView(CastTo(matrix_view._com, "IRPMatrixView"))
+        layout = IRPMatrixLayout(CastTo(matrix_layout._com, "IRPMatrixLayout"))
+        view.set_its_matrix_layout(layout)
         return package, layout
 
     def test_get_cell_element_types(self, test_project: IRPProject) -> None:

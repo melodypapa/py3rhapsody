@@ -310,13 +310,15 @@ def test_diagram_populate_diagram_passes_elements_relation_types_and_content_mod
 def test_diagram_get_pictures_with_image_map_wraps_pywin_return_and_passes_two_args() -> None:
     fake = make_fake_element("ObjectModelDiagram")
     file_names = make_fake_collection([])
-    diagram_map_com = make_fake_collection([])
-    fake.getPicturesWithImageMap.return_value = (file_names, diagram_map_com)
+    input_map = make_fake_collection([])
+    returned_map = make_fake_collection([make_fake_element("ImageMap")])
+    fake.getPicturesWithImageMap.return_value = (file_names, returned_map)
     diagram = IRPDiagram(fake)
-    diagram_map = IRPCollection(diagram_map_com)
+    diagram_map = IRPCollection(input_map)
 
     result = diagram.get_pictures_with_image_map("output.emf", diagram_map)
 
-    fake.getPicturesWithImageMap.assert_called_once_with("output.emf", diagram_map._com)
+    fake.getPicturesWithImageMap.assert_called_once_with("output.emf", input_map)
     assert isinstance(result, IRPCollection)
     assert result._com is file_names
+    assert diagram_map._com is returned_map
