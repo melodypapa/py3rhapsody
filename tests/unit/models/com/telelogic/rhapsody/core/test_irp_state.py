@@ -114,7 +114,8 @@ def test_create_nested_statechart_uses_catalog_member() -> None:
     result = make_fake_element("Statechart")
     fake.createNestedStatechart.return_value = result
 
-    created = IRPState(fake).create_nested_statechart()
+    with pytest.warns(DeprecationWarning, match="createSubStatechart"):
+        created = IRPState(fake).create_nested_statechart()
 
     fake.createNestedStatechart.assert_called_once_with()
     assert created._com is result

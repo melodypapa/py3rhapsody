@@ -1234,6 +1234,16 @@ def test_collect_wrapper_arg_types_maps_optional_model_wrappers_to_com(tmp_path:
     assert validator.collect_wrapper_arg_types("IRPThing", tmp_path) == {"AddLink": ["com", "com"]}
 
 
+def test_collect_wrapper_arg_types_maps_quoted_forward_refs_to_com(tmp_path: Path) -> None:
+    source = tmp_path / "model_thing.py"
+    source.write_text(
+        "class IRPThing:\n" "    def add_edge(self, source: 'IRPGraphElement', target: 'IRPGraphNode'):\n" "        return self.call_com(lambda: self._com.AddEdge(source._com, target._com))\n",
+        encoding="utf-8",
+    )
+
+    assert validator.collect_wrapper_arg_types("IRPThing", tmp_path) == {"AddEdge": ["com", "com"]}
+
+
 def test_annotation_text_renders_optional_subscript_without_unparse() -> None:
     annotation = ast.parse("Optional[IRPRelation]", mode="eval").body
 

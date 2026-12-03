@@ -5176,7 +5176,9 @@
       "updateViewOnServer"
     ],
     "IRPModelElement": [
-      "getRmmUrl"
+      "getRmmUrl",
+      "getStereotype",
+      "setStereotype"
     ],
     "IRPOperation": [
       "updateContainedDiagramsOnServer"
@@ -5226,6 +5228,10 @@
   },
   "java_api_not_implemented": {
     "IRPStatechart": [
+      "overrideInheritance",
+      "unoverrideInheritance"
+    ],
+    "IRPTransition": [
       "overrideInheritance",
       "unoverrideInheritance"
     ]

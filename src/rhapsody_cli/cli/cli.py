@@ -13,6 +13,7 @@ from rhapsody_cli.commands.attribute_command import AttributeCommand
 from rhapsody_cli.commands.class_command import ClassCommand
 from rhapsody_cli.commands.codegen_command import CodegenCommand
 from rhapsody_cli.commands.config_command import ConfigCommand
+from rhapsody_cli.commands.demo_command import DemoCommand
 from rhapsody_cli.commands.diagram_command import DiagramCommand
 from rhapsody_cli.commands.history_command import HistoryCommand
 from rhapsody_cli.commands.model_command import ModelCommand
@@ -64,6 +65,7 @@ def build_registry() -> Dict[str, CliEntry]:
         "requirement": RequirementCommand(),
         "history": HistoryCommand(),
         "diagram": DiagramCommand(),
+        "demo": DemoCommand(),
     }
 
 

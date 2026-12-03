@@ -151,7 +151,8 @@ class TestIRPStateIntegration:
         try:
             state = root_state.add_state(self._unique("NestedOwner"))
 
-            statechart = state.create_nested_statechart()
+            with pytest.warns(DeprecationWarning, match="createSubStatechart"):
+                statechart = state.create_nested_statechart()
 
             assert isinstance(statechart, IRPStatechart)
             assert state.nested_statechart == statechart

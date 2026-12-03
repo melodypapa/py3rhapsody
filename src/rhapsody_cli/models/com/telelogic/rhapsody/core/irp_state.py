@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import warnings
 from typing import TYPE_CHECKING, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
@@ -150,6 +151,11 @@ class IRPState(IRPStateVertex):
         Reference:
             com.telelogic.rhapsody.core.IRPState::createNestedStatechart()
         """
+        warnings.warn(
+            "createNestedStatechart is deprecated; use createSubStatechart() instead.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
 
         return cast(IRPStatechart, self.wrap(self.call_com(lambda: self._com.createNestedStatechart())))
