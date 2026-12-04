@@ -31,6 +31,7 @@ if TYPE_CHECKING:
         IRPJavaPlugins,
         IRPowPaneMgr,
         IRPProfile,
+        IRPProgressBar,
         IRPRoundTrip,
         IRPSearchManager,
         IRPSelection,
@@ -994,14 +995,14 @@ class IRPApplication(IRPModelElement):
         """
         raise NotImplementedError("createEmbeddedWebViewWindow is not exposed by the registered pywin32 interface.")
 
-    def create_progress_bar(self, name: str) -> object:
+    def create_progress_bar(self, name: str) -> IRPProgressBar:
         """Creates a new progress bar with the specified name
 
         Args:
             name: See JavaDoc for name.
 
         Returns:
-            object: See JavaDoc.
+            IRPProgressBar: See JavaDoc.
 
         Raises:
             NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
@@ -1774,7 +1775,7 @@ class IRPApplication(IRPModelElement):
         """
         return int(self.call_com(lambda: self._com.isRhapsodyFileType(extension)))
 
-    def is_valid_web_view(self, n_handle: object) -> int:
+    def is_valid_web_view(self, n_handle: int) -> int:
         """Checks weather provided Handle of WebView Window is valid or not
 
         Args:
@@ -2195,14 +2196,14 @@ class IRPApplication(IRPModelElement):
         """
         return str(self.call_com(lambda: self._com.getOutputWindowText()))
 
-    def get_progress_bar(self, s_id: str) -> object:
+    def get_progress_bar(self, s_id: str) -> IRPProgressBar:
         """Retrieves a progress bar by its unique identifier
 
         Args:
             s_id: See JavaDoc for sID.
 
         Returns:
-            object: See JavaDoc.
+            IRPProgressBar: See JavaDoc.
 
         Raises:
             NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
@@ -2336,7 +2337,7 @@ class IRPApplication(IRPModelElement):
         """
         self.call_com(lambda: self._com.registerCOMClient(process_id, client_filename, magic_number))
 
-    def remove_progress_bar(self, progress: IRPModelElement) -> int:
+    def remove_progress_bar(self, progress: IRPProgressBar) -> int:
         """Removes a progress bar
 
         Args:
@@ -2882,7 +2883,7 @@ class IRPApplication(IRPModelElement):
         """
         return str(self.call_com(lambda: self._com.versionNumberLong()))
 
-    def get_web_view_url(self, n_handle: object) -> str:
+    def get_web_view_url(self, n_handle: int) -> str:
         """Returns the current URL loaded in WebView Note : This method will run asynchronously in Rhapsody application
 
         Args:
@@ -2899,7 +2900,7 @@ class IRPApplication(IRPModelElement):
         """
         raise NotImplementedError("getWebViewURL is not exposed by the registered pywin32 interface.")
 
-    def set_web_view_url(self, n_handle: object, s_url: str) -> None:
+    def set_web_view_url(self, n_handle: int, s_url: str) -> None:
         """Set the URL to a webview, Load the html file or URL of webpage
 
         Args:

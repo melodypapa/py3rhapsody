@@ -58,17 +58,27 @@
 - [x] GREEN: `verify_wrapper_annotations` implemented + wired into `verify_sync_artifacts`; defect fixture now fails with the three seeded codes.
 - [x] Checker upgrades (TDD): body-conversion contracts, covariant returns, COM-authoritative params, VT_BYREF `object` slots, overload-aware JavaDoc parsing, waiver ledger — 110 skill tests green.
 - [x] Sweep fixes: IRPPackage, IRPClass, IRPPort, IRPProject, IRPApplication (5 `get_the_*` wraps), IRPRhapsodyServer, IRPInternalOEMPlugin.
-- [ ] Write `docs/reports/sync-todo/annotation-waivers.md` with the seven waiver rows + evidence.
-- [ ] Update SKILL.md §3/§8 for the new semantics (conversion contracts, covariance, COM-authoritative params/overloads, waiver ledger) + red-flags row; keep skill-text test green.
-- [ ] Unit-test call-site updates for tightened params (mypy full-tree gate): cast fakes at call sites that now pass `IRPModelElement` where specific types are declared.
-- [ ] Full verification: sweep reports 0 findings, skill suite green, unit suite green, `ruff`/`black` clean on touched files, `scripts/ci-local.sh` before push.
+- [x] Write `docs/reports/sync-todo/annotation-waivers.md` with the seven waiver rows + evidence (committed in `b90f1de9`).
+- [x] Update SKILL.md §3/§8 for the new semantics (conversion contracts, covariance, COM-authoritative params/overloads, waiver ledger) + red-flags row; keep skill-text test green (v0.5.0, committed in `b90f1de9`).
+- [x] Follow-up sweep caught 11 findings missed by the first pass — all fixed in wrappers, no new waivers: IRPApplication ×6 (`create_progress_bar`/`get_progress_bar` → `IRPProgressBar`, `remove_progress_bar` param → `IRPProgressBar`, three `n_handle` params → `int`), IRPUnit ×5 (4 returns → `IRPUnit`; `set_read_only` resolved by the checker fix below).
+- [x] Checker gap fix (TDD): `_param_conversions` now sees `1 if x else 0` / `int(x)` inside `call_com(lambda: ...)`, the documented actor-setter shape — skill suite now 111 tests.
+- [x] Unit-test call-site updates for tightened params (mypy full-tree gate): `cast(IRPProgressBar, ...)` at the unit and integration `remove_progress_bar` call sites; full-tree mypy clean.
+- [x] Full verification: sweep reports 0 findings, skill suite green, unit suite green, `ruff`/`black` clean, full CI gate green on the Python 3.9 venv.
 
 ## Verification
 
 ```bash
-python3 /tmp sweep script → TOTAL: 0 finding(s)      # offline sweep (wrapper_annotations across all wrappers)
-python -m pytest -o addopts= .agents/skills/rhapsody-sync/tests -q
-PYTHONPATH=src python -m pytest tests/unit -q -o addopts=
-ruff check src/ tests/ && black --check src/ tests/
-scripts/ci-local.sh                                   # before push (full CI gate incl. py3.9 mypy)
+python /tmp/annotation_sweep.py                        # offline sweep across all 127 wrappers → TOTAL: 0 finding(s)
+python -m pytest -o addopts= .agents/skills/rhapsody-sync/tests -q              # 111 passed
+PYTHONPATH=src python -m pytest tests/unit -q -o addopts=                       # 2738 passed
+ruff check src/ tests/ && black --check src/ tests/                            # clean
+python -m mypy src/ tests/                                                     # 596 files, no issues
+
+# Full CI gate. scripts/ci-local.sh hardcodes the macOS venv bin/ path; on
+# Windows run its exact steps against .venv-ci/Scripts/ (Python 3.9.6):
+.venv-ci/Scripts/ruff.exe check src/ tests/
+.venv-ci/Scripts/black.exe --check src/ tests/
+.venv-ci/Scripts/mypy.exe src/ tests/
+.venv-ci/Scripts/python.exe -m pytest tests/unit -q                            # 2738 passed, 93.54%
+.venv-ci/Scripts/python.exe -m pytest tests/integration --collect-only -q      # 1005 collected
 ```

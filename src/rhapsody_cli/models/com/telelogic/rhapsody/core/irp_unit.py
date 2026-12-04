@@ -59,7 +59,7 @@ class IRPUnit(IRPModelElement):
     # [inherited] get_nested_elements - provided by rp_model_element
     # No deprecated IRPUnit methods.
 
-    def copy_to_another_project(self, parent_in_target: IRPModelElement) -> IRPModelElement:
+    def copy_to_another_project(self, parent_in_target: IRPModelElement) -> IRPUnit:
         """Makes an editable copy of the unit in a different project.
 
         Args:
@@ -72,7 +72,7 @@ class IRPUnit(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPUnit::copyToAnotherProject(com.telelogic.rhapsody.core.IRPModelElement parentInTarget)
         """
-        return cast(IRPModelElement, self.wrap(self.call_com(lambda: self._com.copyToAnotherProject(parent_in_target._com))))
+        return cast(IRPUnit, self.wrap(self.call_com(lambda: self._com.copyToAnotherProject(parent_in_target._com))))
 
     def get_add_to_model_mode(self) -> int:
         """Returns an indication of how the unit was added to the model.
@@ -316,7 +316,7 @@ class IRPUnit(IRPModelElement):
         """
         return int(self.call_com(lambda: self._com.isSeparateSaveUnit()))
 
-    def load(self, with_subs: int) -> IRPModelElement:
+    def load(self, with_subs: int) -> IRPUnit:
         """Loads the unit.
 
         Args:
@@ -329,9 +329,9 @@ class IRPUnit(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPUnit::load(int withSubs)
         """
-        return cast(IRPModelElement, self.wrap(self.call_com(lambda: self._com.load(with_subs))))
+        return cast(IRPUnit, self.wrap(self.call_com(lambda: self._com.load(with_subs))))
 
-    def move_to_another_project_leave_a_reference(self, parent_in_target: IRPModelElement) -> IRPModelElement:
+    def move_to_another_project_leave_a_reference(self, parent_in_target: IRPModelElement) -> IRPUnit:
         """Moves the unit to a different project, and adds a reference to it in the original project.
 
         Args:
@@ -344,9 +344,9 @@ class IRPUnit(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPUnit::moveToAnotherProjectLeaveAReference(com.telelogic.rhapsody.core.IRPModelElement parentInTarget)
         """
-        return cast(IRPModelElement, self.wrap(self.call_com(lambda: self._com.moveToAnotherProjectLeaveAReference(parent_in_target._com))))
+        return cast(IRPUnit, self.wrap(self.call_com(lambda: self._com.moveToAnotherProjectLeaveAReference(parent_in_target._com))))
 
-    def reference_to_another_project(self, parent_in_target: IRPModelElement) -> IRPModelElement:
+    def reference_to_another_project(self, parent_in_target: IRPModelElement) -> IRPUnit:
         """Creates a reference to the unit in a different project.
 
         Args:
@@ -359,7 +359,7 @@ class IRPUnit(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPUnit::referenceToAnotherProject(com.telelogic.rhapsody.core.IRPModelElement parentInTarget)
         """
-        return cast(IRPModelElement, self.wrap(self.call_com(lambda: self._com.referenceToAnotherProject(parent_in_target._com))))
+        return cast(IRPUnit, self.wrap(self.call_com(lambda: self._com.referenceToAnotherProject(parent_in_target._com))))
 
     def save(self, with_subs: int = 0) -> None:
         """Saves the unit.

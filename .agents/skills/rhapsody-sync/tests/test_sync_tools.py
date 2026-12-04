@@ -1799,6 +1799,28 @@ class IRPType:
     assert tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper) == []
 
 
+def test_annotation_check_accepts_lambda_wrapped_param_conversion(tmp_path: Path) -> None:
+    """A bool->int conversion inside call_com(lambda: ...) defines the Python-facing param type."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPUnit",
+        '<A NAME="setReadOnly(int)"><!-- --></A><H3>\nsetReadOnly</H3>\n<PRE>\nvoid <B>setReadOnly</B>(int readOnly)</PRE>\n',
+    )
+    _write_annotation_catalog(
+        tmp_path,
+        "IRPUnit",
+        {"setReadOnly": "method"},
+        {"setReadOnly": {"codes": [3], "count": 1, "names": ["pVal"], "types": ["int"]}},
+    )
+    wrapper = """
+class IRPUnit:
+    def set_read_only(self, read_only: bool) -> None:
+        self.call_com(lambda: self._com.setReadOnly(1 if read_only else 0))
+"""
+    assert tools.verify_wrapper_annotations(tmp_path, "IRPUnit", wrapper) == []
+
+
 def test_annotation_check_flags_annotation_lying_about_body_conversion(tmp_path: Path) -> None:
     """A conversion body whose annotation does not match the converted type is still flagged."""
     tools = _load_sync_tools()

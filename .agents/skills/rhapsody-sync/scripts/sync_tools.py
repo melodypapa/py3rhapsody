@@ -505,21 +505,24 @@ def _return_conversion(function: ast.FunctionDef) -> Optional[str]:
 def _param_conversions(function: ast.FunctionDef) -> Dict[str, str]:
     """Return parameters the body immediately converts at the COM boundary.
 
-    Recognised shapes: ``set_com_property(..., 1 if param else 0)`` and
-    ``set_com_property(..., int(param))`` — the annotation then describes what
-    callers pass (e.g. ``bool``) while the COM boundary receives the integer.
+    Recognised shapes: ``1 if param else 0`` and ``int(param)`` passed to a
+    binding call, either directly (``set_com_property(..., 1 if param else 0)``)
+    or inside a ``call_com(lambda: self._com.Name(...))`` body. The annotation
+    then describes what callers pass (e.g. ``bool``) while the COM boundary
+    receives the integer.
     """
     conversions: Dict[str, str] = {}
     for node in ast.walk(function):
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in _BINDING_CALL_ATTRS:
             for argument in node.args:
-                if isinstance(argument, ast.IfExp) and isinstance(argument.body, ast.Constant) and isinstance(argument.orelse, ast.Constant):
-                    for name_node in ast.walk(argument.test):
-                        if isinstance(name_node, ast.Name):
-                            conversions[name_node.id] = "bool"
-                if isinstance(argument, ast.Call) and isinstance(argument.func, ast.Name) and argument.func.id in _CONVERSION_FUNCTIONS:
-                    if argument.args and isinstance(argument.args[0], ast.Name):
-                        conversions[argument.args[0].id] = _CONVERSION_FUNCTIONS[argument.func.id]
+                for candidate in ast.walk(argument):
+                    if isinstance(candidate, ast.IfExp) and isinstance(candidate.body, ast.Constant) and isinstance(candidate.orelse, ast.Constant):
+                        for name_node in ast.walk(candidate.test):
+                            if isinstance(name_node, ast.Name):
+                                conversions[name_node.id] = "bool"
+                    if isinstance(candidate, ast.Call) and isinstance(candidate.func, ast.Name) and candidate.func.id in _CONVERSION_FUNCTIONS:
+                        if candidate.args and isinstance(candidate.args[0], ast.Name):
+                            conversions[candidate.args[0].id] = _CONVERSION_FUNCTIONS[candidate.func.id]
     return conversions
 
 

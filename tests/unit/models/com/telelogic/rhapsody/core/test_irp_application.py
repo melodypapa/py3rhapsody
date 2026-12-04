@@ -8,6 +8,7 @@ connection lifecycle (connect/attach/launch/disconnect) is owned by the
 
 from __future__ import annotations
 
+from typing import cast
 from unittest.mock import MagicMock
 
 import pytest
@@ -16,6 +17,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPA
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_progress_bar import IRPProgressBar
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 from tests.unit.models.fakes import make_fake_collection, make_fake_element
 
@@ -1340,7 +1342,7 @@ def test_register_com_client() -> None:
 
 def test_remove_progress_bar() -> None:
     fake = make_fake_element("Application")
-    progress = IRPModelElement(make_fake_element("ProgressBar"))
+    progress = cast(IRPProgressBar, IRPModelElement(make_fake_element("ProgressBar")))
     app = _app(fake)
     with pytest.raises(NotImplementedError):
         app.remove_progress_bar(progress)
