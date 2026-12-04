@@ -87,7 +87,7 @@ class AttributeUpdateAction(AbstractAttributeAction):
         if "name" in attrs:
             attribute.name = cast(str, attrs["name"])
         if "defaultValue" in attrs:
-            attribute.set_default_value(cast(str, attrs["defaultValue"]))  # type: ignore[attr-defined]
+            attribute.default_value = cast(str, attrs["defaultValue"])  # type: ignore[attr-defined]
         if "multiplicity" in attrs:
             attribute.multiplicity = cast(str, attrs["multiplicity"])  # type: ignore[attr-defined]
         if "visibility" in attrs:

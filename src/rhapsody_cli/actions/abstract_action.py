@@ -171,33 +171,35 @@ class SessionAwareAction(RhapsodyContextAction):
     All element actions (project, package, class, etc.) should inherit from this class.
 
     Usage:
-        Subclasses should call super().execute(args) at the start of their execute()
-        method to trigger the session check.
+        Subclasses can call ``super().execute(args)`` or ``validate_session()``
+        at the start of ``execute()`` to trigger the session check.
 
     Raises:
         CliExecutionError: If session is not valid or not connected.
     """
 
-    def execute(self, args: argparse.Namespace) -> None:
-        """Check session validity before allowing execution.
-
-        This method does NOT call super().execute() - it only performs the session
-        check and returns. Subclasses should call this via super().execute(args)
-        at the start of their execute() method.
-
-        Args:
-            args: Parsed command-line arguments.
+    def validate_session(self) -> None:
+        """Check the persisted CLI session and update its activity timestamp.
 
         Raises:
-            CliExecutionError: If not connected or session timed out.
+            CliExecutionError: If no valid session is available.
         """
         session_manager = SessionManager()
         session = session_manager.load()
-
         if not session or not session_manager.is_valid(session):
             raise CliExecutionError("Not connected. Run 'rhapsody-cli connect' first.")
-
         session_manager.update_activity(session)
+
+    def execute(self, args: argparse.Namespace) -> None:
+        """Check session validity before allowing execution.
+
+        Subclasses should call this via ``super().execute(args)`` or call
+        :meth:`validate_session` directly at the start of their own execute.
+
+        Args:
+            args: Parsed command-line arguments.
+        """
+        self.validate_session()
 
 
 class RootCommandAction(AbstractAction):
