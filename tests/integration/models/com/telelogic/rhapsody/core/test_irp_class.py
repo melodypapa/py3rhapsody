@@ -4,7 +4,6 @@ These tests require a running Rhapsody instance with an open project.
 """
 
 import time
-from typing import cast
 
 import pytest
 
@@ -128,7 +127,6 @@ class TestIRPClassIntegration:
 
     def test_add_event_reception_with_event(self, test_project: IRPProject) -> None:
         """JavaDoc IRPClass.addEventReceptionWithEvent exists, but pywin32 does not expose it (absent from docs/reports/pywin32_authority.json), so the stub raises NotImplementedError."""
-        from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPEvent
 
         pkg_name = self._unique("EvWEvPkg")
         class_name = self._unique("EvWEvCls")
@@ -139,7 +137,7 @@ class TestIRPClassIntegration:
         try:
             event = pkg.add_event(event_name)
             with pytest.raises(NotImplementedError, match="addEventReceptionWithEvent is not exposed in the Rhapsody COM"):
-                test_class.add_event_reception_with_event(reception_name, cast(IRPEvent, event))
+                test_class.add_event_reception_with_event(reception_name, event)
         finally:
             pkg.delete_from_project()
 

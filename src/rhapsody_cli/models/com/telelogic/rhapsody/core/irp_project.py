@@ -17,6 +17,8 @@ if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component import IRPComponent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_configuration import IRPConfiguration
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_profile import IRPProfile
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_progress_bar import IRPProgressBar
 
 
@@ -120,7 +122,7 @@ class IRPProject(IRPPackage):
 
         return cast(IRPComponent, self.wrap(self.call_com(lambda: self._com.addComponent(name))))
 
-    def delete_component(self, component: IRPModelElement) -> None:
+    def delete_component(self, component: IRPComponent) -> None:
         """Deletes a component from the project.
 
         Args:
@@ -215,19 +217,21 @@ class IRPProject(IRPPackage):
         return cast(IRPCollaboration, self.wrap(self.call_com(lambda: self._com.getNewCollaboration())))
 
     # --- Profile methods ---
-    def add_profile(self, name: str) -> IRPModelElement:
+    def add_profile(self, name: str) -> IRPProfile:
         """Adds a new profile to the project.
 
         Args:
             name: The name of the new profile.
 
         Returns:
-            The wrapped profile element created.
+            The wrapped ``IRPProfile`` created.
 
         Reference:
             com.telelogic.rhapsody.core.IRPProject::addProfile(java.lang.String name)
         """
-        return cast(IRPModelElement, self.wrap(self.call_com(lambda: self._com.addProfile(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_profile import IRPProfile
+
+        return cast(IRPProfile, self.wrap(self.call_com(lambda: self._com.addProfile(name))))
 
     @property
     def profiles(self) -> IRPCollection:
@@ -369,17 +373,20 @@ class IRPProject(IRPPackage):
         """
         return bool(self.call_com(lambda: self._com.isModifiedRecursive()))
 
-    def highlight_from_code(self, file_path: str, line_number: int) -> None:
+    def highlight_from_code(self, file_path: str, line_number: int) -> IRPModelElement | None:
         """Highlights the element in Rhapsody based on code location.
 
         Args:
             file_path: The path of the source file.
             line_number: The line number in the source file.
 
+        Returns:
+            The wrapped model element that was highlighted, if reported.
+
         Reference:
             com.telelogic.rhapsody.core.IRPProject::highlightFromCode(java.lang.String filePath, int lineNumber)
         """
-        self.call_com(lambda: self._com.highlightFromCode(file_path, line_number))
+        return self.wrap(self.call_com(lambda: self._com.highlightFromCode(file_path, line_number)))
 
     # --- Gateway/Report methods ---
     def gateway_export_to_xml(self, file_path: str, parameters: str) -> None:
@@ -428,7 +435,7 @@ class IRPProject(IRPPackage):
         self.call_com(lambda: self._com.GenerateReport(model_scope, template_name, doc_type, file_path, show_document, silent_mode))
 
     # --- Custom Views methods ---
-    def add_custom_view_on_browser(self, view: IRPModelElement) -> None:
+    def add_custom_view_on_browser(self, view: IRPPackage) -> None:
         """Adds a custom view to be applied on the Rhapsody browser.
 
         Args:
@@ -439,7 +446,7 @@ class IRPProject(IRPPackage):
         """
         self.call_com(lambda: self._com.addCustomViewOnBrowser(view._com))
 
-    def add_custom_view_on_diagram(self, diagram: IRPDiagram, view: IRPModelElement) -> None:
+    def add_custom_view_on_diagram(self, diagram: IRPDiagram, view: IRPPackage) -> None:
         """Applies a custom view to a diagram.
 
         Args:
@@ -490,7 +497,7 @@ class IRPProject(IRPPackage):
         """
         return IRPCollection(self.call_com(lambda: self._com.getActiveCustomViewsOnDiagram(diagram._com)))
 
-    def remove_custom_view_on_browser(self, view: IRPModelElement) -> None:
+    def remove_custom_view_on_browser(self, view: IRPPackage) -> None:
         """Removes a custom view from the browser.
 
         Args:
@@ -501,7 +508,7 @@ class IRPProject(IRPPackage):
         """
         self.call_com(lambda: self._com.removeCustomViewOnBrowser(view._com))
 
-    def remove_custom_view_on_diagram(self, diagram: IRPDiagram, view: IRPModelElement) -> None:
+    def remove_custom_view_on_diagram(self, diagram: IRPDiagram, view: IRPPackage) -> None:
         """Removes a custom view from a diagram.
 
         Args:
@@ -552,7 +559,7 @@ class IRPProject(IRPPackage):
         self.call_com(lambda: self._com.reloadCSVFile(file_path))
 
     # --- Remote/Roundtrip methods ---
-    def apply_roundtrip_diff_merge(self, magic_number: int, shadow_model: IRPModelElement, files_to_update: IRPCollection) -> None:
+    def apply_roundtrip_diff_merge(self, magic_number: int, shadow_model: IRPProject, files_to_update: IRPCollection) -> None:
         """Applies the roundtrip diff merge for the project.
 
         Args:
@@ -604,7 +611,7 @@ class IRPProject(IRPPackage):
         """
         return IRPCollection(self.call_com(lambda: self._com.getRemoteResourcePackages()))
 
-    def get_roundtrip_shadow_model(self, magic_number: int) -> IRPModelElement | None:
+    def get_roundtrip_shadow_model(self, magic_number: int) -> IRPProject | None:
         """Returns the roundtrip shadow model for a magic number.
 
         Args:
@@ -617,7 +624,7 @@ class IRPProject(IRPPackage):
             com.telelogic.rhapsody.core.IRPProject::getRoundtripShadowModel(int magicNumber)
             pywin32 IRPProject.getRoundtripShadowModel(magicNumber: int) -> IRPProject
         """
-        return self.wrap(self.call_com(lambda: self._com.getRoundtripShadowModel(magic_number)))
+        return cast(IRPProject, self.wrap(self.call_com(lambda: self._com.getRoundtripShadowModel(magic_number))))
 
     def is_actively_managed(self) -> int:
         """Checks whether the project is actively managed by Rhapsody Model Manager.
@@ -844,13 +851,16 @@ class IRPProject(IRPPackage):
         """
         return IRPCollection(self.call_com(lambda: self._com.getRequirementsByID(requirement_id, return_first_found_only)))
 
-    def remove(self) -> None:
+    def remove(self) -> int:
         """Removes the project.
+
+        Returns:
+            The result of the removal operation.
 
         Reference:
             com.telelogic.rhapsody.core.IRPProject::remove()
         """
-        self.call_com(lambda: self._com.remove())
+        return int(self.call_com(lambda: self._com.remove()))
 
     def save_as_prev_version(self, file_name: str, previous_version: str) -> None:
         """Saves the project using the format of a previous Rhapsody version.
@@ -905,7 +915,7 @@ class IRPProject(IRPPackage):
         """
         self.call_com(lambda: self._com.setNotifyPluginOnElementsChanged(enabled))
 
-    def set_object_explicit(self, obj: IRPModelElement) -> None:
+    def set_object_explicit(self, obj: IRPInstance) -> None:
         """Sets the specified object as explicit.
 
         Args:
@@ -916,7 +926,7 @@ class IRPProject(IRPPackage):
         """
         self.call_com(lambda: self._com.setObjectExplicit(obj._com))
 
-    def set_object_implicit(self, obj: IRPModelElement) -> None:
+    def set_object_implicit(self, obj: IRPInstance) -> None:
         """Sets the specified object as implicit.
 
         Args:

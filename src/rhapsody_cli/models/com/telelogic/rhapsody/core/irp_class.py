@@ -10,8 +10,11 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 if TYPE_CHECKING:
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception import IRPEventReception
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port import IRPPort
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type import IRPType
 
 
@@ -93,7 +96,7 @@ class IRPClass(IRPClassifier):
         return bool(self.get_com_property(self._com, "isAbstract"))
 
     @is_abstract.setter
-    def is_abstract(self, is_abstract: bool) -> None:
+    def is_abstract(self, is_abstract: int) -> None:
         """Unimplemented: the COM write is accepted but never persists.
 
         Raises:
@@ -176,7 +179,7 @@ class IRPClass(IRPClassifier):
         """
         raise NotImplementedError("updateContainedDiagramsOnServer is not exposed in the Rhapsody COM automation type library.")
 
-    def add_link(self, from_part: IRPModelElement, to_part: IRPModelElement, assoc: IRPModelElement, from_port: IRPModelElement, to_port: IRPModelElement) -> IRPLink:
+    def add_link(self, from_part: IRPInstance, to_part: IRPInstance, assoc: IRPRelation, from_port: IRPPort, to_port: IRPPort) -> IRPLink:
         """Creates a link between two parts belonging to a class.
 
         In addition to the two parts, you must supply either the association the
@@ -208,7 +211,7 @@ class IRPClass(IRPClassifier):
 
         return cast(IRPLink, self.wrap(self.call_com(lambda: self._com.addLink(from_part._com, to_part._com, assoc._com, from_port._com, to_port._com))))
 
-    def add_link_to_part_via_port(self, to_part: IRPModelElement, part_port: IRPModelElement, class_port: IRPModelElement, assoc: IRPModelElement) -> IRPLink:
+    def add_link_to_part_via_port(self, to_part: IRPInstance, part_port: IRPInstance, class_port: IRPInstance, assoc: IRPRelation) -> IRPLink:
         """Creates a delegation connector between a class and one of its parts.
 
         You must supply either the association the link should represent, or the

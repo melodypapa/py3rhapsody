@@ -3,7 +3,6 @@
 import uuid
 
 import pytest
-from win32com.client import CastTo
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
@@ -840,6 +839,9 @@ class TestIRPPackageIntegration:
             spec = pkg.add_instance_specification(self._unique("InstSpec"), classifier)
             assert spec is not None
             assert spec.meta_class == "InstanceSpecification"
+            # Windows-only import: keeps macOS collect-only green (pywin32 never installs off-Windows).
+            from win32com.client import CastTo
+
             wrapped_spec = IRPInstanceSpecification(CastTo(spec._com, "IRPInstanceSpecification"))
             wrapped_spec.populate_slots()
             assert len(list(wrapped_spec.instance_slots)) >= 1
@@ -903,7 +905,8 @@ class TestIRPPackageIntegration:
     def test_re_calculate_events_base_id(self, test_project: IRPProject) -> None:
         pkg = self._pkg(test_project)
         try:
-            assert pkg.re_calculate_events_base_id() is None  # type: ignore[func-returns-value]
+            recalculated = pkg.re_calculate_events_base_id()
+            assert isinstance(recalculated, int)
         finally:
             pkg.delete_from_project()
 

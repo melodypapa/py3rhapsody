@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 
 if TYPE_CHECKING:
-    from rhapsody_cli.application import RhapsodyApplication
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPApplication
 
 
 class IRPInternalOEMPlugin(IRPModelElement):
@@ -202,7 +202,7 @@ class IRPInternalOEMPlugin(IRPModelElement):
         """
         self.call_com(lambda: self._com.RhpPluginOnIDEBuildDone(build_status))
 
-    def rhp_plugin_set_application(self, p_r_p_app: RhapsodyApplication) -> int:
+    def rhp_plugin_set_application(self, p_r_p_app: IRPApplication) -> int:
         """Set the IRPApplication of the plugin.
 
         Args:
