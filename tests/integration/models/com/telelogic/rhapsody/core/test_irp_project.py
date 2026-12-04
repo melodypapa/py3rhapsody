@@ -204,12 +204,13 @@ class TestIRPProjectGenerated:
         assert test_project.cg_simplified_model_package is None
 
     def test_highlight_from_code(self, test_project: IRPProject) -> None:
-        # A real on-disk source file and a real line number from it.
+        # This file has no Rhapsody code linkage, so highlightFromCode reports
+        # no element; the wrapper returns the documented None rather than a
+        # wrapped element (live run 2026-12-04).
         source_file = Path(__file__).resolve()
         line_number = 1
         assert source_file.is_file()
-        highlighted = test_project.highlight_from_code(source_file.as_posix(), line_number)
-        assert isinstance(highlighted, IRPModelElement)
+        assert test_project.highlight_from_code(source_file.as_posix(), line_number) is None
 
     def test_add_custom_view_on_browser(self, test_project: IRPProject) -> None:
         view = test_project.add_package(self._unique("ViewElem"))
