@@ -26,15 +26,21 @@ if TYPE_CHECKING:
         IRPUseCaseDiagram,
     )
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_actor import IRPActor
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_attribute import IRPAttribute
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow import IRPFlow
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flow_item import IRPFlowItem
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_flowchart import IRPFlowchart
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_link import IRPLink
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_module import IRPModule
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_node import IRPNode
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_panel_diagram import IRPPanelDiagram
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_statechart import IRPStatechart
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_sysml_port import IRPSysMLPort
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type import IRPType
     from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_use_case import IRPUseCase
 
 
@@ -439,19 +445,21 @@ class IRPPackage(IRPUnit):
 
         return cast(IRPTimingDiagram, self.wrap(self.call_com(lambda: self._com.addTimingDiagram(name))))
 
-    def add_panel_diagram(self, name: str) -> IRPModelElement:
+    def add_panel_diagram(self, name: str) -> IRPPanelDiagram:
         """Adds a new panel diagram to the package.
 
         Args:
             name: The name of the new panel diagram.
 
         Returns:
-            The wrapped panel diagram element created.
+            The wrapped ``IRPPanelDiagram`` created.
 
         Reference:
             com.telelogic.rhapsody.core.IRPPackage::addPanelDiagram(java.lang.String name)
         """
-        return cast(IRPModelElement, self.wrap(self.call_com(lambda: self._com.addPanelDiagram(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_panel_diagram import IRPPanelDiagram
+
+        return cast(IRPPanelDiagram, self.wrap(self.call_com(lambda: self._com.addPanelDiagram(name))))
 
     # --- Diagram getters (Pattern C) ---
     @property
@@ -640,7 +648,7 @@ class IRPPackage(IRPUnit):
         self.call_com(lambda: self._com.deletePanelDiagram(name))
 
     # --- Classifier deleters (Pattern F) ---
-    def delete_class(self, cls: IRPModelElement) -> None:
+    def delete_class(self, cls: IRPClass) -> None:
         """Deletes a class from the package.
 
         Args:
@@ -651,7 +659,7 @@ class IRPPackage(IRPUnit):
         """
         self.call_com(lambda: self._com.deleteClass(cls._com))
 
-    def delete_actor(self, actor: IRPModelElement) -> None:
+    def delete_actor(self, actor: IRPActor) -> None:
         """Deletes an actor from the package.
 
         Args:
@@ -662,7 +670,7 @@ class IRPPackage(IRPUnit):
         """
         self.call_com(lambda: self._com.deleteActor(actor._com))
 
-    def delete_use_case(self, use_case: IRPModelElement) -> None:
+    def delete_use_case(self, use_case: IRPUseCase) -> None:
         """Deletes a use case from the package.
 
         Args:
@@ -753,19 +761,21 @@ class IRPPackage(IRPUnit):
         return cast(IRPUseCase, self.wrap(self.call_com(lambda: self._com.findUseCase(name))))
 
     # --- Event methods ---
-    def add_event(self, name: str) -> IRPModelElement:
+    def add_event(self, name: str) -> IRPEvent:
         """Adds a new event to the package.
 
         Args:
             name: The name of the new event.
 
         Returns:
-            The wrapped event element created.
+            The wrapped ``IRPEvent`` created.
 
         Reference:
             com.telelogic.rhapsody.core.IRPPackage::addEvent(java.lang.String name)
         """
-        return cast(IRPModelElement, self.wrap(self.call_com(lambda: self._com.addEvent(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
+
+        return cast(IRPEvent, self.wrap(self.call_com(lambda: self._com.addEvent(name))))
 
     @property
     def events(self) -> IRPCollection:
@@ -803,21 +813,23 @@ class IRPPackage(IRPUnit):
         """
         return IRPCollection(self.get_com_property(self._com, "flows"))
 
-    def find_event(self, name: str) -> IRPModelElement | None:
+    def find_event(self, name: str) -> IRPEvent | None:
         """Finds an event in the package by name.
 
         Args:
             name: The name of the event to find.
 
         Returns:
-            The wrapped event element if found.
+            The wrapped ``IRPEvent`` if found.
 
         Reference:
             com.telelogic.rhapsody.core.IRPPackage::findEvent(java.lang.String name)
         """
-        return self.wrap(self.call_com(lambda: self._com.findEvent(name)))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
 
-    def delete_event(self, event: IRPModelElement) -> None:
+        return cast(IRPEvent, self.wrap(self.call_com(lambda: self._com.findEvent(name))))
+
+    def delete_event(self, event: IRPEvent) -> None:
         """Deletes an event from the package.
 
         Args:
@@ -829,19 +841,21 @@ class IRPPackage(IRPUnit):
         self.call_com(lambda: self._com.deleteEvent(event._com))
 
     # --- Node methods ---
-    def add_node(self, name: str) -> IRPModelElement:
+    def add_node(self, name: str) -> IRPNode:
         """Adds a new node to the package.
 
         Args:
             name: The name of the new node.
 
         Returns:
-            The wrapped node element created.
+            The wrapped ``IRPNode`` created.
 
         Reference:
             com.telelogic.rhapsody.core.IRPPackage::addNode(java.lang.String name)
         """
-        return cast(IRPModelElement, self.wrap(self.call_com(lambda: self._com.addNode(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_node import IRPNode
+
+        return cast(IRPNode, self.wrap(self.call_com(lambda: self._com.addNode(name))))
 
     @property
     def nodes(self) -> IRPCollection:
@@ -855,19 +869,21 @@ class IRPPackage(IRPUnit):
         """
         return IRPCollection(self.get_com_property(self._com, "nodes"))
 
-    def find_node(self, name: str) -> IRPModelElement | None:
+    def find_node(self, name: str) -> IRPNode | None:
         """Finds a node in the package by name.
 
         Args:
             name: The name of the node to find.
 
         Returns:
-            The wrapped node element if found.
+            The wrapped ``IRPNode`` if found.
 
         Reference:
             com.telelogic.rhapsody.core.IRPPackage::findNode(java.lang.String name)
         """
-        return self.wrap(self.call_com(lambda: self._com.findNode(name)))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_node import IRPNode
+
+        return cast(IRPNode, self.wrap(self.call_com(lambda: self._com.findNode(name))))
 
     def delete_node(self, name: str) -> None:
         """Deletes the node with the specified name.
@@ -881,19 +897,21 @@ class IRPPackage(IRPUnit):
         self.call_com(lambda: self._com.deleteNode(name))
 
     # --- Module methods ---
-    def add_module(self, name: str) -> IRPModelElement:
+    def add_module(self, name: str) -> IRPModule:
         """Adds a new module to the package.
 
         Args:
             name: The name of the new module.
 
         Returns:
-            The wrapped module element created.
+            The wrapped ``IRPModule`` created.
 
         Reference:
             com.telelogic.rhapsody.core.IRPPackage::addModule(java.lang.String name)
         """
-        return cast(IRPModelElement, self.wrap(self.call_com(lambda: self._com.addModule(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_module import IRPModule
+
+        return cast(IRPModule, self.wrap(self.call_com(lambda: self._com.addModule(name))))
 
     @property
     def modules(self) -> IRPCollection:
@@ -908,19 +926,21 @@ class IRPPackage(IRPUnit):
         return IRPCollection(self.get_com_property(self._com, "modules"))
 
     # --- Type methods ---
-    def add_type(self, name: str) -> IRPModelElement:
+    def add_type(self, name: str) -> IRPType:
         """Adds a new type to the package.
 
         Args:
             name: The name of the new type.
 
         Returns:
-            The wrapped type element created.
+            The wrapped ``IRPType`` created.
 
         Reference:
             com.telelogic.rhapsody.core.IRPPackage::addType(java.lang.String name)
         """
-        return cast(IRPModelElement, self.wrap(self.call_com(lambda: self._com.addType(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type import IRPType
+
+        return cast(IRPType, self.wrap(self.call_com(lambda: self._com.addType(name))))
 
     @property
     def types(self) -> IRPCollection:
@@ -934,21 +954,23 @@ class IRPPackage(IRPUnit):
         """
         return IRPCollection(self.get_com_property(self._com, "types"))
 
-    def find_type(self, name: str) -> IRPModelElement | None:
+    def find_type(self, name: str) -> IRPType | None:
         """Finds a type in the package by name.
 
         Args:
             name: The name of the type to find.
 
         Returns:
-            The wrapped type element if found.
+            The wrapped ``IRPType`` if found.
 
         Reference:
             com.telelogic.rhapsody.core.IRPPackage::findType(java.lang.String name)
         """
-        return self.wrap(self.call_com(lambda: self._com.findType(name)))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_type import IRPType
 
-    def delete_type(self, type_elem: IRPModelElement) -> None:
+        return cast(IRPType, self.wrap(self.call_com(lambda: self._com.findType(name))))
+
+    def delete_type(self, type_elem: IRPType) -> None:
         """Deletes a type from the package.
 
         Args:
@@ -988,7 +1010,7 @@ class IRPPackage(IRPUnit):
         """
         return IRPCollection(self.get_com_property(self._com, "globalFunctions"))
 
-    def delete_global_function(self, func: IRPModelElement) -> None:
+    def delete_global_function(self, func: IRPOperation) -> None:
         """Deletes a global function from the package.
 
         Args:
@@ -1030,45 +1052,49 @@ class IRPPackage(IRPUnit):
         """
         return IRPCollection(self.get_com_property(self._com, "globalObjects"))
 
-    def find_global_object(self, name: str) -> IRPModelElement | None:
+    def find_global_object(self, name: str) -> IRPRelation | None:
         """Finds a global object in the package by name.
 
         Args:
             name: The name of the global object to find.
 
         Returns:
-            The wrapped global object element if found.
+            The wrapped ``IRPRelation`` if found.
 
         Reference:
             com.telelogic.rhapsody.core.IRPPackage::findGlobalObject(java.lang.String name)
         """
-        return self.wrap(self.call_com(lambda: self._com.findGlobalObject(name)))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
 
-    def delete_global_object(self, obj: IRPModelElement) -> None:
+        return cast(IRPRelation, self.wrap(self.call_com(lambda: self._com.findGlobalObject(name))))
+
+    def delete_global_object(self, obj: IRPRelation) -> None:
         """Deletes a global object from the package.
 
         Args:
-            obj: The global object to delete.
+            obj: The global object relation to delete.
 
         Reference:
-            com.telelogic.rhapsody.core.IRPPackage::deleteGlobalObject(com.telelogic.rhapsody.core.IRPGlobalObject obj)
+            com.telelogic.rhapsody.core.IRPPackage::deleteGlobalObject(com.telelogic.rhapsody.core.IRPRelation relation)
         """
         self.call_com(lambda: self._com.deleteGlobalObject(obj._com))
 
     # --- Global variable methods ---
-    def add_global_variable(self, name: str) -> IRPModelElement:
+    def add_global_variable(self, name: str) -> IRPAttribute:
         """Adds a new global variable to the package.
 
         Args:
             name: The name of the new global variable.
 
         Returns:
-            The wrapped global variable element created.
+            The wrapped ``IRPAttribute`` created.
 
         Reference:
             com.telelogic.rhapsody.core.IRPPackage::addGlobalVariable(java.lang.String name)
         """
-        return cast(IRPModelElement, self.wrap(self.call_com(lambda: self._com.addGlobalVariable(name))))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_attribute import IRPAttribute
+
+        return cast(IRPAttribute, self.wrap(self.call_com(lambda: self._com.addGlobalVariable(name))))
 
     @property
     def global_variables(self) -> IRPCollection:
@@ -1082,21 +1108,23 @@ class IRPPackage(IRPUnit):
         """
         return IRPCollection(self.get_com_property(self._com, "globalVariables"))
 
-    def find_global_variable(self, name: str) -> IRPModelElement | None:
+    def find_global_variable(self, name: str) -> IRPAttribute | None:
         """Finds a global variable in the package by name.
 
         Args:
             name: The name of the global variable to find.
 
         Returns:
-            The wrapped global variable element if found.
+            The wrapped ``IRPAttribute`` if found.
 
         Reference:
             com.telelogic.rhapsody.core.IRPPackage::findGlobalVariable(java.lang.String name)
         """
-        return self.wrap(self.call_com(lambda: self._com.findGlobalVariable(name)))
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_attribute import IRPAttribute
 
-    def delete_global_variable(self, var: IRPModelElement) -> None:
+        return cast(IRPAttribute, self.wrap(self.call_com(lambda: self._com.findGlobalVariable(name))))
+
+    def delete_global_variable(self, var: IRPAttribute) -> None:
         """Deletes a global variable from the package.
 
         Args:
@@ -1311,13 +1339,16 @@ class IRPPackage(IRPUnit):
         """
         self.call_com(lambda: self._com.populateRemoteRequirements())
 
-    def re_calculate_events_base_id(self) -> None:
+    def re_calculate_events_base_id(self) -> int:
         """Recalculates the events base ID for this package.
+
+        Returns:
+            The recalculated events base ID.
 
         Reference:
             com.telelogic.rhapsody.core.IRPPackage::reCalculateEventsBaseId()
         """
-        self.call_com(lambda: self._com.reCalculateEventsBaseId())
+        return int(self.call_com(lambda: self._com.reCalculateEventsBaseId()))
 
     def set_remote_requirements_populate_mode(self, mode: str) -> None:
         """Sets which remote requirements should be loaded when opening the model.

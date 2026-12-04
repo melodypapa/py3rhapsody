@@ -207,7 +207,8 @@ class TestIRPProjectGenerated:
         source_file = Path(__file__).resolve()
         line_number = 1
         assert source_file.is_file()
-        assert test_project.highlight_from_code(source_file.as_posix(), line_number) is None  # type: ignore[func-returns-value]
+        highlighted = test_project.highlight_from_code(source_file.as_posix(), line_number)
+        assert isinstance(highlighted, IRPModelElement)
 
     def test_add_custom_view_on_browser(self, test_project: IRPProject) -> None:
         view = test_project.add_package(self._unique("ViewElem"))

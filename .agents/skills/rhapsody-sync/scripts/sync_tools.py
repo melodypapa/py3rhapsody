@@ -1,6 +1,7 @@
 """Shared helpers for validating and verifying one Rhapsody API sync."""
 
 import ast
+import html
 import json
 import re
 import sys
@@ -315,6 +316,413 @@ def verify_wrapper_bindings(root: Path, interface_name: str, wrapper_source: str
         if not isinstance(candidate.value.value, ast.Name) or candidate.value.value.id != "self":
             continue
         issues.append(f"{interface_name} accesses self._com.{candidate.attr} directly at line {candidate.lineno}; use call_com or the property helpers (SKILL section 3)")
+    return issues
+
+
+# --- Wrapper type-annotation verification (SKILL §3/§8) ----------------------
+
+_JAVADOC_ANCHOR_PATTERN = re.compile(r'NAME="([^"]*?\([^"]*?\))"')
+_JAVADOC_PRE_PATTERN = re.compile(r"<PRE>(.*?)</PRE>", re.DOTALL)
+_JAVADOC_SIGNATURE_PATTERN = re.compile(r"^(.*?)(\w+)\((.*)\)$", re.DOTALL)
+_NUMERIC_VARIANTS = {"int", "bool", "float"}
+
+
+def _annotation_text(node: ast.expr) -> str:
+    """Render an annotation without ``ast.unparse`` (unavailable on Python 3.8)."""
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Attribute):
+        return f"{_annotation_text(node.value)}.{node.attr}"
+    if isinstance(node, ast.Subscript):
+        slice_node = node.slice
+        index_type = getattr(ast, "Index", None)
+        if index_type is not None and isinstance(slice_node, index_type):
+            index_value = getattr(slice_node, "value", None)
+            if isinstance(index_value, ast.expr):
+                slice_node = index_value
+        if isinstance(slice_node, ast.Tuple):
+            inner = ", ".join(_annotation_text(item) for item in slice_node.elts)
+        else:
+            inner = _annotation_text(slice_node)
+        return f"{_annotation_text(node.value)}[{inner}]"
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitOr):
+        return f"{_annotation_text(node.left)} | {_annotation_text(node.right)}"
+    if isinstance(node, ast.Constant):
+        return repr(node.value)
+    return "object"
+
+
+def _property_accessor_kind(function: ast.FunctionDef) -> Optional[str]:
+    """Return ``'getter'`` or ``'setter'`` when the function decorates a property accessor."""
+    for decorator in function.decorator_list:
+        if isinstance(decorator, ast.Name) and decorator.id in _PROPERTY_DECORATORS:
+            return "getter"
+        if isinstance(decorator, ast.Attribute) and decorator.attr in _PROPERTY_ACCESSOR_DECORATORS:
+            return str(decorator.attr)
+    return None
+
+
+def _java_doc_signatures(java_doc: Path) -> Dict[str, List[Tuple[str, List[str]]]]:
+    """Parse JavaDoc method detail blocks into ``{member: [(return type, [param types]), ...]}``.
+
+    Each method detail section carries the full Java signature in a ``<PRE>``
+    block, e.g. ``IRPClass addClass(java.lang.String name)`` — the return type
+    precedes the member name and the parameter types are the first token of
+    each comma-separated parameter. The anchor ``NAME`` is only a marker; the
+    parsed signature line supplies the member name. Overloads accumulate, so
+    a wrapper annotation may conform to any declared signature.
+    """
+    text = java_doc.read_text(encoding="utf-8", errors="replace")
+    signatures: Dict[str, List[Tuple[str, List[str]]]] = {}
+    for anchor in _JAVADOC_ANCHOR_PATTERN.finditer(text):
+        pre = _JAVADOC_PRE_PATTERN.search(text, anchor.end(), anchor.end() + 3000)
+        if pre is None:
+            continue
+        plain = html.unescape(re.sub(r"<[^>]+>", "", pre.group(1)))
+        plain = " ".join(plain.split()).replace("( ", "(")
+        match = _JAVADOC_SIGNATURE_PATTERN.match(plain)
+        if match is None:
+            continue
+        return_type = match.group(1).strip()
+        member_name = match.group(2)
+        params_text = match.group(3).strip()
+        param_types = [part.strip().split(" ")[0] for part in params_text.split(",")] if params_text else []
+        signatures.setdefault(member_name, []).append((return_type, param_types))
+    return signatures
+
+
+def _java_type_to_python(java_type: str) -> Optional[str]:
+    """Map a JavaDoc-declared Java type to the expected Python annotation.
+
+    ``None`` means no opinion: the Java type has no single Python equivalent
+    (arrays, ``java.lang.Object``), so neither conformance check judges it.
+    """
+    java_type = java_type.strip()
+    if not java_type or "[" in java_type:
+        return None
+    if java_type == "void":
+        return "None"
+    if java_type in ("java.lang.String", "String"):
+        return "str"
+    if java_type in ("int", "long", "java.lang.Integer", "java.lang.Long"):
+        return "int"
+    if java_type == "boolean":
+        return "bool"
+    if java_type in ("double", "float"):
+        return "float"
+    if java_type in ("java.util.Enumeration", "Enumeration"):
+        return "IRPCollection"
+    base = java_type.rsplit(".", maxsplit=1)[-1]
+    if base.startswith("IRP"):
+        return base
+    return None
+
+
+def _normalized_annotation(annotation: ast.expr) -> str:
+    """Return the base annotation name: Optional/None-union stripped, quotes and module paths dropped."""
+    base = _annotation_text(annotation).replace(" ", "").strip('"').strip("'")
+    lowered = base.lower()
+    if lowered.startswith("optional[") and base.endswith("]"):
+        base = base[len("optional[") : -1]
+    elif lowered.startswith("union[") and base.endswith("]"):
+        parts = [item for item in base[len("union[") : -1].split(",") if item.lower() not in ("none", "nonetype")]
+        base = parts[0] if len(parts) == 1 else ",".join(parts)
+    if "|" in base:
+        parts = [item for item in base.split("|") if item.lower() not in ("none", "nonetype")]
+        base = parts[0] if len(parts) == 1 else "|".join(parts)
+    return base.split(".")[-1]
+
+
+def _python_type_vocabulary(base: str) -> str:
+    """Map a Python annotation to the coarse pywin32 parameter vocabulary (str/int/bool/float/com/object)."""
+    lowered = base.lower()
+    if lowered in ("str", "string"):
+        return "str"
+    if lowered in ("int", "long"):
+        return "int"
+    if lowered == "bool":
+        return "bool"
+    if lowered in ("float", "double"):
+        return "float"
+    if lowered.startswith("irp") or lowered.startswith("rp"):
+        return "com"
+    return "object"
+
+
+def _wrapper_base_index(root: Path) -> Dict[str, List[str]]:
+    """Index every project class by name to its direct base class names (src/rhapsody_cli tree)."""
+    index: Dict[str, List[str]] = {}
+    source_root = root / "src" / "rhapsody_cli"
+    if not source_root.is_dir():
+        return index
+    for path in sorted(source_root.rglob("*.py")):
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+        except (OSError, SyntaxError, UnicodeDecodeError):
+            continue
+        for class_node in (node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)):
+            bases = [name for name in (_base_class_name(base) for base in class_node.bases) if name]
+            index.setdefault(class_node.name, []).extend(bases)
+    return index
+
+
+def _is_covariant_refinement(base_index: Dict[str, List[str]], candidate: str, expected: str, seen: Optional[Set[str]] = None) -> bool:
+    """Return whether ``candidate`` names a project class whose base chain contains ``expected``."""
+    if candidate == expected:
+        return True
+    seen = seen or set()
+    if candidate in seen:
+        return False
+    seen.add(candidate)
+    for base in base_index.get(candidate, []):
+        if _is_covariant_refinement(base_index, base, expected, seen):
+            return True
+    return False
+
+
+_BINDING_CALL_ATTRS = {"call_com", "get_com_property", "set_com_property"}
+_CONVERSION_FUNCTIONS = {"bool": "bool", "int": "int", "str": "str", "float": "float"}
+
+
+def _return_conversion(function: ast.FunctionDef) -> Optional[str]:
+    """Return the primitive type the body converts the COM result to, if it does.
+
+    A ``return bool(self.get_com_property(...))`` statement defines the
+    Python-facing contract regardless of the JavaDoc-declared Java return
+    type; the annotation must then match the converted type.
+    """
+    for node in ast.walk(function):
+        if not isinstance(node, ast.Return) or not isinstance(node.value, ast.Call):
+            continue
+        if not isinstance(node.value.func, ast.Name) or node.value.func.id not in _CONVERSION_FUNCTIONS:
+            continue
+        for candidate in ast.walk(node.value):
+            if isinstance(candidate, ast.Call) and isinstance(candidate.func, ast.Attribute) and candidate.func.attr in _BINDING_CALL_ATTRS:
+                return _CONVERSION_FUNCTIONS[node.value.func.id]
+    return None
+
+
+def _param_conversions(function: ast.FunctionDef) -> Dict[str, str]:
+    """Return parameters the body immediately converts at the COM boundary.
+
+    Recognised shapes: ``1 if param else 0`` and ``int(param)`` passed to a
+    binding call, either directly (``set_com_property(..., 1 if param else 0)``)
+    or inside a ``call_com(lambda: self._com.Name(...))`` body. The annotation
+    then describes what callers pass (e.g. ``bool``) while the COM boundary
+    receives the integer.
+    """
+    conversions: Dict[str, str] = {}
+    for node in ast.walk(function):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in _BINDING_CALL_ATTRS:
+            for argument in node.args:
+                for candidate in ast.walk(argument):
+                    if isinstance(candidate, ast.IfExp) and isinstance(candidate.body, ast.Constant) and isinstance(candidate.orelse, ast.Constant):
+                        for name_node in ast.walk(candidate.test):
+                            if isinstance(name_node, ast.Name):
+                                conversions[name_node.id] = "bool"
+                    if isinstance(candidate, ast.Call) and isinstance(candidate.func, ast.Name) and candidate.func.id in _CONVERSION_FUNCTIONS:
+                        if candidate.args and isinstance(candidate.args[0], ast.Name):
+                            conversions[candidate.args[0].id] = _CONVERSION_FUNCTIONS[candidate.func.id]
+    return conversions
+
+
+def _annotation_waivers(root: Path, interface_name: str) -> Set[Tuple[str, str]]:
+    """Load ``(member, code)`` waiver pairs from the annotation-waivers ledger.
+
+    The ledger lives at ``docs/reports/sync-todo/annotation-waivers.md`` with
+    one ``## <INTERFACE>`` section per wrapper and rows of
+    ``| Member | Code | Evidence |``. A waiver is a reviewed, documented
+    deviation (evidence text required); a missing ledger means no waivers.
+    """
+    ledger_path = root / "docs" / "reports" / "sync-todo" / "annotation-waivers.md"
+    if not ledger_path.is_file():
+        return set()
+    try:
+        text = ledger_path.read_text(encoding="utf-8")
+    except OSError:
+        return set()
+    section: Optional[List[str]] = None
+    waivers: Set[Tuple[str, str]] = set()
+    for line in text.splitlines():
+        if line.startswith("## "):
+            section = [line[3:].strip()] if line[3:].strip() == interface_name else None
+            continue
+        if section is None or not line.strip().startswith("|"):
+            continue
+        row = _split_table_row(line)
+        if row is None or len(row) < 2 or row[0] in ("Member", "---", "—"):
+            continue
+        waivers.add((row[0].strip("` "), row[1].strip("` ")))
+    return waivers
+
+
+def verify_wrapper_annotations(root: Path, interface_name: str, wrapper_source: str) -> List[str]:
+    """Check wrapper type annotations against JavaDoc signatures and pywin32 COM types.
+
+    Every own public member (method or property accessor) must carry a return
+    annotation and fully annotated parameters (``MISSING_ANNOTATION``). When
+    the JavaDoc page declares the member's signature, the return annotation
+    and parameter annotations must conform to the Java types
+    (``RETURN_TYPE_MISMATCH``, ``PARAMETER_TYPE_MISMATCH``); a stub or
+    JavaDoc-only member whose arity disagrees with JavaDoc fails as
+    ``PARAMETER_COUNT_MISMATCH`` — for catalog-bound members the pywin32
+    signature is authoritative for the call shape, so the JavaDoc count check
+    is skipped there. When the pywin32 catalog carries a signature entry, each
+    parameter annotation must agree with the recorded COM parameter type,
+    numeric/bool variants being mutually convertible
+    (``COM_PARAMETER_TYPE_MISMATCH``). ``NotImplementedError`` stubs are
+    checked like any member — the stub must preserve the Java method
+    signature. Members without JavaDoc or catalog evidence (COM-only
+    extensions) are presence-checked only. A property getter resolves its
+    JavaDoc evidence from the ``getX()`` or bare-name accessor, a property
+    setter from ``setX()``.
+    """
+    issues: List[str] = []
+    lowered_signatures: Dict[str, dict] = {}
+    catalog_path = root / "docs" / "reports" / "pywin32_authority.json"
+    if catalog_path.is_file():
+        try:
+            authority_data = json.loads(catalog_path.read_text(encoding="utf-8"))
+            lowered_signatures = {str(name).lower(): sig for name, sig in authority_data.get("signatures", {}).get(interface_name, {}).items()}
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            lowered_signatures = {}
+    java_signatures: Dict[str, List[Tuple[str, List[str]]]] = {}
+    try:
+        _simple_name, _java_package, java_doc_path = find_java_doc(root, interface_name)
+        java_signatures = _java_doc_signatures(java_doc_path)
+    except (FileNotFoundError, ValueError, OSError):
+        java_signatures = {}
+    java_by_lower = {name.lower(): signature for name, signature in java_signatures.items()}
+    base_index = _wrapper_base_index(root)
+    waivers = _annotation_waivers(root, interface_name)
+
+    def java_signatures_for(com_name: str) -> List[Tuple[str, List[str]]]:
+        found = java_signatures.get(com_name) or java_by_lower.get(com_name.lower())
+        return found or []
+
+    def waived(member: str, code: str) -> bool:
+        return (member, code) in waivers
+
+    tree = ast.parse(wrapper_source)
+    for class_node in (node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)):
+        for function in class_node.body:
+            if not isinstance(function, (ast.FunctionDef, ast.AsyncFunctionDef)) or function.name.startswith("_"):
+                continue
+            accessor = _property_accessor_kind(function)
+            params = list(function.args.args[1:])
+            bindings = _collect_bindings(function)
+            com_name = bindings[0][0] if bindings else None
+            shape = bindings[0][1] if bindings else None
+            signature_entry = lowered_signatures.get(com_name.lower()) if com_name else None
+            return_conversion = _return_conversion(function)
+            param_conversion = _param_conversions(function)
+
+            java_sigs: List[Tuple[str, List[str]]] = []
+            if com_name is not None:
+                if accessor == "setter":
+                    # A setter's JavaDoc evidence is its setX() accessor; the
+                    # bare property name resolves to the getter's signature.
+                    camel = com_name[:1].upper() + com_name[1:]
+                    java_sigs = java_signatures_for(f"set{camel}")
+                else:
+                    java_sigs = java_signatures_for(com_name)
+                    if not java_sigs and shape == "property":
+                        camel = com_name[:1].upper() + com_name[1:]
+                        java_sigs = java_signatures_for(f"get{camel}")
+            elif any(_raises_not_implemented(candidate) for candidate in ast.walk(function)):
+                reference = _COM_REFERENCE_PATTERN.search(ast.get_docstring(function) or "")
+                if reference is not None:
+                    java_sigs = java_signatures_for(reference.group(1))
+
+            missing: List[str] = []
+            if function.returns is None:
+                missing.append("return")
+            for argument in params:
+                if argument.annotation is None:
+                    missing.append(f"parameter '{argument.arg}'")
+            if missing:
+                issues.append(f"{interface_name} member '{function.name}' has no annotation for {', '.join(missing)} (MISSING_ANNOTATION)")
+
+            if return_conversion is not None and function.returns is not None:
+                actual_return = _normalized_annotation(function.returns)
+                if actual_return != return_conversion:
+                    issues.append(
+                        f"{interface_name} member '{function.name}' declares return '{actual_return}' but its body converts the COM result to '{return_conversion}' (RETURN_TYPE_MISMATCH)"
+                    )
+            elif java_sigs and not waived(function.name, "RETURN_TYPE_MISMATCH") and function.returns is not None:
+                actual_return = _normalized_annotation(function.returns)
+                expected_candidates = [_java_type_to_python(java_return) for java_return, _java_params in java_sigs]
+                available = [expected for expected in expected_candidates if expected is not None]
+                conforms = any(
+                    actual_return == expected or _is_covariant_refinement(base_index, actual_return, expected) for expected in available
+                )
+                if available and not conforms:
+                    issues.append(
+                        f"{interface_name} member '{function.name}' declares return '{actual_return}' but JavaDoc requires '{available[0]}' (RETURN_TYPE_MISMATCH)"
+                    )
+
+            if java_sigs and not waived(function.name, "PARAMETER_COUNT_MISMATCH"):
+                if signature_entry is None and not any(len(params) == len(java_params) for _rt, java_params in java_sigs):
+                    issues.append(
+                        f"{interface_name} member '{function.name}' takes {len(params)} parameter(s) but JavaDoc declares {len(java_sigs[0][1])} (PARAMETER_COUNT_MISMATCH)"
+                    )
+            if java_sigs and not waived(function.name, "PARAMETER_TYPE_MISMATCH"):
+                catalog_types = [str(item) for item in signature_entry.get("types", [])] if isinstance(signature_entry, dict) else []
+                candidate_issues: List[List[str]] = []
+                for _java_return, java_params in java_sigs:
+                    candidate: List[str] = []
+                    for index in range(min(len(params), len(java_params))):
+                        argument = params[index]
+                        if argument.annotation is None:
+                            continue
+                        actual_param = _normalized_annotation(argument.annotation)
+                        conversion = param_conversion.get(argument.arg)
+                        if conversion is not None:
+                            # The body converts this parameter at the COM
+                            # boundary; the annotation describes what callers
+                            # pass.
+                            if actual_param != conversion:
+                                candidate.append(
+                                    f"{interface_name} member '{function.name}' declares parameter '{argument.arg}' as '{actual_param}' but its body converts it to '{conversion}' (PARAMETER_TYPE_MISMATCH)"
+                                )
+                            continue
+                        expected_param = _java_type_to_python(java_params[index])
+                        if expected_param is None:
+                            continue
+                        catalog_vocab = catalog_types[index] if index < len(catalog_types) else None
+                        if catalog_vocab == "object":
+                            # A VT_BYREF slot recorded as ``object`` is outside
+                            # the JavaDoc type system; the wrapper passes
+                            # through what pywin32 expects and the JavaDoc type
+                            # cannot bind it.
+                            continue
+                        if catalog_vocab in _NUMERIC_VARIANTS | {"str"} and expected_param not in ("str", "int", "bool", "float", "None"):
+                            # pywin32/COM is authoritative for the call shape:
+                            # the COM member really receives a primitive here,
+                            # so the JavaDoc's object-typed parameter does not
+                            # bind the Python-facing annotation.
+                            continue
+                        if actual_param != expected_param:
+                            kind = "setter parameter" if accessor == "setter" else "parameter"
+                            candidate.append(
+                                f"{interface_name} member '{function.name}' declares {kind} '{argument.arg}' as '{actual_param}' but JavaDoc requires '{expected_param}' (PARAMETER_TYPE_MISMATCH)"
+                            )
+                    candidate_issues.append(candidate)
+                issues.extend(min(candidate_issues, key=len))
+
+            if signature_entry is not None and com_name is not None and not waived(function.name, "COM_PARAMETER_TYPE_MISMATCH"):
+                expected_types = [str(item) for item in signature_entry.get("types", [])]
+                for index in range(min(len(params), len(expected_types))):
+                    argument = params[index]
+                    if argument.annotation is None:
+                        continue
+                    actual_param = _normalized_annotation(argument.annotation)
+                    actual_vocab = _python_type_vocabulary(actual_param)
+                    expected_vocab = expected_types[index]
+                    if expected_vocab != actual_vocab and (expected_vocab not in _NUMERIC_VARIANTS or actual_vocab not in _NUMERIC_VARIANTS):
+                        issues.append(
+                            f"{interface_name} member '{function.name}' declares parameter '{argument.arg}' as '{actual_param}' but the pywin32 signature for '{com_name}' records type '{expected_vocab}' (COM_PARAMETER_TYPE_MISMATCH)"
+                        )
     return issues
 
 
@@ -1320,6 +1728,9 @@ def verify_sync_artifacts(root: Path, interface_name: str, report_path: Path, st
         # Step 3/4 enforcement: every wrapper COM binding must exist in the
         # pywin32 catalog with the correct method/property shape.
         issues.extend(verify_wrapper_bindings(root, simple_name, absolute_wrapper.read_text(encoding="utf-8")))
+        # Step 3/8 enforcement: wrapper type annotations must conform to the
+        # JavaDoc signatures and the pywin32 COM parameter types.
+        issues.extend(verify_wrapper_annotations(root, simple_name, absolute_wrapper.read_text(encoding="utf-8")))
     wrapper_source = absolute_wrapper.read_text(encoding="utf-8") if absolute_wrapper.is_file() else ""
 
     class_stem = absolute_wrapper.stem

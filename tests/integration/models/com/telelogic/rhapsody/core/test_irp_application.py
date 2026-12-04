@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 import uuid
 from pathlib import Path
-from typing import Iterator
+from typing import Iterator, cast
 
 import pytest
 
@@ -30,6 +30,7 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPA
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_progress_bar import IRPProgressBar
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import IRPUnit
 from tests.integration.conftest import TEST_PROJECT_DIR, TEST_PROJECT_NAME, reopen_project
@@ -378,7 +379,7 @@ class TestIRPApplicationIntegration:
         progress = live_fixtures["class"]
         assert isinstance(progress, IRPModelElement)
         with pytest.raises(NotImplementedError):
-            rhapsody_app.remove_progress_bar(progress)
+            rhapsody_app.remove_progress_bar(cast(IRPProgressBar, progress))
 
     def test_rename_window_layout_is_documented_unavailable(self, rhapsody_app: IRPApplication) -> None:
         with pytest.raises(NotImplementedError):

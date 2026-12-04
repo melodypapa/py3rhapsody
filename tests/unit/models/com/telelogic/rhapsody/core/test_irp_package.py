@@ -5,6 +5,7 @@ from typing import cast
 import pytest
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPFlow, IRPFlowchart, IRPFlowItem, IRPSysMLPort, IRPUnit
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_class import IRPClass
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration_diagram import IRPCollaborationDiagram
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
@@ -249,7 +250,7 @@ def test_package_delete_class_delegates_to_com() -> None:
     package = IRPPackage(fake)
     cls_fake = make_fake_element("Class", properties={"name": "ToDelete"})
 
-    package.delete_class(IRPUnit(cls_fake))
+    package.delete_class(cast(IRPClass, IRPUnit(cls_fake)))
 
     fake.deleteClass.assert_called_once_with(cls_fake)
 
@@ -1159,8 +1160,9 @@ def test_generated_populate_remote_requirements() -> None:
 
 def test_generated_re_calculate_events_base_id() -> None:
     fake = make_fake_element("Package")
-    fake.reCalculateEventsBaseId.return_value = None
-    IRPPackage(fake).re_calculate_events_base_id()
+    fake.reCalculateEventsBaseId.return_value = 7
+    assert IRPPackage(fake).re_calculate_events_base_id() == 7
+    fake.reCalculateEventsBaseId.assert_called_once_with()
 
 
 def test_generated_set_remote_requirements_populate_mode() -> None:

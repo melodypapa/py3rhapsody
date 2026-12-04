@@ -10,7 +10,6 @@ import pytest
 from rhapsody_cli import RhapsodyApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPClass, IRPStatechart
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
-from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_edge import IRPGraphEdge
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_element import IRPGraphElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_graph_node import IRPGraphNode
@@ -194,7 +193,7 @@ class TestIRPStatechartIntegration:
         package, classifier, statechart = self._create_statechart(test_project, "FindTrigger")
         try:
             event_reception = classifier.add_event_reception(self._unique("TriggerReception"))
-            event = cast(IRPEvent, package.add_event(self._unique("TriggerEvent")))
+            event = package.add_event(self._unique("TriggerEvent"))
             event_reception.set_event(event)
             root_state = statechart.root_state
             assert root_state is not None
@@ -208,7 +207,7 @@ class TestIRPStatechartIntegration:
         package, classifier, statechart = self._create_statechart(test_project, "AllTriggers")
         try:
             event_reception = classifier.add_event_reception(self._unique("TriggerReception"))
-            event = cast(IRPEvent, package.add_event(self._unique("TriggerEvent")))
+            event = package.add_event(self._unique("TriggerEvent"))
             event_reception.set_event(event)
             root_state = statechart.root_state
             assert root_state is not None

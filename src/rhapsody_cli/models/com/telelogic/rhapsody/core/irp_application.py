@@ -9,7 +9,7 @@ wrapper — COM members belong here, orchestration belongs there.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collection import IRPCollection
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
@@ -19,15 +19,23 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_unit import IRPUnit
 if TYPE_CHECKING:
     from rhapsody_cli.exceptions import RhapsodyRuntimeException  # noqa: F401
     from rhapsody_cli.models.com.telelogic.rhapsody.core import (
+        IRPCodeGenerator,
         IRPCodeGenSimplifiersRegistry,
         IRPDiagram,
         IRPDiagSynthAPI,
         IRPExternalCheckRegistry,
+        IRPExternalCodeGeneratorInvoker,
         IRPExternalIDERegistry,
         IRPExternalRoundtripInvoker,
+        IRPIntegrator,
+        IRPJavaPlugins,
         IRPowPaneMgr,
+        IRPProfile,
+        IRPProgressBar,
+        IRPRoundTrip,
         IRPSearchManager,
         IRPSelection,
+        IRPSequenceDiagram,
     )
 
 
@@ -848,7 +856,7 @@ class IRPApplication(IRPModelElement):
         """
         self.call_com(lambda: self._com.closeAllAnimatedSequenceDiagrams(with_save))
 
-    def compare_sequence_diagram(self, left_diagram: IRPModelElement, right_diagram: IRPModelElement) -> None:
+    def compare_sequence_diagram(self, left_diagram: IRPSequenceDiagram, right_diagram: IRPSequenceDiagram) -> None:
         """Compares the two sequence diagrams specified as parameters
 
         Args:
@@ -953,7 +961,7 @@ class IRPApplication(IRPModelElement):
         """
         return int(self.call_com(lambda: self._com.createAndInsertProject(project_location, project_name)))
 
-    def create_domain_from_profile(self, profile_arg: IRPModelElement, server_url: str) -> None:
+    def create_domain_from_profile(self, profile_arg: IRPProfile, server_url: str) -> None:
         """Deprecated. Support for Design Manager was removed from Rhapsody in release 8.4
 
         Args:
@@ -987,14 +995,14 @@ class IRPApplication(IRPModelElement):
         """
         raise NotImplementedError("createEmbeddedWebViewWindow is not exposed by the registered pywin32 interface.")
 
-    def create_progress_bar(self, name: str) -> object:
+    def create_progress_bar(self, name: str) -> IRPProgressBar:
         """Creates a new progress bar with the specified name
 
         Args:
             name: See JavaDoc for name.
 
         Returns:
-            object: See JavaDoc.
+            IRPProgressBar: See JavaDoc.
 
         Raises:
             NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
@@ -1767,7 +1775,7 @@ class IRPApplication(IRPModelElement):
         """
         return int(self.call_com(lambda: self._com.isRhapsodyFileType(extension)))
 
-    def is_valid_web_view(self, n_handle: object) -> int:
+    def is_valid_web_view(self, n_handle: int) -> int:
         """Checks weather provided Handle of WebView Window is valid or not
 
         Args:
@@ -2053,7 +2061,7 @@ class IRPApplication(IRPModelElement):
         """
         self.call_com(lambda: self._com.openAdvancedSearchAndReplaceDialog())
 
-    def open_diagram_view(self, diagram: IRPModelElement) -> object:
+    def open_diagram_view(self, diagram: IRPDiagram) -> object:
         """method OpenDiagramView
 
         Args:
@@ -2188,14 +2196,14 @@ class IRPApplication(IRPModelElement):
         """
         return str(self.call_com(lambda: self._com.getOutputWindowText()))
 
-    def get_progress_bar(self, s_id: str) -> object:
+    def get_progress_bar(self, s_id: str) -> IRPProgressBar:
         """Retrieves a progress bar by its unique identifier
 
         Args:
             s_id: See JavaDoc for sID.
 
         Returns:
-            object: See JavaDoc.
+            IRPProgressBar: See JavaDoc.
 
         Raises:
             NotImplementedError: The registered pywin32 interface does not expose this JavaDoc method.
@@ -2329,7 +2337,7 @@ class IRPApplication(IRPModelElement):
         """
         self.call_com(lambda: self._com.registerCOMClient(process_id, client_filename, magic_number))
 
-    def remove_progress_bar(self, progress: IRPModelElement) -> int:
+    def remove_progress_bar(self, progress: IRPProgressBar) -> int:
         """Removes a progress bar
 
         Args:
@@ -2655,11 +2663,11 @@ class IRPApplication(IRPModelElement):
         """
         self.call_com(lambda: self._com.terminateApplication())
 
-    def get_the_code_generator_interface(self) -> object:
+    def get_the_code_generator_interface(self) -> IRPCodeGenerator:
         """get codegeneration interface
 
         Returns:
-            object: See JavaDoc.
+            The wrapped ``IRPCodeGenerator``.
 
         Raises:
             RhapsodyRuntimeException: If the underlying COM call fails.
@@ -2667,13 +2675,15 @@ class IRPApplication(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPApplication::getTheCodeGeneratorInterface
         """
-        return self.call_com(lambda: self._com.getTheCodeGeneratorInterface())
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_code_generator import IRPCodeGenerator
 
-    def get_the_external_code_generator_invoker(self) -> object:
+        return cast(IRPCodeGenerator, self.wrap(self.call_com(lambda: self._com.getTheCodeGeneratorInterface())))
+
+    def get_the_external_code_generator_invoker(self) -> IRPExternalCodeGeneratorInvoker:
         """get external code generator invoker
 
         Returns:
-            object: See JavaDoc.
+            The wrapped ``IRPExternalCodeGeneratorInvoker``.
 
         Raises:
             RhapsodyRuntimeException: If the underlying COM call fails.
@@ -2681,13 +2691,15 @@ class IRPApplication(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPApplication::getTheExternalCodeGeneratorInvoker
         """
-        return self.call_com(lambda: self._com.getTheExternalCodeGeneratorInvoker())
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_external_code_generator_invoker import IRPExternalCodeGeneratorInvoker
 
-    def get_the_integrator_interface(self) -> object:
+        return cast(IRPExternalCodeGeneratorInvoker, self.wrap(self.call_com(lambda: self._com.getTheExternalCodeGeneratorInvoker())))
+
+    def get_the_integrator_interface(self) -> IRPIntegrator:
         """get integrator interface
 
         Returns:
-            object: See JavaDoc.
+            The wrapped ``IRPIntegrator``.
 
         Raises:
             RhapsodyRuntimeException: If the underlying COM call fails.
@@ -2695,13 +2707,15 @@ class IRPApplication(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPApplication::getTheIntegratorInterface
         """
-        return self.call_com(lambda: self._com.getTheIntegratorInterface())
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_integrator import IRPIntegrator
 
-    def get_the_java_plugins_interface(self) -> object:
+        return cast(IRPIntegrator, self.wrap(self.call_com(lambda: self._com.getTheIntegratorInterface())))
+
+    def get_the_java_plugins_interface(self) -> IRPJavaPlugins:
         """getTheJavaPluginsInterface
 
         Returns:
-            object: See JavaDoc.
+            The wrapped ``IRPJavaPlugins``.
 
         Raises:
             RhapsodyRuntimeException: If the underlying COM call fails.
@@ -2709,13 +2723,15 @@ class IRPApplication(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPApplication::getTheJavaPluginsInterface
         """
-        return self.call_com(lambda: self._com.getTheJavaPluginsInterface())
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_java_plugins import IRPJavaPlugins
 
-    def get_the_roundtrip_interface(self) -> object:
+        return cast(IRPJavaPlugins, self.wrap(self.call_com(lambda: self._com.getTheJavaPluginsInterface())))
+
+    def get_the_roundtrip_interface(self) -> IRPRoundTrip:
         """get roundtrip interface
 
         Returns:
-            object: See JavaDoc.
+            The wrapped ``IRPRoundTrip``.
 
         Raises:
             RhapsodyRuntimeException: If the underlying COM call fails.
@@ -2723,7 +2739,9 @@ class IRPApplication(IRPModelElement):
         Reference:
             com.telelogic.rhapsody.core.IRPApplication::getTheRoundtripInterface
         """
-        return self.call_com(lambda: self._com.getTheRoundtripInterface())
+        from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_round_trip import IRPRoundTrip
+
+        return cast(IRPRoundTrip, self.wrap(self.call_com(lambda: self._com.getTheRoundtripInterface())))
 
     @property
     def tool_set(self) -> str:
@@ -2865,7 +2883,7 @@ class IRPApplication(IRPModelElement):
         """
         return str(self.call_com(lambda: self._com.versionNumberLong()))
 
-    def get_web_view_url(self, n_handle: object) -> str:
+    def get_web_view_url(self, n_handle: int) -> str:
         """Returns the current URL loaded in WebView Note : This method will run asynchronously in Rhapsody application
 
         Args:
@@ -2882,7 +2900,7 @@ class IRPApplication(IRPModelElement):
         """
         raise NotImplementedError("getWebViewURL is not exposed by the registered pywin32 interface.")
 
-    def set_web_view_url(self, n_handle: object, s_url: str) -> None:
+    def set_web_view_url(self, n_handle: int, s_url: str) -> None:
         """Set the URL to a webview, Load the html file or URL of webpage
 
         Args:

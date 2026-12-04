@@ -110,7 +110,7 @@ class IRPPort(IRPInstance):
         return cast(IRPClass, self.wrap(self.get_com_property(self._com, "portContract")))
 
     @port_contract.setter
-    def port_contract(self, port_contract: IRPModelElement) -> None:
+    def port_contract(self, port_contract: IRPClass) -> None:
         """Specifies the contract to use for the port.
 
         Args:
@@ -136,7 +136,7 @@ class IRPPort(IRPInstance):
         """
         return IRPCollection(self.get_com_property(self._com, "providedInterfaces"))
 
-    def add_provided_interface(self, new_val: IRPModelElement) -> None:
+    def add_provided_interface(self, new_val: IRPClass) -> None:
         """Adds a provided interface to the port.
 
         Args:
@@ -150,7 +150,7 @@ class IRPPort(IRPInstance):
         """
         self.call_com(lambda: self._com.addProvidedInterface(new_val._com))
 
-    def remove_provided_interface(self, new_val: IRPModelElement) -> None:
+    def remove_provided_interface(self, new_val: IRPClass) -> None:
         """Removes a provided interface from the port.
 
         Args:
@@ -179,7 +179,7 @@ class IRPPort(IRPInstance):
         """
         return IRPCollection(self.get_com_property(self._com, "requiredInterfaces"))
 
-    def add_required_interface(self, new_val: IRPModelElement) -> None:
+    def add_required_interface(self, new_val: IRPClass) -> None:
         """Adds a required interface to the port.
 
         Args:
@@ -193,7 +193,7 @@ class IRPPort(IRPInstance):
         """
         self.call_com(lambda: self._com.addRequiredInterface(new_val._com))
 
-    def remove_required_interface(self, new_val: IRPModelElement) -> None:
+    def remove_required_interface(self, new_val: IRPClass) -> None:
         """Removes a required interface from the port.
 
         Args:

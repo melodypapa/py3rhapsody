@@ -1464,3 +1464,519 @@ def test_getter_inventory_excludes_write_only_property_setters() -> None:
     )
 
     assert tools._owned_property_names(wrapper_source) == {"readable"}
+
+
+# ---------------------------------------------------------------------------
+# Wrapper type-annotation verification (SKILL §3/§8): method parameters, return
+# types, and property types are machine-checked against the JavaDoc signatures
+# and the pywin32 COM parameter types.
+# ---------------------------------------------------------------------------
+
+_JAVADOC_PACKAGE_PARTS = ("com", "telelogic", "rhapsody", "core")
+
+
+def _write_annotation_javadoc(tmp_path: Path, interface_name: str, pre_blocks: str) -> Path:
+    java_dir = tmp_path / "docs" / "java_api" / Path(*_JAVADOC_PACKAGE_PARTS)
+    java_dir.mkdir(parents=True, exist_ok=True)
+    java_doc = (
+        "<HTML><BODY>\n"
+        f'{pre_blocks}\n'
+        "</BODY></HTML>\n"
+    )
+    java_doc_path = java_dir / f"{interface_name}.html"
+    java_doc_path.write_text(java_doc, encoding="utf-8")
+    return java_doc_path
+
+
+def _write_annotation_catalog(tmp_path: Path, interface_name: str, members: dict, signatures: dict) -> None:
+    reports = tmp_path / "docs" / "reports"
+    reports.mkdir(parents=True, exist_ok=True)
+    catalog = {"catalog": {interface_name: members}, "signatures": {interface_name: signatures}}
+    (reports / "pywin32_authority.json").write_text(json.dumps(catalog), encoding="utf-8")
+
+
+def test_annotation_check_flags_wrong_return_type(tmp_path: Path) -> None:
+    """A wrapper return annotation disagreeing with the JavaDoc return type must fail."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPType",
+        '<A NAME="getValue()"><!-- --></A><H3>\ngetValue</H3>\n<PRE>\nint <B>getValue</B>()</PRE>\n',
+    )
+    _write_annotation_catalog(tmp_path, "IRPType", {"getValue": "method"}, {})
+    wrapper = """
+class IRPType:
+    def get_value(self) -> str:
+        return self.call_com(lambda: self._com.getValue())
+"""
+    issues = tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper)
+    assert any("get_value" in issue and "RETURN_TYPE_MISMATCH" in issue for issue in issues)
+    assert any("int" in issue and "str" in issue for issue in issues)
+
+
+def test_annotation_check_flags_missing_parameter_annotation(tmp_path: Path) -> None:
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPType",
+        '<A NAME="addExample(java.lang.String)"><!-- --></A><H3>\naddExample</H3>\n'
+        "<PRE>\nvoid <B>addExample</B>(java.lang.String&nbsp;name)</PRE>\n",
+    )
+    _write_annotation_catalog(tmp_path, "IRPType", {"addExample": "method"}, {})
+    wrapper = """
+class IRPType:
+    def add_example(self, name) -> None:
+        self.call_com(lambda: self._com.addExample(name))
+"""
+    issues = tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper)
+    assert any("add_example" in issue and "MISSING_ANNOTATION" in issue for issue in issues)
+
+
+def test_annotation_check_flags_missing_return_annotation(tmp_path: Path) -> None:
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(tmp_path, "IRPType", "")
+    _write_annotation_catalog(tmp_path, "IRPType", {"addExample": "method"}, {})
+    wrapper = """
+class IRPType:
+    def add_example(self, name: str):
+        self.call_com(lambda: self._com.addExample(name))
+"""
+    issues = tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper)
+    assert any("add_example" in issue and "MISSING_ANNOTATION" in issue for issue in issues)
+
+
+def test_annotation_check_flags_com_parameter_type_mismatch(tmp_path: Path) -> None:
+    """A parameter annotation disagreeing with the pywin32 COM type must fail even without JavaDoc."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(tmp_path, "IRPType", "")
+    _write_annotation_catalog(
+        tmp_path,
+        "IRPType",
+        {"setValue": "method"},
+        {"setValue": {"codes": [3], "count": 1, "names": ["value"], "types": ["int"]}},
+    )
+    wrapper = """
+class IRPType:
+    def set_value(self, value: str) -> None:
+        self.call_com(lambda: self._com.setValue(value))
+"""
+    issues = tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper)
+    assert any("set_value" in issue and "COM_PARAMETER_TYPE_MISMATCH" in issue for issue in issues)
+
+
+def test_annotation_check_flags_javadoc_parameter_type_mismatch(tmp_path: Path) -> None:
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPType",
+        '<A NAME="setMode(int)"><!-- --></A><H3>\nsetMode</H3>\n<PRE>\nvoid <B>setMode</B>(int&nbsp;mode)</PRE>\n',
+    )
+    _write_annotation_catalog(tmp_path, "IRPType", {}, {})
+    wrapper = """
+class IRPType:
+    def set_mode(self, mode: str) -> None:
+        self.call_com(lambda: self._com.setMode(mode))
+"""
+    issues = tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper)
+    assert any("set_mode" in issue and "PARAMETER_TYPE_MISMATCH" in issue for issue in issues)
+
+
+def test_annotation_check_flags_parameter_count_mismatch(tmp_path: Path) -> None:
+    """A stub or unexposed member whose arity disagrees with JavaDoc must fail."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPType",
+        '<A NAME="addExample(java.lang.String)"><!-- --></A><H3>\naddExample</H3>\n'
+        "<PRE>\nvoid <B>addExample</B>(java.lang.String&nbsp;name)</PRE>\n",
+    )
+    _write_annotation_catalog(tmp_path, "IRPType", {}, {})
+    wrapper = '''
+class IRPType:
+    def add_example(self, name: str, priority: int) -> None:
+        """Adds an example.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPType::addExample(java.lang.String name)
+        """
+        raise NotImplementedError("stub")
+'''
+    issues = tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper)
+    assert any("add_example" in issue and "PARAMETER_COUNT_MISMATCH" in issue for issue in issues)
+
+
+def test_annotation_check_flags_property_types(tmp_path: Path) -> None:
+    """Property getters and setters are annotated and conform like any member."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPType",
+        '<A NAME="isReady()"><!-- --></A><H3>\nisReady</H3>\n<PRE>\nboolean <B>isReady</B>()</PRE>\n'
+        '<A NAME="setIsReady(int)"><!-- --></A><H3>\nsetIsReady</H3>\n<PRE>\nvoid <B>setIsReady</B>(int&nbsp;value)</PRE>\n',
+    )
+    _write_annotation_catalog(tmp_path, "IRPType", {"isReady": "property"}, {})
+    wrapper = """
+class IRPType:
+    @property
+    def is_ready(self):
+        return bool(self.get_com_property(self._com, "isReady"))
+
+    @is_ready.setter
+    def is_ready(self, value: str) -> None:
+        self.set_com_property(self._com, "isReady", value)
+"""
+    issues = tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper)
+    assert any("is_ready" in issue and "MISSING_ANNOTATION" in issue for issue in issues)
+    assert any("is_ready" in issue and "PARAMETER_TYPE_MISMATCH" in issue and "setter" in issue for issue in issues)
+
+
+def test_annotation_check_flags_stub_with_wrong_signature(tmp_path: Path) -> None:
+    """NotImplementedError stubs must preserve the Java method signature (SKILL §4)."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPType",
+        '<A NAME="addThingWithMode(int)"><!-- --></A><H3>\naddThingWithMode</H3>\n'
+        "<PRE>\nvoid <B>addThingWithMode</B>(int&nbsp;mode)</PRE>\n",
+    )
+    _write_annotation_catalog(tmp_path, "IRPType", {}, {})
+    wrapper = '''
+class IRPType:
+    def add_thing_with_mode(self, mode: str) -> None:
+        """Adds a thing with a mode.
+
+        Reference:
+            com.telelogic.rhapsody.core.IRPType::addThingWithMode(int mode)
+        """
+        raise NotImplementedError("IRPType.add_thing_with_mode is unimplemented")
+'''
+    issues = tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper)
+    assert any("add_thing_with_mode" in issue and "PARAMETER_TYPE_MISMATCH" in issue for issue in issues)
+
+
+def test_annotation_check_accepts_conforming_wrapper(tmp_path: Path) -> None:
+    """A wrapper whose annotations match JavaDoc and the COM catalog passes clean."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPType",
+        '<A NAME="getValue()"><!-- --></A><H3>\ngetValue</H3>\n<PRE>\nint <B>getValue</B>()</PRE>\n'
+        '<A NAME="addExample(java.lang.String)"><!-- --></A><H3>\naddExample</H3>\n'
+        "<PRE>\nvoid <B>addExample</B>(java.lang.String&nbsp;name)</PRE>\n"
+        '<A NAME="getThings()"><!-- --></A><H3>\ngetThings</H3>\n'
+        "<PRE>\n<A HREF=\"../../../../com/telelogic/rhapsody/core/IRPCollection.html\" title=\"interface in com.telelogic.rhapsody.core\">IRPCollection</A> <B>getThings</B>()</PRE>\n"
+        '<A NAME="findThing(java.lang.String)"><!-- --></A><H3>\nfindThing</H3>\n'
+        "<PRE>\n<A HREF=\"../../../../com/telelogic/rhapsody/core/IRPThing.html\" title=\"interface in com.telelogic.rhapsody.core\">IRPThing</A> <B>findThing</B>(java.lang.String&nbsp;name)</PRE>\n"
+        '<A NAME="isReady()"><!-- --></A><H3>\nisReady</H3>\n<PRE>\nboolean <B>isReady</B>()</PRE>\n'
+        '<A NAME="setWeight(int)"><!-- --></A><H3>\nsetWeight</H3>\n<PRE>\nvoid <B>setWeight</B>(int&nbsp;weight)</PRE>\n',
+    )
+    _write_annotation_catalog(
+        tmp_path,
+        "IRPType",
+        {"getValue": "method", "addExample": "method", "getThings": "method", "findThing": "method", "isReady": "property", "setWeight": "method"},
+        {
+            "getValue": {"codes": [], "count": 0, "names": [], "types": []},
+            "addExample": {"codes": [], "count": 1, "names": ["name"], "types": ["str"]},
+            "getThings": {"codes": [], "count": 0, "names": [], "types": []},
+            "findThing": {"codes": [], "count": 1, "names": ["name"], "types": ["str"]},
+            "setWeight": {"codes": [3], "count": 1, "names": ["weight"], "types": ["int"]},
+            "setLevel": {"codes": [3], "count": 1, "names": ["level"], "types": ["int"]},
+        },
+    )
+    wrapper = """
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_thing import IRPThing
+
+
+class IRPType:
+    def get_value(self) -> int:
+        return self.call_com(lambda: self._com.getValue())
+
+    def add_example(self, name: str) -> None:
+        self.call_com(lambda: self._com.addExample(name))
+
+    def get_things(self) -> IRPCollection:
+        return IRPCollection(self.call_com(lambda: self._com.getThings()))
+
+    def find_thing(self, name: str) -> IRPThing | None:
+        return self.call_com(lambda: self._com.findThing(name))
+
+    @property
+    def is_ready(self) -> bool:
+        return bool(self.get_com_property(self._com, "isReady"))
+
+    def set_weight(self, weight: int) -> None:
+        self.call_com(lambda: self._com.setWeight(weight))
+
+    def set_level(self, level: bool) -> None:
+        # No JavaDoc member: the COM-level numeric/bool convertibility applies.
+        self.call_com(lambda: self._com.setLevel(level))
+"""
+    assert tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper) == []
+
+
+def test_annotation_check_skips_com_only_property_without_javadoc(tmp_path: Path) -> None:
+    """A COM-only property with no JavaDoc evidence is presence-checked only."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(tmp_path, "IRPType", "")
+    _write_annotation_catalog(tmp_path, "IRPType", {"isAbstract": "property"}, {})
+    wrapper = """
+class IRPType:
+    @property
+    def is_abstract(self) -> bool:
+        return bool(self.get_com_property(self._com, "isAbstract"))
+"""
+    assert tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper) == []
+
+
+def test_annotation_check_ignores_private_members(tmp_path: Path) -> None:
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(tmp_path, "IRPType", "")
+    _write_annotation_catalog(tmp_path, "IRPType", {}, {})
+    wrapper = """
+class IRPType:
+    def _helper(self, value):
+        return value
+"""
+    assert tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper) == []
+
+
+def test_annotation_check_runs_in_verify_sync_artifacts(tmp_path: Path) -> None:
+    """Step 8 wiring: the artifact gate fails a wrapper with a wrong return annotation."""
+    tools = _load_sync_tools()
+    root = _write_fixture_project(tmp_path / "repo", _VALID_RST_API_REFERENCE)
+    report = _write_report(root)
+    _write_annotation_javadoc(
+        root,
+        "IRPThing",
+        '<A NAME="getValue()"><!-- --></A><H3>\ngetValue</H3>\n<PRE>\nint <B>getValue</B>()</PRE>\n',
+    )
+    wrapper_path = root / "src" / "rhapsody_cli" / "models" / Path(*_JAVADOC_PACKAGE_PARTS) / "model_thing.py"
+    wrapper_path.write_text(
+        "class RPThing:\n"
+        "    def get_value(self) -> str:\n"
+        "        return self.call_com(lambda: self._com.getValue())\n\n"
+        "    def add_example(self, name: str) -> None:\n"
+        "        self.call_com(lambda: self._com.addExample(name))\n\n"
+        "    def _helper(self) -> None:\n"
+        "        pass\n",
+        encoding="utf-8",
+    )
+    catalog_path = root / "docs" / "reports" / "pywin32_authority.json"
+    catalog_path.write_text(
+        json.dumps({"catalog": {"IRPThing": {"getValue": "method", "addExample": "method"}}, "signatures": {"IRPThing": {}}}),
+        encoding="utf-8",
+    )
+
+    issues = tools.verify_sync_artifacts(root, "IRPThing", report)
+
+    assert any("get_value" in issue and "RETURN_TYPE_MISMATCH" in issue for issue in issues)
+
+
+def test_annotation_check_accepts_body_conversion_contract(tmp_path: Path) -> None:
+    """A getter/setter whose body converts the COM value defines the Python-facing type."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPType",
+        '<A NAME="isReady()"><!-- --></A><H3>\nisReady</H3>\n<PRE>\nint <B>isReady</B>()</PRE>\n',
+    )
+    _write_annotation_catalog(tmp_path, "IRPType", {"isReady": "property"}, {})
+    wrapper = """
+class IRPType:
+    @property
+    def is_ready(self) -> bool:
+        return bool(self.get_com_property(self._com, "isReady"))
+
+    @is_ready.setter
+    def is_ready(self, is_ready: bool) -> None:
+        self.set_com_property(self._com, "isReady", 1 if is_ready else 0)
+"""
+    assert tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper) == []
+
+
+def test_annotation_check_accepts_lambda_wrapped_param_conversion(tmp_path: Path) -> None:
+    """A bool->int conversion inside call_com(lambda: ...) defines the Python-facing param type."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPUnit",
+        '<A NAME="setReadOnly(int)"><!-- --></A><H3>\nsetReadOnly</H3>\n<PRE>\nvoid <B>setReadOnly</B>(int readOnly)</PRE>\n',
+    )
+    _write_annotation_catalog(
+        tmp_path,
+        "IRPUnit",
+        {"setReadOnly": "method"},
+        {"setReadOnly": {"codes": [3], "count": 1, "names": ["pVal"], "types": ["int"]}},
+    )
+    wrapper = """
+class IRPUnit:
+    def set_read_only(self, read_only: bool) -> None:
+        self.call_com(lambda: self._com.setReadOnly(1 if read_only else 0))
+"""
+    assert tools.verify_wrapper_annotations(tmp_path, "IRPUnit", wrapper) == []
+
+
+def test_annotation_check_flags_annotation_lying_about_body_conversion(tmp_path: Path) -> None:
+    """A conversion body whose annotation does not match the converted type is still flagged."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(tmp_path, "IRPType", "")
+    _write_annotation_catalog(tmp_path, "IRPType", {"isReady": "property"}, {})
+    wrapper = """
+class IRPType:
+    @property
+    def is_ready(self) -> int:
+        return bool(self.get_com_property(self._com, "isReady"))
+"""
+    issues = tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper)
+    assert any("is_ready" in issue and "RETURN_TYPE_MISMATCH" in issue for issue in issues)
+
+
+def test_annotation_check_accepts_covariant_application_return(tmp_path: Path) -> None:
+    """A wrapper annotation naming a registered subclass of the JavaDoc type conforms."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPType",
+        '<A NAME="getApplication()"><!-- --></A><H3>\ngetApplication</H3>\n'
+        "<PRE>\n<A HREF=\"../../../../com/telelogic/rhapsody/core/IRPApplication.html\" title=\"interface in com.telelogic.rhapsody.core\">IRPApplication</A> <B>getApplication</B>()</PRE>\n",
+    )
+    _write_annotation_catalog(tmp_path, "IRPType", {"getApplication": "method"}, {})
+    root = tmp_path
+    app_dir = root / "src" / "rhapsody_cli"
+    app_dir.mkdir(parents=True, exist_ok=True)
+    (app_dir / "application.py").write_text(
+        "from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPApplication\n\n\n"
+        "class RhapsodyApplication(IRPApplication):\n    pass\n",
+        encoding="utf-8",
+    )
+    (app_dir / "models").mkdir(exist_ok=True)
+    core_dir = app_dir / "models" / "com" / "telelogic" / "rhapsody" / "core"
+    core_dir.mkdir(parents=True, exist_ok=True)
+    (core_dir / "irp_application.py").write_text("class IRPApplication:\n    pass\n", encoding="utf-8")
+    wrapper = """
+from rhapsody_cli.application import RhapsodyApplication
+
+
+class IRPType:
+    def get_application(self) -> RhapsodyApplication:
+        return self.call_com(lambda: self._com.getApplication())
+"""
+    assert tools.verify_wrapper_annotations(root, "IRPType", wrapper) == []
+
+
+def test_annotation_check_com_type_overrides_javadoc_object_param(tmp_path: Path) -> None:
+    """When the catalog signature records a primitive where JavaDoc wants an object, COM wins."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPType",
+        '<A NAME="setActiveConfiguration(com.telelogic.rhapsody.core.IRPConfiguration)"><!-- --></A><H3>\nsetActiveConfiguration</H3>\n'
+        "<PRE>\nvoid <B>setActiveConfiguration</B>(<A HREF=\"../../../../com/telelogic/rhapsody/core/IRPConfiguration.html\" title=\"interface in com.telelogic.rhapsody.core\">IRPConfiguration</A>&nbsp;configuration)</PRE>\n",
+    )
+    _write_annotation_catalog(
+        tmp_path,
+        "IRPType",
+        {"setActiveConfiguration": "method"},
+        {"setActiveConfiguration": {"codes": [8], "count": 1, "names": ["name"], "types": ["str"]}},
+    )
+    wrapper = """
+class IRPType:
+    def set_active_configuration(self, name: str) -> None:
+        self.call_com(lambda: self._com.setActiveConfiguration(name))
+"""
+    assert tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper) == []
+
+
+def test_annotation_check_honors_waiver_ledger(tmp_path: Path) -> None:
+    """A waiver row for (interface, member, code) suppresses exactly that finding."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPType",
+        '<A NAME="createNewProject(java.lang.String)"><!-- --></A><H3>\ncreateNewProject</H3>\n'
+        "<PRE>\nvoid <B>createNewProject</B>(java.lang.String&nbsp;projectLocation)</PRE>\n",
+    )
+    _write_annotation_catalog(tmp_path, "IRPType", {"createNewProject": "method"}, {})
+    todo_dir = tmp_path / "docs" / "reports" / "sync-todo"
+    todo_dir.mkdir(parents=True)
+    (todo_dir / "annotation-waivers.md").write_text(
+        "# Annotation waivers\n\n"
+        "## IRPType\n\n"
+        "| Member | Code | Evidence |\n"
+        "| --- | --- | --- |\n"
+        "| create_new_project | RETURN_TYPE_MISMATCH | Documented Python improvement: returns the created project. |\n",
+        encoding="utf-8",
+    )
+    wrapper = """
+class IRPType:
+    def create_new_project(self, project_location: str) -> IRPProject | None:
+        self.call_com(lambda: self._com.createNewProject(project_location))
+        return None
+"""
+    assert tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper) == []
+
+
+def test_annotation_check_waiver_does_not_suppress_other_members(tmp_path: Path) -> None:
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPType",
+        '<A NAME="getValue()"><!-- --></A><H3>\ngetValue</H3>\n<PRE>\nint <B>getValue</B>()</PRE>\n',
+    )
+    _write_annotation_catalog(tmp_path, "IRPType", {}, {})
+    todo_dir = tmp_path / "docs" / "reports" / "sync-todo"
+    todo_dir.mkdir(parents=True)
+    (todo_dir / "annotation-waivers.md").write_text(
+        "# Annotation waivers\n\n"
+        "## IRPType\n\n"
+        "| Member | Code | Evidence |\n"
+        "| --- | --- | --- |\n"
+        "| other_member | RETURN_TYPE_MISMATCH | Unrelated waiver. |\n",
+        encoding="utf-8",
+    )
+    wrapper = """
+class IRPType:
+    def get_value(self) -> str:
+        return self.call_com(lambda: self._com.getValue())
+"""
+    issues = tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper)
+    assert any("get_value" in issue and "RETURN_TYPE_MISMATCH" in issue for issue in issues)
+
+
+def test_annotation_check_accepts_any_declared_overload(tmp_path: Path) -> None:
+    """An annotation conforming to any one declared JavaDoc overload conforms."""
+    tools = _load_sync_tools()
+    _write_annotation_javadoc(
+        tmp_path,
+        "IRPType",
+        '<A NAME="setMode(int)"><!-- --></A><H3>\nsetMode</H3>\n<PRE>\nvoid <B>setMode</B>(int&nbsp;mode)</PRE>\n'
+        '<A NAME="setMode(java.lang.String)"><!-- --></A><H3>\nsetMode</H3>\n<PRE>\nvoid <B>setMode</B>(java.lang.String&nbsp;mode)</PRE>\n',
+    )
+    _write_annotation_catalog(tmp_path, "IRPType", {"setMode": "method"}, {})
+    wrapper = """
+class IRPType:
+    def set_mode(self, mode: str) -> None:
+        self.call_com(lambda: self._com.setMode(mode))
+"""
+    assert tools.verify_wrapper_annotations(tmp_path, "IRPType", wrapper) == []
+
+
+def test_skill_documents_annotation_verification() -> None:
+    """SKILL.md must document the machine-checked annotation conformance rule."""
+    skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+
+    assert "verify_sync.py" in skill_text and "MISSING_ANNOTATION" in skill_text
+    assert "RETURN_TYPE_MISMATCH" in skill_text
+    assert "COM_PARAMETER_TYPE_MISMATCH" in skill_text
+    assert "PARAMETER_TYPE_MISMATCH" in skill_text
+    assert "PARAMETER_COUNT_MISMATCH" in skill_text
+    # Conformance allowances and the waiver ledger are documented rules.
+    assert "Body-conversion contracts" in skill_text
+    assert "Covariant returns" in skill_text
+    assert "COM-authoritative parameters" in skill_text
+    assert "annotation-waivers.md" in skill_text

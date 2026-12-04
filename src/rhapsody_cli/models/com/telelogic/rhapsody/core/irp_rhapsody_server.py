@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from rhapsody_cli.application import RhapsodyApplication
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
+
+if TYPE_CHECKING:
+    from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_application import IRPApplication
 
 
 class IRPRhapsodyServer(IRPModelElement):
@@ -68,7 +73,7 @@ class IRPRhapsodyServer(IRPModelElement):
         """
         return RhapsodyApplication(self.call_com(lambda: self._com.getUninitializedApplication()))
 
-    def initialize_application(self, p_val: RhapsodyApplication) -> None:
+    def initialize_application(self, p_val: IRPApplication) -> None:
         """Initializes the Rhapsody application.
 
         Args:

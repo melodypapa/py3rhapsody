@@ -11,8 +11,11 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPClass
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_classifier import IRPClassifier
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event import IRPEvent
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_event_reception import IRPEventReception
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_operation import IRPOperation
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_port import IRPPort
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_relation import IRPRelation
 from tests.unit.models.fakes import make_fake_element
 
 
@@ -122,11 +125,11 @@ def test_class_add_link_unwraps_all_args_and_wraps_result() -> None:
     klass = IRPClass(fake)
 
     result = klass.add_link(
-        cast(IRPModelElement, IRPModelElement.wrap(from_part)),
-        cast(IRPModelElement, IRPModelElement.wrap(to_part)),
-        cast(IRPModelElement, IRPModelElement.wrap(assoc)),
-        cast(IRPModelElement, IRPModelElement.wrap(from_port)),
-        cast(IRPModelElement, IRPModelElement.wrap(to_port)),
+        cast(IRPInstance, IRPModelElement.wrap(from_part)),
+        cast(IRPInstance, IRPModelElement.wrap(to_part)),
+        cast(IRPRelation, IRPModelElement.wrap(assoc)),
+        cast(IRPPort, IRPModelElement.wrap(from_port)),
+        cast(IRPPort, IRPModelElement.wrap(to_port)),
     )
 
     fake.addLink.assert_called_once_with(from_part, to_part, assoc, from_port, to_port)
@@ -144,10 +147,10 @@ def test_class_add_link_to_part_via_port_unwraps_and_wraps() -> None:
     klass = IRPClass(fake)
 
     result = klass.add_link_to_part_via_port(
-        cast(IRPModelElement, IRPModelElement.wrap(to_part)),
-        cast(IRPModelElement, IRPModelElement.wrap(part_port)),
-        cast(IRPModelElement, IRPModelElement.wrap(class_port)),
-        cast(IRPModelElement, IRPModelElement.wrap(assoc)),
+        cast(IRPInstance, IRPModelElement.wrap(to_part)),
+        cast(IRPInstance, IRPModelElement.wrap(part_port)),
+        cast(IRPInstance, IRPModelElement.wrap(class_port)),
+        cast(IRPRelation, IRPModelElement.wrap(assoc)),
     )
 
     fake.addLinkToPartViaPort.assert_called_once_with(to_part, part_port, class_port, assoc)

@@ -4,8 +4,10 @@ from typing import Protocol, cast
 
 import pytest
 
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_component import IRPComponent
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_configuration import IRPConfiguration
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_diagram import IRPDiagram
+from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_instance import IRPInstance
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
@@ -127,7 +129,7 @@ def test_project_delete_component_delegates_to_com() -> None:
     project = IRPProject(fake)
     comp_fake = make_fake_element("Component", properties={"name": "ToDelete"})
 
-    project.delete_component(IRPUnit(comp_fake))
+    project.delete_component(cast(IRPComponent, IRPUnit(comp_fake)))
 
     fake.deleteComponent.assert_called_once_with(comp_fake)
 
@@ -255,7 +257,7 @@ def test_project_add_custom_view_on_browser_delegates_to_com() -> None:
     project = IRPProject(fake)
     view_fake = make_fake_element("CustomView", properties={"name": "V1"})
 
-    project.add_custom_view_on_browser(IRPModelElement(view_fake))
+    project.add_custom_view_on_browser(cast(IRPPackage, IRPModelElement(view_fake)))
 
     fake.addCustomViewOnBrowser.assert_called_once_with(view_fake)
 
@@ -268,7 +270,7 @@ def test_project_add_custom_view_on_diagram_delegates_to_com() -> None:
     diagram_fake = make_fake_element("Diagram", properties={"name": "D1"})
     view_fake = make_fake_element("CustomView", properties={"name": "V1"})
 
-    project.add_custom_view_on_diagram(IRPDiagram(diagram_fake), IRPModelElement(view_fake))
+    project.add_custom_view_on_diagram(IRPDiagram(diagram_fake), cast(IRPPackage, IRPModelElement(view_fake)))
 
     fake.addCustomViewOnDiagram.assert_called_once_with(diagram_fake, view_fake)
 
@@ -321,7 +323,7 @@ def test_project_remove_custom_view_on_browser_delegates_to_com() -> None:
     project = IRPProject(fake)
     view_fake = make_fake_element("CustomView", properties={"name": "V1"})
 
-    project.remove_custom_view_on_browser(IRPModelElement(view_fake))
+    project.remove_custom_view_on_browser(cast(IRPPackage, IRPModelElement(view_fake)))
 
     fake.removeCustomViewOnBrowser.assert_called_once_with(view_fake)
 
@@ -334,7 +336,7 @@ def test_project_remove_custom_view_on_diagram_delegates_to_com() -> None:
     diagram_fake = make_fake_element("Diagram", properties={"name": "D1"})
     view_fake = make_fake_element("CustomView", properties={"name": "V1"})
 
-    project.remove_custom_view_on_diagram(IRPDiagram(diagram_fake), IRPModelElement(view_fake))
+    project.remove_custom_view_on_diagram(IRPDiagram(diagram_fake), cast(IRPPackage, IRPModelElement(view_fake)))
 
     fake.removeCustomViewOnDiagram.assert_called_once_with(diagram_fake, view_fake)
 
@@ -376,7 +378,7 @@ def test_project_apply_roundtrip_diff_merge_delegates_to_com() -> None:
     shadow_fake = make_fake_element("Class", properties={"name": "Shadow"})
     files_fake = make_fake_collection([])
 
-    project.apply_roundtrip_diff_merge(42, IRPModelElement(shadow_fake), IRPCollection(files_fake))
+    project.apply_roundtrip_diff_merge(42, cast(IRPProject, IRPModelElement(shadow_fake)), IRPCollection(files_fake))
 
     fake.applyRoundtripDiffMerge.assert_called_once_with(42, shadow_fake, files_fake)
 
@@ -641,7 +643,7 @@ def test_project_set_object_explicit_delegates_to_com() -> None:
     project = IRPProject(fake)
     obj_fake = make_fake_element("Class", properties={"name": "Obj1"})
 
-    project.set_object_explicit(IRPModelElement(obj_fake))
+    project.set_object_explicit(cast(IRPInstance, IRPModelElement(obj_fake)))
 
     fake.setObjectExplicit.assert_called_once_with(obj_fake)
 
@@ -653,7 +655,7 @@ def test_project_set_object_implicit_delegates_to_com() -> None:
     project = IRPProject(fake)
     obj_fake = make_fake_element("Class", properties={"name": "Obj1"})
 
-    project.set_object_implicit(IRPModelElement(obj_fake))
+    project.set_object_implicit(cast(IRPInstance, IRPModelElement(obj_fake)))
 
     fake.setObjectImplicit.assert_called_once_with(obj_fake)
 
@@ -1097,8 +1099,9 @@ def test_generated_get_requirements_by_id() -> None:
 
 def test_generated_remove() -> None:
     fake = make_fake_element("Project")
-    fake.remove.return_value = None
-    IRPProject(fake).remove()
+    fake.remove.return_value = 3
+    assert IRPProject(fake).remove() == 3
+    fake.remove.assert_called_once_with()
 
 
 def test_generated_save_as_prev_version() -> None:
