@@ -4,6 +4,7 @@ from typing import cast
 
 import pytest
 
+from rhapsody_cli.exceptions.core import RhapsodyDeprecatedException
 from rhapsody_cli.models.com.telelogic.rhapsody.core import IRPDependency, IRPHyperLink
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from tests.unit.models.fakes import make_fake_element
@@ -46,13 +47,13 @@ def test_target_property_reads_and_writes_catalogued_com_property() -> None:
     assert link.target is not None and link.target.name == "Other"
 
 
-def test_get_display_option_warns_and_calls_catalogued_method() -> None:
+def test_get_display_option_is_deprecated_stub() -> None:
     fake = make_fake_element("HyperLink", getDisplayOption=None)
 
-    with pytest.warns(DeprecationWarning, match="getTextToDisplayType"):
+    with pytest.raises(RhapsodyDeprecatedException, match="getTextToDisplayType"):
         IRPHyperLink(fake).get_display_option()
 
-    fake.getDisplayOption.assert_called_once_with()
+    fake.getDisplayOption.assert_not_called()
 
 
 def test_set_display_option_calls_catalogued_method() -> None:

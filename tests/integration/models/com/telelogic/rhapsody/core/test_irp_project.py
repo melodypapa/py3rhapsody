@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from rhapsody_cli import RhapsodyApplication
+from rhapsody_cli.exceptions.core import RhapsodyDeprecatedException
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_collaboration import IRPCollaboration
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IRPModelElement
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_package import IRPPackage
@@ -286,3 +287,22 @@ class TestIRPProjectGenerated:
 
     def test_start_transaction_of_no_cg_interest(self, test_project: IRPProject) -> None:
         assert test_project.start_transaction_of_no_cg_interest() is None  # type: ignore[func-returns-value]
+
+
+class TestDeprecatedDesignManagerMembers:
+    """Live verification of the java-api-deprecated stubs (raise before dispatch).
+
+    The live Java API probe returned the exact ``Rhapsody deprecated API``
+    message for each member (2026-12-04, Rhapsody 10.0.3), so the wrapper raises
+    ``RhapsodyDeprecatedException`` before any COM dispatch. Asserting the stub
+    exception is a passing live verification of a resolved outcome (SKILL
+    section 1), not a skip.
+    """
+
+    def test_move_to_design_manager_is_deprecated_stub(self, test_project: IRPProject) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            test_project.move_to_design_manager("u", "p", "http://127.0.0.1:9443/dm", "pa", "stream")
+
+    def test_move_to_design_manager_after_login_is_deprecated_stub(self, test_project: IRPProject) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            test_project.move_to_design_manager_after_login("http://127.0.0.1:9443/dm", "pa", "stream")
