@@ -209,6 +209,12 @@ Documentation Structure
    user_guide/cli_tools
 
 .. toctree::
+   :maxdepth: 3
+   :caption: Command Reference:
+
+   commands/index
+
+.. toctree::
    :maxdepth: 2
    :caption: API Reference:
 

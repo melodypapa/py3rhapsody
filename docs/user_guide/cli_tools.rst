@@ -47,15 +47,17 @@ Option                  Meaning
 
 .. important::
 
-   ``--format`` and ``--verbose`` are **global and must appear before the
-   command**::
+   ``--format`` and ``--verbose`` are **global** and may appear after the
+   command or subcommand, following the preferred
+   ``command [subcommand] [options]`` grammar::
 
-      rhapsody-cli --format json class list --path Sensors
-      rhapsody-cli --format json -v model search Widget
+      rhapsody-cli class list --path Sensors --format json
+      rhapsody-cli status -v
+      rhapsody-cli model search Widget --format json -v
 
-   Placing them after the command (``class list --path Sensors --format json``)
-   is an argparse error (exit code 2). Every command reads the value from the
-   parsed namespace, so the placement rule is uniform.
+   The legacy leading form (``rhapsody-cli --format json class list ...``)
+   is still accepted for backwards compatibility. Every command reads the
+   value from the parsed namespace, so placement is uniform.
 
 Output Contract
 ---------------
@@ -491,11 +493,14 @@ Command Not Found
 Unrecognized Arguments
 ~~~~~~~~~~~~~~~~~~~~~~
 
-**Problem**: ``error: unrecognized arguments: --format json``
+**Problem**: ``error: unrecognized arguments: ...``
 
-**Solution**: Global flags go before the command::
+**Solution**: Put options after the command or subcommand
+(``command [subcommand] [options]``). The global flags ``--format`` and
+``-v`` are accepted in either position::
 
-   rhapsody-cli --format json class list --path Sensors
+   rhapsody-cli class list --path Sensors --format json
+   rhapsody-cli status -v
 
 Project Not Found
 ~~~~~~~~~~~~~~~~~

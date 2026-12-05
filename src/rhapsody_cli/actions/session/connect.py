@@ -4,7 +4,7 @@ import argparse
 import logging
 import os
 from datetime import datetime
-from typing import Optional
+from typing import Dict, Optional
 
 from rhapsody_cli.actions.abstract_action import RootCommandAction
 from rhapsody_cli.application import RhapsodyApplication
@@ -32,14 +32,36 @@ class ConnectAction(RootCommandAction):
         parser.add_argument("--as", dest="connect_as", choices=["attach", "launch"], default=None, help="Explicit connection intent; 'attach' never launches, 'launch' never attaches")
         parser.add_argument("--no-gui", action="store_true", help="Keep GUI hidden when launching new instance")
 
+    def _report(self, message: str, payload: "Dict[str, object]") -> None:
+        """Emit the legacy log line, or a formatted result for --format json/csv.
+
+        The table form must stay byte-identical to the historical logger.info
+        output; structured forms go to stdout so they can be piped.
+        """
+        if self.output_format == "table":
+            logger.info(message)
+            return
+        rows = [[key, str(value)] for key, value in payload.items()]
+        print(self._render_output(payload, ["Field", "Value"], rows))
+
     def execute(self, args: argparse.Namespace) -> None:
         """Connect to Rhapsody and create session."""
+        self.output_format = getattr(args, "format", "table")
         session_manager = SessionManager()
 
         # Check if already connected
         existing_session = session_manager.load()
         if existing_session and session_manager.is_valid(existing_session):
-            logger.info("Already connected to Rhapsody (instance type: %s)", existing_session["instance_type"])
+            self._report(
+                f"Already connected to Rhapsody (instance type: {existing_session['instance_type']})",
+                {
+                    "connected": True,
+                    "already_connected": True,
+                    "instance_type": existing_session["instance_type"],
+                    "timeout_minutes": existing_session["timeout_minutes"],
+                    "connection_string": existing_session.get("connection_string"),
+                },
+            )
             return
 
         # Get timeout from args, config, env, or default
@@ -84,7 +106,16 @@ class ConnectAction(RootCommandAction):
             }
             session_manager.save(session)
 
-            logger.info("Connected to Rhapsody (instance type: %s, timeout: %d minutes)", instance_type, timeout)
+            self._report(
+                f"Connected to Rhapsody (instance type: {instance_type}, timeout: {timeout} minutes)",
+                {
+                    "connected": True,
+                    "already_connected": False,
+                    "instance_type": instance_type,
+                    "timeout_minutes": timeout,
+                    "connection_string": connection_string,
+                },
+            )
 
         except RhapsodyConnectionError as e:
             raise CliExecutionError(f"Failed to connect to Rhapsody: {e}") from e

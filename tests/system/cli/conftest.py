@@ -10,7 +10,7 @@ import subprocess
 import sys
 import uuid
 from pathlib import Path
-from typing import Any, Generator, List, Optional
+from typing import Any, Generator, Optional
 from unittest.mock import patch
 
 import pytest
@@ -29,19 +29,10 @@ def _run_cli(*args: str) -> "subprocess.CompletedProcess[str]":
     Returns:
         CompletedProcess with stdout, stderr, returncode.
     """
-    # Global flags are accepted only before the command. Normalize callers that
-    # append ``--format`` after the subcommand so both styles work in tests.
-    remaining: List[str] = []
-    format_flag: List[str] = []
-    index = 0
-    while index < len(args):
-        if args[index] == "--format" and index + 1 < len(args) and args[index + 1] in {"json", "table", "csv"}:
-            format_flag = ["--format", args[index + 1]]
-            index += 2
-            continue
-        remaining.append(args[index])
-        index += 1
-    cmd = [sys.executable, "-m", "rhapsody_cli.cli.main", *format_flag, *remaining]
+    # Pass arguments through unchanged so tests exercise the real parser:
+    # global flags are accepted after the command/subcommand (and still
+    # before it, for backwards compatibility).
+    cmd = [sys.executable, "-m", "rhapsody_cli.cli.main", *args]
     return subprocess.run(
         cmd,
         capture_output=True,

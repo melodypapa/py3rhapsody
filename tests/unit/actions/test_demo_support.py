@@ -1,5 +1,6 @@
 """Unit tests for demo scaffolding: runner, project lifecycle, and discovery."""
 
+import json
 from pathlib import Path
 from typing import cast
 from unittest.mock import MagicMock
@@ -212,3 +213,24 @@ def test_print_summary_writes_steps_skips_and_results(capsys: pytest.CaptureFixt
     assert "OK   [1/2] Only step" in out
     assert "SKIP [2/2] Optional step: not installed" in out
     assert "answer: 42" in out
+
+
+def test_print_summary_json(capsys: pytest.CaptureFixture[str]) -> None:
+    runner = DemoRunner("unit")
+    runner.step("Only step", lambda: None)
+    runner.record("answer", 42)
+    print_summary(runner.summary(), "json")
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["name"] == "unit"
+    assert payload["results"] == {"answer": "42"}
+
+
+def test_print_summary_csv(capsys: pytest.CaptureFixture[str]) -> None:
+    runner = DemoRunner("unit")
+    runner.step("Only step", lambda: None)
+    print_summary(runner.summary(), "csv")
+
+    out = capsys.readouterr().out
+    assert "Field,Value" in out
+    assert "name,unit" in out

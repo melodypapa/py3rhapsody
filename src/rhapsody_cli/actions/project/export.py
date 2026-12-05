@@ -44,7 +44,7 @@ class ProjectExportAction(RhapsodyContextAction):
                 self.logger.info("Exported project to stdout")
                 return
             yaml_io.write(args.file, data)
-            self.logger.info("Exported project to %s", args.file)
+            self.emit_result(f"Exported project to {args.file}", {"file": args.file})
         except RhapsodyConnectionError as e:
             self._handle_connection_error(e, "export project")
         except CliExecutionError:
