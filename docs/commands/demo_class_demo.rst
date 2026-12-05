@@ -4,7 +4,17 @@ rhapsody-cli demo class-demo
 
 Parent command: :doc:`demo`
 
-Run the PDF ClassDemo example against a throwaway project.
+Run the class walkthrough against a throwaway project.
+
+Background
+----------
+
+
+* ``IRPClass`` inherits from ``IRPClassifier``, so classifier-level methods are available on the classes used in this walkthrough.
+* The sample creates a ``Cameras`` package with several classes, establishes inheritance with ``classifier.add_generalization(...)`` and removes it with ``cls.delete_superclass(...)``. Derived classes are located with ``classifier.find_derived_classifier(...)``.
+* Attributes are created on a class and read through the ``classifier.attributes`` collection or ``classifier.find_attribute(name)``; flags such as ``is_constant`` can be changed on the returned ``IRPAttribute``.
+* Operations follow the same pattern: ``classifier.add_operation(name)`` creates one, and flags such as ``is_final`` plus the return type can be set and read back.
+* A closing class diagram is populated with the classes created during the walkthrough, mirroring the diagram techniques shown earlier in the guide.
 
 Usage
 -----

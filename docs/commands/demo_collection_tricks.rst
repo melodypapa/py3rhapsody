@@ -4,7 +4,16 @@ rhapsody-cli demo collection-tricks
 
 Parent command: :doc:`demo`
 
-Run the PDF CollectionHandler example against a throwaway project.
+Run the collection-methods walkthrough against a throwaway project.
+
+Background
+----------
+
+
+* There are two ways to populate a collection: ``add_item(element)`` appends one element and grows the collection by one, while ``set_size(n)`` followed by ``set_model_element(index, element)`` is more efficient for several elements at known positions.
+* ``get_item`` and ``set_model_element`` use 1-based indexes; ``to_list()`` uses 0-based indexing. Mixing the two is the usual source of off-by-one errors.
+* ``empty()`` clears a collection and ``count`` reports its current size.
+* The diagram portion creates an object model diagram with ``package.add_object_model_diagram(name)``, builds a relation-type collection with ``set_string(index, "Inheritance")``, and calls ``diagram.populate_diagram(elements, relation_types, "fromto")`` to add the classes and draw their relations.
 
 Usage
 -----

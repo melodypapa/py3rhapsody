@@ -4,7 +4,16 @@ rhapsody-cli demo properties
 
 Parent command: :doc:`demo`
 
-Run the PDF section 9 example against a throwaway project.
+Run the property walkthrough against a throwaway project.
+
+Background
+----------
+
+
+* Properties are read and written with ``element.get_property_value(key)``, ``element.get_property_value_explicit(key)`` and ``element.set_property_value(key, value)``.
+* Property keys must be fully qualified with periods, for example ``CPP_CG.Class.GenerateDestructor``.
+* ``get_property_value`` returns the effective value, including inherited defaults. ``get_property_value_explicit`` only returns a value that was actually overridden on that element and raises otherwise.
+* The sample reads a default value, sets it to ``False``, then reads it back through both getters to show the difference.
 
 Usage
 -----

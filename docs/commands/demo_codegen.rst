@@ -4,7 +4,16 @@ rhapsody-cli demo codegen
 
 Parent command: :doc:`demo`
 
-Run the PDF code-generation example against a throwaway project.
+Run the code-generation walkthrough against a throwaway project.
+
+Background
+----------
+
+
+* The application wrapper exposes ``app.generate()`` for the active configuration, ``app.generate_elements(collection)`` for selected elements, ``app.generate_entire_project()``, ``app.generate_main_and_make_files()`` and ``app.generate_with_dependencies()``.
+* ``app.regenerate()`` and the matching regenerate variants always run the generation process but do not overwrite source files when nothing changed.
+* ``generate()`` acts on the active configuration, so select the component and configuration first with ``app.set_component(...)`` and ``app.set_configuration(...)`` or ``project.set_active_configuration(...)``.
+* The sample generates code for a selection of classes first, then calls ``generate()`` to cover the whole active configuration - illustrating element-scoped versus configuration-scoped generation.
 
 Usage
 -----

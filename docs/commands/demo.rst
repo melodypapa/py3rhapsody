@@ -4,6 +4,8 @@ rhapsody-cli demo
 
 Demo command group - one subcommand per getting-started example.
 
+Each demo is a self-contained walkthrough over application, project, element, diagram and code-generation workflows, run against a throwaway project.
+
 Usage
 -----
 

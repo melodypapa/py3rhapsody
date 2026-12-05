@@ -4,7 +4,15 @@ rhapsody-cli demo save-close
 
 Parent command: :doc:`demo`
 
-Run the PDF section 15 example against a throwaway project.
+Run the save-and-close walkthrough against a throwaway project.
+
+Background
+----------
+
+
+* ``project.save()`` saves the whole model and mirrors the corresponding GUI command; ``project.close()`` closes it.
+* The guide's ``HelloWorldModel`` example creates a project, adds a package and a class, calls ``project.save()`` and then ``project.close()``.
+* A project changed through the API is not persisted automatically - without an explicit ``save()`` the modifications exist only in the running Rhapsody instance.
 
 Usage
 -----

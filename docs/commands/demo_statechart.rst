@@ -4,7 +4,17 @@ rhapsody-cli demo statechart
 
 Parent command: :doc:`demo`
 
-Run the PDF StatechartDesigner example against a throwaway project.
+Run the statechart walkthrough against a throwaway project.
+
+Background
+----------
+
+
+* Top-level states are added to the root state returned by ``statechart.root_state``. Termination states and condition connectors are added there as well.
+* Every statechart has a default transition, created with ``state.create_default_transition(rootState)``.
+* Timeout transitions are created with ``transition.set_its_trigger("tm(10000)")``, where the number is a duration in milliseconds.
+* Diagrams created through the API do not get a graphical representation automatically. The first time one is opened in Rhapsody you are asked whether graphics should be created; call ``statechart.create_graphics()`` to avoid that prompt.
+* The sample models the behaviour of an American football coach during a game, using states, connectors, triggers and guards.
 
 Usage
 -----

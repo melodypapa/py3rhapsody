@@ -4,7 +4,16 @@ rhapsody-cli demo reports
 
 Parent command: :doc:`demo`
 
-Run the PDF ExtractInfo example against a throwaway project.
+Run the report-and-export walkthrough against a throwaway project.
+
+Background
+----------
+
+
+* Two report mechanisms are available. ``app.report("RTF", path)`` uses the basic generator with ``ASCII`` or ``RTF`` output; Rhapsody appends the extension and the report covers the scope of the active component.
+* ``project.generate_report(scope, template, doc_type, path, show, silent)`` uses ReporterPLUS. ``scope`` is a package name or an empty string for the whole model, and ``doc_type`` is one of ``doc``, ``html``, ``ppt`` or ``txt``.
+* Diagrams are exported with ``diagram.get_picture(path)`` or ``diagram.get_picture_as(path, "JPG", ...)``. The extra arguments allow multi-file export instead of shrinking a large diagram and can produce data for an HTML image map.
+* The ``ExtractInfo`` sample creates a model, saves it, generates both a basic and a ReporterPLUS report, and exports an object model diagram. Point the template argument at the ReporterPLUS templates directory of your Rhapsody installation before running it.
 
 Usage
 -----
