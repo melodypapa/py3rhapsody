@@ -21,7 +21,7 @@ Options
    * - Option
      - Description
    * - ``--timeout``
-     - Session timeout in minutes (default: 5, 0=no timeout)
+     - Session timeout in minutes (default: 0, 0=no timeout)
    * - ``--attach-only``
      - Only attach to existing instance (same as --as attach)
    * - ``--as``

@@ -27,7 +27,7 @@ class ConnectAction(RootCommandAction):
     def init_arguments(self, sub_parser: "argparse._SubParsersAction[argparse.ArgumentParser]") -> None:
         """Register the 'connect' subcommand and its arguments."""
         parser = sub_parser.add_parser(self.command_id, help="Connect to Rhapsody")
-        parser.add_argument("--timeout", type=int, help="Session timeout in minutes (default: 5, 0=no timeout)")
+        parser.add_argument("--timeout", type=int, help="Session timeout in minutes (default: 0, 0=no timeout)")
         parser.add_argument("--attach-only", action="store_true", help="Only attach to existing instance (same as --as attach)")
         parser.add_argument("--as", dest="connect_as", choices=["attach", "launch"], default=None, help="Explicit connection intent; 'attach' never launches, 'launch' never attaches")
         parser.add_argument("--no-gui", action="store_true", help="Keep GUI hidden when launching new instance")

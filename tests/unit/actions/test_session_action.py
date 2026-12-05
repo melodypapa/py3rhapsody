@@ -39,7 +39,7 @@ class TestConnectAction:
 
         session_data = json.loads(session_file.read_text())
         assert session_data["connected"] is True
-        assert session_data["timeout_minutes"] == 5  # Default
+        assert session_data["timeout_minutes"] == 0  # Default: no expiry
         assert session_data["instance_type"] == "attached"
 
     def test_connect_records_launched_instance(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -97,7 +97,7 @@ class TestConnectAction:
         assert payload["connected"] is True
         assert payload["already_connected"] is False
         assert payload["instance_type"] == "attached"
-        assert payload["timeout_minutes"] == 5
+        assert payload["timeout_minutes"] == 0
         assert payload["connection_string"] == "RAP-JSON"
 
     def test_connect_json_output_when_already_connected(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture) -> None:
@@ -282,7 +282,7 @@ class TestConnectAction:
 
         session_file = session_dir / "session.json"
         session_data = json.loads(session_file.read_text())
-        assert session_data["timeout_minutes"] == 5  # Default
+        assert session_data["timeout_minutes"] == 0  # Default: no expiry
 
     def test_connect_zero_timeout(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         """Connect allows zero timeout (no timeout)."""

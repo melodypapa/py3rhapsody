@@ -115,7 +115,7 @@ Session Commands
 
 Connect to a running Rhapsody instance or launch a new one.
 
-* ``--timeout MINUTES`` — session timeout (default: 5, ``0`` = no timeout).
+* ``--timeout MINUTES`` — session timeout (default: ``0`` = no timeout).
 * ``--attach-only`` — never launch; equivalent to ``--as attach``.
 * ``--as {attach,launch}`` — explicit connection intent.
 * ``--no-gui`` — keep the GUI hidden when launching.
