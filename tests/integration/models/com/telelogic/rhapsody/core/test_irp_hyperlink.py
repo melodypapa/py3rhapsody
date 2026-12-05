@@ -4,14 +4,16 @@ No documented API creates an authentic ``HyperLink`` element: the COM catalog
 exposes no hyperlink factory, ``setDescriptionAndHyperlinks`` rejects the
 available RTF/collection combinations with ``-2147024809``, and
 ``setDescriptionHTML`` is a JavaDoc "Not implemented" stub. The deprecated
-``getDisplayOption`` case is exercised through a generic ``addNewAggr``
-creation; the remaining cases are user-approved skips (2026-11-29) with exact
-catalog bindings retained and blockers open in issue #202.
+``getDisplayOption`` deprecated stub is exercised through a generic
+``addNewAggr`` creation; the remaining cases are user-approved skips
+(2026-11-29) with exact catalog bindings retained and blockers open in
+issue #202.
 """
 
 import pytest
 from win32com.client import CastTo
 
+from rhapsody_cli.exceptions.core import RhapsodyDeprecatedException
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_hyperlink import IRPHyperLink
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 
@@ -40,14 +42,14 @@ class TestIRPHyperLinkIntegration:
         """Guard against reporting a pass without an authentic HyperLink fixture."""
         pytest.fail("No supported live HyperLink fixture exists; keep this case skipped until one is available.")
 
-    def test_get_display_option_warns_and_returns_void(self, test_project: IRPProject) -> None:
-        """Deprecated Java member still dispatches through its exact COM binding."""
+    def test_get_display_option_is_deprecated_stub(self, test_project: IRPProject) -> None:
+        """Deprecated Java member raises before any COM dispatch."""
         package = test_project.add_package("HyperLinkGetDisplay")
         try:
             raw = package.add_new_aggr("HyperLink", "LinkSourceGet")
             link = IRPHyperLink(CastTo(raw._com, "IRPHyperLink"))
 
-            with pytest.warns(DeprecationWarning, match="getTextToDisplayType"):
+            with pytest.raises(RhapsodyDeprecatedException, match="getTextToDisplayType"):
                 link.get_display_option()
         finally:
             package.delete_from_project()
