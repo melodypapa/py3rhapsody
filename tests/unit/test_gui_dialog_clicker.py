@@ -72,6 +72,13 @@ def test_poll_once_is_noop_without_pywin32() -> None:
     assert clicker.clicks == []
 
 
+def test_poll_once_survives_a_dead_server() -> None:
+    clicker = RhapsodyDialogClicker()
+    with patch("tests.gui_dialog_clicker._load_win32", side_effect=RuntimeError("RPC server unavailable")):
+        clicker.poll_once()
+    assert clicker.clicks == []
+
+
 def test_start_and_stop_without_pywin32() -> None:
     clicker = RhapsodyDialogClicker()
     with patch("tests.gui_dialog_clicker._load_win32", return_value=None):

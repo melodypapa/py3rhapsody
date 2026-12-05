@@ -344,6 +344,32 @@ layers. A row whose member no longer raises is stale and fails Step 8.
 probe proved the pywin32 `addGraphicalElementItem` alias works with a real `IRPGraphElement`
 (SWR_ELEM_00036). The wrapper now forwards to that member, so the stub row was removed; a row
 for a member that no longer raises `NotImplementedError` fails Step 8 as stale.
+## RhapsodyDeprecatedException stubs
+
+Added 2026-12-04. For catalog-exposed members the Rhapsody Java API hard-rejects with
+`RhapsodyRuntimeException: Rhapsody deprecated API` (feature removed from Rhapsody — Design
+Manager, release 8.4), the wrapper raises `RhapsodyDeprecatedException` before any COM dispatch.
+`verify_sync.py` reads this table for every interface wrapper and fails Step 8 unless every such
+stub has one row with basis `java-api-deprecated`, a probe date, and `pytest.raises(RhapsodyDeprecatedException)`
+assertions in both mirrored test layers.
+
+| Interface | Python member | COM member | Basis | Evidence | Approved |
+| --- | --- | --- | --- | --- | --- |
+| IRPApplication | `connect_to_imported_model` | `connectToImportedModel` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+| IRPApplication | `create_domain_from_profile` | `createDomainFromProfile` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+| IRPApplication | `get_dm_bool_property` | `getDMBoolProperty` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+| IRPApplication | `set_dm_bool_property` | `setDMBoolProperty` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+| IRPApplication | `get_dm_model_workspace_folder` | `getDMModelWorkspaceFolder` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+| IRPApplication | `get_dm_property` | `getDMProperty` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+| IRPApplication | `d_m_refresh_recursive` | `dMRefreshRecursive` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+| IRPApplication | `d_m_sync_and_refresh` | `dMSyncAndRefresh` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+| IRPApplication | `insert_project_from_design_manager` | `insertProjectFromDesignManager` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+| IRPApplication | `new_project_on_design_manager` | `newProjectOnDesignManager` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+| IRPApplication | `open_project_from_design_manager` | `openProjectFromDesignManager` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+| IRPApplication | `open_project_from_design_manager_after_login` | `openProjectFromDesignManagerAfterLogin` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+| IRPProject | `move_to_design_manager` | `moveToDesignManager` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+| IRPProject | `move_to_design_manager_after_login` | `moveToDesignManagerAfterLogin` | java-api-deprecated | Java API probe on Rhapsody 10.0.3 (2026-12-04): exact message `RhapsodyRuntimeException: Rhapsody deprecated API`. Feature removed in release 8.4. | 2026-12-04 |
+
 ## Deprecated members (2026-12-03)
 
 JavaDoc deprecation is checked from `docs/java_api/deprecated-list.html` and each
@@ -351,12 +377,14 @@ interface's own `Deprecated` tag. The disposition is evidence-based, not automat
 
 | Situation | Disposition |
 | --- | --- |
-| Deprecated, pywin32 member callable | Keep the exact binding and method/property shape; emit `DeprecationWarning` naming the JavaDoc replacement. |
+| Deprecated, pywin32 member callable | Raise `RhapsodyDeprecatedException` before dispatch (user decision 2026-12-04); never emit `DeprecationWarning`. The message names the JavaDoc replacement. |
 | Deprecated, absent from pywin32, documented replacement exists | Remove the Python method and record the removal here (user decision 2026-12-03). |
 | Deprecated, Java API reports `Not implemented` | `NotImplementedError` stub with catalog/report/ledger evidence. |
-| Deprecated because the Rhapsody feature was removed (e.g. Design Manager), catalog still exposes the member | Keep the binding; leave live verification open as a blocker. |
+| Deprecated feature, catalog exposes the member, Java API returns exact `Rhapsody deprecated API` | Raise `RhapsodyDeprecatedException` before dispatch under `java-api-deprecated`, with a dated probe ledger row and unit/integration assertions. |
 
-Live-confirmed callable deprecated members that now emit `DeprecationWarning` and have passing integration tests: `IRPHyperLink.get_display_option` (generic `addNewAggr` HyperLink fixture) and `IRPState.create_nested_statechart` (real state in a class-owned statechart).
+Live-confirmed callable deprecated members that now raise `RhapsodyDeprecatedException` and have passing integration tests: `IRPHyperLink.get_display_option` (generic `addNewAggr` HyperLink fixture) and `IRPState.create_nested_statechart` (real state in a class-owned statechart).
+
+Fifteen Design Manager methods raise `RhapsodyDeprecatedException` before any COM dispatch since 2026-12-04 (see the dedicated stub table above): `IRPApplication` — `connect_to_imported_model`, `create_domain_from_profile`, `get_dm_bool_property`, `set_dm_bool_property`, `get_dm_model_workspace_folder`, `get_dm_property`, `set_dm_property`, `d_m_refresh_recursive`, `d_m_sync_and_refresh`, `insert_project_from_design_manager`, `new_project_on_design_manager`, `open_project_from_design_manager`, `open_project_from_design_manager_after_login`; `IRPProject` — `move_to_design_manager`, `move_to_design_manager_after_login`. A method-by-method Java probe on a disposable Rhapsody 10.0.3 project returned the exact `RhapsodyRuntimeException: Rhapsody deprecated API` message for fourteen of them. `set_dm_property` joined them on 2026-12-04 by user decision: all deprecated members must raise `RhapsodyDeprecatedException` rather than warn. Its own probe returned `RhapsodyRuntimeException: Unspecified error`, so the promotion is a consistency decision, not a live-confirmed rejection. The `login_to_design_manager_*` trio carries no JavaDoc `Deprecated` tag and likewise keeps its binding; `update_rmm_data_to_new_version` is COM-only and absent from the Java facade.
 
 ### Removed deprecated members
 
@@ -430,11 +458,11 @@ open until the live behavior is resolved.
 | IRPProject | `cg_simplified_model_package` | The live project returns `None`; JavaDoc and COM expose no setter/factory to establish a populated simplified-model package. Keep the empty-state case weak and the getter row open. |
 | IRPApplication | `add_profile_to_model` | Needs a real installed profile name on Windows; `"0"` is an unverified profile index and the model-level addition has no cleanup API. Evidence: `tests/integration/models/com/telelogic/rhapsody/core/test_irp_application.py::test_add_profile_to_model`. |
 | IRPProject | `is_modified_recursive` | Needs a controlled modify/save transition on the session-shared project. |
-| IRPProject | `move_to_design_manager`, `move_to_design_manager_after_login` | Both JavaDoc methods are deprecated because Design Manager support was removed in Rhapsody 8.4; no supported Design Manager server is available for authentic live execution. Keep the exact catalog bindings and leave live verification open. |
+| IRPApplication | `set_dm_property` | Now raises `RhapsodyDeprecatedException` before dispatch (user decision 2026-12-04): all deprecated members must fail consistently. The Java API probe returned `RhapsodyRuntimeException: Unspecified error`, not the exact `Rhapsody deprecated API` message, so the promotion is a consistency decision rather than a live-confirmed rejection; the catalogued `setDMProperty` binding is retained in the Java/COM report only. Integration stub test added. |
 | IRPClass | `is_abstract`, `is_active`, `is_behavior_overriden` | Documented pywin32 aliases; getters are readable but no populated live fixture exists (setters are read-only or JavaDoc-unimplemented). |
 | IRPGeneralization | `extension_point` | JavaDoc and COM both type the member as `String`; a fresh generalization reads `""`, and Rhapsody 10.03 rejects every string write with COM error `-2147221494`. The exact catalog property binding is retained; no populated value is obtainable, so the getter matrix row stays MISSING. |
 | IRPAssociationRole | `role_type`, `get_classifier_roles`, `get_formal_relations` | User-approved live skips (2026-11-29): no COM or JavaDoc API creates an authentic `AssociationRole` element — `changeTo("AssociationRole")` fails with `-2147221494` for both Class and Object elements, and explicitly wrapping a real association faults with `-2147352573` (Member not found) for all three members. JavaDoc marks `getRoleType` "For internal use only". Exact catalog bindings are retained; tracked in issue #202. |
-| IRPHyperLink | `url`, `target`, `get_display_option`, `set_display_option` | User-approved live skips (2026-11-29): no documented live API creates a `HyperLink` element — `setDescriptionAndHyperlinks` rejects the available collection/RTF combinations with `-2147024809`, `setDescriptionHTML` is a JavaDoc "Not implemented" stub, and the COM catalog exposes no hyperlink factory. Exact catalog bindings are retained; tracked in issue #202. |
+| IRPHyperLink | `url`, `target`, `set_display_option` | User-approved live skips (2026-11-29): no documented live API creates a `HyperLink` element — `setDescriptionAndHyperlinks` rejects the available collection/RTF combinations with `-2147024809`, `setDescriptionHTML` is a JavaDoc "Not implemented" stub, and the COM catalog exposes no hyperlink factory. Exact catalog bindings are retained; tracked in issue #202. `get_display_option` now raises `RhapsodyDeprecatedException` before dispatch and has an integration stub test. |
 | IRPPort | `provided_interfaces`, `required_interfaces`, `add_provided_interface`, `remove_provided_interface`, `add_required_interface`, `remove_required_interface` | The `IRPPort` dispatch is now correctly cast; `is_behavioral`, `is_reversed`, and `port_contract` round-trip live. This Rhapsody build rejects the four interface mutators with `E_FAIL` for Class and Interface arguments, so the collection getters remain only empty-state verified. No supported live fixture populates the collections; tracked in requirement SWR_ELEM_00027 and issue #202. |
 | IRPComponent | `panel_diagrams` | No documented API attaches a panel diagram to a component; only the empty collection is observable. |
 | IRPGraphNode | `panel_widget_instance_path` | No documented API creates a panel-widget graph node, so the instance path cannot be populated; only the empty path on a regular class node is observable. |

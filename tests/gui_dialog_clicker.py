@@ -9,7 +9,9 @@ pywin32 is unavailable (non-Windows machines).
 from __future__ import annotations
 
 import importlib
+import tempfile
 import threading
+from pathlib import Path
 from typing import Callable, Protocol, cast
 
 _DIALOG_TITLE = "Rhapsody"
@@ -96,6 +98,12 @@ class RhapsodyDialogClicker:
 
     def poll_once(self) -> None:
         """Scan visible dialogs once and click a button where appropriate."""
+        try:
+            self._poll_once_impl()
+        except Exception:  # noqa: BLE001 - a dead COM server must not kill the watcher thread
+            return
+
+    def _poll_once_impl(self) -> None:
         loaded = _load_win32()
         if loaded is None:
             return
@@ -129,4 +137,17 @@ class RhapsodyDialogClicker:
                     gui.SendMessage(hwnd, bm_click, 0, 0)
                     with self._lock:
                         self.clicks.append((gui.GetWindowText(dialog), chosen))
+                    self._log_click(gui.GetWindowText(dialog), " ".join(messages), chosen)
                     break
+
+    @staticmethod
+    def _log_click(title: str, message: str, chosen: str) -> None:
+        """Append a click record so a later crash can be diagnosed."""
+        from datetime import datetime
+
+        path = Path(tempfile.gettempdir()) / "rhapsody-dialog-clicks.log"
+        try:
+            with open(path, "a", encoding="utf-8") as f:
+                f.write(f"{datetime.now().isoformat()} {title!r} {chosen!r} {message[:200]!r}\n")
+        except OSError:
+            pass

@@ -19,6 +19,7 @@ from typing import Iterator, cast
 
 import pytest
 
+from rhapsody_cli.exceptions.core import RhapsodyDeprecatedException
 from rhapsody_cli.models.com.telelogic.rhapsody.core import (
     IRPCodeGenSimplifiersRegistry,
     IRPExternalCheckRegistry,
@@ -457,3 +458,70 @@ class TestIRPApplicationIntegration:
         # JavaDoc: title must be Log, Build, Configuration Management or Animation.
         # "0" makes Rhapsody raise a blocking "unnamed file ... incorrect path" modal.
         assert rhapsody_app.write_to_output_window("Log", "integration test output") is None  # type: ignore[func-returns-value]
+
+
+class TestDeprecatedDesignManagerMembers:
+    """Live verification of the java-api-deprecated stubs (raise before dispatch).
+
+    The live Java API probe returned the exact ``Rhapsody deprecated API``
+    message for each member (2026-12-04, Rhapsody 10.0.3), so the wrapper raises
+    ``RhapsodyDeprecatedException`` before any COM dispatch. Asserting the stub
+    exception is a passing live verification of a resolved outcome (SKILL
+    section 1), not a skip.
+    """
+
+    def test_connect_to_imported_model_is_deprecated_stub(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            rhapsody_app.connect_to_imported_model("http://127.0.0.1:9443/dm", "pa", "stream")
+
+    def test_create_domain_from_profile_is_deprecated_stub(self, rhapsody_app: IRPApplication, test_project: IRPProject) -> None:
+        profile = test_project.add_profile(f"DeprecatedApiProfile_{uuid.uuid4().hex}")
+        try:
+            with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+                rhapsody_app.create_domain_from_profile(profile, "http://127.0.0.1:9443/dm")
+        finally:
+            profile.delete_from_project()
+
+    def test_get_dm_bool_property_is_deprecated_stub(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            rhapsody_app.get_dm_bool_property("ProbeKey")
+
+    def test_set_dm_bool_property_is_deprecated_stub(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            rhapsody_app.set_dm_bool_property("ProbeKey", 1)
+
+    def test_get_dm_model_workspace_folder_is_deprecated_stub(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            rhapsody_app.get_dm_model_workspace_folder()
+
+    def test_get_dm_property_is_deprecated_stub(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            rhapsody_app.get_dm_property("ProbeKey")
+
+    def test_set_dm_property_is_deprecated_stub(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            rhapsody_app.set_dm_property("ProbeKey", "ProbeValue")
+
+    def test_d_m_refresh_recursive_is_deprecated_stub(self, rhapsody_app: IRPApplication, test_project: IRPProject) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            rhapsody_app.d_m_refresh_recursive(test_project)
+
+    def test_d_m_sync_and_refresh_is_deprecated_stub(self, rhapsody_app: IRPApplication, test_project: IRPProject) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            rhapsody_app.d_m_sync_and_refresh(test_project, 1, 0)
+
+    def test_insert_project_from_design_manager_is_deprecated_stub(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            rhapsody_app.insert_project_from_design_manager("u", "p", "http://127.0.0.1:9443/dm", "pa", "stream", "model")
+
+    def test_new_project_on_design_manager_is_deprecated_stub(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            rhapsody_app.new_project_on_design_manager("u", "p", "http://127.0.0.1:9443/dm", "pa", "stream", "model")
+
+    def test_open_project_from_design_manager_is_deprecated_stub(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            rhapsody_app.open_project_from_design_manager("u", "p", "http://127.0.0.1:9443/dm", "pa", "stream", "model")
+
+    def test_open_project_from_design_manager_after_login_is_deprecated_stub(self, rhapsody_app: IRPApplication) -> None:
+        with pytest.raises(RhapsodyDeprecatedException, match="Design Manager"):
+            rhapsody_app.open_project_from_design_manager_after_login("http://127.0.0.1:9443/dm", "pa", "stream", "model")

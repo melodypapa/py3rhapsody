@@ -17,6 +17,7 @@ Unit tests do not request ``rhapsody_instance``, so it is never created for
 unit-only runs.
 """
 
+import os
 import time
 from typing import Generator, Optional
 
@@ -77,7 +78,8 @@ def rhapsody_instance(request: FixtureRequest) -> Generator[Optional[RhapsodyApp
     # Give the GUI time to initialize before any layer uses the instance.
     time.sleep(2)
     clicker = RhapsodyDialogClicker()
-    clicker.start()
+    if os.environ.get("RHAPSODY_DISABLE_DIALOG_CLICKER") != "1":
+        clicker.start()
     yield app
     try:
         # Save all projects before quitting: otherwise Rhapsody shows a modal
