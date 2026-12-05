@@ -23,7 +23,9 @@ Options
    * - Option
      - Description
    * - ``--file`` **(required)**
-     - Input YAML file path (use '-' for stdin)
+     - Input YAML/JSON file path (use '-' for stdin; format inferred from the extension)
+   * - ``--file-format``
+     - Exchange file format (``yaml`` or ``json``; default: inferred from --file extension)
    * - ``--dry-run``
      - Validate the YAML and summarize without importing
    * - ``--no-save``

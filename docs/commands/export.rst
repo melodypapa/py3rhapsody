@@ -23,7 +23,9 @@ Options
    * - ``--path``
      - Path to package (defaults to root)
    * - ``--file`` **(required)**
-     - Output YAML file path (use '-' for stdout)
+     - Output YAML/JSON file path (use '-' for stdout; format inferred from the extension)
+   * - ``--file-format``
+     - Exchange file format (``yaml`` or ``json``; default: inferred from --file extension)
    * - ``--force``
      - Overwrite an existing file
 

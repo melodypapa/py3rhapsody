@@ -242,13 +242,19 @@ Closes the active project. Supports ``--dry-run`` and ``--yes``; without
 ``project export`` / ``project import``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Export or import the **whole active project** as YAML::
+Export or import the **whole active project** as YAML or JSON::
 
    rhapsody-cli project export --file model.yaml [--force]
-   rhapsody-cli project import --file model.yaml [--dry-run] [--no-save] [--strict] [--yes]
+   rhapsody-cli project export --file model.json [--force]
+   rhapsody-cli project import --file model.json [--dry-run] [--no-save] [--strict] [--yes]
 
-* ``--file -`` writes YAML to stdout on export and reads YAML from stdin on
-  import.
+The interchange format is chosen by the ``--file`` extension: ``.json`` uses
+JSON, everything else uses YAML. Both formats carry the same schema.
+``--file-format {yaml,json}`` overrides the inference and is needed for
+``--file -``, where there is no extension.
+
+* ``--file -`` writes a document to stdout on export and reads one from stdin
+  on import (YAML by default; add ``--file-format json`` for JSON).
 * ``--force`` is required to overwrite an existing export file.
 * Import saves the project by default; ``--no-save`` opts out and reports
   ``saved: false``.
@@ -415,21 +421,24 @@ rejected with exit ``2`` until ``--force`` is passed.
 Export and Import Scope
 -----------------------
 
-Two surfaces share the same YAML schema (version 2):
+Two surfaces share the same schema (version 2), written as YAML or JSON:
 
 * ``rhapsody-cli export --path <package> --file model.yaml`` exports one
-  package subtree (``--path`` defaults to the project root).
+  package subtree (``--path`` defaults to the project root); use ``.json`` to
+  write JSON instead.
 * ``rhapsody-cli project export --file model.yaml`` exports the whole active
   project.
 
 The matching imports mirror them: ``rhapsody-cli import`` targets a package
 subtree, ``rhapsody-cli project import`` targets the active project root. Both
-accept ``--file -`` to write YAML to stdout or read YAML from stdin for
-pipe-friendly agent use::
+read YAML or JSON according to the ``--file`` extension and accept ``--file -``
+to write a document to stdout or read one from stdin for pipe-friendly agent
+use::
 
    rhapsody-cli export --path Sensors --file - | ssh build-host 'rhapsody-cli import --file - --yes'
 
-The YAML top level is ``{version, project, rhapsody-model}``. Schema v2 adds
+The document top level is ``{version, project, rhapsody-model}`` in both YAML
+and JSON. Schema v2 adds
 Actor, UseCase, Statechart, Requirement and Constraint (19 element types total).
 The importer accepts v1 and v2; an older CLI refuses a v2 file instead of
 silently dropping the new element types.
