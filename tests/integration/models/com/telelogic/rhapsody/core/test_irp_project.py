@@ -202,7 +202,7 @@ class TestIRPProjectGenerated:
     def test_cg_simplified_model_package(self, test_project: IRPProject) -> None:
         assert test_project.cg_simplified_model_package is None
 
-    def test_highlight_from_code(self, test_project: IRPProject) -> None:
+    def test_highlight_from_code(self, test_project: IRPProject, require_visible_ui: None) -> None:
         # A real on-disk source file and a real line number from it.
         source_file = Path(__file__).resolve()
         line_number = 1

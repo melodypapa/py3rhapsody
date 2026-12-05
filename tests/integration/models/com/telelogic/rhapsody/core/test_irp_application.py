@@ -291,7 +291,7 @@ class TestIRPApplicationIntegration:
         with pytest.raises(NotImplementedError):
             rhapsody_app.create_progress_bar("Code generation")
 
-    def test_get_diagram_of_selected_element_returns_diagram_for_selected_graph_item(self, rhapsody_app: IRPApplication, test_project: IRPProject) -> None:
+    def test_get_diagram_of_selected_element_returns_diagram_for_selected_graph_item(self, rhapsody_app: IRPApplication, test_project: IRPProject, require_visible_ui: None) -> None:
         package = test_project.add_package(f"SelectedDiagramPkg_{uuid.uuid4().hex}")
         try:
             classifier = package.add_class(f"SelectedDiagramClass_{uuid.uuid4().hex}")

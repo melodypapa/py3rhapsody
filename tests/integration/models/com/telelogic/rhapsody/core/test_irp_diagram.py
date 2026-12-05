@@ -224,7 +224,7 @@ class TestIRPDiagramIntegration:
         finally:
             pkg.delete_from_project()
 
-    def test_open_close_and_is_open(self, test_project: IRPProject) -> None:
+    def test_open_close_and_is_open(self, test_project: IRPProject, require_visible_ui: None) -> None:
         pkg = test_project.add_package(self._unique("OpenClosePkg"))
         try:
             diagram = self._diagram(pkg)

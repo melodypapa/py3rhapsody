@@ -53,6 +53,13 @@ def ui_is_hidden(config: Config) -> bool:
     return not config.getoption("--rhapsody-visible-ui", default=False)
 
 
+@pytest.fixture
+def require_visible_ui(request: FixtureRequest) -> None:
+    """Skip GUI-dependent live tests when Rhapsody is headless."""
+    if ui_is_hidden(request.config):
+        pytest.skip("requires visible Rhapsody UI (pass --rhapsody-visible-ui)")
+
+
 @pytest.fixture(scope="session")
 def rhapsody_instance(request: FixtureRequest) -> Generator[Optional[RhapsodyApplication], None, None]:
     """Single owner of the Rhapsody process lifecycle.
