@@ -25,6 +25,7 @@ from _pytest.config.argparsing import Parser
 from pytest import Config, FixtureRequest
 
 from rhapsody_cli import RhapsodyApplication
+from tests.gui_dialog_clicker import RhapsodyDialogClicker
 
 
 def pytest_addoption(parser: Parser) -> None:
@@ -32,7 +33,7 @@ def pytest_addoption(parser: Parser) -> None:
         "--rhapsody-hidden-ui",
         action="store_true",
         default=False,
-        help="Deprecated: the UI is hidden by default; kept as a no-op for existing commands",
+        help="Deprecated: the UI is hidden by default; kept as a no-op alias",
     )
     parser.addoption(
         "--rhapsody-visible-ui",
@@ -45,19 +46,12 @@ def pytest_addoption(parser: Parser) -> None:
 def ui_is_hidden(config: Config) -> bool:
     """Return whether live tests should keep Rhapsody headless.
 
-    Hidden UI is the default because driving the visible GUI through COM can
-    crash Rhapsody's BCGControlBar library with a fatal user-callback
-    exception. Only an explicit ``--rhapsody-visible-ui`` opt-in restores the
-    old behavior. ``--rhapsody-hidden-ui`` remains accepted as a no-op alias.
+    Hidden UI is the default for stability: driving the visible GUI through
+    COM across a full suite can crash Rhapsody. This is a stability constraint,
+    not a way to avoid diagnosing failing operations -- see AGENTS.md.
+    ``--rhapsody-visible-ui`` opts into the visible GUI.
     """
-    return not config.getoption("--rhapsody-visible-ui", default=False)
-
-
-@pytest.fixture
-def require_visible_ui(request: FixtureRequest) -> None:
-    """Skip GUI-dependent live tests when Rhapsody is headless."""
-    if ui_is_hidden(request.config):
-        pytest.skip("requires visible Rhapsody UI (pass --rhapsody-visible-ui)")
+    return not bool(config.getoption("--rhapsody-visible-ui", default=False))
 
 
 @pytest.fixture(scope="session")
@@ -65,10 +59,9 @@ def rhapsody_instance(request: FixtureRequest) -> Generator[Optional[RhapsodyApp
     """Single owner of the Rhapsody process lifecycle.
 
     Launches (or attaches to) one Rhapsody instance for the whole test session
-    and quits it on teardown. The UI is hidden by default (``show_gui=False``
-    plus an explicit ``set_hidden_ui(True)``); ``--rhapsody-visible-ui`` opts
-    back into the visible GUI. Yields ``None`` when Rhapsody cannot be reached
-    so dependent fixtures can skip gracefully.
+    and quits it on teardown. The UI is hidden by default for stability;
+    ``--rhapsody-visible-ui`` opts into the visible GUI. Yields ``None`` when
+    Rhapsody cannot be reached so dependent fixtures can skip gracefully.
 
     Finalized last because it is the root dependency of every Rhapsody fixture,
     so ``app.quit()`` runs only after all other teardown has finished.
@@ -83,6 +76,8 @@ def rhapsody_instance(request: FixtureRequest) -> Generator[Optional[RhapsodyApp
         return
     # Give the GUI time to initialize before any layer uses the instance.
     time.sleep(2)
+    clicker = RhapsodyDialogClicker()
+    clicker.start()
     yield app
     try:
         # Save all projects before quitting: otherwise Rhapsody shows a modal
@@ -98,3 +93,5 @@ def rhapsody_instance(request: FixtureRequest) -> Generator[Optional[RhapsodyApp
         # here would be a C-level crash (uncatchable), which is exactly why this
         # fixture must finalize LAST -- by then nothing else needs the server.
         pass
+    finally:
+        clicker.stop()

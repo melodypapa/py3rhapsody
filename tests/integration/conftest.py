@@ -154,9 +154,9 @@ def rhapsody_session(rhapsody_app: Optional[RhapsodyApplication]) -> Generator[O
     a ``connected: true`` record with no live instance would mislead CLI
     commands that discover the app through the session file.
 
-    A new Rhapsody instance is launched with the GUI hidden by default; driving
-    the visible GUI through COM can crash Rhapsody's BCGControlBar library. Use
-    ``--rhapsody-visible-ui`` only for tests that assert visible rendering.
+    A new Rhapsody instance is launched with the GUI hidden by default for
+    stability; ``--rhapsody-visible-ui`` opts into the visible GUI for cases
+    that exercise visible rendering.
 
     The session file is stored in the user's home directory and has a
     long timeout (30 minutes) to accommodate slow test runs.
