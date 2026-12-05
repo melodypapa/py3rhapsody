@@ -20,11 +20,12 @@ from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_model_element import IR
 from rhapsody_cli.session import SessionManager
 
 
-def _run_cli(*args: str) -> "subprocess.CompletedProcess[str]":
+def _run_cli(*args: str, timeout: int = 30) -> "subprocess.CompletedProcess[str]":
     """Run the CLI as a subprocess.
 
     Args:
         *args: CLI arguments (e.g., "class", "create", "--path", "Pkg")
+        timeout: Maximum seconds to wait; demos need longer than simple commands.
 
     Returns:
         CompletedProcess with stdout, stderr, returncode.
@@ -37,7 +38,7 @@ def _run_cli(*args: str) -> "subprocess.CompletedProcess[str]":
         cmd,
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=timeout,
     )
 
 
