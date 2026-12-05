@@ -76,7 +76,7 @@ class AttributeUpdateAction(AbstractAttributeAction):
 
         self._set_attributes(classifier, attribute, data)
 
-        self.logger.info("Successfully updated attribute: %s", attribute.name)
+        self.emit_result(f"Successfully updated attribute: {attribute.name}", {"updated": attribute.name})
 
     def _load_json_data(self, attributes_input: str) -> Dict[str, object]:
         """Load JSON data via the shared helper (see actions.support)."""

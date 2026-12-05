@@ -2,7 +2,7 @@
 
 import argparse
 import logging
-from typing import List, NoReturn, Optional, cast
+from typing import Dict, List, NoReturn, Optional, cast
 
 from rhapsody_cli.application import RhapsodyApplication
 from rhapsody_cli.cli.formatters import OutputFormatter
@@ -54,6 +54,18 @@ class AbstractAction:
             args: The parsed argparse.Namespace for the command group.
         """
         raise NotImplementedError("Subclasses must implement the execute method.")
+
+    def emit_result(self, message: str, payload: "Optional[Dict[str, object]]" = None) -> None:
+        """Report a command result in the active output format.
+
+        The table form keeps the historical logger.info line; json/csv forms
+        emit a structured payload on stdout so it stays safe for piping.
+        """
+        if self.output_format == "table":
+            self.logger.info(message)
+            return
+        data: Dict[str, object] = payload if payload is not None else {"message": message}
+        print(self._render_output(data, ["Field", "Value"], [[key, str(value)] for key, value in data.items()]))
 
     def _print_formatted_output(self, data: object, headers: List[str], table_rows: List[List[str]], *, force_table: bool = False) -> None:
         """Format `data` per this action's output_format and print to stdout.
@@ -223,6 +235,7 @@ class RootCommandAction(AbstractAction):
         Args:
             namespace: The argparse namespace parsed by the root parser.
         """
+        self.output_format = getattr(namespace, "format", "table")
         self.execute(namespace)
 
 

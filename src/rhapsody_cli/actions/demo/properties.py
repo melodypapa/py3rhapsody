@@ -70,4 +70,4 @@ class PropertiesDemoAction(SessionAwareAction):
         """Check the session, connect, run the example, and print its summary."""
         self.validate_session()
         app = RhapsodyApplication.connect()
-        print_summary(run(app, keep=args.keep))
+        print_summary(run(app, keep=args.keep), self.output_format)

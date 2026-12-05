@@ -85,15 +85,18 @@ class AttributeCreateAction(AbstractAttributeAction):
         self._set_attributes(classifier, attribute, attr_attrs)
 
         full_path = f"{parent_path}/{name}"
-        self.logger.info("Created attribute: %s", full_path)
+        if self.output_format == "table":
+            self.logger.info("Created attribute: %s", full_path)
         return name
 
     def _report_results(self, created: List[str], errors: List[str], total: int) -> None:
-        """Log summary of creation results."""
+        """Report creation results in the active output format."""
         if errors and not created:
             raise CliExecutionError(f"Created 0/{total} attributes; all failed")
+        message = f"Created {len(created)}/{total} attributes"
         if errors:
-            self.logger.info("Created %d/%d attributes with %d error(s)", len(created), total, len(errors))
+            message += f" with {len(errors)} error(s)"
+        self.emit_result(message, {"created": created, "errors": errors, "total": total})
 
     def _load_json_data(self, attributes_input: str) -> Dict[str, object]:
         """Load JSON data via the shared helper (see actions.support)."""

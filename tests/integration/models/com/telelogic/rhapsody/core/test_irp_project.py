@@ -210,6 +210,8 @@ class TestIRPProjectGenerated:
         source_file = Path(__file__).resolve()
         line_number = 1
         assert source_file.is_file()
+        # The Java API returns null when the line has no associated model element
+        # (verified through the JPype bridge against this source file).
         assert test_project.highlight_from_code(source_file.as_posix(), line_number) is None
 
     def test_add_custom_view_on_browser(self, test_project: IRPProject) -> None:

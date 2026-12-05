@@ -548,3 +548,19 @@ class TestRenderOutput:
     def test_print_formatted_output_uses_render_output(self, capsys: "pytest.CaptureFixture[str]") -> None:
         self._action("csv")._print_formatted_output(["A"], ["Name"], [["Alpha"]])
         assert capsys.readouterr().out == "Name\r\nAlpha\r\n\n"
+
+    def test_emit_result_json_prints_payload(self, capsys: "pytest.CaptureFixture[str]") -> None:
+        self._action("json").emit_result("Created X", {"created": ["X"]})
+        assert json.loads(capsys.readouterr().out) == {"created": ["X"]}
+
+    def test_emit_result_csv_prints_rows(self, capsys: "pytest.CaptureFixture[str]") -> None:
+        self._action("csv").emit_result("Created X", {"created": 1})
+        out = capsys.readouterr().out
+        assert "Field,Value" in out and "created,1" in out
+
+    def test_emit_result_table_logs_only(self, capsys: "pytest.CaptureFixture[str]") -> None:
+        action = self._action("table")
+        with patch.object(action.logger, "info") as mock_info:
+            action.emit_result("Created X")
+        mock_info.assert_called_once_with("Created X")
+        assert capsys.readouterr().out == ""

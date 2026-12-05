@@ -14,6 +14,7 @@ from typing import Callable, Dict, List, Optional, TypedDict
 from uuid import uuid4
 
 from rhapsody_cli.application import RhapsodyApplication
+from rhapsody_cli.cli.formatters import OutputFormatter
 from rhapsody_cli.models.com.telelogic.rhapsody.core.irp_project import IRPProject
 
 DEMO_ROOT = Path(tempfile.gettempdir()) / "rhapsody-cli-demo"
@@ -191,8 +192,15 @@ def find_java_toolchain() -> Optional[Path]:
     return None
 
 
-def print_summary(summary: DemoSummary) -> None:
-    """Print the demo's steps, skips, and results to stdout."""
+def print_summary(summary: DemoSummary, output_format: str = "table") -> None:
+    """Print the demo's steps, skips, and results in the requested format."""
+    if output_format != "table":
+        data: Dict[str, object] = dict(summary)
+        if output_format == "json":
+            print(OutputFormatter.json_format(data))
+        else:
+            print(OutputFormatter.csv_format(["Field", "Value"], [[key, str(value)] for key, value in data.items()]))
+        return
     for line in summary["steps"]:
         print(line)
     for line in summary["skipped"]:
